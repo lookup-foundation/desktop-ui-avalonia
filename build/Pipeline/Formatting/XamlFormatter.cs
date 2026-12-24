@@ -78,7 +78,9 @@ public static partial class XamlFormatter
         {
             // XAML Styler adds a byte order mark to each file it rewrites.
             // The read drops the mark.
-            var formattedContent = await copy.ReadAsync(cancellationToken);
+            // On Windows, XAML Styler writes CRLF line endings.
+            // The repository stores and checks out LF.
+            var formattedContent = (await copy.ReadAsync(cancellationToken)).Replace("\r\n", "\n", StringComparison.Ordinal);
             files.Add(new XamlFile
             {
                 File = file,
