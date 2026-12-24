@@ -17,6 +17,19 @@
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
     </ControlTheme>
 
+    <!-- ProDataGrid draws the controls of the cells with square corners -->
+    <StaticResource x:Key="DataGridCellCornerRadius" ResourceKey="ControlCornerRadius" />
+
+    <!-- A check box is as high as a row: the negative margin makes room for the grid line -->
+    <ControlTheme
+        x:Key="DataGridCellCheckBoxTheme"
+        TargetType="CheckBox"
+        BasedOn="{StaticResource {x:Type CheckBox}}">
+        <Setter Property="Margin" Value="0,-1" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </ControlTheme>
+
     <!--
         The editing text box fills the cell without growing the row.
         Its border and padding place the text where the text block shows it.

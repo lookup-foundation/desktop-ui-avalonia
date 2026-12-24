@@ -14,4 +14,9 @@ internal sealed record DataGridItem
     ///     Gets the text of the second column and the group key of the grouped data grid.
     /// </summary>
     public required string Group { get; init; }
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether the check box of the row is checked.
+    /// </summary>
+    public bool IsActive { get; set; }
 }

@@ -1,5 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Shapes;
+using Avalonia.Data;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Media;
@@ -187,6 +189,66 @@ public sealed class DataGridThemeTests
             .Because("the typed bindings of the columns can't read the placeholder item");
 
         window.Close();
+    }
+
+    [Test]
+    [Arguments(DensityStyle.Normal, 32d)]
+    [Arguments(DensityStyle.Compact, 24d)]
+    public async Task CheckBoxColumn_Row_DrawsTheCheckBoxOfTheThemeAtTheRowHeight(DensityStyle density, double expectedHeight)
+    {
+        // Arrange
+        var theme = ThemeLookup.FindTheme(Application.Current!);
+        var dataGrid = DataGridFixtures.CreateDataGrid(DataGridFixtures.CreateItems());
+        dataGrid.Columns.Add(new DataGridCheckBoxColumn { Header = "Active", Binding = CompiledBinding.Create((DataGridItem item) => item.IsActive) });
+        var stockCheckBox = new CheckBox();
+
+        theme.DensityStyle = density;
+
+        // Act
+        var window = DataGridFixtures.Show(new StackPanel { Children = { stockCheckBox, dataGrid } });
+
+        // Assert
+        try
+        {
+            using (Assert.Multiple())
+            {
+                await Assert.That(DataGridFixtures.Find<CheckBox>(dataGrid).CornerRadius).IsEqualTo(stockCheckBox.CornerRadius);
+                await Assert.That(DataGridFixtures.Find<DataGridRow>(dataGrid).Bounds.Height).IsEqualTo(expectedHeight);
+            }
+        }
+        finally
+        {
+            window.Close();
+            theme.DensityStyle = DensityStyle.Normal;
+        }
+    }
+
+    [Test]
+    public async Task GridLines_GridReturnsToTheWindow_DrawsTheLineUnderEachRow()
+    {
+        // Arrange
+        var dataGrid = DataGridFixtures.CreateDataGrid(DataGridFixtures.CreateItems());
+        var window = DataGridFixtures.Show(dataGrid);
+
+        // Act
+        window.Content = null;
+        Dispatcher.UIThread.RunJobs();
+        window.Content = dataGrid;
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        var rows = dataGrid.GetVisualDescendants().OfType<DataGridRow>().Where(row => row.IsVisible).ToList();
+        var fills = rows
+            .Select(row => row.GetVisualDescendants().OfType<Rectangle>().Single(line => line is { Name: "BottomGridLine" or "PART_BottomGridLine", Opacity: > 0 }).Fill)
+            .ToList();
+        var expectedFill = dataGrid.HorizontalGridLinesBrush;
+        window.Close();
+        using (Assert.Multiple())
+        {
+            await Assert.That(expectedFill).IsNotNull();
+            await Assert.That(fills).Count().IsEqualTo(2);
+            await Assert.That(fills.All(fill => ReferenceEquals(fill, expectedFill))).IsTrue();
+        }
     }
 
     /// <summary>

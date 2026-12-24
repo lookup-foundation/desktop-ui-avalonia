@@ -60,12 +60,26 @@
                             Grid.Row="1"
                             Grid.Column="1"
                             Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}" />
+                        <!--
+                            ProDataGrid clears the fill of the part when the data grid returns to a window, such as on a cached page.
+                            The part sets the visibility and the clip of the line under it.
+                        -->
                         <Rectangle
                             Name="PART_BottomGridLine"
                             Grid.Row="2"
                             Grid.Column="1"
                             Height="1"
-                            HorizontalAlignment="Stretch" />
+                            HorizontalAlignment="Stretch"
+                            Opacity="0" />
+                        <Rectangle
+                            Name="BottomGridLine"
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Height="1"
+                            HorizontalAlignment="Stretch"
+                            Clip="{Binding #PART_BottomGridLine.Clip}"
+                            IsVisible="{Binding #PART_BottomGridLine.IsVisible}"
+                            Fill="{Binding $parent[DataGrid].HorizontalGridLinesBrush}" />
 
                         <Rectangle
                             Name="SelectionIndicator"
