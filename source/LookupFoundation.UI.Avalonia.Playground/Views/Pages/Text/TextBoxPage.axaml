@@ -1,0 +1,173 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Text.TextBoxPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:text="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Text"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="text:TextBoxViewModel"
+    d:DesignHeight="1400"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Text box"
+                        Description="The placeholder shows while the text box is empty. Add the clearButton class for a button that clears the text while the box has the focus. Set UseFloatingPlaceholder to True to move the placeholder above the text as you type."
+                        XamlCode="{Binding TextXaml}">
+                        <!-- ReSharper disable once Xaml.StyleClassNotFound -->
+                        <TextBox
+                            Classes.clearButton="{Binding HasClearButton}"
+                            PlaceholderText="{Binding PlaceholderText}"
+                            UseFloatingPlaceholder="{Binding IsPlaceholderFloating}"
+                            IsReadOnly="{Binding IsReadOnly}"
+                            IsEnabled="{Binding IsTextEnabled}"
+                            Text="{Binding Name}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="PlaceholderText" Target="PlaceholderTextBox" />
+                                    <TextBox x:Name="PlaceholderTextBox" Text="{Binding PlaceholderText}" />
+                                </StackPanel>
+                                <CheckBox Content="clearButton class" IsChecked="{Binding HasClearButton}" />
+                                <CheckBox Content="UseFloatingPlaceholder" IsChecked="{Binding IsPlaceholderFloating}" />
+                                <CheckBox Content="IsReadOnly" IsChecked="{Binding IsReadOnly}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsTextEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Multi-line text box"
+                        Description="Set AcceptsReturn to True to type several lines. The text box grows up to MaxLines and then scrolls. Set MaxLength to limit the number of characters."
+                        XamlCode="{Binding MultilineXaml}">
+                        <TextBox
+                            AcceptsReturn="True"
+                            TextWrapping="Wrap"
+                            MinLines="3"
+                            MaxLines="6"
+                            MaxLength="{Binding MaxLength}"
+                            PlaceholderText="Comment" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="MaxLength" Target="MaxLengthBox" />
+                                    <NumericUpDown
+                                        x:Name="MaxLengthBox"
+                                        Minimum="0"
+                                        Maximum="1000"
+                                        Increment="10"
+                                        FormatString="0"
+                                        Value="{Binding MaxLength}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Text box with an icon"
+                        Description="Set InnerLeftContent to put an icon before the text, or InnerRightContent to put it after the text."
+                        XamlCode="{Binding IconXaml}">
+                        <TextBox PlaceholderText="Search">
+                            <TextBox.InnerLeftContent>
+                                <ui:SymbolIcon Symbol="Search" IsVisible="{Binding HasLeftIcon}" />
+                            </TextBox.InnerLeftContent>
+                            <TextBox.InnerRightContent>
+                                <ui:SymbolIcon Symbol="Search" IsVisible="{Binding HasRightIcon}" />
+                            </TextBox.InnerRightContent>
+                        </TextBox>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="4">
+                                <Label Content="Icon position" Target="IconPositionBox" />
+                                <ComboBox
+                                    x:Name="IconPositionBox"
+                                    HorizontalAlignment="Stretch"
+                                    ItemsSource="{Binding IconPositions}"
+                                    SelectedItem="{Binding IconPosition}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Validation error"
+                        Description="When the bound property reports an error, the text box draws a red border and shows the message under it. Type an address without an @ sign to try it."
+                        XamlCode="{x:Static text:TextBoxViewModel.EmailXaml}">
+                        <StackPanel Spacing="4">
+                            <Label Content="_Email" Target="EmailBox" />
+                            <TextBox
+                                x:Name="EmailBox"
+                                PlaceholderText="name@example.com"
+                                Text="{Binding Email}" />
+                        </StackPanel>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Placeholder">
+                        <DataTemplate>
+                            <TextBox Width="120" PlaceholderText="Name" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Text">
+                        <DataTemplate>
+                            <TextBox Width="120" Text="Lisbon" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Floating">
+                        <DataTemplate>
+                            <TextBox
+                                Width="120"
+                                PlaceholderText="City"
+                                UseFloatingPlaceholder="True"
+                                Text="Lisbon" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Icon">
+                        <DataTemplate>
+                            <TextBox Width="120" PlaceholderText="Search">
+                                <TextBox.InnerLeftContent>
+                                    <ui:SymbolIcon Symbol="Search" />
+                                </TextBox.InnerLeftContent>
+                            </TextBox>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Clear button">
+                        <DataTemplate>
+                            <!-- ReSharper disable once Xaml.StyleClassNotFound -->
+                            <TextBox
+                                Classes="clearButton"
+                                Width="120"
+                                Text="Lisbon" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Error">
+                        <DataTemplate>
+                            <TextBox
+                                Width="120"
+                                Text="name.example"
+                                DataValidationErrors.Errors="{x:Static text:TextBoxViewModel.StateErrors}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <TextBox
+                                Width="120"
+                                TextWrapping="Wrap"
+                                Text="Leave the keys at the front desk" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

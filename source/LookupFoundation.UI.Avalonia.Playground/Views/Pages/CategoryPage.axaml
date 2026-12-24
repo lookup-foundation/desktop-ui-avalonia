@@ -1,0 +1,38 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.CategoryPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:pages="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="pages:CategoryViewModel"
+    d:DesignHeight="600"
+    d:DesignWidth="1000"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <ItemsControl x:Name="TileList" ItemsSource="{Binding Tiles}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <ui:AdaptiveGrid MinItemWidth="260" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="pages:NavigationTile">
+                    <Button
+                        Theme="{StaticResource TileButtonTheme}"
+                        Content="{Binding}"
+                        ContentTemplate="{StaticResource PageTileContentTemplate}"
+                        Command="{Binding #TileList.((pages:CategoryViewModel)DataContext).OpenCommand, FallbackValue={x:Null}}"
+                        CommandParameter="{Binding}"
+                        ToolTip.Tip="{Binding Description}"
+                        AutomationProperties.Name="{Binding Header}"
+                        AutomationProperties.HelpText="{Binding Description}" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+
+</UserControl>

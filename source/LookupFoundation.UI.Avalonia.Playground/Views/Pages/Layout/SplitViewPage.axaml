@@ -1,0 +1,134 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Layout.SplitViewPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:layout="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Layout"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="layout:SplitViewViewModel"
+    d:DesignHeight="800"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Split view"
+                Description="A split view shows a pane next to its content. Set DisplayMode to Inline to place the pane beside the content, or to Overlay to draw it over the content. In the compact modes, a narrow strip of the pane stays visible while it is closed."
+                XamlCode="{Binding SplitViewXaml}">
+                <Border
+                    Height="320"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource OverlayCornerRadius}"
+                    ClipToBounds="True">
+                    <SplitView
+                        DisplayMode="{Binding DisplayMode}"
+                        IsPaneOpen="{Binding IsPaneOpen, Mode=TwoWay}"
+                        PanePlacement="{Binding PanePlacement}"
+                        OpenPaneLength="{Binding OpenPaneLength}"
+                        CompactPaneLength="{Binding CompactPaneLength}"
+                        UseLightDismissOverlayMode="{Binding UseLightDismissOverlayMode}">
+                        <SplitView.Styles>
+                            <!--
+                                The closed pane hides the labels.
+                                The compact strip shows only the icons.
+                            -->
+                            <Style Selector="SplitView[IsPaneOpen=False] TextBlock.label">
+                                <Setter Property="IsVisible" Value="False" />
+                            </Style>
+                            <!-- An entry fits the compact strip -->
+                            <Style Selector="SplitView ListBoxItem">
+                                <Setter Property="MinWidth" Value="0" />
+                                <Setter Property="Padding" Value="14,0" />
+                            </Style>
+                            <!-- A pane above or below the content lists the entries in a row -->
+                            <Style Selector="SplitView[PanePlacement=Top] ListBox, SplitView[PanePlacement=Bottom] ListBox">
+                                <Setter Property="ItemsPanel">
+                                    <ItemsPanelTemplate>
+                                        <StackPanel VerticalAlignment="Top" Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </Setter>
+                            </Style>
+                        </SplitView.Styles>
+                        <SplitView.Pane>
+                            <ListBox SelectedIndex="{Binding SelectedSectionIndex}">
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal" Spacing="16">
+                                        <ui:SymbolIcon Symbol="Home" />
+                                        <TextBlock Classes="label" Text="Home" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal" Spacing="16">
+                                        <ui:SymbolIcon Symbol="Mail" />
+                                        <TextBlock Classes="label" Text="Mail" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal" Spacing="16">
+                                        <ui:SymbolIcon Symbol="Calendar" />
+                                        <TextBlock Classes="label" Text="Calendar" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal" Spacing="16">
+                                        <ui:SymbolIcon Symbol="Settings" />
+                                        <TextBlock Classes="label" Text="Settings" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                            </ListBox>
+                        </SplitView.Pane>
+                        <TextBlock Margin="16" Text="{Binding SelectedSectionTitle}" />
+                    </SplitView>
+                </Border>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <CheckBox Content="IsPaneOpen" IsChecked="{Binding IsPaneOpen}" />
+                        <StackPanel Spacing="4">
+                            <Label Content="DisplayMode" Target="DisplayModeBox" />
+                            <ComboBox
+                                x:Name="DisplayModeBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding DisplayModes}"
+                                SelectedItem="{Binding DisplayMode}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="PanePlacement" Target="PlacementBox" />
+                            <ComboBox
+                                x:Name="PlacementBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding PanePlacements}"
+                                SelectedItem="{Binding PanePlacement}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="OpenPaneLength" Target="OpenLengthBox" />
+                            <NumericUpDown
+                                x:Name="OpenLengthBox"
+                                Minimum="120"
+                                Maximum="320"
+                                Increment="40"
+                                FormatString="0"
+                                Value="{Binding OpenPaneLength}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="CompactPaneLength" Target="CompactLengthBox" />
+                            <NumericUpDown
+                                x:Name="CompactLengthBox"
+                                Minimum="40"
+                                Maximum="80"
+                                Increment="8"
+                                FormatString="0"
+                                Value="{Binding CompactPaneLength}" />
+                        </StackPanel>
+                        <CheckBox Content="UseLightDismissOverlayMode" IsChecked="{Binding UseLightDismissOverlayMode}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

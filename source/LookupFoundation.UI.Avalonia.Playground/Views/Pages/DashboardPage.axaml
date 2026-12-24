@@ -1,0 +1,116 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.DashboardPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:pages="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="pages:DashboardViewModel"
+    d:DesignHeight="800"
+    d:DesignWidth="1000"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="Border.banner">
+            <Setter Property="Padding" Value="40,36" />
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+            <Setter Property="ClipToBounds" Value="True" />
+        </Style>
+        <Style Selector="Border.bannerChip">
+            <Setter Property="Padding" Value="8,4" />
+            <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+            <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+        </Style>
+        <Style Selector="Border.banner TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        </Style>
+        <Style Selector="Border.bannerChip > TextBlock">
+            <Setter Property="Theme" Value="{StaticResource CaptionTextBlockStyle}" />
+        </Style>
+
+        <ContainerQuery Name="Banner" Query="max-width:720">
+            <Style Selector="Border.banner">
+                <Setter Property="Padding" Value="24" />
+            </Style>
+        </ContainerQuery>
+    </UserControl.Styles>
+
+    <ScrollViewer Classes="page home" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="32">
+            <ThemeVariantScope
+                RequestedThemeVariant="Dark"
+                Container.Name="Banner"
+                Container.Sizing="Width">
+                <Border Classes="banner">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                            <GradientStop Offset="0" Color="{DynamicResource SystemAccentColorDark3}" />
+                            <GradientStop Offset="1" Color="{DynamicResource SystemAccentColorDark2}" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+
+                    <StackPanel Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <Image
+                                Width="48"
+                                Height="48"
+                                VerticalAlignment="Center"
+                                RenderOptions.BitmapInterpolationMode="HighQuality"
+                                Source="/Assets/Images/ProductIcon.png"
+                                AutomationProperties.AccessibilityView="Raw" />
+                            <TextBlock
+                                Theme="{StaticResource TitleLargeTextBlockStyle}"
+                                VerticalAlignment="Center"
+                                Text="LookupFoundation UI" />
+                        </StackPanel>
+                        <TextBlock
+                            Theme="{StaticResource BodyTextBlockStyle}"
+                            HorizontalAlignment="Left"
+                            TextWrapping="Wrap"
+                            Text="Explore the controls, styles, and icons of Lookup Foundation. Every example is live and shows its code." />
+                        <WrapPanel
+                            Margin="0,4,0,0"
+                            ItemSpacing="8"
+                            LineSpacing="8">
+                            <Border Classes="bannerChip">
+                                <TextBlock Text="{Binding FrameworkVersion}" />
+                            </Border>
+                            <Border Classes="bannerChip">
+                                <TextBlock Text="Fluent 2" />
+                            </Border>
+                            <Border Classes="bannerChip">
+                                <TextBlock Text="{Binding ControlCountText}" />
+                            </Border>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+            </ThemeVariantScope>
+
+            <StackPanel Spacing="16">
+                <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Browse by category" />
+                <ItemsControl x:Name="CategoryList" ItemsSource="{Binding Categories}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ui:AdaptiveGrid MinItemWidth="260" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="pages:NavigationTile">
+                            <Button
+                                Theme="{StaticResource TileButtonTheme}"
+                                Content="{Binding}"
+                                ContentTemplate="{StaticResource CategoryTileContentTemplate}"
+                                Command="{Binding #CategoryList.((pages:DashboardViewModel)DataContext).OpenCommand, FallbackValue={x:Null}}"
+                                CommandParameter="{Binding}"
+                                AutomationProperties.Name="{Binding Header}"
+                                AutomationProperties.HelpText="{Binding Description}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

@@ -1,0 +1,124 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.DateAndTime.DatePickerPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:dateAndTime="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.DateAndTime"
+    x:DataType="dateAndTime:DatePickerViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Date picker"
+                        Description="Click the picker and scroll each list to the day, the month, and the year. Set DayVisible, MonthVisible, or YearVisible to False to hide a list you don't need, like the year of a birthday."
+                        XamlCode="{Binding HeaderXaml}">
+                        <StackPanel Spacing="8">
+                            <Label
+                                Padding="0"
+                                Content="{Binding Header}"
+                                Target="EventDatePicker"
+                                IsVisible="{Binding IsHeaderVisible}" />
+                            <DatePicker
+                                x:Name="EventDatePicker"
+                                DayVisible="{Binding IsDayVisible}"
+                                MonthVisible="{Binding IsMonthVisible}"
+                                YearVisible="{Binding IsYearVisible}"
+                                IsEnabled="{Binding IsHeaderExampleEnabled}"
+                                SelectedDate="{Binding EventDate}" />
+                        </StackPanel>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Header" Target="HeaderBox" />
+                                    <TextBox x:Name="HeaderBox" Text="{Binding Header}" />
+                                </StackPanel>
+                                <CheckBox Content="DayVisible" IsChecked="{Binding IsDayVisible}" />
+                                <CheckBox Content="MonthVisible" IsChecked="{Binding IsMonthVisible}" />
+                                <CheckBox Content="YearVisible" IsChecked="{Binding IsYearVisible}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsHeaderExampleEnabled}" />
+                                <Button Content="Clear date" Command="{Binding ClearDateCommand}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Formats and a year range"
+                        Description="Set DayFormat, MonthFormat, and YearFormat to a .NET date format string to change the text of each list. Set MinYear and MaxYear to limit the years the list offers."
+                        XamlCode="{Binding FormatXaml}">
+                        <DatePicker
+                            DayFormat="{Binding DayFormat}"
+                            MonthFormat="{Binding MonthFormat}"
+                            YearFormat="{Binding YearFormat}"
+                            MinYear="{Binding MinYear}"
+                            MaxYear="{Binding MaxYear}"
+                            SelectedDate="{Binding FormatDate}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="DayFormat" Target="DayFormatBox" />
+                                    <ComboBox
+                                        x:Name="DayFormatBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding DayFormats}"
+                                        SelectedItem="{Binding DayFormat}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="MonthFormat" Target="MonthFormatBox" />
+                                    <ComboBox
+                                        x:Name="MonthFormatBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding MonthFormats}"
+                                        SelectedItem="{Binding MonthFormat}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="YearFormat" Target="YearFormatBox" />
+                                    <ComboBox
+                                        x:Name="YearFormatBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding YearFormats}"
+                                        SelectedItem="{Binding YearFormat}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <!-- A date picker draws the pointer-over and pressed looks on its flyout button. -->
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="No date" StatePartName="PART_FlyoutButton">
+                        <DataTemplate>
+                            <DatePicker />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Date" StatePartName="PART_FlyoutButton">
+                        <DataTemplate>
+                            <DatePicker SelectedDate="{x:Static dateAndTime:DatePickerViewModel.StateDate}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Day and month" StatePartName="PART_FlyoutButton">
+                        <DataTemplate>
+                            <DatePicker YearVisible="False" SelectedDate="{x:Static dateAndTime:DatePickerViewModel.StateDate}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Error" StatePartName="PART_FlyoutButton">
+                        <DataTemplate>
+                            <DatePicker SelectedDate="{x:Static dateAndTime:DatePickerViewModel.StateDate}" DataValidationErrors.Errors="{x:Static dateAndTime:DatePickerViewModel.StateErrors}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

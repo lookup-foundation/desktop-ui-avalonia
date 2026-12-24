@@ -1,0 +1,140 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.StatusAndInfo.BadgePage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:statusAndInfo="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.StatusAndInfo"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="statusAndInfo:BadgeViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="ui|Badge.checkmark">
+            <Setter Property="Icon">
+                <Template>
+                    <ui:SymbolIcon Symbol="Checkmark" />
+                </Template>
+            </Setter>
+        </Style>
+        <Style Selector="ui|Badge.subtractCircle">
+            <Setter Property="Icon">
+                <Template>
+                    <ui:SymbolIcon Symbol="SubtractCircle" />
+                </Template>
+            </Setter>
+        </Style>
+    </UserControl.Styles>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Badge"
+                        Description="A badge shows a short value, like a material or the answer to a yes-or-no question. Set Icon to put an icon before the text. Unlike a button, a badge doesn't react to the pointer or take the focus."
+                        XamlCode="{Binding BadgeXaml}">
+                        <ui:Badge
+                            Classes.checkmark="{Binding HasCheckmark}"
+                            Classes.subtractCircle="{Binding HasSubtractCircle}"
+                            Content="{Binding Content}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Content" Target="ContentBox" />
+                                    <TextBox x:Name="ContentBox" Text="{Binding Content}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Icon" Target="IconBox" />
+                                    <ComboBox
+                                        x:Name="IconBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Icons}"
+                                        SelectedItem="{Binding Icon}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="In a list of properties"
+                        Description="Put a badge next to the name of each property to show its value. Here, an icon before Yes and No makes the answer easy to spot at a glance."
+                        XamlCode="{Binding PropertiesXaml}">
+                        <Grid
+                            HorizontalAlignment="Left"
+                            ColumnDefinitions="Auto,*"
+                            RowDefinitions="Auto,Auto,Auto"
+                            ColumnSpacing="24"
+                            RowSpacing="8">
+                            <TextBlock
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                Text="{Binding Material.Name}" />
+                            <ui:Badge
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Content="{Binding Material.Value}" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                Text="{Binding YesPropertyName}" />
+                            <ui:Badge
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Content="Yes">
+                                <ui:Badge.Icon>
+                                    <ui:SymbolIcon Symbol="Checkmark" />
+                                </ui:Badge.Icon>
+                            </ui:Badge>
+                            <TextBlock
+                                Grid.Row="2"
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                Text="{Binding NoPropertyName}" />
+                            <ui:Badge
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Content="No">
+                                <ui:Badge.Icon>
+                                    <ui:SymbolIcon Symbol="SubtractCircle" />
+                                </ui:Badge.Icon>
+                            </ui:Badge>
+                        </Grid>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix States="Rest">
+                    <controls:StateMatrixRow Header="Text">
+                        <DataTemplate>
+                            <ui:Badge Content="Badge" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Icon">
+                        <DataTemplate>
+                            <ui:Badge Content="Yes">
+                                <ui:Badge.Icon>
+                                    <ui:SymbolIcon Symbol="Checkmark" />
+                                </ui:Badge.Icon>
+                            </ui:Badge>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <ui:Badge MaxWidth="120" Content="Brushed stainless steel" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

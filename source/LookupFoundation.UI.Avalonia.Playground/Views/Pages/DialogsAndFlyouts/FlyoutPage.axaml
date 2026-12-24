@@ -1,0 +1,116 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.DialogsAndFlyouts.FlyoutPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:dialogsAndFlyouts="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.DialogsAndFlyouts"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="dialogsAndFlyouts:FlyoutViewModel"
+    d:DesignHeight="1000"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Flyout"
+                Description="A flyout opens next to the button or other element that shows it. Use one to confirm an action that you can't undo: click outside the flyout or press Esc to close it without taking the action. Set Placement to pick the side and ShowMode to choose how it opens and closes."
+                XamlCode="{Binding ConfirmationXaml}"
+                Output="{Binding ConfirmationOutput}">
+                <Button Content="Empty the trash">
+                    <Button.Flyout>
+                        <Flyout
+                            Placement="{Binding Placement}"
+                            ShowMode="{Binding ShowMode}"
+                            IsOpen="{Binding IsConfirmationOpen, Mode=TwoWay}">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="{x:Static dialogsAndFlyouts:FlyoutViewModel.ConfirmationQuestion}" />
+                                <Button
+                                    Classes="danger"
+                                    Content="Empty"
+                                    Command="{Binding EmptyCommand}" />
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Placement" Target="PlacementBox" />
+                            <ComboBox
+                                x:Name="PlacementBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Placements}"
+                                SelectedItem="{Binding Placement}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="ShowMode" Target="ShowModeBox" />
+                            <ComboBox
+                                x:Name="ShowModeBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding ShowModes}"
+                                SelectedItem="{Binding ShowMode}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Flyout with a form"
+                Description="A flyout can show a small form next to the item it changes. Click Rename, type a new name, and press Enter or click Save. Press Esc to close the flyout without a change."
+                XamlCode="{x:Static dialogsAndFlyouts:FlyoutViewModel.FormXaml}"
+                Output="{Binding RenameOutput}">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <ui:SymbolIcon Symbol="Folder" FontSize="20" />
+                    <TextBlock VerticalAlignment="Center" Text="{Binding FolderName}" />
+                    <Button>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ui:SymbolIcon Symbol="Rename" />
+                            <TextBlock Text="Rename" />
+                        </StackPanel>
+                        <Button.Flyout>
+                            <Flyout IsOpen="{Binding IsRenameOpen, Mode=TwoWay}">
+                                <StackPanel Spacing="12">
+                                    <TextBox
+                                        MinWidth="240"
+                                        AutomationProperties.Name="Folder name"
+                                        Text="{Binding NewName}" />
+                                    <!-- ReSharper disable once Xaml.StyleClassNotFound -->
+                                    <Button
+                                        Classes="accent"
+                                        Content="Save"
+                                        IsDefault="True"
+                                        Command="{Binding RenameCommand}" />
+                                </StackPanel>
+                            </Flyout>
+                        </Button.Flyout>
+                    </Button>
+                </StackPanel>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Context flyout"
+                Description="Set ContextFlyout to give any element a context flyout. Right-click the photo card to see the details of the photo."
+                XamlCode="{Binding ContextXaml}">
+                <ui:Card HorizontalAlignment="Left">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <ui:SymbolIcon Symbol="Image" FontSize="24" />
+                        <TextBlock VerticalAlignment="Center" Text="{Binding Photo.Name}" />
+                    </StackPanel>
+                    <ui:Card.ContextFlyout>
+                        <Flyout>
+                            <StackPanel Spacing="4">
+                                <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding Photo.Name}" />
+                                <TextBlock Text="{Binding Photo.Details}" />
+                            </StackPanel>
+                        </Flyout>
+                    </ui:Card.ContextFlyout>
+                </ui:Card>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

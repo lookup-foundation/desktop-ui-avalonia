@@ -1,0 +1,161 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation.NavigationPagePage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:navigation="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Navigation"
+    xmlns:navigationViews="using:LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="navigation:NavigationPageViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <!-- The frame shows the bounds of the navigation page inside the example -->
+        <Style Selector="Border.frame">
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+            <Setter Property="ClipToBounds" Value="True" />
+        </Style>
+    </UserControl.Styles>
+
+    <UserControl.DataTemplates>
+        <DataTemplate x:DataType="navigation:NavigationServicePageViewModel">
+            <TextBlock Margin="16" Text="{Binding Text}" />
+        </DataTemplate>
+    </UserControl.DataTemplates>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Navigation page"
+                Description="A navigation page has a stack of pages and shows the page on top, with its header in the navigation bar. Push a page to open it. Pop it, click the back button, or swipe from the left edge to return to the page below."
+                XamlCode="{Binding StackXaml}"
+                Output="{Binding StackOutput}">
+                <Border Classes="frame" Height="280">
+                    <NavigationPage
+                        x:Name="Pages"
+                        BarHeight="{Binding BarHeight}"
+                        HasShadow="{Binding HasShadow}"
+                        IsGestureEnabled="{Binding IsGestureEnabled}">
+                        <ContentPage
+                            Header="Settings"
+                            NavigationPage.HasNavigationBar="{Binding HasNavigationBar}"
+                            NavigationPage.HasBackButton="{Binding HasBackButton}"
+                            NavigationPage.IsBackButtonEnabled="{Binding IsBackButtonEnabled}"
+                            NavigationPage.BarLayoutBehavior="{Binding BarLayoutBehavior}">
+                            <TextBlock Margin="16" Text="This is the Settings page." />
+                        </ContentPage>
+                    </NavigationPage>
+                </Border>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <Button
+                            HorizontalAlignment="Stretch"
+                            Content="Push a page"
+                            IsEnabled="{Binding CanPush}"
+                            Click="OnPushClick" />
+                        <Button
+                            HorizontalAlignment="Stretch"
+                            Content="Pop the page"
+                            IsEnabled="{Binding CanPop}"
+                            Click="OnPopClick" />
+                        <Button
+                            HorizontalAlignment="Stretch"
+                            Content="Pop to the root page"
+                            IsEnabled="{Binding CanPop}"
+                            Click="OnPopToRootClick" />
+                        <CheckBox Content="HasNavigationBar" IsChecked="{Binding HasNavigationBar}" />
+                        <CheckBox Content="HasBackButton" IsChecked="{Binding HasBackButton}" />
+                        <CheckBox Content="IsBackButtonEnabled" IsChecked="{Binding IsBackButtonEnabled}" />
+                        <CheckBox Content="HasShadow" IsChecked="{Binding HasShadow}" />
+                        <CheckBox Content="IsGestureEnabled" IsChecked="{Binding IsGestureEnabled}" />
+                        <StackPanel Spacing="4">
+                            <Label Content="BarLayoutBehavior" Target="BarLayoutBox" />
+                            <ComboBox
+                                x:Name="BarLayoutBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding BarLayoutBehaviors}"
+                                SelectedItem="{Binding BarLayoutBehavior}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="BarHeight" Target="BarHeightBox" />
+                            <NumericUpDown
+                                x:Name="BarHeightBox"
+                                Minimum="40"
+                                Maximum="64"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding BarHeight}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Navigation service"
+                Description="A navigation page drills into a pushed page with its default PageTransition, a DrillInTransition: the page grows into place as it fades in. Go back drills out to the page below. A new root page slides in from the side with any PageTransition. Here, each tab passes a SlideNavigationTransitionEffect to SetRootAsync: a tab after the current one slides in from the right, and a tab before it slides in from the left. A page that opens from a menu entry slides from the side of the entry in the menu. Navigated is raised when a transition starts: click Push a page and watch Go back turn on as the page drills in. To show every page at once, the root pages included, set PageTransition to null."
+                CSharpCode="{Binding ServiceCode}"
+                Output="{Binding ServiceOutput}">
+                <Border Classes="frame" Height="280">
+                    <Grid RowDefinitions="Auto,*">
+                        <TabStrip
+                            Margin="16,16,16,0"
+                            ItemsSource="{Binding ServiceTabs}"
+                            SelectionChanged="OnServiceTabsSelectionChanged" />
+                        <NavigationPage
+                            x:Name="ServicePages"
+                            Grid.Row="1"
+                            PageTransition="{Binding ServiceTransition, Converter={x:Static navigationViews:PageTransitionConverters.FromKind}}" />
+                    </Grid>
+                </Border>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <Button
+                            HorizontalAlignment="Stretch"
+                            Content="Push a page"
+                            IsEnabled="{Binding !CanServiceGoBack}"
+                            Click="OnServicePushClick" />
+                        <Button
+                            HorizontalAlignment="Stretch"
+                            Content="Go back"
+                            IsEnabled="{Binding CanServiceGoBack}"
+                            Click="OnServiceGoBackClick" />
+                        <StackPanel Spacing="4">
+                            <Label Content="PageTransition" Target="ServiceTransitionBox" />
+                            <ComboBox
+                                x:Name="ServiceTransitionBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding ServiceTransitions}"
+                                SelectedItem="{Binding ServiceTransition}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Modal page"
+                Description="A modal page covers the whole stack, like a form that asks for a name. Push it with PushModalAsync and close it with PopModalAsync. Click New folder to try it."
+                XamlCode="{x:Static navigation:NavigationPageViewModel.ModalXaml}"
+                Output="{Binding ModalOutput}">
+                <Border Classes="frame" Height="280">
+                    <NavigationPage x:Name="FormPages">
+                        <ContentPage Header="Folders">
+                            <Button
+                                Margin="16"
+                                VerticalAlignment="Top"
+                                Content="New folder"
+                                Click="OnNewFolderClick" />
+                        </ContentPage>
+                    </NavigationPage>
+                </Border>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

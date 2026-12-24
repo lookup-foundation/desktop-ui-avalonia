@@ -1,0 +1,166 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.DateAndTime.CalendarDatePickerPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:dateAndTime="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.DateAndTime"
+    x:DataType="dateAndTime:CalendarDatePickerViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Calendar date picker"
+                        Description="Type a date or pick one from the calendar. Set SelectedDateFormat to change how the box writes the date, or set it to Custom and give CustomDateFormatString a .NET date format string. Set UseFloatingPlaceholder to True to move the placeholder above a date."
+                        XamlCode="{Binding HeaderXaml}">
+                        <StackPanel Spacing="8">
+                            <Label
+                                Padding="0"
+                                Content="{Binding Header}"
+                                Target="StartDatePicker"
+                                IsVisible="{Binding IsHeaderVisible}" />
+                            <CalendarDatePicker
+                                x:Name="StartDatePicker"
+                                MinWidth="200"
+                                PlaceholderText="{Binding PlaceholderText}"
+                                SelectedDateFormat="{Binding SelectedDateFormat}"
+                                CustomDateFormatString="{Binding CustomDateFormatString}"
+                                UseFloatingPlaceholder="{Binding IsPlaceholderFloating}"
+                                IsEnabled="{Binding IsHeaderExampleEnabled}"
+                                SelectedDate="{Binding StartDate}" />
+                        </StackPanel>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Header" Target="HeaderBox" />
+                                    <TextBox x:Name="HeaderBox" Text="{Binding Header}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="PlaceholderText" Target="PlaceholderBox" />
+                                    <TextBox x:Name="PlaceholderBox" Text="{Binding PlaceholderText}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="SelectedDateFormat" Target="DateFormatBox" />
+                                    <ComboBox
+                                        x:Name="DateFormatBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding DateFormats}"
+                                        SelectedItem="{Binding SelectedDateFormat}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="CustomDateFormatString" Target="CustomFormatBox" />
+                                    <TextBox
+                                        x:Name="CustomFormatBox"
+                                        Text="{Binding CustomDateFormatString}"
+                                        IsEnabled="{Binding IsCustomFormat}" />
+                                </StackPanel>
+                                <CheckBox Content="UseFloatingPlaceholder" IsChecked="{Binding IsPlaceholderFloating}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsHeaderExampleEnabled}" />
+                                <Button Content="Clear date" Command="{Binding ClearDateCommand}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Date range"
+                        Description="Set DisplayDateStart and DisplayDateEnd to offer only the dates in a range. Type a date outside the range or a blacked-out date, and the picker rejects it and raises DateValidationError. BlackoutDates of a calendar date picker exists after its template is applied. Add a CalendarDateRange to it in a TemplateApplied handler."
+                        XamlCode="{Binding RangeXaml}"
+                        Output="{Binding RangeOutput}">
+                        <CalendarDatePicker
+                            x:Name="DeliveryPicker"
+                            MinWidth="200"
+                            PlaceholderText="Within 30 days"
+                            DisplayDateStart="{Binding FirstDate}"
+                            DisplayDateEnd="{Binding LastDate}"
+                            FirstDayOfWeek="{Binding FirstDayOfWeek}"
+                            IsTodayHighlighted="{Binding IsTodayHighlighted}"
+                            IsWeekNumberVisible="{Binding IsWeekNumberVisible}"
+                            WeekNumberRule="{Binding WeekNumberRule}"
+                            SelectedDate="{Binding DeliveryDate}"
+                            DateValidationError="OnDeliveryPickerDateValidationError"
+                            TemplateApplied="OnDeliveryPickerTemplateApplied" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="FirstDayOfWeek" Target="FirstDayBox" />
+                                    <ComboBox
+                                        x:Name="FirstDayBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding FirstDaysOfWeek}"
+                                        SelectedItem="{Binding FirstDayOfWeek}" />
+                                </StackPanel>
+                                <CheckBox Content="IsTodayHighlighted" IsChecked="{Binding IsTodayHighlighted}" />
+                                <CheckBox Content="IsWeekNumberVisible" IsChecked="{Binding IsWeekNumberVisible}" />
+                                <StackPanel Spacing="4">
+                                    <Label Content="WeekNumberRule" Target="WeekNumberRuleBox" />
+                                    <ComboBox
+                                        x:Name="WeekNumberRuleBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding WeekNumberRules}"
+                                        SelectedItem="{Binding WeekNumberRule}"
+                                        IsEnabled="{Binding IsWeekNumberVisible}" />
+                                </StackPanel>
+                                <CheckBox
+                                    Content="BlackoutDates"
+                                    IsChecked="{Binding IsBlackoutShown}"
+                                    IsCheckedChanged="OnBlackoutCheckBoxIsCheckedChanged" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <!--
+                    A calendar date picker hands the focus to its text box and draws the focused look through :focus-within without :focus.
+                    A Focused column forces :focus and doesn't show that look.
+                    The Focused row shows the look in the other columns.
+                -->
+                <controls:StateMatrix States="Rest,PointerOver,Pressed,Disabled">
+                    <controls:StateMatrixRow Header="Placeholder">
+                        <DataTemplate>
+                            <CalendarDatePicker Width="160" PlaceholderText="Pick a date" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Date">
+                        <DataTemplate>
+                            <CalendarDatePicker Width="160" SelectedDate="{x:Static dateAndTime:CalendarDatePickerViewModel.StateDate}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Focused">
+                        <controls:StateMatrixRow.PseudoClasses>
+                            <controls:StateMatrixPseudoClass Name=":focus-within" State="Rest" />
+                            <controls:StateMatrixPseudoClass Name=":focus-within" State="PointerOver" />
+                            <controls:StateMatrixPseudoClass Name=":focus-within" State="Pressed" />
+                        </controls:StateMatrixRow.PseudoClasses>
+                        <DataTemplate>
+                            <CalendarDatePicker Width="160" SelectedDate="{x:Static dateAndTime:CalendarDatePickerViewModel.StateDate}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Error">
+                        <DataTemplate>
+                            <CalendarDatePicker
+                                Width="160"
+                                SelectedDate="{x:Static dateAndTime:CalendarDatePickerViewModel.StateDate}"
+                                DataValidationErrors.Errors="{x:Static dateAndTime:CalendarDatePickerViewModel.StateErrors}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <CalendarDatePicker Width="160" PlaceholderText="Pick the date of the next review" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

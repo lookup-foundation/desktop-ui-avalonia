@@ -1,0 +1,115 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.BasicInput.ButtonSpinnerPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:basicInput="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.BasicInput"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    x:DataType="basicInput:ButtonSpinnerViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="ButtonSpinner.compact">
+            <Setter Property="Theme" Value="{DynamicResource CompactButtonSpinnerTheme}" />
+        </Style>
+    </UserControl.Styles>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:ControlExample
+                    Header="Button spinner"
+                    Description="Click the up and down buttons, or focus the spinner and press the arrow keys or turn the mouse wheel. Change the content in a Spin event handler, and set ValidSpinDirection to turn off a button at the first or the last size. Set Theme to CompactButtonSpinnerTheme to show the buttons in a flyout."
+                    XamlCode="{Binding SizeXaml}"
+                    Output="{Binding SizeOutput}">
+                    <ButtonSpinner
+                        x:Name="SizeSpinner"
+                        Classes.compact="{Binding IsCompactTheme}"
+                        Width="200"
+                        HorizontalAlignment="Left"
+                        ButtonSpinnerLocation="{Binding ButtonSpinnerLocation}"
+                        ShowButtonSpinner="{Binding IsButtonSpinnerVisible}"
+                        AllowSpin="{Binding IsSpinAllowed}"
+                        ValidSpinDirection="{Binding ValidSpinDirection}">
+                        <TextBlock Text="{Binding Size}" />
+                    </ButtonSpinner>
+                    <controls:ControlExample.Options>
+                        <StackPanel Spacing="12">
+                            <StackPanel Spacing="4">
+                                <Label Content="Theme" Target="ThemeBox" />
+                                <ComboBox
+                                    x:Name="ThemeBox"
+                                    HorizontalAlignment="Stretch"
+                                    ItemsSource="{Binding Themes}"
+                                    SelectedItem="{Binding SpinnerTheme}" />
+                            </StackPanel>
+                            <StackPanel Spacing="4">
+                                <Label Content="ButtonSpinnerLocation" Target="LocationBox" />
+                                <ComboBox
+                                    x:Name="LocationBox"
+                                    HorizontalAlignment="Stretch"
+                                    ItemsSource="{Binding Locations}"
+                                    SelectedItem="{Binding ButtonSpinnerLocation}" />
+                            </StackPanel>
+                            <CheckBox Content="ShowButtonSpinner" IsChecked="{Binding IsButtonSpinnerVisible}" />
+                            <CheckBox Content="AllowSpin" IsChecked="{Binding IsSpinAllowed}" />
+                        </StackPanel>
+                    </controls:ControlExample.Options>
+                </controls:ControlExample>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <!--
+                    A button spinner draws the focused look through :focus-within.
+                    The spinner has :focus-within while its content has the focus.
+                -->
+                <controls:StateMatrix>
+                    <controls:StateMatrix.CellPseudoClasses>
+                        <controls:StateMatrixPseudoClass Name=":focus-within" State="Focused" />
+                    </controls:StateMatrix.CellPseudoClasses>
+                    <controls:StateMatrixRow Header="Text">
+                        <DataTemplate>
+                            <ButtonSpinner Width="160">
+                                <TextBlock Text="Medium" />
+                            </ButtonSpinner>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Increase only">
+                        <DataTemplate>
+                            <ButtonSpinner Width="160" ValidSpinDirection="Increase">
+                                <TextBlock Text="Small" />
+                            </ButtonSpinner>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Left spinner">
+                        <DataTemplate>
+                            <ButtonSpinner Width="160" ButtonSpinnerLocation="Left">
+                                <TextBlock Text="Medium" />
+                            </ButtonSpinner>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="No spinner">
+                        <DataTemplate>
+                            <ButtonSpinner Width="160" ShowButtonSpinner="False">
+                                <TextBlock Text="Medium" />
+                            </ButtonSpinner>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Error">
+                        <DataTemplate>
+                            <ButtonSpinner Width="160" DataValidationErrors.Errors="{x:Static basicInput:ButtonSpinnerViewModel.StateErrors}">
+                                <TextBlock Text="Extra large" />
+                            </ButtonSpinner>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

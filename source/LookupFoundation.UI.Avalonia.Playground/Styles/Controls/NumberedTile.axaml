@@ -1,0 +1,58 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls">
+
+    <Design.PreviewWith>
+        <StackPanel
+            Margin="20"
+            Orientation="Horizontal"
+            Spacing="8">
+            <controls:NumberedTile Number="1" />
+            <controls:NumberedTile Number="2" />
+            <controls:NumberedTile Number="3" />
+            <controls:NumberedTile Number="4" />
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <x:Double x:Key="NumberedTileMinSize">48</x:Double>
+
+    <!--
+        The signal fills are dark in the light variant and light in the dark variant.
+        The inverse text color reads on them in both.
+    -->
+    <ControlTheme x:Key="{x:Type controls:NumberedTile}" TargetType="controls:NumberedTile">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="MinWidth" Value="{DynamicResource NumberedTileMinSize}" />
+        <Setter Property="MinHeight" Value="{DynamicResource NumberedTileMinSize}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+        <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border CornerRadius="{TemplateBinding CornerRadius}" Background="{TemplateBinding Background}">
+                    <TextBlock
+                        Theme="{StaticResource BodyStrongTextBlockStyle}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Foreground="{TemplateBinding Foreground}"
+                        Text="{TemplateBinding Number}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:success">
+            <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorInverseBrush}" />
+        </Style>
+        <Style Selector="^:caution">
+            <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorInverseBrush}" />
+        </Style>
+        <Style Selector="^:critical">
+            <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorInverseBrush}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

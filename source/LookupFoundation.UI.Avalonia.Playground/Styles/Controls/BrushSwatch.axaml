@@ -1,0 +1,116 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls">
+
+    <Design.PreviewWith>
+        <StackPanel
+            Width="320"
+            Margin="20"
+            Spacing="8">
+            <controls:BrushSwatch ResourceKey="AccentFillColorDefaultBrush" />
+            <controls:BrushSwatch ResourceKey="SystemAccentColorLight2" />
+            <controls:BrushSwatch ResourceKey="SolidBackgroundFillColorBaseBrush" />
+            <controls:BrushSwatch ResourceKey="TextFillColorSecondaryBrush" IsTextPreview="True" />
+            <controls:BrushSwatch
+                ResourceKey="TextOnAccentFillColorPrimaryBrush"
+                IsTextPreview="True"
+                FillResourceKey="AccentFillColorDefaultBrush" />
+            <controls:BrushSwatch ResourceKey="ContentDialogBoxShadows" />
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <!--
+        A swatch is a card on the 4-pixel grid: 12 pixels of padding, a 40-pixel example, and 12 pixels between the example and the text.
+        A shadow swatch has 24 pixels of padding around the surface that casts the shadow.
+    -->
+    <Thickness x:Key="BrushSwatchPadding">12</Thickness>
+    <Thickness x:Key="BrushSwatchShadowPadding">24</Thickness>
+    <x:Double x:Key="BrushSwatchPreviewSize">40</x:Double>
+    <Thickness x:Key="BrushSwatchTextMargin">12,0,8,0</Thickness>
+
+    <ControlTheme x:Key="{x:Type controls:BrushSwatch}" TargetType="controls:BrushSwatch">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Padding" Value="{DynamicResource BrushSwatchPadding}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="PART_Card"
+                    Padding="{TemplateBinding Padding}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <Border
+                            Name="PART_Preview"
+                            Width="{DynamicResource BrushSwatchPreviewSize}"
+                            Height="{DynamicResource BrushSwatchPreviewSize}"
+                            VerticalAlignment="Center"
+                            CornerRadius="{DynamicResource ControlCornerRadius}"
+                            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            Background="{TemplateBinding Brush}"
+                            BoxShadow="{TemplateBinding BoxShadow}">
+                            <TextBlock
+                                Name="PART_TextPreview"
+                                Theme="{StaticResource SubtitleTextBlockStyle}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Foreground="{TemplateBinding Brush}"
+                                Text="Aa"
+                                IsVisible="False" />
+                        </Border>
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="{DynamicResource BrushSwatchTextMargin}"
+                            VerticalAlignment="Center">
+                            <TextBlock
+                                Text="{TemplateBinding ResourceKey}"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTip.Tip="{TemplateBinding ResourceKey}" />
+                            <TextBlock
+                                Theme="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap"
+                                Text="{TemplateBinding ColorText}" />
+                        </StackPanel>
+                        <controls:CopyButton
+                            Grid.Column="2"
+                            Padding="4"
+                            VerticalAlignment="Center"
+                            ToolTip.Tip="Copy the resource key"
+                            AutomationProperties.Name="Copy the resource key"
+                            Text="{TemplateBinding ResourceKey}" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:text">
+            <Style Selector="^ /template/ Border#PART_Preview">
+                <Setter Property="Background" Value="{TemplateBinding Fill}" />
+            </Style>
+            <Style Selector="^ /template/ TextBlock#PART_TextPreview">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:shadow">
+            <Setter Property="Padding" Value="{DynamicResource BrushSwatchShadowPadding}" />
+            <Style Selector="^ /template/ Border#PART_Card">
+                <Setter Property="ClipToBounds" Value="True" />
+            </Style>
+            <Style Selector="^ /template/ Border#PART_Preview">
+                <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SurfaceStrokeColorFlyoutBrush}" />
+                <Setter Property="Background" Value="{DynamicResource SolidBackgroundFillColorQuarternaryBrush}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

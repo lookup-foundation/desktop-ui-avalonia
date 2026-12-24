@@ -1,0 +1,129 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.DialogsAndFlyouts.ContentDialogPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:dialogsAndFlyouts="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.DialogsAndFlyouts"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    x:DataType="dialogsAndFlyouts:ContentDialogViewModel"
+    d:DesignHeight="1000"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Content dialog"
+                Description="A content dialog covers the window until you pick one of its buttons, and ShowAsync returns the result of that button. Here, Add turns on when you write a comment: bind IsPrimaryButtonEnabled to the state of your form. Set DefaultButton to give a button the accent look, and press Esc to cancel."
+                XamlCode="{Binding CommentXaml}"
+                CSharpCode="{Binding CommentCode}"
+                Output="{Binding CommentOutput}">
+                <Button
+                    x:Name="ShowCommentDialogButton"
+                    Content="Add a comment"
+                    Click="OnShowCommentDialogClick" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Title" Target="TitleBox" />
+                            <TextBox x:Name="TitleBox" Text="{Binding Title}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="PrimaryButtonText" Target="PrimaryButtonTextBox" />
+                            <TextBox x:Name="PrimaryButtonTextBox" Text="{Binding PrimaryButtonText}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="SecondaryButtonText" Target="SecondaryButtonTextBox" />
+                            <TextBox x:Name="SecondaryButtonTextBox" Text="{Binding SecondaryButtonText}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="CloseButtonText" Target="CloseButtonTextBox" />
+                            <TextBox x:Name="CloseButtonTextBox" Text="{Binding CloseButtonText}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="DefaultButton" Target="DefaultButtonBox" />
+                            <ComboBox
+                                x:Name="DefaultButtonBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding DefaultButtons}"
+                                SelectedItem="{Binding DefaultButton}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="DialogWidth" Target="DialogWidthBox" />
+                            <ComboBox
+                                x:Name="DialogWidthBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding DialogWidths}"
+                                SelectedItem="{Binding DialogWidth}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="DialogHeight" Target="DialogHeightBox" />
+                            <ComboBox
+                                x:Name="DialogHeightBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding DialogHeights}"
+                                SelectedItem="{Binding DialogHeight}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="HorizontalContentAlignment" Target="HorizontalContentAlignmentBox" />
+                            <ComboBox
+                                x:Name="HorizontalContentAlignmentBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding HorizontalAlignments}"
+                                SelectedItem="{Binding HorizontalContentAlignment}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="VerticalContentAlignment" Target="VerticalContentAlignmentBox" />
+                            <ComboBox
+                                x:Name="VerticalContentAlignmentBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding VerticalAlignments}"
+                                SelectedItem="{Binding VerticalContentAlignment}" />
+                        </StackPanel>
+                        <CheckBox Content="{Binding AutoCloseLabel}" IsChecked="{Binding IsAutoCloseEnabled}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Dialog with one button"
+                Description="A dialog that only shares news needs one button. Set only CloseButtonText: the button takes the right half of the row, and Esc presses it too."
+                XamlCode="{Binding UpdateXaml}"
+                CSharpCode="{Binding UpdateCode}"
+                Output="{Binding UpdateOutput}">
+                <Button
+                    x:Name="ShowUpdateDialogButton"
+                    Content="Show dialog"
+                    Click="OnShowUpdateDialogClick" />
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Content dialog in one area"
+                Description="A content dialog can cover one area of the page in place of the whole window. Put a ContentPresenter over the area and pass it to the ContentDialog constructor. The area shows one dialog at a time: click Show file details again while the dialog is open."
+                XamlCode="{Binding AreaXaml}"
+                CSharpCode="{Binding AreaCode}"
+                Output="{Binding AreaOutput}">
+                <StackPanel Spacing="12">
+                    <Button
+                        x:Name="ShowAreaDialogButton"
+                        Content="Show file details"
+                        Click="OnShowAreaDialogClick" />
+                    <Grid Height="240">
+                        <ListBox ItemsSource="{Binding Files}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="sampleData:FileEntry">
+                                    <TextBlock Text="{Binding Name}" />
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <ContentPresenter x:Name="AreaDialogHost" />
+                    </Grid>
+                </StackPanel>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

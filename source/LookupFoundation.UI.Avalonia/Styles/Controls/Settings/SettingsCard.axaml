@@ -1,0 +1,477 @@
+<!--
+    Portions of this file derive from the Windows Community Toolkit (https://github.com/CommunityToolkit/Windows), copyright .NET Foundation and Contributors, licensed under the MIT license.
+    See THIRD-PARTY-NOTICES.md in the repository root.
+-->
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls"
+    xmlns:density="using:LookupFoundation.UI.Avalonia.Density"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons">
+
+    <Design.PreviewWith>
+        <StackPanel
+            Width="520"
+            Margin="20"
+            Spacing="4">
+            <controls:SettingsCard Header="Header" Description="Description">
+                <controls:SettingsCard.HeaderIcon>
+                    <icons:SymbolIcon Symbol="Settings" />
+                </controls:SettingsCard.HeaderIcon>
+                <ToggleSwitch />
+            </controls:SettingsCard>
+            <controls:SettingsCard
+                Header="Clickable card"
+                Description="Opens another page"
+                IsClickEnabled="True" />
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <!-- The compact card takes the height and the vertical padding of a nested card in the normal density -->
+    <ResourceDictionary.MergedDictionaries>
+        <density:DensityResources>
+            <density:DensityResources.Normal>
+                <ResourceDictionary>
+                    <Thickness x:Key="SettingsCardPadding">16,16,16,16</Thickness>
+                    <x:Double x:Key="SettingsCardMinHeight">68</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Normal>
+            <density:DensityResources.Compact>
+                <ResourceDictionary>
+                    <Thickness x:Key="SettingsCardPadding">16,8,16,8</Thickness>
+                    <x:Double x:Key="SettingsCardMinHeight">52</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Compact>
+        </density:DensityResources>
+    </ResourceDictionary.MergedDictionaries>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="SettingsCardBackground" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+            <StaticResource x:Key="SettingsCardBackgroundPointerOver" ResourceKey="ControlFillColorSecondaryBrush" />
+            <StaticResource x:Key="SettingsCardBackgroundPressed" ResourceKey="ControlFillColorTertiaryBrush" />
+            <StaticResource x:Key="SettingsCardForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SettingsCardForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SettingsCardForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="SettingsCardForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="SettingsCardBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SettingsCardBorderBrushPointerOver" ResourceKey="ControlElevationBorderBrush" />
+            <StaticResource x:Key="SettingsCardBorderBrushPressed" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SettingsCardDescriptionForeground" ResourceKey="TextFillColorSecondaryBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="SettingsCardBackground" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+            <StaticResource x:Key="SettingsCardBackgroundPointerOver" ResourceKey="ControlFillColorSecondaryBrush" />
+            <StaticResource x:Key="SettingsCardBackgroundPressed" ResourceKey="ControlFillColorTertiaryBrush" />
+            <StaticResource x:Key="SettingsCardForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SettingsCardForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SettingsCardForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="SettingsCardForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="SettingsCardBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SettingsCardBorderBrushPointerOver" ResourceKey="ControlElevationBorderBrush" />
+            <StaticResource x:Key="SettingsCardBorderBrushPressed" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SettingsCardDescriptionForeground" ResourceKey="TextFillColorSecondaryBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Thickness x:Key="SettingsCardBorderThickness">1</Thickness>
+    <x:Double x:Key="SettingsCardMinWidth">148</x:Double>
+    <x:Double x:Key="SettingsCardLeftIndention">0</x:Double>
+    <x:Double x:Key="SettingsCardVerticalHeaderContentSpacing">8</x:Double>
+
+    <x:Double x:Key="SettingsCardHeaderIconMaxSize">20</x:Double>
+    <Thickness x:Key="SettingsCardHeaderIconMargin">2,0,20,0</Thickness>
+    <x:Double x:Key="SettingsCardBitmapIconDisabledOpacity">0.4</x:Double>
+
+    <Thickness x:Key="SettingsCardHeaderPanelMargin">0,0,24,0</Thickness>
+    <x:Double x:Key="SettingsCardDescriptionFontSize">12</x:Double>
+
+    <x:Double x:Key="SettingsCardContentMinWidth">120</x:Double>
+
+    <icons:Symbol x:Key="SettingsCardActionIconSymbol">ChevronRight</icons:Symbol>
+    <x:Double x:Key="SettingsCardActionIconFontSize">12</x:Double>
+    <x:Double x:Key="SettingsCardActionIconMaxSize">13</x:Double>
+    <Thickness x:Key="SettingsCardActionIconMargin">14,0,0,0</Thickness>
+
+    <!-- The states of the default toggle switch apply to the parts of this template -->
+    <ControlTheme
+        x:Key="SettingsCardToggleSwitchTheme"
+        TargetType="ToggleSwitch"
+        BasedOn="{StaticResource DefaultToggleSwitchTheme}">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="HorizontalContentAlignment" Value="Right" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Grid RowDefinitions="Auto,*">
+                        <ContentPresenter
+                            Name="PART_ContentPresenter"
+                            Grid.Row="0"
+                            Margin="{DynamicResource ToggleSwitchTopHeaderMargin}"
+                            VerticalAlignment="Top"
+                            IsHitTestVisible="False"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+
+                        <!-- A card with a toggle switch stays at the minimum height of the card -->
+                        <Grid
+                            Grid.Row="1"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="12" MaxWidth="12" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border
+                                Name="SwitchAreaBorder"
+                                Grid.ColumnSpan="3"
+                                Margin="0,5"
+                                Background="{DynamicResource ToggleSwitchContainerBackground}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                TemplatedControl.IsTemplateFocusTarget="True" />
+
+                            <ContentPresenter
+                                Name="PART_OffContentPresenter"
+                                Grid.Column="0"
+                                Padding="{TemplateBinding Padding}"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Content="{TemplateBinding OffContent}"
+                                ContentTemplate="{TemplateBinding OffContentTemplate}" />
+
+                            <ContentPresenter
+                                Name="PART_OnContentPresenter"
+                                Grid.Column="0"
+                                Padding="{TemplateBinding Padding}"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Content="{TemplateBinding OnContent}"
+                                ContentTemplate="{TemplateBinding OnContentTemplate}" />
+
+                            <Border
+                                Name="OuterBorder"
+                                Grid.Column="2"
+                                Width="40"
+                                Height="20"
+                                Background="{DynamicResource ToggleSwitchFillOff}"
+                                BorderBrush="{DynamicResource ToggleSwitchStrokeOff}"
+                                BorderThickness="{DynamicResource ToggleSwitchOuterBorderStrokeThickness}"
+                                CornerRadius="10" />
+
+                            <Border
+                                Name="SwitchKnobBounds"
+                                Grid.Column="2"
+                                Width="40"
+                                Height="20"
+                                Background="{DynamicResource ToggleSwitchFillOn}"
+                                BorderBrush="{DynamicResource ToggleSwitchStrokeOn}"
+                                BorderThickness="{DynamicResource ToggleSwitchOnStrokeThickness}"
+                                CornerRadius="10" />
+
+                            <Canvas
+                                Name="PART_SwitchKnob"
+                                Grid.Column="2"
+                                Width="20"
+                                Height="20"
+                                HorizontalAlignment="Left">
+                                <Grid
+                                    Name="PART_MovingKnobs"
+                                    Width="20"
+                                    Height="20">
+                                    <Ellipse
+                                        Name="SwitchKnobOn"
+                                        Width="{DynamicResource ToggleSwitchKnobSize}"
+                                        Height="{DynamicResource ToggleSwitchKnobSize}"
+                                        Fill="{DynamicResource ToggleSwitchKnobFillOn}">
+                                        <Ellipse.Transitions>
+                                            <Transitions>
+                                                <DoubleTransition
+                                                    Property="Width"
+                                                    Duration="{StaticResource ControlFastAnimationDuration}"
+                                                    Easing="{StaticResource ToggleSwitchKnobEasing}" />
+                                                <DoubleTransition
+                                                    Property="Height"
+                                                    Duration="{StaticResource ControlFastAnimationDuration}"
+                                                    Easing="{StaticResource ToggleSwitchKnobEasing}" />
+                                            </Transitions>
+                                        </Ellipse.Transitions>
+                                    </Ellipse>
+                                    <Ellipse
+                                        Name="SwitchKnobOff"
+                                        Width="{DynamicResource ToggleSwitchKnobSize}"
+                                        Height="{DynamicResource ToggleSwitchKnobSize}"
+                                        Fill="{DynamicResource ToggleSwitchKnobFillOff}">
+                                        <Ellipse.Transitions>
+                                            <Transitions>
+                                                <DoubleTransition
+                                                    Property="Width"
+                                                    Duration="{StaticResource ControlFastAnimationDuration}"
+                                                    Easing="{StaticResource ToggleSwitchKnobEasing}" />
+                                                <DoubleTransition
+                                                    Property="Height"
+                                                    Duration="{StaticResource ControlFastAnimationDuration}"
+                                                    Easing="{StaticResource ToggleSwitchKnobEasing}" />
+                                            </Transitions>
+                                        </Ellipse.Transitions>
+                                    </Ellipse>
+                                </Grid>
+                            </Canvas>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:SettingsCard}" TargetType="controls:SettingsCard">
+        <Setter Property="Background" Value="{DynamicResource SettingsCardBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource SettingsCardForeground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource SettingsCardBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="MinHeight" Value="{DynamicResource SettingsCardMinHeight}" />
+        <Setter Property="MinWidth" Value="{DynamicResource SettingsCardMinWidth}" />
+        <Setter Property="Padding" Value="{DynamicResource SettingsCardPadding}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="PART_RootBorder"
+                    Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}"
+                    BackgroundSizing="InnerBorderEdge"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Border.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Background" Duration="{DynamicResource ControlFasterAnimationDuration}" />
+                        </Transitions>
+                    </Border.Transitions>
+                    <Grid Name="PART_RootGrid" RowDefinitions="*,Auto">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" MinWidth="{DynamicResource SettingsCardLeftIndention}" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Viewbox
+                            Name="PART_HeaderIconPresenterHolder"
+                            MaxWidth="{DynamicResource SettingsCardHeaderIconMaxSize}"
+                            MaxHeight="{DynamicResource SettingsCardHeaderIconMaxSize}"
+                            Margin="{DynamicResource SettingsCardHeaderIconMargin}"
+                            VerticalAlignment="Center"
+                            IsVisible="False">
+                            <ContentPresenter
+                                Name="PART_HeaderIconPresenter"
+                                Content="{TemplateBinding HeaderIcon}"
+                                Foreground="{TemplateBinding Foreground}">
+                                <ContentPresenter.Resources>
+                                    <StaticResource x:Key="IconElementThemeHeight" ResourceKey="SettingsCardHeaderIconMaxSize" />
+                                    <StaticResource x:Key="IconElementThemeWidth" ResourceKey="SettingsCardHeaderIconMaxSize" />
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+                        </Viewbox>
+
+                        <StackPanel
+                            Name="HeaderPanel"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Margin="{DynamicResource SettingsCardHeaderPanelMargin}"
+                            VerticalAlignment="Center">
+                            <ContentPresenter
+                                Name="PART_HeaderPresenter"
+                                HorizontalAlignment="Left"
+                                Content="{TemplateBinding Header}"
+                                Foreground="{TemplateBinding Foreground}"
+                                TextWrapping="Wrap"
+                                IsVisible="False" />
+                            <ContentPresenter
+                                Name="PART_DescriptionPresenter"
+                                Content="{TemplateBinding Description}"
+                                FontSize="{DynamicResource SettingsCardDescriptionFontSize}"
+                                Foreground="{DynamicResource SettingsCardDescriptionForeground}"
+                                TextWrapping="Wrap"
+                                IsVisible="False" />
+                        </StackPanel>
+
+                        <ContentPresenter
+                            Name="PART_ContentPresenter"
+                            Grid.Row="0"
+                            Grid.Column="2"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            IsVisible="False" />
+
+                        <Viewbox
+                            Name="PART_ActionIconPresenterHolder"
+                            Grid.Row="0"
+                            Grid.RowSpan="2"
+                            Grid.Column="3"
+                            MaxWidth="{DynamicResource SettingsCardActionIconMaxSize}"
+                            MaxHeight="{DynamicResource SettingsCardActionIconMaxSize}"
+                            Margin="{DynamicResource SettingsCardActionIconMargin}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            ToolTip.Tip="{TemplateBinding ActionIconToolTip}"
+                            IsVisible="False">
+                            <Panel>
+                                <icons:SymbolIcon
+                                    Name="PART_DefaultActionIcon"
+                                    Symbol="{DynamicResource SettingsCardActionIconSymbol}"
+                                    FontSize="{DynamicResource SettingsCardActionIconFontSize}"
+                                    Foreground="{TemplateBinding Foreground}" />
+                                <ContentPresenter
+                                    Name="PART_ActionIconPresenter"
+                                    Content="{TemplateBinding ActionIcon}"
+                                    Foreground="{TemplateBinding Foreground}"
+                                    IsVisible="False" />
+                            </Panel>
+                        </Viewbox>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:icon /template/ Viewbox#PART_HeaderIconPresenterHolder">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:header /template/ ContentPresenter#PART_HeaderPresenter">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:description /template/ ContentPresenter#PART_DescriptionPresenter">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:content /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^[IsClickEnabled=True][IsActionIconVisible=True] /template/ Viewbox#PART_ActionIconPresenterHolder">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:action-icon">
+            <Style Selector="^ /template/ ContentPresenter#PART_ActionIconPresenter">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^ /template/ icons|SymbolIcon#PART_DefaultActionIcon">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:wrapped, ^:wrapped-no-icon, ^[ContentAlignment=Vertical]">
+            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Grid.Row" Value="1" />
+                <Setter Property="Grid.Column" Value="1" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Left" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:wrapped, ^:wrapped-no-icon">
+            <Style Selector="^ /template/ StackPanel#HeaderPanel">
+                <Setter Property="Margin" Value="0" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:wrapped-no-icon /template/ Viewbox#PART_HeaderIconPresenterHolder">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="^[ContentAlignment=Vertical] /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="HorizontalContentAlignment" Value="{TemplateBinding HorizontalContentAlignment}" />
+        </Style>
+
+        <Style Selector="^[ContentAlignment=Left]">
+            <Style Selector="^ /template/ Viewbox#PART_HeaderIconPresenterHolder">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_HeaderPresenter">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_DescriptionPresenter">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Grid.Row" Value="1" />
+                <Setter Property="Grid.Column" Value="1" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:content-spacing /template/ Grid#PART_RootGrid">
+            <Setter Property="RowSpacing" Value="{DynamicResource SettingsCardVerticalHeaderContentSpacing}" />
+        </Style>
+
+        <Style Selector="^[IsClickEnabled=True]:pointerover">
+            <Style Selector="^ /template/ Border#PART_RootBorder">
+                <Setter Property="Background" Value="{DynamicResource SettingsCardBackgroundPointerOver}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushPointerOver}" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_HeaderPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundPointerOver}" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_HeaderIconPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundPointerOver}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^[IsClickEnabled=True]:pressed">
+            <Style Selector="^ /template/ Border#PART_RootBorder">
+                <Setter Property="Background" Value="{DynamicResource SettingsCardBackgroundPressed}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushPressed}" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_HeaderPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundPressed}" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_HeaderIconPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundPressed}" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_DescriptionPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundPressed}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Style Selector="^ /template/ ContentPresenter#PART_HeaderPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundDisabled}" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_HeaderIconPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundDisabled}" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_DescriptionPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundDisabled}" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_ActionIconPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundDisabled}" />
+            </Style>
+            <Style Selector="^ /template/ icons|SymbolIcon#PART_DefaultActionIcon">
+                <Setter Property="Foreground" Value="{DynamicResource SettingsCardForegroundDisabled}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:disabled:image-icon /template/ Viewbox#PART_HeaderIconPresenterHolder">
+            <Setter Property="Opacity" Value="{DynamicResource SettingsCardBitmapIconDisabledOpacity}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

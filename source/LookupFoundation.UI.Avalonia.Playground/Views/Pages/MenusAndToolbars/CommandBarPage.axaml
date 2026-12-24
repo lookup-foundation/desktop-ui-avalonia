@@ -1,0 +1,283 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.MenusAndToolbars.CommandBarPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:menusAndToolbars="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.MenusAndToolbars"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="menusAndToolbars:CommandBarViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Command bar"
+                        Description="The primary commands show in the bar, and the secondary commands open from the More button at the end. A toggle command stays on until you click it again. With IsSticky, the menu stays open when you click outside it."
+                        XamlCode="{Binding CommandXaml}"
+                        Output="{Binding CommandOutput}">
+                        <CommandBar
+                            HorizontalAlignment="Left"
+                            DefaultLabelPosition="{Binding DefaultLabelPosition}"
+                            OverflowButtonVisibility="{Binding OverflowButtonVisibility}"
+                            IsSticky="{Binding IsSticky}">
+                            <CommandBarButton
+                                Label="Add"
+                                Command="{Binding RunCommand}"
+                                CommandParameter="Add">
+                                <CommandBarButton.Icon>
+                                    <ui:SymbolIcon Symbol="Add" />
+                                </CommandBarButton.Icon>
+                            </CommandBarButton>
+                            <CommandBarButton
+                                Label="Edit"
+                                Command="{Binding RunCommand}"
+                                CommandParameter="Edit">
+                                <CommandBarButton.Icon>
+                                    <ui:SymbolIcon Symbol="Edit" />
+                                </CommandBarButton.Icon>
+                            </CommandBarButton>
+                            <CommandBarButton
+                                Label="Share"
+                                Command="{Binding RunCommand}"
+                                CommandParameter="Share">
+                                <CommandBarButton.Icon>
+                                    <ui:SymbolIcon Symbol="Share" />
+                                </CommandBarButton.Icon>
+                            </CommandBarButton>
+                            <CommandBarSeparator />
+                            <CommandBarToggleButton Label="Favorite">
+                                <CommandBarToggleButton.Icon>
+                                    <ui:SymbolIcon Symbol="Star" />
+                                </CommandBarToggleButton.Icon>
+                            </CommandBarToggleButton>
+                            <CommandBar.SecondaryCommands>
+                                <CommandBarButton
+                                    Label="Print"
+                                    Command="{Binding RunCommand}"
+                                    CommandParameter="Print">
+                                    <CommandBarButton.Icon>
+                                        <ui:SymbolIcon Symbol="Print" />
+                                    </CommandBarButton.Icon>
+                                </CommandBarButton>
+                                <CommandBarButton
+                                    Label="Settings"
+                                    Command="{Binding RunCommand}"
+                                    CommandParameter="Settings">
+                                    <CommandBarButton.Icon>
+                                        <ui:SymbolIcon Symbol="Settings" />
+                                    </CommandBarButton.Icon>
+                                </CommandBarButton>
+                            </CommandBar.SecondaryCommands>
+                        </CommandBar>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="DefaultLabelPosition" Target="LabelPositionBox" />
+                                    <ComboBox
+                                        x:Name="LabelPositionBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding LabelPositions}"
+                                        SelectedItem="{Binding DefaultLabelPosition}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="OverflowButtonVisibility" Target="OverflowButtonBox" />
+                                    <ComboBox
+                                        x:Name="OverflowButtonBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding OverflowButtonVisibilities}"
+                                        SelectedItem="{Binding OverflowButtonVisibility}" />
+                                </StackPanel>
+                                <CheckBox Content="IsSticky" IsChecked="{Binding IsSticky}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Content and dynamic overflow"
+                        Description="Set Content to show text at the start of the bar. With IsDynamicOverflowEnabled, the commands that don't fit move to the overflow menu, last first. A higher DynamicOverflowOrder moves a command there sooner."
+                        XamlCode="{Binding OverflowXaml}"
+                        Output="{Binding FileOutput}">
+                        <!-- The bar takes the chosen width up to the width of the example area -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition MaxWidth="{Binding BarWidth}" />
+                            </Grid.ColumnDefinitions>
+                            <CommandBar IsDynamicOverflowEnabled="{Binding IsDynamicOverflowEnabled}">
+                                <CommandBar.Content>
+                                    <TextBlock
+                                        Margin="12,0"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding SelectionSummary}" />
+                                </CommandBar.Content>
+                                <CommandBarButton
+                                    Label="Copy"
+                                    DynamicOverflowOrder="{Binding CopyOverflowOrder}"
+                                    Command="{Binding RunFileCommand}"
+                                    CommandParameter="Copy">
+                                    <CommandBarButton.Icon>
+                                        <ui:SymbolIcon Symbol="Copy" />
+                                    </CommandBarButton.Icon>
+                                </CommandBarButton>
+                                <CommandBarButton
+                                    Label="Cut"
+                                    Command="{Binding RunFileCommand}"
+                                    CommandParameter="Cut">
+                                    <CommandBarButton.Icon>
+                                        <ui:SymbolIcon Symbol="Cut" />
+                                    </CommandBarButton.Icon>
+                                </CommandBarButton>
+                                <CommandBarButton
+                                    Label="Rename"
+                                    Command="{Binding RunFileCommand}"
+                                    CommandParameter="Rename">
+                                    <CommandBarButton.Icon>
+                                        <ui:SymbolIcon Symbol="Rename" />
+                                    </CommandBarButton.Icon>
+                                </CommandBarButton>
+                                <CommandBarButton
+                                    Label="Share"
+                                    Command="{Binding RunFileCommand}"
+                                    CommandParameter="Share">
+                                    <CommandBarButton.Icon>
+                                        <ui:SymbolIcon Symbol="Share" />
+                                    </CommandBarButton.Icon>
+                                </CommandBarButton>
+                                <CommandBarButton
+                                    Label="Delete"
+                                    Command="{Binding RunFileCommand}"
+                                    CommandParameter="Delete">
+                                    <CommandBarButton.Icon>
+                                        <ui:SymbolIcon Symbol="Delete" />
+                                    </CommandBarButton.Icon>
+                                </CommandBarButton>
+                            </CommandBar>
+                        </Grid>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Width" Target="BarWidthSlider" />
+                                    <Slider
+                                        x:Name="BarWidthSlider"
+                                        Minimum="240"
+                                        Maximum="600"
+                                        Value="{Binding BarWidth}" />
+                                </StackPanel>
+                                <CheckBox Content="IsDynamicOverflowEnabled" IsChecked="{Binding IsDynamicOverflowEnabled}" />
+                                <StackPanel Spacing="4">
+                                    <Label Content="DynamicOverflowOrder of Copy" Target="OverflowOrderBox" />
+                                    <NumericUpDown
+                                        x:Name="OverflowOrderBox"
+                                        Minimum="0"
+                                        Maximum="5"
+                                        Increment="1"
+                                        FormatString="0"
+                                        Value="{Binding CopyOverflowOrder}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <!-- A command bar sets IsInOverflow and a label on the right on each command of its overflow menu. -->
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Button">
+                        <DataTemplate>
+                            <CommandBarButton Label="Add">
+                                <CommandBarButton.Icon>
+                                    <ui:SymbolIcon Symbol="Add" />
+                                </CommandBarButton.Icon>
+                            </CommandBarButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Label on the right">
+                        <DataTemplate>
+                            <CommandBarButton Label="Add" LabelPosition="Right">
+                                <CommandBarButton.Icon>
+                                    <ui:SymbolIcon Symbol="Add" />
+                                </CommandBarButton.Icon>
+                            </CommandBarButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Compact">
+                        <DataTemplate>
+                            <CommandBarButton Label="Add" IsCompact="True">
+                                <CommandBarButton.Icon>
+                                    <ui:SymbolIcon Symbol="Add" />
+                                </CommandBarButton.Icon>
+                            </CommandBarButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Toggle, checked">
+                        <DataTemplate>
+                            <CommandBarToggleButton Label="Favorite" IsChecked="True">
+                                <CommandBarToggleButton.Icon>
+                                    <ui:SymbolIcon Symbol="Star" />
+                                </CommandBarToggleButton.Icon>
+                            </CommandBarToggleButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="In overflow">
+                        <DataTemplate>
+                            <CommandBarButton
+                                Width="136"
+                                Label="Settings"
+                                LabelPosition="Right"
+                                IsInOverflow="True">
+                                <CommandBarButton.Icon>
+                                    <ui:SymbolIcon Symbol="Settings" />
+                                </CommandBarButton.Icon>
+                            </CommandBarButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Toggle in overflow, checked">
+                        <DataTemplate>
+                            <CommandBarToggleButton
+                                Width="136"
+                                Label="Favorite"
+                                LabelPosition="Right"
+                                IsInOverflow="True"
+                                IsChecked="True">
+                                <CommandBarToggleButton.Icon>
+                                    <ui:SymbolIcon Symbol="Star" />
+                                </CommandBarToggleButton.Icon>
+                            </CommandBarToggleButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <CommandBarButton Label="Add to favorites">
+                                <CommandBarButton.Icon>
+                                    <ui:SymbolIcon Symbol="Star" />
+                                </CommandBarButton.Icon>
+                            </CommandBarButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="In overflow, long text">
+                        <DataTemplate>
+                            <CommandBarButton
+                                Width="136"
+                                Label="Export the selection as a file"
+                                LabelPosition="Right"
+                                IsInOverflow="True">
+                                <CommandBarButton.Icon>
+                                    <ui:SymbolIcon Symbol="Share" />
+                                </CommandBarButton.Icon>
+                            </CommandBarButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

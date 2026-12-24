@@ -1,0 +1,28 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="/Styles/Controls/Chrome/WindowDrawnDecorations.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Dialogs/ContentDialog.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Icons/FontIcon.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Icons/ImageIcon.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Icons/SymbolIcon.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Layout/Card.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Navigation/BreadcrumbBar.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Navigation/NavigationAnchor.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Notifications/WindowNotificationManager.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Panels/AlternatingPanel.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Panels/VirtualizingItemsControl.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Settings/SettingsCard.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Settings/SettingsExpander.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Status/Badge.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Status/InfoBadge.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Status/InfoBar.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Status/ProgressRing.axaml" />
+        <ResourceInclude Source="/Styles/Controls/TableView/TableViewCell.axaml" />
+        <ResourceInclude Source="/Styles/Controls/TableView/TableViewColumnHeader.axaml" />
+        <ResourceInclude Source="/Styles/Controls/TableView/TableView.axaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+</ResourceDictionary>

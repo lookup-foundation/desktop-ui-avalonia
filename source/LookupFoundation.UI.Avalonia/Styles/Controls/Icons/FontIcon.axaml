@@ -1,0 +1,46 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <icons:FontIcon Glyph="&#xF109;" />
+                <icons:FontIcon Glyph="&#xF10A;" FontSize="24" />
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <!-- The template draws the em square of the glyph: a line height equal to the font size places the top of the em square at the top of the text -->
+    <ControlTheme x:Key="{x:Type icons:FontIcon}" TargetType="icons:FontIcon">
+        <Setter Property="FontFamily" Value="{DynamicResource SymbolRegularFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource IconElementThemeHeight}" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontStyle" Value="Normal" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Text="{TemplateBinding Glyph}"
+                        FontFamily="{TemplateBinding FontFamily}"
+                        FontSize="{TemplateBinding FontSize}"
+                        FontWeight="{TemplateBinding FontWeight}"
+                        FontStyle="{TemplateBinding FontStyle}"
+                        LineHeight="{TemplateBinding FontSize}"
+                        Foreground="{TemplateBinding Foreground}"
+                        TextTrimming="None" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

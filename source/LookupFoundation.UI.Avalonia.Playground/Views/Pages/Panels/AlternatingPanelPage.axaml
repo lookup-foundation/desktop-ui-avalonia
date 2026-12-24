@@ -1,0 +1,138 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Panels.AlternatingPanelPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:panels="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Panels"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="panels:AlternatingPanelViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Alternating panel"
+                Description="An alternating panel stacks its items in a column or a row and shades every second one. Each item is a panel, for example a grid. When you hide an item, the stripes still take turns."
+                XamlCode="{Binding RowsXaml}">
+                <!-- The scroll viewer fits a horizontal panel into a narrow example area -->
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                    <ui:AlternatingPanel Orientation="{Binding Orientation}" Spacing="{Binding Spacing}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Margin="12,8" Text="Monday" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="12,8"
+                                Text="{Binding Hours[0]}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding IsSecondRowVisible}">
+                            <TextBlock Margin="12,8" Text="Tuesday" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="12,8"
+                                Text="{Binding Hours[1]}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Margin="12,8" Text="Wednesday" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="12,8"
+                                Text="{Binding Hours[2]}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Margin="12,8" Text="Thursday" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="12,8"
+                                Text="{Binding Hours[3]}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Margin="12,8" Text="Friday" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="12,8"
+                                Text="{Binding Hours[4]}" />
+                        </Grid>
+                    </ui:AlternatingPanel>
+                </ScrollViewer>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Orientation" Target="OrientationBox" />
+                            <ComboBox
+                                x:Name="OrientationBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Orientations}"
+                                SelectedItem="{Binding Orientation}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Spacing" Target="SpacingBox" />
+                            <NumericUpDown
+                                x:Name="SpacingBox"
+                                Minimum="0"
+                                Maximum="16"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding Spacing}" />
+                        </StackPanel>
+                        <CheckBox Content="Show Tuesday" IsChecked="{Binding IsSecondRowVisible}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Stripes in your own brushes"
+                Description="Set AlternationBrushes to pick the brushes of the stripes. The rows take the brushes in turn, from the first brush to the last."
+                XamlCode="{Binding BrushesXaml}">
+                <ui:AlternatingPanel>
+                    <ui:AlternatingPanel.AlternationBrushes>
+                        <ui:BrushCollection>
+                            <SolidColorBrush Color="{DynamicResource SubtleFillColorTransparent}" />
+                            <SolidColorBrush Opacity="0.12" Color="{DynamicResource SystemAccentColor}" />
+                        </ui:BrushCollection>
+                    </ui:AlternatingPanel.AlternationBrushes>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Margin="12,8" Text="Monday" />
+                        <TextBlock
+                            Grid.Column="1"
+                            Margin="12,8"
+                            Text="{Binding Hours[0]}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Margin="12,8" Text="Tuesday" />
+                        <TextBlock
+                            Grid.Column="1"
+                            Margin="12,8"
+                            Text="{Binding Hours[1]}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Margin="12,8" Text="Wednesday" />
+                        <TextBlock
+                            Grid.Column="1"
+                            Margin="12,8"
+                            Text="{Binding Hours[2]}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Margin="12,8" Text="Thursday" />
+                        <TextBlock
+                            Grid.Column="1"
+                            Margin="12,8"
+                            Text="{Binding Hours[3]}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Margin="12,8" Text="Friday" />
+                        <TextBlock
+                            Grid.Column="1"
+                            Margin="12,8"
+                            Text="{Binding Hours[4]}" />
+                    </Grid>
+                </ui:AlternatingPanel>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

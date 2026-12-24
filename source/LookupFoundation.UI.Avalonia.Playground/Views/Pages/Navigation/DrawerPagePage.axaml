@@ -1,0 +1,212 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation.DrawerPagePage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:navigation="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Navigation"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="navigation:DrawerPageViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <!-- The frame shows the bounds of the drawer page inside the example -->
+        <Style Selector="Border.frame">
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+            <Setter Property="ClipToBounds" Value="True" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Drawer page"
+                Description="A drawer page shows a menu in a drawer next to its content, and the pane button opens and closes the drawer. In the compact layouts, a strip of icons stays in view while the drawer is closed. When the page is narrower than DrawerBreakpointLength, the drawer opens over the content."
+                XamlCode="{Binding DrawerXaml}">
+                <Border Classes="frame" Height="320">
+                    <DrawerPage
+                        DrawerLayoutBehavior="{Binding LayoutBehavior}"
+                        DrawerBehavior="{Binding Behavior}"
+                        DrawerPlacement="{Binding Placement}"
+                        DrawerLength="{Binding DrawerLength}"
+                        CompactDrawerLength="{Binding CompactDrawerLength}"
+                        DrawerBreakpointLength="{Binding DrawerBreakpointLength}"
+                        IsGestureEnabled="{Binding IsGestureEnabled}"
+                        IsOpen="{Binding IsOpen, Mode=TwoWay}">
+                        <DrawerPage.Styles>
+                            <!--
+                                The closed drawer hides the labels.
+                                The compact rail shows only the icons.
+                            -->
+                            <Style Selector="DrawerPage[IsOpen=False] TextBlock.label">
+                                <Setter Property="IsVisible" Value="False" />
+                            </Style>
+                            <!--
+                                An entry fits the compact rail.
+                                Its icon lines up with the pane button.
+                            -->
+                            <Style Selector="DrawerPage ListBoxItem">
+                                <Setter Property="MinWidth" Value="0" />
+                                <Setter Property="Padding" Value="14,0" />
+                            </Style>
+                            <!-- A drawer above or below the content lists the entries in a row next to the pane button -->
+                            <Style Selector="DrawerPage[DrawerPlacement=Top] ListBox, DrawerPage[DrawerPlacement=Bottom] ListBox">
+                                <Setter Property="ItemsPanel">
+                                    <ItemsPanelTemplate>
+                                        <StackPanel
+                                            Margin="0,6,0,0"
+                                            VerticalAlignment="Top"
+                                            Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </Setter>
+                            </Style>
+                        </DrawerPage.Styles>
+                        <DrawerPage.Drawer>
+                            <ListBox SelectedIndex="{Binding SelectedSectionIndex}">
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal" Spacing="16">
+                                        <ui:SymbolIcon Symbol="Home" />
+                                        <TextBlock Classes="label" Text="Home" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal" Spacing="16">
+                                        <ui:SymbolIcon Symbol="Mail" />
+                                        <TextBlock Classes="label" Text="Mail" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal" Spacing="16">
+                                        <ui:SymbolIcon Symbol="Calendar" />
+                                        <TextBlock Classes="label" Text="Calendar" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal" Spacing="16">
+                                        <ui:SymbolIcon Symbol="Settings" />
+                                        <TextBlock Classes="label" Text="Settings" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                            </ListBox>
+                        </DrawerPage.Drawer>
+                        <!-- The drawer page sets the data context of its content page to the page itself -->
+                        <ContentPage
+                            x:DataType="navigation:DrawerPageViewModel"
+                            Header="{Binding SelectedSectionTitle}"
+                            DataContext="{Binding $parent[UserControl].DataContext}">
+                            <TextBlock Margin="16" Text="{Binding SelectedSectionTitle}" />
+                        </ContentPage>
+                    </DrawerPage>
+                </Border>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <CheckBox
+                            Content="IsOpen"
+                            IsChecked="{Binding IsOpen}"
+                            IsEnabled="{Binding CanToggleDrawer}" />
+                        <StackPanel Spacing="4">
+                            <Label Content="DrawerLayoutBehavior" Target="LayoutBox" />
+                            <ComboBox
+                                x:Name="LayoutBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding LayoutBehaviors}"
+                                SelectedItem="{Binding LayoutBehavior}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="DrawerBehavior" Target="BehaviorBox" />
+                            <ComboBox
+                                x:Name="BehaviorBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Behaviors}"
+                                SelectedItem="{Binding Behavior}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="DrawerPlacement" Target="PlacementBox" />
+                            <ComboBox
+                                x:Name="PlacementBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Placements}"
+                                SelectedItem="{Binding Placement}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="DrawerLength" Target="LengthBox" />
+                            <NumericUpDown
+                                x:Name="LengthBox"
+                                Minimum="120"
+                                Maximum="320"
+                                Increment="40"
+                                FormatString="0"
+                                Value="{Binding DrawerLength}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="CompactDrawerLength" Target="CompactLengthBox" />
+                            <NumericUpDown
+                                x:Name="CompactLengthBox"
+                                Minimum="40"
+                                Maximum="96"
+                                Increment="8"
+                                FormatString="0"
+                                Value="{Binding CompactDrawerLength}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="DrawerBreakpointLength" Target="BreakpointBox" />
+                            <NumericUpDown
+                                x:Name="BreakpointBox"
+                                Minimum="0"
+                                Maximum="1200"
+                                Increment="200"
+                                FormatString="0"
+                                Value="{Binding DrawerBreakpointLength}" />
+                        </StackPanel>
+                        <CheckBox Content="IsGestureEnabled" IsChecked="{Binding IsGestureEnabled}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Drawer header, footer, and icon"
+                Description="Set DrawerHeader and DrawerFooter to put content above and below the menu, with the footer at the bottom of the drawer. To replace the icon of the pane button, set DrawerIcon to a symbol and DrawerIconTemplate to a template that draws it."
+                XamlCode="{x:Static navigation:DrawerPageViewModel.HeaderFooterXaml}">
+                <Border Classes="frame" Height="280">
+                    <DrawerPage
+                        DrawerLayoutBehavior="Split"
+                        DrawerLength="200"
+                        DrawerIcon="{x:Static ui:Symbol.PanelLeft}"
+                        IsOpen="True">
+                        <DrawerPage.DrawerIconTemplate>
+                            <DataTemplate x:DataType="ui:Symbol">
+                                <ui:SymbolIcon Symbol="{Binding}" />
+                            </DataTemplate>
+                        </DrawerPage.DrawerIconTemplate>
+                        <DrawerPage.DrawerHeader>
+                            <TextBlock
+                                Theme="{StaticResource BodyStrongTextBlockStyle}"
+                                Margin="16,12"
+                                Text="Mailboxes" />
+                        </DrawerPage.DrawerHeader>
+                        <DrawerPage.Drawer>
+                            <ListBox SelectedIndex="0">
+                                <ListBoxItem Content="Inbox" />
+                                <ListBoxItem Content="Sent" />
+                                <ListBoxItem Content="Drafts" />
+                            </ListBox>
+                        </DrawerPage.Drawer>
+                        <DrawerPage.DrawerFooter>
+                            <Button Margin="12" Content="Add a mailbox" />
+                        </DrawerPage.DrawerFooter>
+                        <ContentPage Header="Inbox">
+                            <TextBlock Margin="16" Text="No new messages" />
+                        </ContentPage>
+                    </DrawerPage>
+                </Border>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

@@ -1,0 +1,123 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:density="using:LookupFoundation.UI.Avalonia.Density"
+    x:ClassModifier="internal">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <TableView Width="400" Height="200">
+                <TableView.Columns>
+                    <TableViewColumn Width="*" Header="Name" />
+                    <TableViewColumn Width="120" Header="Value" />
+                </TableView.Columns>
+            </TableView>
+        </Border>
+    </Design.PreviewWith>
+
+    <!-- The header row and every row take the row height of the library, grid line included -->
+    <ResourceDictionary.MergedDictionaries>
+        <density:DensityResources>
+            <density:DensityResources.Normal>
+                <ResourceDictionary>
+                    <x:Double x:Key="TableViewRowMinHeight">32</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Normal>
+            <density:DensityResources.Compact>
+                <ResourceDictionary>
+                    <x:Double x:Key="TableViewRowMinHeight">24</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Compact>
+        </density:DensityResources>
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--
+        The table view and the data grid theme share the tabular surface resources.
+        The Fluent 2 theme defines the TabularSurface brushes.
+        These entries replace the values that differ in the library: a card surface, a transparent header, and the divider color for the grid lines.
+        The theme value of the selection pill is the plain accent color.
+        The accent fill of these entries is lighter in the dark variant.
+    -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="TabularSurfaceBackground" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+            <StaticResource x:Key="TabularSurfaceHeaderBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="TabularSurfaceGroupHeaderBackground" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="TabularSurfaceGroupHeaderForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="TabularSurfaceGridLine" ResourceKey="DividerStrokeColorDefaultBrush" />
+            <StaticResource x:Key="TabularSurfaceSelectionIndicatorFill" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="TabularSurfaceSelectionIndicatorFillDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+            <StaticResource x:Key="TableViewHeaderSeparatorFill" ResourceKey="SubtleFillColorTransparentBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="TabularSurfaceBackground" ResourceKey="CardBackgroundFillColorDefaultBrush" />
+            <StaticResource x:Key="TabularSurfaceHeaderBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="TabularSurfaceGroupHeaderBackground" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="TabularSurfaceGroupHeaderForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="TabularSurfaceGridLine" ResourceKey="DividerStrokeColorDefaultBrush" />
+            <StaticResource x:Key="TabularSurfaceSelectionIndicatorFill" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="TabularSurfaceSelectionIndicatorFillDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+            <StaticResource x:Key="TableViewHeaderSeparatorFill" ResourceKey="SubtleFillColorTransparentBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!-- The text of a cell and of a header starts 12 pixels from the column edge, as in a list box item -->
+    <Thickness x:Key="TableViewCellPadding">12,0</Thickness>
+    <Thickness x:Key="TableViewHeaderCellPadding">12,0</Thickness>
+
+    <ControlTheme
+        x:Key="{x:Type TableView}"
+        TargetType="TableView"
+        BasedOn="{StaticResource DefaultTableViewTheme}">
+        <Setter Property="Background" Value="{DynamicResource TabularSurfaceBackground}" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    ClipToBounds="True">
+                    <Grid RowDefinitions="Auto,*">
+                        <!--
+                            The grid line covers the bottom edge of the header row, as it does in a row.
+                            The header row is as high as a row.
+                        -->
+                        <Panel x:Name="PART_HeaderRow" Background="{DynamicResource TabularSurfaceHeaderBackground}">
+                            <ScrollViewer
+                                x:Name="PART_HeaderScroller"
+                                HorizontalScrollBarVisibility="Disabled"
+                                VerticalScrollBarVisibility="Disabled">
+                                <TableViewColumnHeadersPresenter MinHeight="{DynamicResource TableViewRowMinHeight}" HorizontalAlignment="Left" />
+                            </ScrollViewer>
+                            <Rectangle
+                                Height="1"
+                                VerticalAlignment="Bottom"
+                                IsHitTestVisible="False"
+                                Fill="{DynamicResource TabularSurfaceGridLine}" />
+                        </Panel>
+                        <ScrollViewer
+                            Name="PART_ScrollViewer"
+                            Grid.Row="1"
+                            VerticalSnapPointsType="{TemplateBinding (ScrollViewer.VerticalSnapPointsType)}"
+                            HorizontalSnapPointsType="{TemplateBinding (ScrollViewer.HorizontalSnapPointsType)}"
+                            HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                            VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
+                            IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
+                            IsScrollInertiaEnabled="{TemplateBinding (ScrollViewer.IsScrollInertiaEnabled)}"
+                            IsDeferredScrollingEnabled="{TemplateBinding (ScrollViewer.IsDeferredScrollingEnabled)}"
+                            AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}"
+                            BringIntoViewOnFocusChange="{TemplateBinding (ScrollViewer.BringIntoViewOnFocusChange)}">
+                            <ItemsPresenter
+                                Name="PART_ItemsPresenter"
+                                Margin="{TemplateBinding Padding}"
+                                ItemsPanel="{TemplateBinding ItemsPanel}" />
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

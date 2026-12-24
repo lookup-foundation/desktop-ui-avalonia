@@ -1,0 +1,275 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.MenusAndToolbars.MenuPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:menusAndToolbars="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.MenusAndToolbars"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="menusAndToolbars:MenuViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Menu"
+                        Description="Each top-level item of a menu opens a drop-down of commands. An underscore in a header marks its access key: press Alt to show the access keys, then press a letter to pick an item. InputGesture shows the keyboard shortcut of an item."
+                        XamlCode="{x:Static menusAndToolbars:MenuViewModel.MenuBarXaml}"
+                        Output="{Binding MenuBarOutput}">
+                        <Menu>
+                            <MenuItem Header="_File">
+                                <MenuItem
+                                    Header="_New"
+                                    InputGesture="Ctrl+N"
+                                    Command="{Binding RunCommand}"
+                                    CommandParameter="New">
+                                    <MenuItem.Icon>
+                                        <ui:SymbolIcon Symbol="DocumentAdd" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem
+                                    Header="_Open"
+                                    InputGesture="Ctrl+O"
+                                    Command="{Binding RunCommand}"
+                                    CommandParameter="Open">
+                                    <MenuItem.Icon>
+                                        <ui:SymbolIcon Symbol="FolderOpen" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem Header="_Export as">
+                                    <MenuItem
+                                        Header="_PDF"
+                                        Command="{Binding RunCommand}"
+                                        CommandParameter="PDF" />
+                                    <MenuItem
+                                        Header="_Word document"
+                                        Command="{Binding RunCommand}"
+                                        CommandParameter="Word document" />
+                                    <MenuItem
+                                        Header="Plain _text"
+                                        Command="{Binding RunCommand}"
+                                        CommandParameter="Plain text" />
+                                </MenuItem>
+                                <MenuItem
+                                    Header="_Save"
+                                    InputGesture="Ctrl+S"
+                                    Command="{Binding RunCommand}"
+                                    CommandParameter="Save">
+                                    <MenuItem.Icon>
+                                        <ui:SymbolIcon Symbol="Save" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem
+                                    Header="Save _as"
+                                    InputGesture="Ctrl+Shift+S"
+                                    Command="{Binding RunCommand}"
+                                    CommandParameter="Save as" />
+                                <Separator />
+                                <MenuItem
+                                    Header="E_xit"
+                                    Command="{Binding RunCommand}"
+                                    CommandParameter="Exit" />
+                            </MenuItem>
+                            <MenuItem Header="_Edit">
+                                <MenuItem
+                                    Header="_Undo"
+                                    InputGesture="Ctrl+Z"
+                                    Command="{Binding RunCommand}"
+                                    CommandParameter="Undo">
+                                    <MenuItem.Icon>
+                                        <ui:SymbolIcon Symbol="ArrowUndo" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem
+                                    Header="_Redo"
+                                    InputGesture="Ctrl+Y"
+                                    Command="{Binding RunCommand}"
+                                    CommandParameter="Redo">
+                                    <MenuItem.Icon>
+                                        <ui:SymbolIcon Symbol="ArrowRedo" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                                <Separator />
+                                <MenuItem
+                                    Header="_Find"
+                                    InputGesture="Ctrl+F"
+                                    Command="{Binding RunCommand}"
+                                    CommandParameter="Find">
+                                    <MenuItem.Icon>
+                                        <ui:SymbolIcon Symbol="Search" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                            </MenuItem>
+                            <MenuItem Header="_Help">
+                                <MenuItem
+                                    Header="_Keyboard shortcuts"
+                                    Command="{Binding RunCommand}"
+                                    CommandParameter="Keyboard shortcuts" />
+                                <MenuItem
+                                    Header="_About"
+                                    Command="{Binding RunCommand}"
+                                    CommandParameter="About" />
+                            </MenuItem>
+                        </Menu>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Commands that can't run"
+                        Description="A menu item is enabled only when its command can run. Cut and Copy need selected text, and Paste needs text on the clipboard. Cut or copy the text to try Paste."
+                        XamlCode="{x:Static menusAndToolbars:MenuViewModel.EditMenuXaml}"
+                        Output="{Binding EditOutput}">
+                        <Menu>
+                            <MenuItem Header="_Edit">
+                                <MenuItem
+                                    Header="Cu_t"
+                                    InputGesture="Ctrl+X"
+                                    Command="{Binding CutCommand}">
+                                    <MenuItem.Icon>
+                                        <ui:SymbolIcon Symbol="Cut" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem
+                                    Header="_Copy"
+                                    InputGesture="Ctrl+C"
+                                    Command="{Binding CopyCommand}">
+                                    <MenuItem.Icon>
+                                        <ui:SymbolIcon Symbol="Copy" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem
+                                    Header="_Paste"
+                                    InputGesture="Ctrl+V"
+                                    Command="{Binding PasteCommand}">
+                                    <MenuItem.Icon>
+                                        <ui:SymbolIcon Symbol="ClipboardPaste" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                            </MenuItem>
+                        </Menu>
+                        <controls:ControlExample.Options>
+                            <CheckBox Content="Text is selected" IsChecked="{Binding HasSelection}" />
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Check and radio items"
+                        Description="A check item turns a setting on or off, and radio items pick one setting from a group. Set StaysOpenOnClick to change several settings without opening the menu again."
+                        XamlCode="{Binding ViewMenuXaml}">
+                        <Menu>
+                            <MenuItem Header="_View">
+                                <MenuItem
+                                    Header="Status bar"
+                                    ToggleType="CheckBox"
+                                    StaysOpenOnClick="{Binding StaysOpenOnClick}"
+                                    IsChecked="{Binding IsStatusBarVisible}" />
+                                <MenuItem
+                                    Header="Word wrap"
+                                    ToggleType="CheckBox"
+                                    StaysOpenOnClick="{Binding StaysOpenOnClick}"
+                                    IsChecked="{Binding IsWordWrapEnabled}" />
+                                <Separator />
+                                <MenuItem
+                                    Header="List"
+                                    ToggleType="Radio"
+                                    GroupName="Layout"
+                                    StaysOpenOnClick="{Binding StaysOpenOnClick}"
+                                    IsChecked="{Binding IsListLayout}" />
+                                <MenuItem
+                                    Header="Grid"
+                                    ToggleType="Radio"
+                                    GroupName="Layout"
+                                    StaysOpenOnClick="{Binding StaysOpenOnClick}"
+                                    IsChecked="{Binding IsGridLayout}" />
+                            </MenuItem>
+                        </Menu>
+                        <controls:ControlExample.Options>
+                            <CheckBox Content="StaysOpenOnClick" IsChecked="{Binding StaysOpenOnClick}" />
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <!--
+                    A menu item draws the pointer-over look through :selected.
+                    It draws the pressed look through :pressed with :pointerover on its layout root.
+                -->
+                <controls:StateMatrix>
+                    <controls:StateMatrix.CellPseudoClasses>
+                        <controls:StateMatrixPseudoClass Name=":selected" State="PointerOver" />
+                        <controls:StateMatrixPseudoClass Name=":selected" State="Pressed" />
+                        <controls:StateMatrixPseudoClass
+                            Name=":pointerover"
+                            State="Pressed"
+                            PartName="PART_LayoutRoot" />
+                    </controls:StateMatrix.CellPseudoClasses>
+                    <controls:StateMatrixRow Header="Top level" StateControlName="TopLevelItem">
+                        <DataTemplate>
+                            <!-- The popup of a top-level menu item binds to its menu -->
+                            <Menu>
+                                <MenuItem x:Name="TopLevelItem" Header="File" />
+                            </Menu>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Item">
+                        <DataTemplate>
+                            <MenuItem Header="Close" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Icon">
+                        <DataTemplate>
+                            <MenuItem Header="Save">
+                                <MenuItem.Icon>
+                                    <ui:SymbolIcon Symbol="Save" />
+                                </MenuItem.Icon>
+                            </MenuItem>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Gesture">
+                        <DataTemplate>
+                            <MenuItem Header="Find" InputGesture="Ctrl+F" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Submenu">
+                        <DataTemplate>
+                            <MenuItem Header="Recent">
+                                <MenuItem Header="Notes.txt" />
+                            </MenuItem>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Check, checked">
+                        <DataTemplate>
+                            <MenuItem
+                                Header="Wrap"
+                                ToggleType="CheckBox"
+                                IsChecked="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Radio, checked">
+                        <DataTemplate>
+                            <MenuItem
+                                Header="List"
+                                ToggleType="Radio"
+                                IsChecked="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <MenuItem MaxWidth="180" Header="Close every document of the project">
+                                <MenuItem Header="Notes.txt" />
+                            </MenuItem>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

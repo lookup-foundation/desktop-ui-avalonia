@@ -1,0 +1,44 @@
+<Window
+    x:Class="LookupFoundation.UI.Avalonia.NativeAot.Views.ControlsWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="https://github.com/lookup-foundation"
+    xmlns:views="using:LookupFoundation.UI.Avalonia.NativeAot.Views"
+    Width="960"
+    Height="720"
+    Title="Lookup Foundation UI Native AOT"
+    ExtendClientAreaToDecorationsHint="True"
+    ExtendClientAreaTitleBarHeightHint="48">
+
+    <DockPanel>
+        <Border
+            DockPanel.Dock="Top"
+            Height="48"
+            Margin="{Binding $parent[Window].(ui:WindowTitleBar.CaptionButtonsMargin)}"
+            Background="Transparent"
+            WindowDecorationProperties.ElementRole="TitleBar">
+            <TextBlock
+                Margin="24,0"
+                VerticalAlignment="Center"
+                Text="{Binding $parent[Window].Title}" />
+        </Border>
+
+        <ScrollViewer>
+            <StackPanel Margin="24" Spacing="32">
+                <views:BasicInputView x:Name="BasicInputSection" />
+                <views:CollectionsView />
+                <views:DateAndTimeView x:Name="DateAndTimeSection" />
+                <views:DialogsAndFlyoutsView x:Name="DialogsAndFlyoutsSection" />
+                <views:LayoutView />
+                <views:MediaView x:Name="MediaSection" />
+                <views:MenusAndToolbarsView x:Name="MenusAndToolbarsSection" />
+                <views:NavigationView x:Name="NavigationSection" />
+                <views:PanelsView />
+                <views:ScrollingView />
+                <views:StatusAndInfoView x:Name="StatusAndInfoSection" />
+                <views:TextView x:Name="TextSection" />
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+
+</Window>

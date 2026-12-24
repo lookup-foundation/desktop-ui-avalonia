@@ -1,0 +1,70 @@
+name: 🔧 Development Task
+description: Task for the developer to implement a new functionality
+type: Task 🔧
+labels:
+  - needs triage 🔍
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: Business goal
+      placeholder: A user exports the contents of a list to a file
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected Behavior
+      description: Observable behavior once the task is done
+      placeholder: |
+        - An export starts from the list and does not block the interface
+        - The user picks the destination folder
+        - An empty list produces an empty file with its column headers
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of Scope
+      description: What this task does not cover
+      placeholder: |
+        - Scheduled exports
+        - Formats other than CSV
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Definition of done checklist
+      placeholder: |
+        - A list of 100000 rows exports without freezing the interface
+        - The exported file opens in a spreadsheet application
+        - Tests cover an empty list and a cancelled export
+    validations:
+      required: true
+
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open Questions
+      description: Decisions still needed, and who decides
+      placeholder: |
+        - Which formats besides CSV are required? — product owner
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Design, documentation, examples
+      placeholder: |
+        - UI Mockups: [link]
+        - API Specification: [link]
+    validations:
+      required: false

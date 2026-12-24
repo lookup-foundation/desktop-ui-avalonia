@@ -1,0 +1,102 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Panels.StackPanelPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:panels="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Panels"
+    xmlns:sys="using:System"
+    x:DataType="panels:StackPanelViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Stack panel"
+                Description="A stack panel puts its items one after another in a row or a column, and Spacing puts a gap between them."
+                XamlCode="{Binding StackXaml}">
+                <ItemsControl ItemsSource="{Binding Tiles}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="{Binding Orientation}" Spacing="{Binding Spacing}" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sys:Int32">
+                            <controls:NumberedTile
+                                Width="48"
+                                Height="48"
+                                Number="{Binding}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Orientation" Target="OrientationBox" />
+                            <ComboBox
+                                x:Name="OrientationBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Orientations}"
+                                SelectedItem="{Binding Orientation}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Spacing" Target="SpacingBox" />
+                            <NumericUpDown
+                                x:Name="SpacingBox"
+                                Minimum="0"
+                                Maximum="32"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding Spacing}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Number of items" Target="CountBox" />
+                            <NumericUpDown
+                                x:Name="CountBox"
+                                Minimum="1"
+                                Maximum="8"
+                                FormatString="0"
+                                Value="{Binding TileCount}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Items that fill the width"
+                Description="In a vertical stack panel, each item fills the width of the panel. Set HorizontalAlignment of an item to stop it from filling the width."
+                XamlCode="{Binding StretchXaml}">
+                <StackPanel Spacing="8">
+                    <controls:NumberedTile
+                        Height="48"
+                        HorizontalAlignment="{Binding TileAlignment}"
+                        Number="1" />
+                    <controls:NumberedTile
+                        Height="48"
+                        HorizontalAlignment="{Binding TileAlignment}"
+                        Number="2" />
+                    <controls:NumberedTile
+                        Height="48"
+                        HorizontalAlignment="{Binding TileAlignment}"
+                        Number="3" />
+                </StackPanel>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="4">
+                        <Label Content="HorizontalAlignment" Target="AlignmentBox" />
+                        <ComboBox
+                            x:Name="AlignmentBox"
+                            HorizontalAlignment="Stretch"
+                            ItemsSource="{Binding Alignments}"
+                            SelectedItem="{Binding TileAlignment}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

@@ -1,0 +1,105 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Layout.GridSplitterPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:layout="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Layout"
+    x:DataType="layout:GridSplitterViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="Border.pane">
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+    </UserControl.Styles>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Grid splitter"
+                        Description="Put a grid splitter in its own column between two columns, and drag it to share the width between them. Press the arrow keys on a focused splitter to resize from the keyboard."
+                        XamlCode="{Binding ColumnsXaml}"
+                        Output="{Binding ColumnsOutput}">
+                        <Grid Height="160">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{Binding LeftColumnWidth, Mode=TwoWay}" MinWidth="80" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" MinWidth="80" />
+                            </Grid.ColumnDefinitions>
+                            <Border Classes="pane" Grid.Column="0">
+                                <TextBlock Text="Folders" />
+                            </Border>
+                            <GridSplitter
+                                Grid.Column="1"
+                                ShowsPreview="{Binding ShowsPreview}"
+                                DragIncrement="{Binding DragIncrement}" />
+                            <Border Classes="pane" Grid.Column="2">
+                                <TextBlock Text="Files" />
+                            </Border>
+                        </Grid>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <CheckBox Content="ShowsPreview" IsChecked="{Binding ShowsPreview}" />
+                                <StackPanel Spacing="4">
+                                    <Label Content="DragIncrement" Target="IncrementBox" />
+                                    <ComboBox
+                                        x:Name="IncrementBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding DragIncrements}"
+                                        SelectedItem="{Binding DragIncrement}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Resizable rows"
+                        Description="Put a grid splitter in its own row and set ResizeDirection to Rows to resize the rows above and below it."
+                        XamlCode="{Binding RowsXaml}"
+                        Output="{Binding RowsOutput}">
+                        <Grid Height="240">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="{Binding TopRowHeight, Mode=TwoWay}" MinHeight="48" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" MinHeight="48" />
+                            </Grid.RowDefinitions>
+                            <Border Classes="pane" Grid.Row="0">
+                                <TextBlock Text="Messages" />
+                            </Border>
+                            <GridSplitter Grid.Row="1" ResizeDirection="Rows" />
+                            <Border Classes="pane" Grid.Row="2">
+                                <TextBlock Text="Reading pane" />
+                            </Border>
+                        </Grid>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Between columns">
+                        <DataTemplate>
+                            <GridSplitter Width="6" Height="48" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Between rows">
+                        <DataTemplate>
+                            <GridSplitter Width="48" Height="6" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

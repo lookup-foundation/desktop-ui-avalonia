@@ -1,0 +1,164 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation.TabControlPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:navigation="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Navigation"
+    xmlns:navigationViews="using:LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="navigation:TabControlViewModel"
+    d:DesignHeight="1450"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Tab control"
+                        Description="A tab control shows the content of the selected tab. Set TabStripPlacement to move the tabs to another side. A disabled tab is visible, but you can't select it."
+                        XamlCode="{Binding PlacementXaml}">
+                        <TabControl
+                            MinHeight="120"
+                            TabStripPlacement="{Binding Placement}"
+                            PageTransition="{Binding Transition, Converter={x:Static navigationViews:PageTransitionConverters.FromKind}}">
+                            <TabItem Header="General">
+                                <TextBlock Margin="12" Text="General settings" />
+                            </TabItem>
+                            <TabItem Header="Sharing">
+                                <TextBlock Margin="12" Text="Sharing settings" />
+                            </TabItem>
+                            <TabItem Header="History" IsEnabled="{Binding IsHistoryEnabled}">
+                                <TextBlock Margin="12" Text="History settings" />
+                            </TabItem>
+                        </TabControl>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="TabStripPlacement" Target="PlacementBox" />
+                                    <ComboBox
+                                        x:Name="PlacementBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Placements}"
+                                        SelectedItem="{Binding Placement}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="PageTransition" Target="TransitionBox" />
+                                    <ComboBox
+                                        x:Name="TransitionBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Transitions}"
+                                        SelectedItem="{Binding Transition}" />
+                                </StackPanel>
+                                <CheckBox Content="IsEnabled of History" IsChecked="{Binding IsHistoryEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Tabs with icons"
+                        Description="Set Icon of a tab to show an icon before its header."
+                        XamlCode="{Binding IconsXaml}">
+                        <TabControl>
+                            <TabItem Header="Photos">
+                                <TabItem.Icon>
+                                    <ui:SymbolIcon Symbol="Image" />
+                                </TabItem.Icon>
+                                <TextBlock Margin="12" Text="{Binding PhotosSummary}" />
+                            </TabItem>
+                            <TabItem Header="Documents">
+                                <TabItem.Icon>
+                                    <ui:SymbolIcon Symbol="Document" />
+                                </TabItem.Icon>
+                                <TextBlock Margin="12" Text="{Binding DocumentsSummary}" />
+                            </TabItem>
+                            <TabItem Header="Shared">
+                                <TabItem.Icon>
+                                    <ui:SymbolIcon Symbol="People" />
+                                </TabItem.Icon>
+                                <TextBlock Margin="12" Text="{Binding SharedSummary}" />
+                            </TabItem>
+                        </TabControl>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Tabs from a collection"
+                        Description="Bind ItemsSource to a collection to get a tab for each item. ItemTemplate draws the header, and ContentTemplate draws the content. Click the close button of a tab to close its document."
+                        XamlCode="{x:Static navigation:TabControlViewModel.DocumentsXaml}"
+                        Output="{Binding DocumentsOutput}">
+                        <TabControl
+                            MinHeight="120"
+                            ItemsSource="{Binding Documents}"
+                            SelectedItem="{Binding SelectedDocument}">
+                            <TabControl.ItemTemplate>
+                                <DataTemplate x:DataType="navigation:TabDocument">
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <TextBlock VerticalAlignment="Center" Text="{Binding Name}" />
+                                        <Button
+                                            Classes="subtle"
+                                            Padding="4"
+                                            ToolTip.Tip="Close"
+                                            AutomationProperties.Name="Close"
+                                            Command="{Binding $parent[TabControl].((navigation:TabControlViewModel)DataContext).CloseDocumentCommand, FallbackValue={x:Null}}"
+                                            CommandParameter="{Binding}">
+                                            <ui:SymbolIcon Symbol="Dismiss" FontSize="12" />
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </TabControl.ItemTemplate>
+                            <TabControl.ContentTemplate>
+                                <DataTemplate x:DataType="navigation:TabDocument">
+                                    <TextBlock
+                                        Margin="12"
+                                        TextWrapping="Wrap"
+                                        Text="{Binding Text}" />
+                                </DataTemplate>
+                            </TabControl.ContentTemplate>
+                        </TabControl>
+                        <controls:ControlExample.Options>
+                            <Button
+                                HorizontalAlignment="Stretch"
+                                Content="New document"
+                                Command="{Binding AddDocumentCommand}" />
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="TabItem">
+                        <DataTemplate>
+                            <TabItem Header="General" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="TabItem, selected">
+                        <DataTemplate>
+                            <TabItem Header="General" IsSelected="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="TabItem with an icon">
+                        <DataTemplate>
+                            <TabItem Header="Photos">
+                                <TabItem.Icon>
+                                    <ui:SymbolIcon Symbol="Image" />
+                                </TabItem.Icon>
+                            </TabItem>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <TabItem MaxWidth="120" Header="Notifications and alerts" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

@@ -1,0 +1,158 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Scrolling.ScrollViewerPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:scrolling="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Scrolling"
+    x:DataType="scrolling:ScrollViewerViewModel"
+    d:DesignHeight="1000"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Scroll viewer"
+                        Description="A scroll viewer shows a part of content that is larger than its own size. Scroll with the wheel, drag a scroll bar, or swipe on a touch screen. Hold Shift with the wheel to scroll sideways."
+                        XamlCode="{Binding BothDirectionsXaml}"
+                        Output="{Binding BothDirectionsOutput}">
+                        <ScrollViewer
+                            Height="240"
+                            HorizontalScrollBarVisibility="{Binding HorizontalScrollBarVisibility}"
+                            VerticalScrollBarVisibility="{Binding VerticalScrollBarVisibility}"
+                            AllowAutoHide="{Binding AllowAutoHide}"
+                            IsScrollChainingEnabled="{Binding IsScrollChainingEnabled}"
+                            IsScrollInertiaEnabled="{Binding IsScrollInertiaEnabled}"
+                            IsDeferredScrollingEnabled="{Binding IsDeferredScrollingEnabled}"
+                            Offset="{Binding Offset, Mode=TwoWay}">
+                            <ItemsControl ItemsSource="{Binding TileNumbers}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="10" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="x:Int32">
+                                        <controls:NumberedTile
+                                            Width="80"
+                                            Height="80"
+                                            Margin="4"
+                                            Number="{Binding}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="HorizontalScrollBarVisibility" Target="HorizontalBox" />
+                                    <ComboBox
+                                        x:Name="HorizontalBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding ScrollBarVisibilities}"
+                                        SelectedItem="{Binding HorizontalScrollBarVisibility}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="VerticalScrollBarVisibility" Target="VerticalBox" />
+                                    <ComboBox
+                                        x:Name="VerticalBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding ScrollBarVisibilities}"
+                                        SelectedItem="{Binding VerticalScrollBarVisibility}" />
+                                </StackPanel>
+                                <CheckBox Content="AllowAutoHide" IsChecked="{Binding AllowAutoHide}" />
+                                <CheckBox Content="IsScrollChainingEnabled" IsChecked="{Binding IsScrollChainingEnabled}" />
+                                <CheckBox Content="IsScrollInertiaEnabled" IsChecked="{Binding IsScrollInertiaEnabled}" />
+                                <CheckBox Content="IsDeferredScrollingEnabled" IsChecked="{Binding IsDeferredScrollingEnabled}" />
+                                <Button
+                                    HorizontalAlignment="Stretch"
+                                    Content="Scroll to the start"
+                                    Command="{Binding ScrollToStartCommand}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Snap points"
+                        Description="Snap points stop the scroll at the edge of an item. Set HorizontalSnapPointsType to Mandatory to stop at the nearest item, or to MandatorySingle to move one item at a time. Set HorizontalSnapPointsAlignment to pick the edge of the item that lines up with the viewport."
+                        XamlCode="{Binding SnapXaml}">
+                        <ScrollViewer
+                            HorizontalScrollBarVisibility="Auto"
+                            VerticalScrollBarVisibility="Disabled"
+                            HorizontalSnapPointsType="{Binding SnapPointsType}"
+                            HorizontalSnapPointsAlignment="{Binding SnapPointsAlignment}">
+                            <ItemsControl ItemsSource="{Binding CityNames}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" Spacing="8" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <Border
+                                            Width="240"
+                                            Height="120"
+                                            Padding="16"
+                                            CornerRadius="{DynamicResource OverlayCornerRadius}"
+                                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+                                            <TextBlock Text="{Binding}" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="HorizontalSnapPointsType" Target="SnapTypeBox" />
+                                    <ComboBox
+                                        x:Name="SnapTypeBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding SnapPointsTypes}"
+                                        SelectedItem="{Binding SnapPointsType}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="HorizontalSnapPointsAlignment" Target="SnapAlignmentBox" />
+                                    <ComboBox
+                                        x:Name="SnapAlignmentBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding SnapPointsAlignments}"
+                                        SelectedItem="{Binding SnapPointsAlignment}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix States="Rest,PointerOver,Pressed,Disabled">
+                    <controls:StateMatrixRow Header="Scroll bar that hides" StatePartName="PART_VerticalScrollBar">
+                        <DataTemplate>
+                            <ScrollViewer Width="120" Height="80">
+                                <Border Height="240" Background="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                            </ScrollViewer>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Scroll bar that stays" StatePartName="PART_VerticalScrollBar">
+                        <DataTemplate>
+                            <ScrollViewer
+                                Width="120"
+                                Height="80"
+                                AllowAutoHide="False">
+                                <Border Height="240" Background="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                            </ScrollViewer>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

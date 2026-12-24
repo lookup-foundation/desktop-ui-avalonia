@@ -1,0 +1,151 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.BasicInput.DropDownButtonPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:basicInput="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.BasicInput"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="basicInput:DropDownButtonViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Drop-down button"
+                        Description="Click a drop-down button to open its menu. The button itself doesn't run a command."
+                        XamlCode="{Binding StandardXaml}"
+                        Output="{Binding StandardOutput}">
+                        <DropDownButton Content="{Binding StandardContent}" IsEnabled="{Binding IsStandardEnabled}">
+                            <DropDownButton.Flyout>
+                                <MenuFlyout>
+                                    <MenuItem
+                                        Header="Name"
+                                        Command="{Binding SortCommand}"
+                                        CommandParameter="Name" />
+                                    <MenuItem
+                                        Header="Date modified"
+                                        Command="{Binding SortCommand}"
+                                        CommandParameter="Date modified" />
+                                    <MenuItem
+                                        Header="Size"
+                                        Command="{Binding SortCommand}"
+                                        CommandParameter="Size" />
+                                </MenuFlyout>
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Content" Target="StandardContentBox" />
+                                    <TextBox x:Name="StandardContentBox" Text="{Binding StandardContent}" />
+                                </StackPanel>
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsStandardEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Drop-down button with an icon"
+                        Description="Put an icon before the text. A button with only an icon needs a tooltip that names its menu."
+                        XamlCode="{Binding IconXaml}"
+                        Output="{Binding IconOutput}">
+                        <DropDownButton ToolTip.Tip="{Binding IconToolTip}" AutomationProperties.Name="New">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ui:SymbolIcon Symbol="Add" />
+                                <TextBlock Text="New" IsVisible="{Binding !IsIconOnly}" />
+                            </StackPanel>
+                            <DropDownButton.Flyout>
+                                <MenuFlyout>
+                                    <MenuItem
+                                        Header="Document"
+                                        Command="{Binding CreateCommand}"
+                                        CommandParameter="Document">
+                                        <MenuItem.Icon>
+                                            <ui:SymbolIcon Symbol="Document" />
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                    <MenuItem
+                                        Header="Folder"
+                                        Command="{Binding CreateCommand}"
+                                        CommandParameter="Folder">
+                                        <MenuItem.Icon>
+                                            <ui:SymbolIcon Symbol="Folder" />
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                </MenuFlyout>
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
+                        <controls:ControlExample.Options>
+                            <CheckBox Content="Icon only" IsChecked="{Binding IsIconOnly}" />
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Drop-down button with a flyout"
+                        Description="A flyout isn't limited to menu items. This one has check boxes that you change without closing it. Set Placement to open the flyout on another side of the button."
+                        XamlCode="{Binding FlyoutXaml}"
+                        Output="{Binding FlyoutOutput}">
+                        <DropDownButton Content="Columns">
+                            <DropDownButton.Flyout>
+                                <Flyout Placement="{Binding FlyoutPlacement}">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="Columns" />
+                                        <CheckBox Content="Date modified" IsChecked="{Binding IsDateColumnVisible}" />
+                                        <CheckBox Content="Size" IsChecked="{Binding IsSizeColumnVisible}" />
+                                        <CheckBox Content="Type" IsChecked="{Binding IsTypeColumnVisible}" />
+                                    </StackPanel>
+                                </Flyout>
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="4">
+                                <Label Content="Placement" Target="PlacementBox" />
+                                <ComboBox
+                                    x:Name="PlacementBox"
+                                    HorizontalAlignment="Stretch"
+                                    ItemsSource="{Binding Placements}"
+                                    SelectedItem="{Binding FlyoutPlacement}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="DropDownButton">
+                        <DataTemplate>
+                            <DropDownButton Content="Sort by">
+                                <DropDownButton.Flyout>
+                                    <MenuFlyout>
+                                        <MenuItem Header="Name" />
+                                    </MenuFlyout>
+                                </DropDownButton.Flyout>
+                            </DropDownButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <DropDownButton MaxWidth="160" Content="Sort by date modified">
+                                <DropDownButton.Flyout>
+                                    <MenuFlyout>
+                                        <MenuItem Header="Name" />
+                                    </MenuFlyout>
+                                </DropDownButton.Flyout>
+                            </DropDownButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

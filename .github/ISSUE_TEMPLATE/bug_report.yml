@@ -1,0 +1,57 @@
+name: 🐛 Bug report
+description: Report an error or unexpected behavior
+type: Bug 🐛
+labels:
+  - needs triage 🔍
+body:
+  - type: markdown
+    attributes:
+      value: Please make sure to search for existing issues before filing a new one!
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to reproduce
+      description: We highly suggest including screenshots and a bug report log
+      placeholder: |
+        1. Open a page
+        2. Navigate to the menu
+        3. Click on '...'
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: ✔️ Expected Behavior
+      placeholder: What were you expecting?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: ❌ Actual Behavior
+      placeholder: What happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Where the behavior was seen
+      placeholder: |
+        Version: 1.0.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Logs, traces, related reports
+      placeholder: |
+        - Log: [link]
+    validations:
+      required: false

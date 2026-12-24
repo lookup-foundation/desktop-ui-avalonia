@@ -1,0 +1,103 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation.TabbedPagePage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:navigation="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Navigation"
+    xmlns:navigationViews="using:LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="navigation:TabbedPageViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <!-- The frame shows the bounds of the tabbed page inside the example -->
+        <Style Selector="Border.frame">
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+            <Setter Property="ClipToBounds" Value="True" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Tabbed page"
+                Description="A tabbed page shows one tab for each of its pages, with the header and the icon of the page. Auto places the tabs at the bottom on a phone and at the top elsewhere. Press Ctrl+Tab to open the next page, or turn on IsGestureEnabled and swipe."
+                XamlCode="{Binding TabsXaml}">
+                <Border Classes="frame" Height="280">
+                    <TabbedPage
+                        TabPlacement="{Binding TabPlacement}"
+                        PageTransition="{Binding Transition, Converter={x:Static navigationViews:PageTransitionConverters.FromKind}}"
+                        IsKeyboardNavigationEnabled="{Binding IsKeyboardNavigationEnabled}"
+                        IsGestureEnabled="{Binding IsGestureEnabled}">
+                        <ContentPage Header="Home">
+                            <ContentPage.Icon>
+                                <ui:SymbolIcon Symbol="Home" />
+                            </ContentPage.Icon>
+                            <TextBlock Margin="16" Text="This is the Home page." />
+                        </ContentPage>
+                        <ContentPage Header="Photos" TabbedPage.IsTabEnabled="{Binding IsPhotosTabEnabled}">
+                            <ContentPage.Icon>
+                                <ui:SymbolIcon Symbol="Image" />
+                            </ContentPage.Icon>
+                            <TextBlock Margin="16" Text="This is the Photos page." />
+                        </ContentPage>
+                        <ContentPage Header="Settings">
+                            <ContentPage.Icon>
+                                <ui:SymbolIcon Symbol="Settings" />
+                            </ContentPage.Icon>
+                            <TextBlock Margin="16" Text="This is the Settings page." />
+                        </ContentPage>
+                    </TabbedPage>
+                </Border>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="TabPlacement" Target="PlacementBox" />
+                            <ComboBox
+                                x:Name="PlacementBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding TabPlacements}"
+                                SelectedItem="{Binding TabPlacement}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="PageTransition" Target="TransitionBox" />
+                            <ComboBox
+                                x:Name="TransitionBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Transitions}"
+                                SelectedItem="{Binding Transition}" />
+                        </StackPanel>
+                        <CheckBox Content="IsTabEnabled of Photos" IsChecked="{Binding IsPhotosTabEnabled}" />
+                        <CheckBox Content="IsKeyboardNavigationEnabled" IsChecked="{Binding IsKeyboardNavigationEnabled}" />
+                        <CheckBox Content="IsGestureEnabled" IsChecked="{Binding IsGestureEnabled}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Pages from a collection"
+                Description="Bind ItemsSource to a collection, and PageTemplate creates a page for each item."
+                XamlCode="{x:Static navigation:TabbedPageViewModel.CollectionXaml}">
+                <Border Classes="frame" Height="200">
+                    <TabbedPage ItemsSource="{Binding CityNames}">
+                        <TabbedPage.PageTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <ContentPage Header="{Binding}">
+                                    <TextBlock Margin="16" Text="{Binding}" />
+                                </ContentPage>
+                            </DataTemplate>
+                        </TabbedPage.PageTemplate>
+                    </TabbedPage>
+                </Border>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

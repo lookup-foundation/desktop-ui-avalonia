@@ -1,0 +1,101 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation.CarouselPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:navigation="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Navigation"
+    xmlns:navigationViews="using:LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation"
+    x:DataType="navigation:CarouselViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="CityCardTemplate" x:DataType="x:String">
+            <Border
+                Margin="4,0"
+                CornerRadius="{DynamicResource OverlayCornerRadius}"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+                <TextBlock
+                    Theme="{StaticResource SubtitleTextBlockStyle}"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Text="{Binding}" />
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Carousel"
+                Description="A carousel shows one item at a time, and the buttons call its Previous and Next methods. Set WrapSelection to go from the last item back to the first, or ViewportFraction below 1 to show a part of the items on both sides. With IsSwipeEnabled, drag an item with the mouse or swipe it on a touch screen."
+                XamlCode="{Binding StandardXaml}">
+                <StackPanel Spacing="12">
+                    <Carousel
+                        x:Name="StandardCarousel"
+                        Height="160"
+                        PageTransition="{Binding Transition, Converter={x:Static navigationViews:PageTransitionConverters.FromKind}}"
+                        ViewportFraction="{Binding ViewportFraction}"
+                        IsSwipeEnabled="{Binding IsSwipeEnabled}"
+                        WrapSelection="{Binding WrapSelection}"
+                        ItemsSource="{Binding CityNames}"
+                        ItemTemplate="{StaticResource CityCardTemplate}" />
+                    <StackPanel
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="8">
+                        <Button Content="Previous" Command="{Binding #StandardCarousel.Previous}" />
+                        <Button Content="Next" Command="{Binding #StandardCarousel.Next}" />
+                    </StackPanel>
+                </StackPanel>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="PageTransition" Target="TransitionBox" />
+                            <ComboBox
+                                x:Name="TransitionBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Transitions}"
+                                SelectedItem="{Binding Transition}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="ViewportFraction" Target="FractionBox" />
+                            <NumericUpDown
+                                x:Name="FractionBox"
+                                Minimum="0.5"
+                                Maximum="1"
+                                Increment="0.1"
+                                FormatString="0.0"
+                                Value="{Binding ViewportFraction}" />
+                        </StackPanel>
+                        <CheckBox Content="IsSwipeEnabled" IsChecked="{Binding IsSwipeEnabled}" />
+                        <CheckBox Content="WrapSelection" IsChecked="{Binding WrapSelection}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Carousel with a pips pager"
+                Description="Bind SelectedPageIndex of a pips pager to SelectedIndex of the carousel. Click a pip or drag an item, and the other control follows."
+                XamlCode="{x:Static navigation:CarouselViewModel.PagerXaml}">
+                <StackPanel Spacing="12">
+                    <Carousel
+                        x:Name="PagerCarousel"
+                        Height="160"
+                        IsSwipeEnabled="True"
+                        ItemsSource="{Binding CityNames}"
+                        ItemTemplate="{StaticResource CityCardTemplate}" />
+                    <PipsPager
+                        HorizontalAlignment="Center"
+                        NumberOfPages="{Binding CityNames.Count}"
+                        SelectedPageIndex="{Binding #PagerCarousel.SelectedIndex}" />
+                </StackPanel>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

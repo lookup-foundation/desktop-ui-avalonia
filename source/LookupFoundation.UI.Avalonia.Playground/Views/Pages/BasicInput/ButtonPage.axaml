@@ -1,0 +1,185 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.BasicInput.ButtonPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:basicInput="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.BasicInput"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="basicInput:ButtonViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Button"
+                        Description="Click the button to run its command. The accent class marks the main action of a page, and the danger class marks a destructive one. Set ClickMode to Press to run the command when you press the button, before you release it."
+                        XamlCode="{Binding StandardXaml}"
+                        Output="{Binding StandardOutput}">
+                        <Button
+                            Classes.accent="{Binding IsStandardAccent}"
+                            Classes.subtle="{Binding IsStandardSubtle}"
+                            Classes.danger="{Binding IsStandardDanger}"
+                            Content="{Binding StandardContent}"
+                            ClickMode="{Binding StandardClickMode}"
+                            IsEnabled="{Binding IsStandardEnabled}"
+                            Command="{Binding ClickStandardCommand}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Content" Target="StandardContentBox" />
+                                    <TextBox x:Name="StandardContentBox" Text="{Binding StandardContent}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Style class" Target="StandardStyleBox" />
+                                    <ComboBox
+                                        x:Name="StandardStyleBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Styles}"
+                                        SelectedItem="{Binding StandardStyle}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="ClickMode" Target="StandardClickModeBox" />
+                                    <ComboBox
+                                        x:Name="StandardClickModeBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding ClickModes}"
+                                        SelectedItem="{Binding StandardClickMode}" />
+                                </StackPanel>
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsStandardEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Button with an icon"
+                        Description="Put an icon before or after the text. A button with only an icon needs a tooltip that names its action."
+                        XamlCode="{Binding IconXaml}">
+                        <Button
+                            Classes.subtle="{Binding IsIconSubtle}"
+                            ToolTip.Tip="{Binding IconToolTip}"
+                            AutomationProperties.Name="{Binding IconToolTip}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ui:SymbolIcon Symbol="ArrowDownload" IsVisible="{Binding IsLeadingIconVisible}" />
+                                <TextBlock Text="Download" IsVisible="{Binding IsIconLabelVisible}" />
+                                <ui:SymbolIcon Symbol="ArrowDownload" IsVisible="{Binding IsTrailingIconVisible}" />
+                            </StackPanel>
+                        </Button>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Icon placement" Target="IconPlacementBox" />
+                                    <ComboBox
+                                        x:Name="IconPlacementBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding IconPlacements}"
+                                        SelectedItem="{Binding IconPlacement}" />
+                                </StackPanel>
+                                <CheckBox Content="Subtle class" IsChecked="{Binding IsIconSubtle}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Keyboard shortcuts"
+                        Description="Press Ctrl+S to click the button from anywhere in the window. Set IsDefault to True to click it with Enter, or IsCancel to click it with Esc."
+                        XamlCode="{Binding KeyboardXaml}"
+                        Output="{Binding KeyboardOutput}">
+                        <Button
+                            Content="Save"
+                            HotKey="Ctrl+S"
+                            IsDefault="{Binding IsKeyboardDefault}"
+                            IsCancel="{Binding IsKeyboardCancel}"
+                            Click="OnSaveButtonClick" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <CheckBox Content="IsDefault" IsChecked="{Binding IsKeyboardDefault}" />
+                                <CheckBox Content="IsCancel" IsChecked="{Binding IsKeyboardCancel}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Repeat button"
+                        Description="A repeat button runs its command again and again while you hold it down. Set Delay for the wait before the first repeat and Interval for the time between repeats."
+                        XamlCode="{Binding RepeatXaml}"
+                        Output="{Binding RepeatOutput}">
+                        <RepeatButton
+                            Content="Hold to repeat"
+                            Delay="{Binding RepeatDelay}"
+                            Interval="{Binding RepeatInterval}"
+                            Command="{Binding RepeatCommand}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Delay, ms" Target="RepeatDelayBox" />
+                                    <NumericUpDown
+                                        x:Name="RepeatDelayBox"
+                                        Minimum="0"
+                                        Maximum="2000"
+                                        Increment="100"
+                                        FormatString="0"
+                                        Value="{Binding RepeatDelay}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Interval, ms" Target="RepeatIntervalBox" />
+                                    <NumericUpDown
+                                        x:Name="RepeatIntervalBox"
+                                        Minimum="10"
+                                        Maximum="1000"
+                                        Increment="10"
+                                        FormatString="0"
+                                        Value="{Binding RepeatInterval}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Button">
+                        <DataTemplate>
+                            <Button Content="Button" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Button, accent">
+                        <DataTemplate>
+                            <!-- ReSharper disable once Xaml.StyleClassNotFound -->
+                            <Button Classes="accent" Content="Button" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Button, subtle">
+                        <DataTemplate>
+                            <Button Classes="subtle" Content="Button" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Button, danger">
+                        <DataTemplate>
+                            <Button Classes="danger" Content="Button" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="RepeatButton">
+                        <DataTemplate>
+                            <RepeatButton Content="Repeat" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <Button MaxWidth="160" Content="Download the quarterly report" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

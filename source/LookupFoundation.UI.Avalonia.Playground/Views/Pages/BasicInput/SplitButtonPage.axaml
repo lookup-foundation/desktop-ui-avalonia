@@ -1,0 +1,150 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.BasicInput.SplitButtonPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:basicInput="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.BasicInput"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="basicInput:SplitButtonViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Split button"
+                        Description="Click the main part to run its command. Click the arrow to see related commands."
+                        XamlCode="{Binding StandardXaml}"
+                        Output="{Binding StandardOutput}">
+                        <SplitButton
+                            Content="{Binding StandardContent}"
+                            IsEnabled="{Binding IsStandardEnabled}"
+                            Command="{Binding SaveCommand}">
+                            <SplitButton.Flyout>
+                                <MenuFlyout>
+                                    <MenuItem Header="Save as" Command="{Binding SaveAsCommand}" />
+                                    <MenuItem Header="Save a copy" Command="{Binding SaveCopyCommand}" />
+                                </MenuFlyout>
+                            </SplitButton.Flyout>
+                        </SplitButton>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Content" Target="StandardContentBox" />
+                                    <TextBox x:Name="StandardContentBox" Text="{Binding StandardContent}" />
+                                </StackPanel>
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsStandardEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Split button with the last choice"
+                        Description="Pick a format to export right away. The main part then repeats your last choice."
+                        XamlCode="{Binding ExportXaml}"
+                        Output="{Binding ExportOutput}">
+                        <SplitButton
+                            Content="{Binding ExportContent}"
+                            Command="{Binding ExportCommand}"
+                            CommandParameter="{Binding ExportFormat}">
+                            <SplitButton.Flyout>
+                                <MenuFlyout>
+                                    <MenuItem
+                                        Header="PDF"
+                                        Command="{Binding ExportCommand}"
+                                        CommandParameter="PDF" />
+                                    <MenuItem
+                                        Header="PNG"
+                                        Command="{Binding ExportCommand}"
+                                        CommandParameter="PNG" />
+                                    <MenuItem
+                                        Header="Text"
+                                        Command="{Binding ExportCommand}"
+                                        CommandParameter="Text" />
+                                </MenuFlyout>
+                            </SplitButton.Flyout>
+                        </SplitButton>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Toggle split button"
+                        Description="The main part turns the list on or off. The menu picks bullets or numbers."
+                        XamlCode="{Binding ListXaml}">
+                        <ToggleSplitButton
+                            IsChecked="{Binding IsListOn}"
+                            ToolTip.Tip="List"
+                            AutomationProperties.Name="List">
+                            <ui:SymbolIcon Symbol="{Binding ListSymbol}" />
+                            <ToggleSplitButton.Flyout>
+                                <MenuFlyout>
+                                    <MenuItem
+                                        Header="Bullets"
+                                        Command="{Binding ChooseListStyleCommand}"
+                                        CommandParameter="{x:Static basicInput:SplitButtonViewModel.BulletStyle}">
+                                        <MenuItem.Icon>
+                                            <ui:SymbolIcon Symbol="TextBulletListLtr" />
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                    <MenuItem
+                                        Header="Numbers"
+                                        Command="{Binding ChooseListStyleCommand}"
+                                        CommandParameter="{x:Static basicInput:SplitButtonViewModel.NumberStyle}">
+                                        <MenuItem.Icon>
+                                            <ui:SymbolIcon Symbol="TextNumberListLtr" />
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                </MenuFlyout>
+                            </ToggleSplitButton.Flyout>
+                        </ToggleSplitButton>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="SplitButton" StatePartName="PART_PrimaryButton">
+                        <DataTemplate>
+                            <SplitButton Content="Save">
+                                <SplitButton.Flyout>
+                                    <MenuFlyout>
+                                        <MenuItem Header="Save as" />
+                                    </MenuFlyout>
+                                </SplitButton.Flyout>
+                            </SplitButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="ToggleSplitButton, checked" StatePartName="PART_PrimaryButton">
+                        <DataTemplate>
+                            <ToggleSplitButton Content="List" IsChecked="True">
+                                <ToggleSplitButton.Flyout>
+                                    <MenuFlyout>
+                                        <MenuItem Header="Bullets" />
+                                    </MenuFlyout>
+                                </ToggleSplitButton.Flyout>
+                            </ToggleSplitButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text" StatePartName="PART_PrimaryButton">
+                        <DataTemplate>
+                            <SplitButton MaxWidth="160" Content="Save a copy to the shared folder">
+                                <SplitButton.Flyout>
+                                    <MenuFlyout>
+                                        <MenuItem Header="Save as" />
+                                    </MenuFlyout>
+                                </SplitButton.Flyout>
+                            </SplitButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

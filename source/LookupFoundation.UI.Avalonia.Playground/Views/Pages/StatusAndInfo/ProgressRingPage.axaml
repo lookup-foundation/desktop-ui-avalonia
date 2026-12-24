@@ -1,0 +1,99 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.StatusAndInfo.ProgressRingPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:statusAndInfo="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.StatusAndInfo"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="statusAndInfo:ProgressRingViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="ui|ProgressRing.track">
+            <Setter Property="Background" Value="{DynamicResource ControlStrongStrokeColorDisabledBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Progress ring"
+                        Description="An indeterminate ring spins while a task of unknown length runs. Turn off IsIndeterminate to fill the ring clockwise from the top as Value grows, and set Background to draw a track under the arc. An inactive ring still takes up its space in the layout, but you don't see it."
+                        XamlCode="{Binding Xaml}">
+                        <ui:ProgressRing
+                            Classes.track="{Binding HasTrack}"
+                            Width="{Binding Size}"
+                            Height="{Binding Size}"
+                            HorizontalAlignment="Left"
+                            IsIndeterminate="{Binding IsIndeterminate}"
+                            IsActive="{Binding IsActive}"
+                            Value="{Binding Value}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <CheckBox Content="IsIndeterminate" IsChecked="{Binding IsIndeterminate}" />
+                                <StackPanel Spacing="4" IsEnabled="{Binding !IsIndeterminate}">
+                                    <Label Content="Value" Target="ValueSlider" />
+                                    <Slider
+                                        x:Name="ValueSlider"
+                                        Minimum="0"
+                                        Maximum="100"
+                                        Value="{Binding Value}" />
+                                </StackPanel>
+                                <CheckBox Content="IsActive" IsChecked="{Binding IsActive}" />
+                                <StackPanel Spacing="4">
+                                    <Label Content="Size" Target="SizeBox" />
+                                    <ComboBox
+                                        x:Name="SizeBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Sizes}"
+                                        SelectedItem="{Binding Size}" />
+                                </StackPanel>
+                                <CheckBox Content="Background" IsChecked="{Binding HasTrack}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Progress ring in a button"
+                        Description="A small ring before the button text shows that the command is running. Click Save to watch the ring while the command runs."
+                        XamlCode="{x:Static statusAndInfo:ProgressRingViewModel.SaveXaml}">
+                        <!-- ReSharper disable once Xaml.StyleClassNotFound -->
+                        <Button Classes="accent" Command="{Binding SaveCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ui:ProgressRing
+                                    Width="16"
+                                    Height="16"
+                                    IsVisible="{Binding SaveCommand.IsRunning}" />
+                                <TextBlock Text="Save" />
+                            </StackPanel>
+                        </Button>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix States="Rest">
+                    <controls:StateMatrixRow Header="Determinate">
+                        <DataTemplate>
+                            <ui:ProgressRing IsIndeterminate="False" Value="60" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Indeterminate">
+                        <DataTemplate>
+                            <ui:ProgressRing />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

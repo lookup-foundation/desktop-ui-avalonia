@@ -1,0 +1,131 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.DateAndTime.TimePickerPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:dateAndTime="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.DateAndTime"
+    x:DataType="dateAndTime:TimePickerViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Time picker"
+                        Description="Click the picker and scroll the lists to the hour and the minute. Set ClockIdentifier to 12HourClock to add a list for AM and PM."
+                        XamlCode="{Binding HeaderXaml}">
+                        <StackPanel Spacing="8">
+                            <Label
+                                Padding="0"
+                                Content="{Binding Header}"
+                                Target="StartTimePicker"
+                                IsVisible="{Binding IsHeaderVisible}" />
+                            <TimePicker
+                                x:Name="StartTimePicker"
+                                ClockIdentifier="{Binding ClockIdentifier}"
+                                IsEnabled="{Binding IsHeaderExampleEnabled}"
+                                SelectedTime="{Binding StartTime}" />
+                        </StackPanel>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Header" Target="HeaderBox" />
+                                    <TextBox x:Name="HeaderBox" Text="{Binding Header}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="ClockIdentifier" Target="ClockBox" />
+                                    <ComboBox
+                                        x:Name="ClockBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding ClockIdentifiers}"
+                                        SelectedItem="{Binding ClockIdentifier}" />
+                                </StackPanel>
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsHeaderExampleEnabled}" />
+                                <Button Content="Clear time" Command="{Binding ClearTimeCommand}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Time picker with steps"
+                        Description="Set MinuteIncrement to step the minute list, for example every 15 minutes. Set UseSeconds to True to add a list of seconds, and SecondIncrement to set its step."
+                        XamlCode="{Binding StepXaml}">
+                        <TimePicker
+                            ClockIdentifier="24HourClock"
+                            MinuteIncrement="{Binding MinuteIncrement}"
+                            UseSeconds="{Binding UseSeconds}"
+                            SecondIncrement="{Binding SecondIncrement}"
+                            SelectedTime="{Binding ReminderTime}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="MinuteIncrement" Target="MinuteIncrementBox" />
+                                    <ComboBox
+                                        x:Name="MinuteIncrementBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding MinuteIncrements}"
+                                        SelectedItem="{Binding MinuteIncrement}" />
+                                </StackPanel>
+                                <CheckBox Content="UseSeconds" IsChecked="{Binding UseSeconds}" />
+                                <StackPanel Spacing="4">
+                                    <Label Content="SecondIncrement" Target="SecondIncrementBox" />
+                                    <ComboBox
+                                        x:Name="SecondIncrementBox"
+                                        HorizontalAlignment="Stretch"
+                                        IsEnabled="{Binding UseSeconds}"
+                                        ItemsSource="{Binding SecondIncrements}"
+                                        SelectedItem="{Binding SecondIncrement}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <!-- A time picker draws the pointer-over and pressed looks on its flyout button. -->
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="No time" StatePartName="PART_FlyoutButton">
+                        <DataTemplate>
+                            <TimePicker ClockIdentifier="12HourClock" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="12-hour" StatePartName="PART_FlyoutButton">
+                        <DataTemplate>
+                            <TimePicker ClockIdentifier="12HourClock" SelectedTime="{x:Static dateAndTime:TimePickerViewModel.StateTime}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="24-hour" StatePartName="PART_FlyoutButton">
+                        <DataTemplate>
+                            <TimePicker ClockIdentifier="24HourClock" SelectedTime="{x:Static dateAndTime:TimePickerViewModel.StateTime}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Seconds" StatePartName="PART_FlyoutButton">
+                        <DataTemplate>
+                            <TimePicker
+                                ClockIdentifier="24HourClock"
+                                UseSeconds="True"
+                                SelectedTime="{x:Static dateAndTime:TimePickerViewModel.StateTime}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Error" StatePartName="PART_FlyoutButton">
+                        <DataTemplate>
+                            <TimePicker
+                                ClockIdentifier="24HourClock"
+                                SelectedTime="{x:Static dateAndTime:TimePickerViewModel.StateTime}"
+                                DataValidationErrors.Errors="{x:Static dateAndTime:TimePickerViewModel.StateErrors}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

@@ -1,0 +1,44 @@
+<Project>
+
+    <!-- Global NuGet configuration -->
+    <PropertyGroup>
+        <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- User interface -->
+        <PackageVersion Include="Avalonia" Version="12.2.2"/>
+        <PackageVersion Include="Avalonia.Desktop" Version="12.2.2"/>
+        <PackageVersion Include="Avalonia.Headless" Version="12.2.2"/>
+        <PackageVersion Include="Avalonia.Skia" Version="12.2.2"/>
+        <PackageVersion Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3"/>
+        <PackageVersion Include="ProDataGrid" Version="12.2.0.1"/>
+        <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2"/>
+
+        <!-- Application hosting -->
+        <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.1"/>
+        <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1"/>
+
+        <!-- Data utilities -->
+        <PackageVersion Include="Bogus" Version="35.6.5"/>
+        <PackageVersion Include="Humanizer.Core" Version="3.0.10"/>
+
+        <!-- Build automation -->
+        <PackageVersion Include="Sourcy.DotNet" Version="1.1.1"/>
+        <PackageVersion Include="ModularPipelines" Version="4.2.1"/>
+        <PackageVersion Include="ModularPipelines.Git" Version="4.2.1"/>
+        <PackageVersion Include="ModularPipelines.DotNet" Version="4.2.1"/>
+        <PackageVersion Include="Shouldly" Version="4.3.0"/>
+        <PackageVersion Include="System.IO.Hashing" Version="11.0.1"/>
+
+        <!-- Testing -->
+        <PackageVersion Include="TUnit" Version="1.95.8"/>
+        <PackageVersion Include="Microsoft.Extensions.Diagnostics.Testing" Version="11.1.0"/>
+        <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <GlobalPackageReference Include="JetBrains.Annotations.Sources" Version="2026.2.0"/>
+    </ItemGroup>
+
+</Project>

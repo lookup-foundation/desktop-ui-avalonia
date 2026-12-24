@@ -1,0 +1,48 @@
+name: 💡 Feature or enhancement request
+description: Propose something new
+type: Feature 📬
+labels:
+  - needs triage 🔍
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description of the new feature / enhancement
+      placeholder: What is the expected behavior of the proposed feature?
+    validations:
+      required: true
+
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Scenario when this would be used?
+      placeholder: |
+        Describe a specific use case:
+        - What problem does this solve?
+        - Why is this important to your workflow?
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of Scope
+      description: What this request does not cover
+      placeholder: |
+        - Changing the existing default
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Definition of done checklist
+      placeholder: |
+        - The setting survives a restart
+    validations:
+      required: false
+
+  - type: markdown
+    attributes:
+      value: Please limit one request per issue.

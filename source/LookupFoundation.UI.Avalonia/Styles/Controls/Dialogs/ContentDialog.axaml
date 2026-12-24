@@ -1,0 +1,168 @@
+<!--
+    Portions of this file derive from WPF UI (https://github.com/lepoco/wpfui), copyright Leszek Pomianowski and WPF UI Contributors, licensed under the MIT license.
+    See THIRD-PARTY-NOTICES.md in the repository root.
+-->
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls">
+
+    <Design.PreviewWith>
+        <Border
+            Width="480"
+            Height="280"
+            Padding="20">
+            <controls:ContentDialog
+                Title="Dialog title"
+                Content="Dialog content"
+                PrimaryButtonText="Save"
+                CloseButtonText="Cancel"
+                DefaultButton="Primary" />
+        </Border>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="ContentDialogBackground" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+            <StaticResource x:Key="ContentDialogForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="ContentDialogBorderBrush" ResourceKey="SurfaceStrokeColorDefaultBrush" />
+            <StaticResource x:Key="ContentDialogSmokeFill" ResourceKey="SmokeFillColorDefaultBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="ContentDialogBackground" ResourceKey="SolidBackgroundFillColorBaseBrush" />
+            <StaticResource x:Key="ContentDialogForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="ContentDialogBorderBrush" ResourceKey="SurfaceStrokeColorDefaultBrush" />
+            <StaticResource x:Key="ContentDialogSmokeFill" ResourceKey="SmokeFillColorDefaultBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!-- The theme has no shadow color -->
+    <BoxShadows x:Key="ContentDialogBoxShadows">0 0 30 0 #66202020</BoxShadows>
+
+    <ControlTheme x:Key="{x:Type controls:ContentDialog}" TargetType="controls:ContentDialog">
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="ScrollViewer.IsDeferredScrollingEnabled" Value="False" />
+        <Setter Property="ScrollViewer.IsScrollChainingEnabled" Value="True" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="DialogMaxHeight" Value="850" />
+        <Setter Property="Padding" Value="24" />
+        <Setter Property="DialogMaxWidth" Value="1000" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="Cycle" />
+        <Setter Property="DialogMargin" Value="24" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{DynamicResource ContentDialogForeground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ContentDialogBorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ContentDialogBackground}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Background="{DynamicResource ContentDialogSmokeFill}">
+                    <Border
+                        Name="PART_DialogBorder"
+                        MaxWidth="{TemplateBinding DialogMaxWidth}"
+                        MaxHeight="{TemplateBinding DialogMaxHeight}"
+                        Margin="{TemplateBinding DialogMargin}"
+                        Padding="{TemplateBinding Padding}"
+                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        BoxShadow="{DynamicResource ContentDialogBoxShadows}">
+                        <DockPanel VerticalSpacing="16">
+                            <ContentPresenter
+                                Name="PART_TitlePresenter"
+                                DockPanel.Dock="Top"
+                                IsVisible="{TemplateBinding Title, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                Content="{TemplateBinding Title}"
+                                ContentTemplate="{TemplateBinding TitleTemplate}"
+                                FontSize="{DynamicResource SubtitleTextBlockFontSize}"
+                                LineHeight="{DynamicResource SubtitleTextBlockLineHeight}"
+                                FontWeight="SemiBold"
+                                TextWrapping="Wrap" />
+                            <UniformGrid
+                                Name="CommandSpace"
+                                DockPanel.Dock="Bottom"
+                                IsVisible="False"
+                                Rows="1"
+                                Columns="2"
+                                FirstColumn="1"
+                                ColumnSpacing="8">
+                                <!-- ReSharper disable once Xaml.StyleClassNotFound -->
+                                <Button
+                                    Name="PART_CloseButton"
+                                    Classes.accent="{TemplateBinding DefaultButton, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static controls:ContentDialogButton.Close}}"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    IsVisible="False"
+                                    Content="{TemplateBinding CloseButtonText}" />
+                                <!-- ReSharper disable once Xaml.StyleClassNotFound -->
+                                <Button
+                                    Name="PART_SecondaryButton"
+                                    Classes.accent="{TemplateBinding DefaultButton, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static controls:ContentDialogButton.Secondary}}"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    IsVisible="False"
+                                    IsEnabled="{TemplateBinding IsSecondaryButtonEnabled}"
+                                    Content="{TemplateBinding SecondaryButtonText}" />
+                                <!-- ReSharper disable once Xaml.StyleClassNotFound -->
+                                <Button
+                                    Name="PART_PrimaryButton"
+                                    Classes.accent="{TemplateBinding DefaultButton, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static controls:ContentDialogButton.Primary}}"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    IsVisible="False"
+                                    IsEnabled="{TemplateBinding IsPrimaryButtonEnabled}"
+                                    Content="{TemplateBinding PrimaryButtonText}" />
+                            </UniformGrid>
+                            <ScrollViewer
+                                Name="PART_ContentScroll"
+                                HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
+                                IsDeferredScrollingEnabled="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
+                                IsScrollChainingEnabled="{TemplateBinding ScrollViewer.IsScrollChainingEnabled}"
+                                VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"
+                                ClipToBounds="True">
+                                <ContentPresenter
+                                    Name="PART_ContentPresenter"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    TextWrapping="Wrap" />
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:primary-button /template/ Button#PART_PrimaryButton">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:secondary-button /template/ Button#PART_SecondaryButton">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:close-button /template/ Button#PART_CloseButton">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:primary-button /template/ UniformGrid#CommandSpace, ^:secondary-button /template/ UniformGrid#CommandSpace, ^:close-button /template/ UniformGrid#CommandSpace">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:primary-button:secondary-button /template/ UniformGrid#CommandSpace, ^:primary-button:close-button /template/ UniformGrid#CommandSpace, ^:secondary-button:close-button /template/ UniformGrid#CommandSpace">
+            <Setter Property="FirstColumn" Value="0" />
+        </Style>
+
+        <Style Selector="^:primary-button:secondary-button:close-button /template/ UniformGrid#CommandSpace">
+            <Setter Property="Columns" Value="3" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

@@ -1,0 +1,103 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation.NavigationAnchorPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:navigation="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Navigation"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="navigation:NavigationAnchorViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Navigation anchor"
+                        Description="A navigation anchor is a header that opens a whole section. Put it above a short preview of the section, and click the header to open the rest."
+                        XamlCode="{Binding SectionXaml}"
+                        Output="{Binding SectionOutput}">
+                        <StackPanel Spacing="8">
+                            <ui:NavigationAnchor
+                                HorizontalAlignment="Left"
+                                Label="{Binding Label}"
+                                Command="{Binding OpenSectionCommand}"
+                                CommandParameter="{Binding Label}"
+                                IsEnabled="{Binding IsAnchorEnabled}" />
+                            <!-- The preview starts where the label text starts, inside the padding of the anchor -->
+                            <ItemsControl Margin="12,0,0,0" ItemsSource="{Binding RecentFiles}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="sampleData:FileEntry">
+                                        <StackPanel Margin="0,4">
+                                            <TextBlock Text="{Binding Name}" />
+                                            <TextBlock
+                                                Theme="{StaticResource CaptionTextBlockStyle}"
+                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                Text="{Binding Details}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Label" Target="LabelBox" />
+                                    <TextBox x:Name="LabelBox" Text="{Binding Label}" />
+                                </StackPanel>
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsAnchorEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Anchors with a shared command"
+                        Description="Anchors can share one command, and CommandParameter tells the command which section to open."
+                        XamlCode="{x:Static navigation:NavigationAnchorViewModel.HomeXaml}"
+                        Output="{Binding HomeOutput}">
+                        <StackPanel Spacing="4">
+                            <ui:NavigationAnchor
+                                HorizontalAlignment="Left"
+                                Label="Recent"
+                                Command="{Binding OpenHomeSectionCommand}"
+                                CommandParameter="Recent" />
+                            <ui:NavigationAnchor
+                                HorizontalAlignment="Left"
+                                Label="Shared with me"
+                                Command="{Binding OpenHomeSectionCommand}"
+                                CommandParameter="Shared with me" />
+                            <ui:NavigationAnchor
+                                HorizontalAlignment="Left"
+                                Label="Favorites"
+                                Command="{Binding OpenHomeSectionCommand}"
+                                CommandParameter="Favorites" />
+                        </StackPanel>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="NavigationAnchor" StatePartName="PART_HyperlinkButton">
+                        <DataTemplate>
+                            <ui:NavigationAnchor Label="Recent files" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text" StatePartName="PART_HyperlinkButton">
+                        <DataTemplate>
+                            <ui:NavigationAnchor MaxWidth="160" Label="Recently opened documents of the design team" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

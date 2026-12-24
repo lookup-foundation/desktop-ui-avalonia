@@ -1,0 +1,103 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.BasicInput.HyperlinkButtonPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:basicInput="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.BasicInput"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="basicInput:HyperlinkButtonViewModel"
+    d:DesignHeight="1100"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Hyperlink button"
+                        Description="Click the link to open the address in your browser. A visited link changes color."
+                        XamlCode="{Binding StandardXaml}">
+                        <HyperlinkButton
+                            Content="{Binding StandardContent}"
+                            NavigateUri="{Binding NavigateUri}"
+                            IsVisited="{Binding IsVisited, Mode=TwoWay}"
+                            IsEnabled="{Binding IsStandardEnabled}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Content" Target="StandardContentBox" />
+                                    <TextBox x:Name="StandardContentBox" Text="{Binding StandardContent}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="NavigateUri" Target="NavigateUriBox" />
+                                    <TextBox x:Name="NavigateUriBox" Text="{Binding NavigateUriText}" />
+                                </StackPanel>
+                                <CheckBox Content="IsVisited" IsChecked="{Binding IsVisited}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsStandardEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Hyperlink button with a command"
+                        Description="Without a web address, the link runs its command. A chevron after the text marks a link to another page in the app."
+                        XamlCode="{Binding CommandXaml}"
+                        Output="{Binding CommandOutput}">
+                        <HyperlinkButton Command="{Binding ShowFilesCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <TextBlock Text="All files" />
+                                <ui:SymbolIcon
+                                    Symbol="ChevronRight"
+                                    FontSize="12"
+                                    IsVisible="{Binding IsChevronVisible}" />
+                            </StackPanel>
+                        </HyperlinkButton>
+                        <controls:ControlExample.Options>
+                            <CheckBox Content="Chevron" IsChecked="{Binding IsChevronVisible}" />
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Hyperlink button inside text"
+                        Description="Put a hyperlink button in an InlineUIContainer to place it in a line of text, and set Padding to 0 to align it with the words around it."
+                        XamlCode="{x:Static basicInput:HyperlinkButtonViewModel.InlineXaml}">
+                        <TextBlock TextWrapping="Wrap">
+                            Deleted files stay in the trash for 30 days. <InlineUIContainer BaselineAlignment="TextBottom">
+                                <HyperlinkButton
+                                    Padding="0"
+                                    Content="Learn how to restore them"
+                                    NavigateUri="https://example.com/trash" />
+                            </InlineUIContainer>
+                        </TextBlock>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="HyperlinkButton">
+                        <DataTemplate>
+                            <HyperlinkButton Content="Hyperlink" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="HyperlinkButton, visited">
+                        <DataTemplate>
+                            <HyperlinkButton Content="Hyperlink" IsVisited="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <HyperlinkButton MaxWidth="160" Content="Read the release notes of this version" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

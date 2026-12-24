@@ -1,0 +1,88 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Panels.EqualPanelPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:panels="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Panels"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="panels:EqualPanelViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Equal panel"
+                Description="An equal panel makes every item as large as the largest one. Set HorizontalAlignment to Stretch to spread the items over the full width of the panel."
+                XamlCode="{Binding SizeXaml}">
+                <ui:EqualPanel
+                    HorizontalAlignment="{Binding PanelAlignment}"
+                    Orientation="{Binding Orientation}"
+                    Spacing="{Binding Spacing}">
+                    <controls:NumberedTile Number="1" />
+                    <controls:NumberedTile MinWidth="120" Number="2" />
+                    <controls:NumberedTile Number="3" />
+                </ui:EqualPanel>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Orientation" Target="OrientationBox" />
+                            <ComboBox
+                                x:Name="OrientationBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Orientations}"
+                                SelectedItem="{Binding Orientation}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="HorizontalAlignment" Target="AlignmentBox" />
+                            <ComboBox
+                                x:Name="AlignmentBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Alignments}"
+                                SelectedItem="{Binding PanelAlignment}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Spacing" Target="SpacingBox" />
+                            <NumericUpDown
+                                x:Name="SpacingBox"
+                                Minimum="0"
+                                Maximum="32"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding Spacing}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Dialog buttons of one width"
+                Description="Put buttons in an equal panel to give them one width. Each button takes the width of the longest label. Press the arrow keys to move the focus from one button to the next."
+                XamlCode="{Binding ButtonsXaml}"
+                Output="{Binding PickOutput}">
+                <ui:EqualPanel HorizontalAlignment="Left" Spacing="8">
+                    <Button
+                        HorizontalAlignment="Stretch"
+                        Command="{Binding PickCommand}"
+                        CommandParameter="Save"
+                        Content="Save" />
+                    <Button
+                        HorizontalAlignment="Stretch"
+                        Command="{Binding PickCommand}"
+                        CommandParameter="Don&apos;t save"
+                        Content="Don&apos;t save" />
+                    <Button
+                        HorizontalAlignment="Stretch"
+                        Command="{Binding PickCommand}"
+                        CommandParameter="Cancel"
+                        Content="Cancel" />
+                </ui:EqualPanel>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

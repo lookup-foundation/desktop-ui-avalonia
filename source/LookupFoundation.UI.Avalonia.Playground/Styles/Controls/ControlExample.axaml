@@ -1,0 +1,290 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:ui="https://github.com/lookup-foundation">
+
+    <Design.PreviewWith>
+        <controls:ControlExample
+            Width="640"
+            Margin="20"
+            Header="Header"
+            Description="A short description of the example."
+            XamlCode="&lt;Button Content=&quot;Button&quot; /&gt;">
+            <Button Content="Button" />
+        </controls:ControlExample>
+    </Design.PreviewWith>
+
+    <!-- Sizes of the ControlExample of WinUI 3 Gallery (Controls/ControlExample.xaml, Controls/SampleCodePresenter.xaml) -->
+    <Thickness x:Key="ControlExampleHeaderMargin">0,12</Thickness>
+    <Thickness x:Key="ControlExampleDescriptionMargin">0,0,0,12</Thickness>
+    <Thickness x:Key="ControlExampleExamplePadding">12</Thickness>
+    <Thickness x:Key="ControlExampleOutputMargin">0,12,0,0</Thickness>
+    <Thickness x:Key="ControlExampleOptionsPadding">16</Thickness>
+    <x:Double x:Key="ControlExampleOptionsMinWidth">240</x:Double>
+    <x:Double x:Key="ControlExampleOptionsMaxWidth">320</x:Double>
+    <Thickness x:Key="ControlExampleCodeHeaderPadding">4</Thickness>
+    <Thickness x:Key="ControlExampleCodePadding">16,4,16,16</Thickness>
+    <x:Double x:Key="ControlExampleChevronSize">12</x:Double>
+
+    <ControlTheme
+        x:Key="ControlExampleSubtleToggleButtonTheme"
+        TargetType="ToggleButton"
+        BasedOn="{StaticResource {x:Type ToggleButton}}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        </Style>
+        <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style Selector="^:checked /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        </Style>
+        <Style Selector="^:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+        </Style>
+        <Style Selector="^:checked:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="ControlExampleSubtleCopyButtonTheme"
+        TargetType="controls:CopyButton"
+        BasedOn="{StaticResource {x:Type controls:CopyButton}}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:ControlExample}" TargetType="controls:ControlExample">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <StackPanel>
+                    <TextBlock
+                        Theme="{StaticResource BodyStrongTextBlockStyle}"
+                        Margin="{DynamicResource ControlExampleHeaderMargin}"
+                        TextWrapping="Wrap"
+                        Text="{TemplateBinding Header}"
+                        IsVisible="{TemplateBinding Header, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+                    <TextBlock
+                        Margin="{DynamicResource ControlExampleDescriptionMargin}"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        TextWrapping="Wrap"
+                        Text="{TemplateBinding Description}"
+                        IsVisible="{TemplateBinding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+                    <Border
+                        Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{DynamicResource OverlayCornerRadius}"
+                        ClipToBounds="True">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="*,Auto,Auto,Auto,Auto">
+                            <StackPanel Margin="{DynamicResource ControlExampleExamplePadding}" VerticalAlignment="Center">
+                                <ContentPresenter Name="PART_ExamplePresenter" Content="{TemplateBinding ExampleContent}" />
+                                <ContentPresenter
+                                    Name="PART_OutputPresenter"
+                                    Margin="{DynamicResource ControlExampleOutputMargin}"
+                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                    Content="{TemplateBinding Output}"
+                                    IsVisible="{TemplateBinding Output, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                            </StackPanel>
+
+                            <Border
+                                Name="PART_OptionsPane"
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                MinWidth="{DynamicResource ControlExampleOptionsMinWidth}"
+                                MaxWidth="{DynamicResource ControlExampleOptionsMaxWidth}"
+                                Padding="{DynamicResource ControlExampleOptionsPadding}"
+                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
+                                BorderThickness="1,0,0,0"
+                                IsVisible="{TemplateBinding Options, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <ContentPresenter VerticalAlignment="Center" Content="{TemplateBinding Options}" />
+                            </Border>
+
+                            <DockPanel
+                                Name="PART_CodeHeader"
+                                Grid.Row="2"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="2"
+                                Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}"
+                                IsVisible="{TemplateBinding Code, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                                <Border
+                                    DockPanel.Dock="Top"
+                                    Height="1"
+                                    Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+                                <controls:CopyButton
+                                    Name="PART_CopyButton"
+                                    Theme="{StaticResource ControlExampleSubtleCopyButtonTheme}"
+                                    DockPanel.Dock="Right"
+                                    Margin="{DynamicResource ControlExampleCodeHeaderPadding}"
+                                    Text="{TemplateBinding Code}"
+                                    ToolTip.Tip="Copy XAML"
+                                    AutomationProperties.Name="Copy XAML" />
+                                <ToggleButton
+                                    Name="PART_XamlToggle"
+                                    Theme="{StaticResource ControlExampleSubtleToggleButtonTheme}"
+                                    Margin="{DynamicResource ControlExampleCodeHeaderPadding}"
+                                    HorizontalAlignment="Left"
+                                    IsChecked="{Binding IsXamlExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                    AutomationProperties.Name="XAML">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <ui:SymbolIcon
+                                            Name="PART_XamlChevron"
+                                            Symbol="ChevronDown"
+                                            FontSize="{DynamicResource ControlExampleChevronSize}" />
+                                        <TextBlock
+                                            Name="PART_CodeLanguage"
+                                            VerticalAlignment="Center"
+                                            Text="XAML" />
+                                    </StackPanel>
+                                </ToggleButton>
+                            </DockPanel>
+
+                            <ScrollViewer
+                                Name="PART_CodeViewer"
+                                Grid.Row="3"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="2"
+                                Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}"
+                                HorizontalScrollBarVisibility="Auto"
+                                VerticalScrollBarVisibility="Disabled">
+                                <ScrollViewer.IsVisible>
+                                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                        <Binding Path="IsXamlExpanded" RelativeSource="{RelativeSource TemplatedParent}" />
+                                        <Binding
+                                            Path="Code"
+                                            RelativeSource="{RelativeSource TemplatedParent}"
+                                            Converter="{x:Static StringConverters.IsNotNullOrEmpty}" />
+                                    </MultiBinding>
+                                </ScrollViewer.IsVisible>
+                                <controls:CodeBlock
+                                    Name="PART_CodeBlock"
+                                    Margin="{DynamicResource ControlExampleCodePadding}"
+                                    Code="{TemplateBinding Code}"
+                                    Language="{TemplateBinding CodeLanguage}" />
+                            </ScrollViewer>
+
+                            <StackPanel
+                                Name="PART_CSharpCodeSection"
+                                Grid.Row="4"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="2"
+                                Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}">
+                                <StackPanel.IsVisible>
+                                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                        <Binding
+                                            Path="XamlCode"
+                                            RelativeSource="{RelativeSource TemplatedParent}"
+                                            Converter="{x:Static StringConverters.IsNotNullOrEmpty}" />
+                                        <Binding
+                                            Path="CSharpCode"
+                                            RelativeSource="{RelativeSource TemplatedParent}"
+                                            Converter="{x:Static StringConverters.IsNotNullOrEmpty}" />
+                                    </MultiBinding>
+                                </StackPanel.IsVisible>
+                                <DockPanel Name="PART_CSharpCodeHeader">
+                                    <Border
+                                        DockPanel.Dock="Top"
+                                        Height="1"
+                                        Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+                                    <controls:CopyButton
+                                        Name="PART_CSharpCopyButton"
+                                        Theme="{StaticResource ControlExampleSubtleCopyButtonTheme}"
+                                        DockPanel.Dock="Right"
+                                        Margin="{DynamicResource ControlExampleCodeHeaderPadding}"
+                                        Text="{TemplateBinding CSharpCode}"
+                                        ToolTip.Tip="Copy C#"
+                                        AutomationProperties.Name="Copy C#" />
+                                    <ToggleButton
+                                        Name="PART_CSharpToggle"
+                                        Theme="{StaticResource ControlExampleSubtleToggleButtonTheme}"
+                                        Margin="{DynamicResource ControlExampleCodeHeaderPadding}"
+                                        HorizontalAlignment="Left"
+                                        IsChecked="True"
+                                        AutomationProperties.Name="C#">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <ui:SymbolIcon
+                                                Name="PART_CSharpChevron"
+                                                Symbol="ChevronDown"
+                                                FontSize="{DynamicResource ControlExampleChevronSize}" />
+                                            <TextBlock VerticalAlignment="Center" Text="C#" />
+                                        </StackPanel>
+                                    </ToggleButton>
+                                </DockPanel>
+                                <ScrollViewer
+                                    Name="PART_CSharpCodeViewer"
+                                    HorizontalScrollBarVisibility="Auto"
+                                    VerticalScrollBarVisibility="Disabled"
+                                    IsVisible="{Binding #PART_CSharpToggle.IsChecked}">
+                                    <controls:CodeBlock
+                                        Name="PART_CSharpCodeBlock"
+                                        Margin="{DynamicResource ControlExampleCodePadding}"
+                                        Code="{TemplateBinding CSharpCode}"
+                                        Language="CSharp" />
+                                </ScrollViewer>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^ /template/ ui|SymbolIcon#PART_XamlChevron">
+            <Setter Property="RenderTransform" Value="rotate(-90deg)" />
+        </Style>
+        <Style Selector="^ /template/ ToggleButton#PART_XamlToggle:checked ui|SymbolIcon#PART_XamlChevron">
+            <Setter Property="RenderTransform" Value="none" />
+        </Style>
+
+        <Style Selector="^ /template/ ui|SymbolIcon#PART_CSharpChevron">
+            <Setter Property="RenderTransform" Value="rotate(-90deg)" />
+        </Style>
+        <Style Selector="^ /template/ ToggleButton#PART_CSharpToggle:checked ui|SymbolIcon#PART_CSharpChevron">
+            <Setter Property="RenderTransform" Value="none" />
+        </Style>
+
+        <Style Selector="^:csharp">
+            <Style Selector="^ /template/ TextBlock#PART_CodeLanguage">
+                <Setter Property="Text" Value="C#" />
+            </Style>
+            <Style Selector="^ /template/ controls|CopyButton#PART_CopyButton">
+                <Setter Property="ToolTip.Tip" Value="Copy C#" />
+                <Setter Property="AutomationProperties.Name" Value="Copy C#" />
+            </Style>
+            <Style Selector="^ /template/ ToggleButton#PART_XamlToggle">
+                <Setter Property="AutomationProperties.Name" Value="C#" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:narrow /template/ Border#PART_OptionsPane">
+            <Setter Property="Grid.Row" Value="1" />
+            <Setter Property="Grid.Column" Value="0" />
+            <Setter Property="Grid.ColumnSpan" Value="2" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MaxWidth" Value="Infinity" />
+            <Setter Property="BorderThickness" Value="0,1,0,0" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

@@ -1,0 +1,43 @@
+<Styles
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- A page has margins of 36 pixels, or 16 pixels below a window width of 641 -->
+    <Style Selector="ScrollViewer.page">
+        <Setter Property="Padding" Value="36,0,36,36" />
+    </Style>
+
+    <!-- The home page has no navigation path above it and starts at the top margin of the path -->
+    <Style Selector="ScrollViewer.page.home">
+        <Setter Property="Padding" Value="36,24,36,36" />
+    </Style>
+
+    <Style Selector="Grid.page">
+        <Setter Property="Margin" Value="36,0,36,36" />
+    </Style>
+
+    <!--
+        The tab strip offsets the 12-pixel header padding of a tab.
+        The first title aligns with the page.
+    -->
+    <Style Selector="TabControl.page /template/ ItemsPresenter#PART_ItemsPresenter">
+        <Setter Property="Margin" Value="24,0,24,0" />
+    </Style>
+
+    <!-- The Shell container is the content of the playground window -->
+    <ContainerQuery Name="Shell" Query="max-width:640">
+        <Style Selector="ScrollViewer.page">
+            <Setter Property="Padding" Value="16,0,16,16" />
+        </Style>
+        <Style Selector="ScrollViewer.page.home">
+            <Setter Property="Padding" Value="16,12,16,16" />
+        </Style>
+        <Style Selector="Grid.page">
+            <Setter Property="Margin" Value="16,0,16,16" />
+        </Style>
+        <Style Selector="TabControl.page /template/ ItemsPresenter#PART_ItemsPresenter">
+            <Setter Property="Margin" Value="4,0,4,0" />
+        </Style>
+    </ContainerQuery>
+
+</Styles>

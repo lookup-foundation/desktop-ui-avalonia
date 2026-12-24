@@ -1,0 +1,84 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.StatusAndInfo.ProgressBarPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:statusAndInfo="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.StatusAndInfo"
+    x:DataType="statusAndInfo:ProgressBarViewModel"
+    d:DesignHeight="1000"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:ControlExample
+                    Header="Progress bar"
+                    Description="A progress bar fills as its Value moves from Minimum to Maximum, 0 to 100 by default. Turn on IsIndeterminate while you don't know how long a task takes, and turn it off once you do. A vertical bar fills from the bottom."
+                    XamlCode="{Binding Xaml}">
+                    <ProgressBar
+                        Orientation="{Binding Orientation}"
+                        IsIndeterminate="{Binding IsIndeterminate}"
+                        Value="{Binding Value}"
+                        ShowProgressText="{Binding IsProgressTextVisible}"
+                        ProgressTextFormat="{Binding TextFormat}" />
+                    <controls:ControlExample.Options>
+                        <StackPanel Spacing="12">
+                            <StackPanel Spacing="4" IsEnabled="{Binding !IsIndeterminate}">
+                                <Label Content="Value" Target="ValueSlider" />
+                                <Slider
+                                    x:Name="ValueSlider"
+                                    Minimum="0"
+                                    Maximum="100"
+                                    Value="{Binding Value}" />
+                            </StackPanel>
+                            <CheckBox Content="IsIndeterminate" IsChecked="{Binding IsIndeterminate}" />
+                            <CheckBox Content="ShowProgressText" IsChecked="{Binding IsProgressTextVisible}" />
+                            <StackPanel Spacing="4" IsEnabled="{Binding IsProgressTextVisible}">
+                                <Label Content="ProgressTextFormat" Target="FormatBox" />
+                                <ComboBox
+                                    x:Name="FormatBox"
+                                    HorizontalAlignment="Stretch"
+                                    ItemsSource="{Binding TextFormats}"
+                                    SelectedItem="{Binding TextFormat}" />
+                            </StackPanel>
+                            <StackPanel Spacing="4">
+                                <Label Content="Orientation" Target="OrientationBox" />
+                                <ComboBox
+                                    x:Name="OrientationBox"
+                                    HorizontalAlignment="Stretch"
+                                    ItemsSource="{Binding Orientations}"
+                                    SelectedItem="{Binding Orientation}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </controls:ControlExample.Options>
+                </controls:ControlExample>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix States="Rest">
+                    <controls:StateMatrixRow Header="Determinate">
+                        <DataTemplate>
+                            <ProgressBar Value="60" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Indeterminate">
+                        <DataTemplate>
+                            <ProgressBar IsIndeterminate="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Vertical">
+                        <DataTemplate>
+                            <ProgressBar Orientation="Vertical" Value="60" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

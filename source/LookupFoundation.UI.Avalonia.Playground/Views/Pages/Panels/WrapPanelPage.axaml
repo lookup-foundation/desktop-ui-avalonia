@@ -1,0 +1,141 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Panels.WrapPanelPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:panels="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Panels"
+    xmlns:sys="using:System"
+    x:DataType="panels:WrapPanelViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Wrap panel"
+                Description="A wrap panel fills a line with items, and the next item starts a new line when the line is full. Make the window narrower to see the items wrap."
+                XamlCode="{Binding WrapXaml}">
+                <ItemsControl ItemsSource="{Binding Tiles}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel
+                                Height="{Binding PanelHeight}"
+                                Orientation="{Binding Orientation}"
+                                ItemSpacing="{Binding ItemSpacing}"
+                                LineSpacing="{Binding LineSpacing}"
+                                ItemsAlignment="{Binding ItemsAlignment}" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="panels:SizedTile">
+                            <controls:NumberedTile
+                                Width="{Binding Width}"
+                                Height="{Binding Height}"
+                                Number="{Binding Number}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Orientation" Target="OrientationBox" />
+                            <ComboBox
+                                x:Name="OrientationBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Orientations}"
+                                SelectedItem="{Binding Orientation}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="ItemsAlignment" Target="ItemsAlignmentBox" />
+                            <ComboBox
+                                x:Name="ItemsAlignmentBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding ItemsAlignments}"
+                                SelectedItem="{Binding ItemsAlignment}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="ItemSpacing" Target="ItemSpacingBox" />
+                            <NumericUpDown
+                                x:Name="ItemSpacingBox"
+                                Minimum="0"
+                                Maximum="32"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding ItemSpacing}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="LineSpacing" Target="LineSpacingBox" />
+                            <NumericUpDown
+                                x:Name="LineSpacingBox"
+                                Minimum="0"
+                                Maximum="32"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding LineSpacing}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Number of items" Target="CountBox" />
+                            <NumericUpDown
+                                x:Name="CountBox"
+                                Minimum="1"
+                                Maximum="24"
+                                FormatString="0"
+                                Value="{Binding TileCount}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Cells of one size"
+                Description="Set ItemWidth and ItemHeight to give every item a cell of the same size. The items stretch to fill their cells."
+                XamlCode="{Binding CellXaml}">
+                <ItemsControl ItemsSource="{Binding CellTiles}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel
+                                ItemWidth="{Binding ItemWidth}"
+                                ItemHeight="{Binding ItemHeight}"
+                                ItemSpacing="8"
+                                LineSpacing="8" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sys:Int32">
+                            <controls:NumberedTile Number="{Binding}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="ItemWidth" Target="ItemWidthBox" />
+                            <NumericUpDown
+                                x:Name="ItemWidthBox"
+                                Minimum="48"
+                                Maximum="200"
+                                Increment="8"
+                                FormatString="0"
+                                Value="{Binding ItemWidth}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="ItemHeight" Target="ItemHeightBox" />
+                            <NumericUpDown
+                                x:Name="ItemHeightBox"
+                                Minimum="48"
+                                Maximum="120"
+                                Increment="8"
+                                FormatString="0"
+                                Value="{Binding ItemHeight}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

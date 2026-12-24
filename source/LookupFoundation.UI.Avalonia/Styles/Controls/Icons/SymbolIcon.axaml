@@ -1,0 +1,53 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <icons:SymbolIcon Symbol="Settings" />
+                <icons:SymbolIcon Symbol="Settings" Variant="Filled" />
+                <icons:SymbolIcon Symbol="Settings" FontSize="20" />
+                <icons:SymbolIcon Symbol="Settings" FontSize="32" />
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <FontFamily x:Key="SymbolRegularFontFamily">avares://LookupFoundation.UI.Avalonia/Assets/Fonts#FluentSystemIcons-Regular</FontFamily>
+    <FontFamily x:Key="SymbolFilledFontFamily">avares://LookupFoundation.UI.Avalonia/Assets/Fonts#FluentSystemIcons-Filled</FontFamily>
+
+    <!-- The template draws the em square of the glyph: a line height equal to the font size places the top of the em square at the top of the text -->
+    <ControlTheme x:Key="{x:Type icons:SymbolIcon}" TargetType="icons:SymbolIcon">
+        <Setter Property="FontFamily" Value="{DynamicResource SymbolRegularFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource IconElementThemeHeight}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Text="{TemplateBinding Glyph}"
+                        FontFamily="{TemplateBinding FontFamily}"
+                        FontSize="{TemplateBinding FontSize}"
+                        FontWeight="Normal"
+                        FontStyle="Normal"
+                        LineHeight="{TemplateBinding FontSize}"
+                        Foreground="{TemplateBinding Foreground}"
+                        TextTrimming="None" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^[Variant=Filled]">
+            <Setter Property="FontFamily" Value="{DynamicResource SymbolFilledFontFamily}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

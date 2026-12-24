@@ -1,0 +1,22 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.NativeAot.Views.DateAndTimeView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <StackPanel Spacing="16">
+        <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Date and time" />
+
+        <Calendar HorizontalAlignment="Left" />
+
+        <CalendarDatePicker x:Name="MeetingDate" PlaceholderText="Pick a date" />
+
+        <DatePicker />
+
+        <DatePickerPresenter Height="240" HorizontalAlignment="Left" />
+
+        <TimePicker />
+
+        <TimePickerPresenter Height="240" HorizontalAlignment="Left" />
+    </StackPanel>
+
+</UserControl>

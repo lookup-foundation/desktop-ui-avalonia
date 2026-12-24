@@ -1,0 +1,61 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Media.PathIconPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:media="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media"
+    x:DataType="media:PathIconViewModel"
+    d:DesignHeight="800"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <StreamGeometry x:Key="LeafMark">
+            M20,4 C11,4 4,8 4,16 C4,18 5,20 6,20 C8,12 12,9 17,7 C12,10 9,14 8,20 C16,20 20,13 20,4 Z
+        </StreamGeometry>
+    </UserControl.Resources>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Path icon"
+                Description="A path icon draws a shape from path data and scales it to its Width and Height. Draw the icons of Fluent System Icons with a symbol icon, and use a path icon for a custom mark that the icon set doesn't have, like a logo."
+                XamlCode="{Binding MarkXaml}">
+                <PathIcon
+                    Width="{Binding Size}"
+                    Height="{Binding Size}"
+                    HorizontalAlignment="Left"
+                    Data="M12,2 L21,7 L21,17 L12,22 L3,17 L3,7 Z M12,6.5 L7.5,9.1 L7.5,14.9 L12,17.5 L16.5,14.9 L16.5,9.1 Z" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="4">
+                        <Label Content="Width and Height" Target="SizeBox" />
+                        <ComboBox
+                            x:Name="SizeBox"
+                            HorizontalAlignment="Stretch"
+                            ItemsSource="{Binding Sizes}"
+                            SelectedItem="{Binding Size}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Path icon from a geometry resource"
+                Description="Declare the geometry once as a resource and use it in as many places as you like. The path icon takes the text color of its parent: on an accent button, it turns white."
+                XamlCode="{Binding ResourceXaml}">
+                <Button Classes.accent="{Binding IsResourceAccent}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PathIcon Data="{StaticResource LeafMark}" />
+                        <TextBlock Text="Garden" />
+                    </StackPanel>
+                </Button>
+                <controls:ControlExample.Options>
+                    <CheckBox Content="Accent class" IsChecked="{Binding IsResourceAccent}" />
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

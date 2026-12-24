@@ -1,0 +1,175 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Layout.SettingsExpanderPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:avaloniaConverters="using:Avalonia.Controls.Converters"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:layout="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Layout"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="layout:SettingsExpanderViewModel"
+    d:DesignHeight="1400"
+    d:DesignWidth="900"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <!-- An expanded settings expander rounds only the top corners of its header -->
+        <avaloniaConverters:CornerRadiusFilterConverter x:Key="TopCornerRadiusConverter" Filter="TopLeft, TopRight" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="ui|SettingsExpander.withIcon">
+            <Setter Property="HeaderIcon">
+                <Template>
+                    <ui:SymbolIcon Symbol="Storage" />
+                </Template>
+            </Setter>
+        </Style>
+    </UserControl.Styles>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Settings expander"
+                        Description="A settings expander groups related settings under one header. Click the chevron to show the nested cards, and see their text line up with the text of the header."
+                        XamlCode="{Binding Xaml}">
+                        <ui:SettingsExpander
+                            Classes.withIcon="{Binding HasHeaderIcon}"
+                            Header="Backups"
+                            Description="{Binding Description}"
+                            IsExpanded="{Binding IsExpanded}"
+                            IsEnabled="{Binding IsEnabled}">
+                            <ToggleSwitch IsChecked="True" />
+                            <ui:SettingsExpander.ItemsHeader>
+                                <ui:InfoBar
+                                    IsOpen="{Binding HasItemsHeader}"
+                                    IsClosable="False"
+                                    CornerRadius="0"
+                                    BorderThickness="0"
+                                    Message="{Binding NextBackupMessage}" />
+                            </ui:SettingsExpander.ItemsHeader>
+                            <ui:SettingsExpander.Items>
+                                <ui:SettingsCard Header="Include hidden files">
+                                    <CheckBox IsChecked="True" />
+                                </ui:SettingsCard>
+                                <ui:SettingsCard Header="Backup history" IsClickEnabled="True" />
+                            </ui:SettingsExpander.Items>
+                            <ui:SettingsExpander.ItemsFooter>
+                                <HyperlinkButton
+                                    Margin="{DynamicResource SettingsExpanderItemPadding}"
+                                    Content="Learn more about backups"
+                                    IsVisible="{Binding HasItemsFooter}" />
+                            </ui:SettingsExpander.ItemsFooter>
+                        </ui:SettingsExpander>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <CheckBox Content="HeaderIcon" IsChecked="{Binding HasHeaderIcon}" />
+                                <CheckBox Content="Description" IsChecked="{Binding HasDescription}" />
+                                <CheckBox Content="IsExpanded" IsChecked="{Binding IsExpanded}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsEnabled}" />
+                                <CheckBox Content="ItemsHeader" IsChecked="{Binding HasItemsHeader}" />
+                                <CheckBox Content="ItemsFooter" IsChecked="{Binding HasItemsFooter}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Settings expander with an items source"
+                        Description="Set ItemTemplate to a settings card to give each item the nested look."
+                        XamlCode="{Binding ItemsSourceXaml}">
+                        <ui:SettingsExpander
+                            Header="Messages"
+                            Description="Choose how new messages get your attention"
+                            ItemsSource="{Binding Options}">
+                            <ui:SettingsExpander.HeaderIcon>
+                                <ui:SymbolIcon Symbol="Mail" />
+                            </ui:SettingsExpander.HeaderIcon>
+                            <ui:SettingsExpander.ItemTemplate>
+                                <DataTemplate x:DataType="sampleData:SettingsOption">
+                                    <ui:SettingsCard Header="{Binding Header}" Description="{Binding Description}">
+                                        <ToggleSwitch IsChecked="True" />
+                                    </ui:SettingsCard>
+                                </DataTemplate>
+                            </ui:SettingsExpander.ItemTemplate>
+                        </ui:SettingsExpander>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Collapsed">
+                        <DataTemplate>
+                            <ToggleButton
+                                Theme="{StaticResource SettingsExpanderToggleButtonTheme}"
+                                Width="130"
+                                MinHeight="{DynamicResource SettingsCardMinHeight}"
+                                CornerRadius="{DynamicResource OverlayCornerRadius}">
+                                <ui:SettingsCard
+                                    MinWidth="0"
+                                    MinHeight="0"
+                                    Padding="{DynamicResource SettingsExpanderHeaderPadding}"
+                                    Header="Header"
+                                    Background="Transparent"
+                                    BorderThickness="0" />
+                            </ToggleButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Expanded">
+                        <DataTemplate>
+                            <ToggleButton
+                                Theme="{StaticResource SettingsExpanderToggleButtonTheme}"
+                                Width="130"
+                                MinHeight="{DynamicResource SettingsCardMinHeight}"
+                                IsChecked="True"
+                                CornerRadius="{Binding Source={StaticResource OverlayCornerRadius}, Converter={StaticResource TopCornerRadiusConverter}}">
+                                <ui:SettingsCard
+                                    MinWidth="0"
+                                    MinHeight="0"
+                                    Padding="{DynamicResource SettingsExpanderHeaderPadding}"
+                                    Header="Header"
+                                    Background="Transparent"
+                                    BorderThickness="0" />
+                            </ToggleButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Nested card">
+                        <DataTemplate>
+                            <ui:SettingsCard
+                                Theme="{StaticResource SettingsExpanderItemTheme}"
+                                Width="130"
+                                MinWidth="0"
+                                Header="Item"
+                                IsClickEnabled="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <ToggleButton
+                                Theme="{StaticResource SettingsExpanderToggleButtonTheme}"
+                                Width="200"
+                                MinHeight="{DynamicResource SettingsCardMinHeight}"
+                                CornerRadius="{DynamicResource OverlayCornerRadius}">
+                                <ui:SettingsCard
+                                    MinWidth="0"
+                                    MinHeight="0"
+                                    Padding="{DynamicResource SettingsExpanderHeaderPadding}"
+                                    Header="Sync files on a metered connection"
+                                    Description="Downloads can count against the data limit of your plan."
+                                    Background="Transparent"
+                                    BorderThickness="0" />
+                            </ToggleButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

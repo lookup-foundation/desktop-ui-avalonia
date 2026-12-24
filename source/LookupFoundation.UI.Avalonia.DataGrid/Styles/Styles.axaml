@@ -1,0 +1,75 @@
+<!--
+    The compact values of this file derive from ProDataGrid (https://github.com/wieslawsoltes/ProDataGrid), copyright Wiesław Šoltés, licensed under the MIT license.
+    See THIRD-PARTY-NOTICES.md in the repository root.
+-->
+<Styles
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:density="using:LookupFoundation.UI.Avalonia.Density"
+    xmlns:themes="using:Avalonia.Controls.Themes">
+
+    <Design.PreviewWith>
+        <DataGrid
+            Width="320"
+            Height="160"
+            Margin="20">
+            <DataGrid.Columns>
+                <DataGridTextColumn Width="*" Header="City" />
+                <DataGridTextColumn Width="120" Header="Country" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Design.PreviewWith>
+
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!--
+                    The theme of ProDataGrid has its own density property.
+                    These values are its compact density, switched by the density of the Fluent 2 theme.
+                -->
+                <density:DensityResources>
+                    <density:DensityResources.Compact>
+                        <ResourceDictionary>
+                            <x:Double x:Key="DataGridHierarchicalExpanderSize">22</x:Double>
+                            <x:Double x:Key="DataGridHierarchicalExpanderGlyphSize">8</x:Double>
+                            <Thickness x:Key="DataGridCellComboBoxPadding">6,0,6,0</Thickness>
+                            <Thickness x:Key="DataGridHierarchicalPresenterContentMargin">4,0,0,0</Thickness>
+                            <Thickness x:Key="DataGridFilterFlyoutPadding">8</Thickness>
+                            <CornerRadius x:Key="DataGridFilterFlyoutCornerRadius">4</CornerRadius>
+                            <x:Double x:Key="DataGridFilterEditorSpacing">6</x:Double>
+                            <x:Double x:Key="DataGridFilterEditorActionSpacing">4</x:Double>
+                            <x:Double x:Key="DataGridFilterTextEditorWidth">220</x:Double>
+                            <x:Double x:Key="DataGridFilterNumberEditorWidth">220</x:Double>
+                            <x:Double x:Key="DataGridFilterNumberInputWidth">88</x:Double>
+                            <x:Double x:Key="DataGridFilterDateEditorWidth">230</x:Double>
+                            <x:Double x:Key="DataGridFilterDateEditorFieldSpacing">4</x:Double>
+                            <x:Double x:Key="DataGridFilterEnumEditorWidth">220</x:Double>
+                            <x:Double x:Key="DataGridFilterButtonSize">18</x:Double>
+                            <x:Double x:Key="DataGridFilterGlyphSize">10</x:Double>
+                            <Thickness x:Key="DataGridValidationInlineIndicatorMargin">6,0,6,0</Thickness>
+                            <x:Double x:Key="DataGridValidationInlineIndicatorSize">12</x:Double>
+                            <Thickness x:Key="DataGridColumnChooserFlyoutPadding">6</Thickness>
+                            <x:Double x:Key="DataGridColumnChooserItemsSpacing">4</x:Double>
+                            <x:Double x:Key="DataGridColumnChooserFlyoutMaxWidth">240</x:Double>
+                            <x:Double x:Key="DataGridColumnChooserFlyoutMaxHeight">280</x:Double>
+                            <x:Double x:Key="DataGridHierarchicalPresenterIndent">12</x:Double>
+                        </ResourceDictionary>
+                    </density:DensityResources.Compact>
+                </density:DensityResources>
+                <ResourceInclude Source="/Styles/Controls/DataGrid/DataGrid.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <!-- The theme of ProDataGrid draws the parts that the data grid styles of the library don't define, such as the hierarchical column and the cell editors -->
+    <themes:DataGridFluent2Theme />
+
+    <Style Selector="DataGrid:focus-visible DataGridCell:focus /template/ Panel#FocusVisual">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+    <Style Selector="DataGrid:focus-visible DataGridRowGroupHeader:current /template/ Panel#FocusVisual">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+</Styles>

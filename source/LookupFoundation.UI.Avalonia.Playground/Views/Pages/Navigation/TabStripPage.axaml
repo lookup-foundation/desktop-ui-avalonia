@@ -1,0 +1,94 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation.TabStripPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:navigation="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Navigation"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="navigation:TabStripViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Tab strip"
+                        Description="A tab strip is a row of tabs without a content area. Bind SelectedIndex to show the content of the selected tab anywhere on the page. A disabled tab is visible, but you can't select it."
+                        XamlCode="{Binding SelectionXaml}">
+                        <StackPanel Spacing="12">
+                            <TabStrip SelectedIndex="{Binding SelectedIndex}">
+                                <TabStripItem Content="Overview" />
+                                <TabStripItem Content="Activity" />
+                                <TabStripItem Content="Settings" IsEnabled="{Binding IsSettingsEnabled}" />
+                            </TabStrip>
+                            <TextBlock Text="{Binding SelectedHeader}" />
+                        </StackPanel>
+                        <controls:ControlExample.Options>
+                            <CheckBox Content="IsEnabled of Settings" IsChecked="{Binding IsSettingsEnabled}" />
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Tabs with icons"
+                        Description="Set Icon of a tab to show an icon before its text."
+                        XamlCode="{x:Static navigation:TabStripViewModel.IconsXaml}">
+                        <TabStrip>
+                            <TabStripItem Content="Photos">
+                                <TabStripItem.Icon>
+                                    <ui:SymbolIcon Symbol="Image" />
+                                </TabStripItem.Icon>
+                            </TabStripItem>
+                            <TabStripItem Content="Folders">
+                                <TabStripItem.Icon>
+                                    <ui:SymbolIcon Symbol="Folder" />
+                                </TabStripItem.Icon>
+                            </TabStripItem>
+                            <TabStripItem Content="People">
+                                <TabStripItem.Icon>
+                                    <ui:SymbolIcon Symbol="People" />
+                                </TabStripItem.Icon>
+                            </TabStripItem>
+                        </TabStrip>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="TabStripItem">
+                        <DataTemplate>
+                            <TabStripItem Content="Overview" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="TabStripItem, selected">
+                        <DataTemplate>
+                            <TabStripItem Content="Overview" IsSelected="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="TabStripItem with an icon">
+                        <DataTemplate>
+                            <TabStripItem Content="Photos">
+                                <TabStripItem.Icon>
+                                    <ui:SymbolIcon Symbol="Image" />
+                                </TabStripItem.Icon>
+                            </TabStripItem>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <TabStripItem MaxWidth="120" Content="Notifications and alerts" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

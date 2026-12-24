@@ -1,0 +1,143 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.MenusAndToolbars.ContextMenuPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:menusAndToolbars="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.MenusAndToolbars"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="menusAndToolbars:ContextMenuViewModel"
+    d:DesignHeight="1000"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Context menu"
+                Description="Right-click a file, or select it and press the Menu key. The menu acts on the selected file, and its items look and work like the items of a menu bar."
+                XamlCode="{Binding ListXaml}"
+                Output="{Binding ListOutput}">
+                <ListBox
+                    MaxWidth="400"
+                    HorizontalAlignment="Left"
+                    ItemsSource="{Binding Files}"
+                    SelectedItem="{Binding SelectedFile}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="sampleData:FileEntry">
+                            <Grid
+                                Margin="0,8"
+                                ColumnDefinitions="Auto,*"
+                                ColumnSpacing="12">
+                                <ui:SymbolIcon Symbol="Document" FontSize="20" />
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding Name}" />
+                                    <TextBlock
+                                        Theme="{StaticResource CaptionTextBlockStyle}"
+                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                        Text="{Binding Details}" />
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                    <ListBox.ContextMenu>
+                        <ContextMenu Placement="{Binding Placement}">
+                            <MenuItem
+                                Header="Open"
+                                Command="{Binding RunCommand}"
+                                CommandParameter="Open">
+                                <MenuItem.Icon>
+                                    <ui:SymbolIcon Symbol="Open" />
+                                </MenuItem.Icon>
+                            </MenuItem>
+                            <MenuItem
+                                Header="Rename"
+                                InputGesture="F2"
+                                Command="{Binding RunCommand}"
+                                CommandParameter="Rename">
+                                <MenuItem.Icon>
+                                    <ui:SymbolIcon Symbol="Rename" />
+                                </MenuItem.Icon>
+                            </MenuItem>
+                            <Separator />
+                            <MenuItem
+                                Header="Delete"
+                                InputGesture="Delete"
+                                Command="{Binding RunCommand}"
+                                CommandParameter="Delete">
+                                <MenuItem.Icon>
+                                    <ui:SymbolIcon Symbol="Delete" />
+                                </MenuItem.Icon>
+                            </MenuItem>
+                        </ContextMenu>
+                    </ListBox.ContextMenu>
+                </ListBox>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="4">
+                        <Label Content="Placement" Target="PlacementBox" />
+                        <ComboBox
+                            x:Name="PlacementBox"
+                            HorizontalAlignment="Stretch"
+                            ItemsSource="{Binding Placements}"
+                            SelectedItem="{Binding Placement}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Opening event"
+                Description="The Opening event comes before the menu opens, and your code can cancel it. Here, a locked note doesn't open its menu. Lock the note and right-click it to try."
+                XamlCode="{x:Static menusAndToolbars:ContextMenuViewModel.NoteXaml}"
+                Output="{Binding NoteOutput}">
+                <Border
+                    Padding="24,16"
+                    HorizontalAlignment="Left"
+                    CornerRadius="{DynamicResource OverlayCornerRadius}"
+                    Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <ui:SymbolIcon Symbol="Note" FontSize="24" />
+                        <TextBlock VerticalAlignment="Center" Text="Right-click the note" />
+                    </StackPanel>
+                    <Border.ContextMenu>
+                        <ContextMenu Opening="OnNoteMenuOpening">
+                            <MenuItem
+                                Header="Edit"
+                                Command="{Binding RunNoteCommand}"
+                                CommandParameter="Edit">
+                                <MenuItem.Icon>
+                                    <ui:SymbolIcon Symbol="Edit" />
+                                </MenuItem.Icon>
+                            </MenuItem>
+                            <MenuItem
+                                Header="Pin"
+                                Command="{Binding RunNoteCommand}"
+                                CommandParameter="Pin">
+                                <MenuItem.Icon>
+                                    <ui:SymbolIcon Symbol="Pin" />
+                                </MenuItem.Icon>
+                            </MenuItem>
+                            <Separator />
+                            <MenuItem
+                                Header="Delete"
+                                Command="{Binding RunNoteCommand}"
+                                CommandParameter="Delete">
+                                <MenuItem.Icon>
+                                    <ui:SymbolIcon Symbol="Delete" />
+                                </MenuItem.Icon>
+                            </MenuItem>
+                        </ContextMenu>
+                    </Border.ContextMenu>
+                </Border>
+                <controls:ControlExample.Options>
+                    <CheckBox Content="The note is locked" IsChecked="{Binding IsNoteLocked}" />
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

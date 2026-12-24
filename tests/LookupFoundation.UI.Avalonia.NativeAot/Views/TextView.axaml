@@ -1,0 +1,29 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.NativeAot.Views.TextView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <StackPanel Spacing="16">
+        <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Text" />
+
+        <Label Content="Label" />
+
+        <SelectableTextBlock Text="Selectable text" />
+
+        <TextBox MaxLength="80" PlaceholderText="Comment" />
+
+        <!-- ReSharper disable once Xaml.StyleClassNotFound -->
+        <TextBox Classes="clearButton" PlaceholderText="Name" />
+
+        <AutoCompleteBox
+            x:Name="Suggestions"
+            MinimumPrefixLength="0"
+            PlaceholderText="City" />
+
+        <NumericUpDown
+            Minimum="0"
+            Maximum="10"
+            Value="4" />
+    </StackPanel>
+
+</UserControl>

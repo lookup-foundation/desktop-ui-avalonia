@@ -1,0 +1,72 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Media.FontIconPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:media="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="media:FontIconViewModel"
+    d:DesignHeight="800"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="ui|FontIcon.filled">
+            <Setter Property="FontFamily" Value="{DynamicResource SymbolFilledFontFamily}" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Font icon"
+                Description="A font icon draws one glyph of a font by its character code. Fluent System Icons has a separate glyph for each design size and each variant. Pick the one that matches FontSize and FontFamily. A symbol icon picks the glyph by name and is easier to read in markup."
+                XamlCode="{Binding IconXaml}">
+                <ui:FontIcon
+                    Classes.filled="{Binding IsFilled}"
+                    HorizontalAlignment="Left"
+                    Glyph="{Binding Glyph}"
+                    FontSize="{Binding FontSize}" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="FontFamily" Target="FontFamilyBox" />
+                            <ComboBox
+                                x:Name="FontFamilyBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding FontFamilies}"
+                                SelectedItem="{Binding FontFamilyKey}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="FontSize" Target="FontSizeBox" />
+                            <ComboBox
+                                x:Name="FontSizeBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding FontSizes}"
+                                SelectedItem="{Binding FontSize}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Font icon in a button"
+                Description="The font icon takes the text color of its parent: on an accent button, it's white."
+                XamlCode="{Binding ButtonXaml}">
+                <Button Classes.accent="{Binding IsButtonAccent}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ui:FontIcon Glyph="{Binding ButtonGlyph}" />
+                        <TextBlock Text="Add to favorites" />
+                    </StackPanel>
+                </Button>
+                <controls:ControlExample.Options>
+                    <CheckBox Content="Accent class" IsChecked="{Binding IsButtonAccent}" />
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

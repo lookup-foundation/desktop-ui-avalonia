@@ -1,0 +1,94 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.DesignGuidance.ColorsPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:designGuidance="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.DesignGuidance"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="designGuidance:ColorsViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="900"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <TextBlock TextWrapping="Wrap" Text="Controls take every color from the brushes of the theme. Most brushes have two values, one for the light theme and one for the dark theme, and each swatch shows the value of the current theme. Use a brush in place of a color literal, and reference it with DynamicResource to follow a change of the theme, for example {DynamicResource TextFillColorSecondaryBrush}." />
+
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="400" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox
+                    PlaceholderText="Filter by key"
+                    AutomationProperties.Name="Filter the colors by key"
+                    Text="{Binding SearchText}">
+                    <TextBox.InnerLeftContent>
+                        <ui:SymbolIcon Symbol="Search" />
+                    </TextBox.InnerLeftContent>
+                </TextBox>
+                <TextBlock
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                    <TextBlock.Text>
+                        <MultiBinding StringFormat="{}{0} of {1} keys">
+                            <Binding Path="MatchCount" />
+                            <Binding Source="{x:Static designGuidance:ColorsViewModel.ColorCount}" />
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
+            </Grid>
+
+            <ItemsControl ItemsSource="{Binding FilteredGroups}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="16" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="designGuidance:ColorGroup">
+                        <StackPanel>
+                            <TextBlock
+                                Theme="{StaticResource BodyStrongTextBlockStyle}"
+                                Margin="0,12"
+                                Text="{Binding Name}" />
+                            <TextBlock
+                                Margin="0,0,0,12"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap"
+                                Text="{Binding Description}" />
+                            <ItemsControl ItemsSource="{Binding Colors}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <ui:AdaptiveGrid
+                                            MinItemWidth="360"
+                                            ColumnSpacing="8"
+                                            RowSpacing="8" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="designGuidance:ColorResource">
+                                        <controls:BrushSwatch
+                                            ResourceKey="{Binding Key}"
+                                            IsTextPreview="{Binding IsText}"
+                                            FillResourceKey="{Binding FillKey}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Text="No keys match the filter."
+                IsVisible="{Binding !FilteredGroups.Count}" />
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

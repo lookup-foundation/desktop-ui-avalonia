@@ -1,0 +1,100 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.BasicInput.ToggleButtonPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:basicInput="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.BasicInput"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="basicInput:ToggleButtonViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Toggle button"
+                        Description="A toggle button stays checked until you click it again. Set IsThreeState to True to click through a third, indeterminate state."
+                        XamlCode="{Binding StandardXaml}">
+                        <ToggleButton
+                            Content="{Binding StandardContent}"
+                            IsThreeState="{Binding IsStandardThreeState}"
+                            IsEnabled="{Binding IsStandardEnabled}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Content" Target="StandardContentBox" />
+                                    <TextBox x:Name="StandardContentBox" Text="{Binding StandardContent}" />
+                                </StackPanel>
+                                <CheckBox Content="IsThreeState" IsChecked="{Binding IsStandardThreeState}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsStandardEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="In a toolbar"
+                        Description="Each button turns one format on or off, independent of the others. Hover over a button to see the name of its format."
+                        XamlCode="{x:Static basicInput:ToggleButtonViewModel.ToolbarXaml}">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <ToggleButton
+                                Padding="8"
+                                ToolTip.Tip="Bold"
+                                AutomationProperties.Name="Bold"
+                                IsChecked="True">
+                                <ui:SymbolIcon Symbol="TextBold" />
+                            </ToggleButton>
+                            <ToggleButton
+                                Padding="8"
+                                ToolTip.Tip="Italic"
+                                AutomationProperties.Name="Italic">
+                                <ui:SymbolIcon Symbol="TextItalic" />
+                            </ToggleButton>
+                            <ToggleButton
+                                Padding="8"
+                                ToolTip.Tip="Underline"
+                                AutomationProperties.Name="Underline">
+                                <ui:SymbolIcon Symbol="TextUnderline" />
+                            </ToggleButton>
+                        </StackPanel>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Unchecked">
+                        <DataTemplate>
+                            <ToggleButton Content="Toggle" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Checked">
+                        <DataTemplate>
+                            <ToggleButton Content="Toggle" IsChecked="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Indeterminate">
+                        <DataTemplate>
+                            <ToggleButton
+                                Content="Toggle"
+                                IsThreeState="True"
+                                IsChecked="{x:Null}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <ToggleButton MaxWidth="160" Content="Show hidden files and folders" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

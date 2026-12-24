@@ -1,0 +1,63 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Layout.GroupBoxPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:layout="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Layout"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="layout:GroupBoxViewModel"
+    d:DesignHeight="800"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Group box"
+                Description="A group box draws a card with a header above a group of controls. The header names what the controls have in common."
+                XamlCode="{Binding HeaderXaml}">
+                <GroupBox
+                    HorizontalAlignment="Left"
+                    Header="{Binding Header}"
+                    IsEnabled="{Binding IsHeaderExampleEnabled}">
+                    <StackPanel Spacing="8">
+                        <RadioButton Content="Standard" IsChecked="True" />
+                        <RadioButton Content="Express" />
+                        <RadioButton Content="Pick up at the store" />
+                    </StackPanel>
+                </GroupBox>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Header" Target="HeaderBox" />
+                            <TextBox x:Name="HeaderBox" Text="{Binding Header}" />
+                        </StackPanel>
+                        <CheckBox Content="IsEnabled" IsChecked="{Binding IsHeaderExampleEnabled}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Icon in the header"
+                Description="The header can show an icon next to its text, or any other content you like."
+                XamlCode="{Binding IconHeaderXaml}">
+                <GroupBox HorizontalAlignment="Left">
+                    <GroupBox.Header>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ui:SymbolIcon FontSize="20" Symbol="Mail" />
+                            <TextBlock Text="Email" />
+                        </StackPanel>
+                    </GroupBox.Header>
+                    <StackPanel Spacing="8">
+                        <CheckBox Content="Show a preview of each message" IsChecked="True" />
+                        <CheckBox Content="Mark a message as read when you open it" />
+                    </StackPanel>
+                </GroupBox>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

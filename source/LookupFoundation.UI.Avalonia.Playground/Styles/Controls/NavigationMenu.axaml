@@ -1,0 +1,185 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:collections="using:Avalonia.Collections"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:converters="using:LookupFoundation.UI.Avalonia.Converters"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons"
+    xmlns:navigation="using:LookupFoundation.UI.Avalonia.Navigation">
+
+    <Design.PreviewWith>
+        <controls:NavigationMenu Width="280" Margin="20">
+            <controls:NavigationMenu.ItemsSource>
+                <collections:AvaloniaList x:TypeArguments="navigation:NavigationItem">
+                    <navigation:NavigationItem Header="Home" />
+                    <navigation:NavigationItem Header="Documents" />
+                    <navigation:NavigationItem Header="Settings" />
+                </collections:AvaloniaList>
+            </controls:NavigationMenu.ItemsSource>
+        </controls:NavigationMenu>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="NavigationMenuItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="NavigationMenuItemForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="NavigationMenuItemForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="NavigationMenuItemBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="NavigationMenuItemBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="NavigationMenuItemBackgroundSelected" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="NavigationMenuItemBackgroundSelectedPointerOver" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="NavigationMenuItemBackgroundSelectedPressed" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="NavigationMenuSelectionIndicatorFill" ResourceKey="AccentFillColorDefaultBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="NavigationMenuItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="NavigationMenuItemForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="NavigationMenuItemForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="NavigationMenuItemBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="NavigationMenuItemBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="NavigationMenuItemBackgroundSelected" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="NavigationMenuItemBackgroundSelectedPointerOver" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="NavigationMenuItemBackgroundSelectedPressed" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="NavigationMenuSelectionIndicatorFill" ResourceKey="AccentFillColorDefaultBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <x:Double x:Key="NavigationMenuItemMinHeight">36</x:Double>
+    <x:Double x:Key="NavigationMenuIconColumnWidth">40</x:Double>
+    <x:Double x:Key="NavigationMenuIconSize">16</x:Double>
+    <x:Double x:Key="NavigationMenuItemIndentation">31</x:Double>
+    <x:Double x:Key="NavigationMenuChevronColumnWidth">40</x:Double>
+    <x:Double x:Key="NavigationMenuChevronFontSize">12</x:Double>
+    <Thickness x:Key="NavigationMenuItemTitleMargin">4,-1,8,-1</Thickness>
+    <Thickness x:Key="NavigationMenuItemContentMargin">0,0,14,0</Thickness>
+    <Thickness x:Key="NavigationMenuChevronMargin">0,0,-14,0</Thickness>
+    <Thickness x:Key="NavigationMenuItemsPadding">0,3</Thickness>
+
+    <!-- The list box item theme of Fluent 2 has the 3×16 selection indicator of a navigation item -->
+    <ControlTheme
+        x:Key="NavigationMenuItemTheme"
+        x:DataType="navigation:NavigationItem"
+        TargetType="ListBoxItem"
+        BasedOn="{StaticResource FluentListBoxItemTheme}">
+        <Setter Property="Foreground" Value="{DynamicResource NavigationMenuItemForeground}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="{DynamicResource NavigationMenuItemMinHeight}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="ToolTip.Tip" Value="{Binding Header}" />
+
+        <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource NavigationMenuItemBackgroundPointerOver}" />
+            <Setter Property="Foreground" Value="{DynamicResource NavigationMenuItemForeground}" />
+        </Style>
+
+        <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource NavigationMenuItemBackgroundPressed}" />
+            <Setter Property="Foreground" Value="{DynamicResource NavigationMenuItemForegroundPressed}" />
+        </Style>
+
+        <Style Selector="^:selected">
+            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource NavigationMenuItemBackgroundSelected}" />
+                <Setter Property="Foreground" Value="{DynamicResource NavigationMenuItemForeground}" />
+            </Style>
+            <Style Selector="^ /template/ Rectangle#SelectionIndicator">
+                <Setter Property="Fill" Value="{DynamicResource NavigationMenuSelectionIndicatorFill}" />
+            </Style>
+            <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource NavigationMenuItemBackgroundSelectedPointerOver}" />
+            </Style>
+            <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource NavigationMenuItemBackgroundSelectedPressed}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource NavigationMenuItemForegroundDisabled}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:NavigationMenu}" TargetType="controls:NavigationMenu">
+        <Setter Property="IconTemplate">
+            <DataTemplate DataType="icons:Symbol">
+                <icons:SymbolIcon Symbol="{Binding}" />
+            </DataTemplate>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ListBox
+                    Name="PART_ItemsList"
+                    Padding="{DynamicResource NavigationMenuItemsPadding}"
+                    ItemsSource="{TemplateBinding VisibleItems}"
+                    ItemContainerTheme="{StaticResource NavigationMenuItemTheme}"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="navigation:NavigationItem">
+                            <Grid
+                                Margin="{DynamicResource NavigationMenuItemContentMargin}"
+                                ColumnDefinitions="Auto,*,Auto"
+                                Background="Transparent">
+                                <ContentControl
+                                    Grid.Column="0"
+                                    Width="{DynamicResource NavigationMenuIconColumnWidth}"
+                                    Height="{DynamicResource NavigationMenuIconSize}"
+                                    Margin="{Binding Depth, Converter={x:Static converters:ThicknessConverters.ToLeftIndentation}, ConverterParameter={StaticResource NavigationMenuItemIndentation}}"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    Content="{Binding Icon}"
+                                    ContentTemplate="{Binding $parent[controls:NavigationMenu].IconTemplate}"
+                                    IsTabStop="False">
+                                    <ContentControl.Resources>
+                                        <StaticResource x:Key="IconElementThemeHeight" ResourceKey="NavigationMenuIconSize" />
+                                    </ContentControl.Resources>
+                                </ContentControl>
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Margin="{DynamicResource NavigationMenuItemTitleMargin}"
+                                    VerticalAlignment="Center"
+                                    TextTrimming="CharacterEllipsis"
+                                    Text="{Binding Header}"
+                                    IsVisible="{Binding !$parent[controls:NavigationMenu].IsCompact}" />
+                                <Panel
+                                    Grid.Column="2"
+                                    Width="{DynamicResource NavigationMenuChevronColumnWidth}"
+                                    Margin="{DynamicResource NavigationMenuChevronMargin}"
+                                    Background="Transparent">
+                                    <Panel.IsVisible>
+                                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                            <Binding Path="HasChildren" />
+                                            <Binding Path="!$parent[controls:NavigationMenu].IsCompact" />
+                                        </MultiBinding>
+                                    </Panel.IsVisible>
+                                    <icons:SymbolIcon
+                                        Classes="chevron"
+                                        Classes.expanded="{Binding IsExpanded}"
+                                        Symbol="ChevronDown"
+                                        FontSize="{DynamicResource NavigationMenuChevronFontSize}">
+                                        <icons:SymbolIcon.Styles>
+                                            <Style Selector="icons|SymbolIcon.chevron">
+                                                <Setter Property="RenderTransform" Value="rotate(0deg)" />
+                                                <Setter Property="Transitions">
+                                                    <Transitions>
+                                                        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.1" />
+                                                    </Transitions>
+                                                </Setter>
+                                            </Style>
+                                            <Style Selector="icons|SymbolIcon.chevron.expanded">
+                                                <Setter Property="RenderTransform" Value="rotate(180deg)" />
+                                            </Style>
+                                        </icons:SymbolIcon.Styles>
+                                    </icons:SymbolIcon>
+                                </Panel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

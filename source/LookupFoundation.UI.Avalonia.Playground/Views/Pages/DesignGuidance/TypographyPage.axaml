@@ -1,0 +1,444 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.DesignGuidance.TypographyPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:designGuidance="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.DesignGuidance"
+    xmlns:designGuidanceViews="using:LookupFoundation.UI.Avalonia.Playground.Views.Pages.DesignGuidance"
+    x:DataType="designGuidance:TypographyViewModel"
+    d:DesignHeight="1400"
+    d:DesignWidth="900"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="Grid.ramp > Border.band">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+        </Style>
+        <Style Selector="Grid.ramp > TextBlock.columnHeader">
+            <Setter Property="Margin" Value="12,0,12,8" />
+            <Setter Property="Theme" Value="{StaticResource CaptionTextBlockStyle}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style Selector="Grid.ramp > StackPanel.step">
+            <Setter Property="Margin" Value="12" />
+            <Setter Property="Spacing" Value="4" />
+        </Style>
+        <Style Selector="Grid.ramp TextBlock.usage">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="Grid.ramp > TextBlock.metric">
+            <Setter Property="Margin" Value="12,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="Grid.ramp > Grid.key">
+            <Setter Property="Margin" Value="12,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="ColumnSpacing" Value="4" />
+        </Style>
+        <Style Selector="Grid.ramp > Grid.key > TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <Style Selector="Grid.ramp controls|CopyButton">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Padding" Value="4" />
+            <Setter Property="ToolTip.Tip" Value="Copy the theme name" />
+            <Setter Property="AutomationProperties.Name" Value="Copy the theme name" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <TextBlock TextWrapping="Wrap" Text="Segoe UI, the typeface of Windows, is the default font for all text in Lookup Foundation apps. On Linux and macOS, the text takes the default font of the system. Body text is 13 pixels on an 18-pixel line, the same size as the text in controls. To use a step, set Theme of a text block to the theme of the step, for example {StaticResource SubtitleTextBlockStyle}." />
+
+            <controls:ControlExample
+                Header="Type ramp"
+                Description="Each step of the ramp sets the size, the line height, and the weight of a text block. Click the copy button of a row to copy the name of its theme."
+                XamlCode="{Binding RampXaml}">
+                <Grid
+                    Classes="ramp"
+                    ColumnDefinitions="2*,*,*,2*"
+                    RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                    <TextBlock
+                        Classes="columnHeader"
+                        Grid.Column="0"
+                        Text="Step" />
+                    <TextBlock
+                        Classes="columnHeader"
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Text="Size / line height" />
+                    <TextBlock
+                        Classes="columnHeader"
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        Text="Weight" />
+                    <TextBlock
+                        Classes="columnHeader"
+                        Grid.Row="0"
+                        Grid.Column="3"
+                        Text="Theme" />
+                    <Border
+                        Classes="band"
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="4" />
+                    <StackPanel
+                        Classes="step"
+                        Grid.Row="1"
+                        Grid.Column="0">
+                        <TextBlock
+                            x:Name="CaptionPreview"
+                            Theme="{StaticResource CaptionTextBlockStyle}"
+                            Text="Caption" />
+                        <TextBlock Classes="usage" Text="Captions, details, and hints under controls" />
+                    </StackPanel>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="1"
+                        Grid.Column="1">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} / {1}">
+                                <Binding ElementName="CaptionPreview" Path="FontSize" />
+                                <Binding ElementName="CaptionPreview" Path="LineHeight" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        Text="{Binding #CaptionPreview.FontWeight, Converter={x:Static designGuidanceViews:TypeRampConverters.WeightName}}" />
+                    <Grid
+                        Classes="key"
+                        Grid.Row="1"
+                        Grid.Column="3"
+                        ColumnDefinitions="*,Auto">
+                        <TextBlock Text="CaptionTextBlockStyle" ToolTip.Tip="CaptionTextBlockStyle" />
+                        <controls:CopyButton Grid.Column="1" Text="CaptionTextBlockStyle" />
+                    </Grid>
+                    <StackPanel
+                        Classes="step"
+                        Grid.Row="2"
+                        Grid.Column="0">
+                        <TextBlock
+                            x:Name="BodyPreview"
+                            Theme="{StaticResource BodyTextBlockStyle}"
+                            Text="Body" />
+                        <TextBlock Classes="usage" Text="Control text and paragraphs" />
+                    </StackPanel>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="2"
+                        Grid.Column="1">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} / {1}">
+                                <Binding ElementName="BodyPreview" Path="FontSize" />
+                                <Binding ElementName="BodyPreview" Path="LineHeight" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="2"
+                        Grid.Column="2"
+                        Text="{Binding #BodyPreview.FontWeight, Converter={x:Static designGuidanceViews:TypeRampConverters.WeightName}}" />
+                    <Grid
+                        Classes="key"
+                        Grid.Row="2"
+                        Grid.Column="3"
+                        ColumnDefinitions="*,Auto">
+                        <TextBlock Text="BodyTextBlockStyle" ToolTip.Tip="BodyTextBlockStyle" />
+                        <controls:CopyButton Grid.Column="1" Text="BodyTextBlockStyle" />
+                    </Grid>
+                    <Border
+                        Classes="band"
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="4" />
+                    <StackPanel
+                        Classes="step"
+                        Grid.Row="3"
+                        Grid.Column="0">
+                        <TextBlock
+                            x:Name="BodyStrongPreview"
+                            Theme="{StaticResource BodyStrongTextBlockStyle}"
+                            Text="Body Strong" />
+                        <TextBlock Classes="usage" Text="Emphasis and card headings" />
+                    </StackPanel>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="3"
+                        Grid.Column="1">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} / {1}">
+                                <Binding ElementName="BodyStrongPreview" Path="FontSize" />
+                                <Binding ElementName="BodyStrongPreview" Path="LineHeight" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="3"
+                        Grid.Column="2"
+                        Text="{Binding #BodyStrongPreview.FontWeight, Converter={x:Static designGuidanceViews:TypeRampConverters.WeightName}}" />
+                    <Grid
+                        Classes="key"
+                        Grid.Row="3"
+                        Grid.Column="3"
+                        ColumnDefinitions="*,Auto">
+                        <TextBlock Text="BodyStrongTextBlockStyle" ToolTip.Tip="BodyStrongTextBlockStyle" />
+                        <controls:CopyButton Grid.Column="1" Text="BodyStrongTextBlockStyle" />
+                    </Grid>
+                    <StackPanel
+                        Classes="step"
+                        Grid.Row="4"
+                        Grid.Column="0">
+                        <TextBlock
+                            x:Name="BodyLargePreview"
+                            Theme="{StaticResource BodyLargeTextBlockStyle}"
+                            Text="Body Large" />
+                        <TextBlock Classes="usage" Text="Lead paragraphs" />
+                    </StackPanel>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="4"
+                        Grid.Column="1">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} / {1}">
+                                <Binding ElementName="BodyLargePreview" Path="FontSize" />
+                                <Binding ElementName="BodyLargePreview" Path="LineHeight" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="4"
+                        Grid.Column="2"
+                        Text="{Binding #BodyLargePreview.FontWeight, Converter={x:Static designGuidanceViews:TypeRampConverters.WeightName}}" />
+                    <Grid
+                        Classes="key"
+                        Grid.Row="4"
+                        Grid.Column="3"
+                        ColumnDefinitions="*,Auto">
+                        <TextBlock Text="BodyLargeTextBlockStyle" ToolTip.Tip="BodyLargeTextBlockStyle" />
+                        <controls:CopyButton Grid.Column="1" Text="BodyLargeTextBlockStyle" />
+                    </Grid>
+                    <Border
+                        Classes="band"
+                        Grid.Row="5"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="4" />
+                    <StackPanel
+                        Classes="step"
+                        Grid.Row="5"
+                        Grid.Column="0">
+                        <TextBlock
+                            x:Name="BodyLargeStrongPreview"
+                            Theme="{StaticResource BodyLargeStrongTextBlockStyle}"
+                            Text="Body Large Strong" />
+                        <TextBlock Classes="usage" Text="Dialog headings" />
+                    </StackPanel>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="5"
+                        Grid.Column="1">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} / {1}">
+                                <Binding ElementName="BodyLargeStrongPreview" Path="FontSize" />
+                                <Binding ElementName="BodyLargeStrongPreview" Path="LineHeight" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="5"
+                        Grid.Column="2"
+                        Text="{Binding #BodyLargeStrongPreview.FontWeight, Converter={x:Static designGuidanceViews:TypeRampConverters.WeightName}}" />
+                    <Grid
+                        Classes="key"
+                        Grid.Row="5"
+                        Grid.Column="3"
+                        ColumnDefinitions="*,Auto">
+                        <TextBlock Text="BodyLargeStrongTextBlockStyle" ToolTip.Tip="BodyLargeStrongTextBlockStyle" />
+                        <controls:CopyButton Grid.Column="1" Text="BodyLargeStrongTextBlockStyle" />
+                    </Grid>
+                    <StackPanel
+                        Classes="step"
+                        Grid.Row="6"
+                        Grid.Column="0">
+                        <TextBlock
+                            x:Name="SubtitlePreview"
+                            Theme="{StaticResource SubtitleTextBlockStyle}"
+                            Text="Subtitle" />
+                        <TextBlock Classes="usage" Text="Section headings" />
+                    </StackPanel>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="6"
+                        Grid.Column="1">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} / {1}">
+                                <Binding ElementName="SubtitlePreview" Path="FontSize" />
+                                <Binding ElementName="SubtitlePreview" Path="LineHeight" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="6"
+                        Grid.Column="2"
+                        Text="{Binding #SubtitlePreview.FontWeight, Converter={x:Static designGuidanceViews:TypeRampConverters.WeightName}}" />
+                    <Grid
+                        Classes="key"
+                        Grid.Row="6"
+                        Grid.Column="3"
+                        ColumnDefinitions="*,Auto">
+                        <TextBlock Text="SubtitleTextBlockStyle" ToolTip.Tip="SubtitleTextBlockStyle" />
+                        <controls:CopyButton Grid.Column="1" Text="SubtitleTextBlockStyle" />
+                    </Grid>
+                    <Border
+                        Classes="band"
+                        Grid.Row="7"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="4" />
+                    <StackPanel
+                        Classes="step"
+                        Grid.Row="7"
+                        Grid.Column="0">
+                        <TextBlock
+                            x:Name="TitlePreview"
+                            Theme="{StaticResource TitleTextBlockStyle}"
+                            Text="Title" />
+                        <TextBlock Classes="usage" Text="Page titles" />
+                    </StackPanel>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="7"
+                        Grid.Column="1">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} / {1}">
+                                <Binding ElementName="TitlePreview" Path="FontSize" />
+                                <Binding ElementName="TitlePreview" Path="LineHeight" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="7"
+                        Grid.Column="2"
+                        Text="{Binding #TitlePreview.FontWeight, Converter={x:Static designGuidanceViews:TypeRampConverters.WeightName}}" />
+                    <Grid
+                        Classes="key"
+                        Grid.Row="7"
+                        Grid.Column="3"
+                        ColumnDefinitions="*,Auto">
+                        <TextBlock Text="TitleTextBlockStyle" ToolTip.Tip="TitleTextBlockStyle" />
+                        <controls:CopyButton Grid.Column="1" Text="TitleTextBlockStyle" />
+                    </Grid>
+                    <StackPanel
+                        Classes="step"
+                        Grid.Row="8"
+                        Grid.Column="0">
+                        <TextBlock
+                            x:Name="TitleLargePreview"
+                            Theme="{StaticResource TitleLargeTextBlockStyle}"
+                            Text="Title Large" />
+                        <TextBlock Classes="usage" Text="Landing page titles" />
+                    </StackPanel>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="8"
+                        Grid.Column="1">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} / {1}">
+                                <Binding ElementName="TitleLargePreview" Path="FontSize" />
+                                <Binding ElementName="TitleLargePreview" Path="LineHeight" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="8"
+                        Grid.Column="2"
+                        Text="{Binding #TitleLargePreview.FontWeight, Converter={x:Static designGuidanceViews:TypeRampConverters.WeightName}}" />
+                    <Grid
+                        Classes="key"
+                        Grid.Row="8"
+                        Grid.Column="3"
+                        ColumnDefinitions="*,Auto">
+                        <TextBlock Text="TitleLargeTextBlockStyle" ToolTip.Tip="TitleLargeTextBlockStyle" />
+                        <controls:CopyButton Grid.Column="1" Text="TitleLargeTextBlockStyle" />
+                    </Grid>
+                    <Border
+                        Classes="band"
+                        Grid.Row="9"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="4" />
+                    <StackPanel
+                        Classes="step"
+                        Grid.Row="9"
+                        Grid.Column="0">
+                        <TextBlock
+                            x:Name="DisplayPreview"
+                            Theme="{StaticResource DisplayTextBlockStyle}"
+                            Text="Display" />
+                        <TextBlock Classes="usage" Text="Large numbers and short display text" />
+                    </StackPanel>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="9"
+                        Grid.Column="1">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} / {1}">
+                                <Binding ElementName="DisplayPreview" Path="FontSize" />
+                                <Binding ElementName="DisplayPreview" Path="LineHeight" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock
+                        Classes="metric"
+                        Grid.Row="9"
+                        Grid.Column="2"
+                        Text="{Binding #DisplayPreview.FontWeight, Converter={x:Static designGuidanceViews:TypeRampConverters.WeightName}}" />
+                    <Grid
+                        Classes="key"
+                        Grid.Row="9"
+                        Grid.Column="3"
+                        ColumnDefinitions="*,Auto">
+                        <TextBlock Text="DisplayTextBlockStyle" ToolTip.Tip="DisplayTextBlockStyle" />
+                        <controls:CopyButton Grid.Column="1" Text="DisplayTextBlockStyle" />
+                    </Grid>
+                </Grid>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Text hierarchy"
+                Description="Use a few steps to build a clear hierarchy: a subtitle for the heading, body text for the content, and a secondary caption for details."
+                XamlCode="{Binding HierarchyXaml}">
+                <StackPanel Spacing="4">
+                    <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="{Binding HeadingText}" />
+                    <TextBlock Theme="{StaticResource BodyTextBlockStyle}" Text="{Binding ContentText}" />
+                    <TextBlock
+                        Theme="{StaticResource CaptionTextBlockStyle}"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="{Binding DetailText}" />
+                </StackPanel>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Code"
+                Description="Add the monospace class to a text block that shows code. Labels and values use Segoe UI like the rest of the text."
+                XamlCode="{Binding CodeXaml}">
+                <TextBlock Classes="monospace" Text="{Binding Code}" />
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

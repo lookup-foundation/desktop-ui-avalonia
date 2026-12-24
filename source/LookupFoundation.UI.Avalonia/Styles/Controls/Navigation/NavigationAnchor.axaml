@@ -1,0 +1,56 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons"
+    xmlns:navigation="using:LookupFoundation.UI.Avalonia.Navigation">
+
+    <Design.PreviewWith>
+        <StackPanel Margin="20" Spacing="8">
+            <navigation:NavigationAnchor Label="Documentation" />
+            <navigation:NavigationAnchor MaxWidth="120" Label="Recently opened documents" />
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="{x:Type navigation:NavigationAnchor}" TargetType="navigation:NavigationAnchor">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <!-- The anchor has the padding and the pointer-over fill of the Fluent 2 hyperlink button -->
+                <HyperlinkButton
+                    Name="PART_HyperlinkButton"
+                    Theme="{StaticResource DefaultHyperlinkButtonTheme}"
+                    Command="{TemplateBinding Command}"
+                    CommandParameter="{TemplateBinding CommandParameter}"
+                    AutomationProperties.Name="{TemplateBinding Label}">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock
+                            Name="LabelTextBlock"
+                            Theme="{StaticResource BodyStrongTextBlockStyle}"
+                            Text="{TemplateBinding Label}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="NoWrap"
+                            Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <icons:SymbolIcon
+                            Name="ChevronIcon"
+                            Grid.Column="1"
+                            Margin="4,0,0,0"
+                            VerticalAlignment="Center"
+                            Symbol="ChevronRight"
+                            FontSize="12"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </Grid>
+                </HyperlinkButton>
+            </ControlTemplate>
+        </Setter>
+
+        <!-- The button is disabled with the anchor and when its command can't run -->
+        <Style Selector="^ /template/ HyperlinkButton#PART_HyperlinkButton:disabled">
+            <Style Selector="^ TextBlock#LabelTextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+            </Style>
+            <Style Selector="^ icons|SymbolIcon#ChevronIcon">
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

@@ -1,0 +1,55 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Scrolling.RefreshContainerPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:scrolling="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Scrolling"
+    x:DataType="scrolling:RefreshContainerViewModel"
+    d:DesignHeight="700"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <controls:ControlExample
+            Header="Refresh container"
+            Description="Pull the list down on a touch screen to load new items, and the refresh icon spins until they arrive. Set PullDirection to pull from another edge. Set IsMouseEnabled to drag the list with the mouse in the same way."
+            XamlCode="{Binding RefreshXaml}"
+            Output="{Binding RefreshOutput}">
+            <RefreshContainer
+                x:Name="FilesRefresh"
+                Height="240"
+                PullDirection="{Binding PullDirection}"
+                IsMouseEnabled="{Binding IsMouseEnabled}">
+                <ListBox ItemsSource="{Binding Files}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="sampleData:FileEntry">
+                            <TextBlock Text="{Binding Name}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </RefreshContainer>
+            <controls:ControlExample.Options>
+                <StackPanel Spacing="12">
+                    <StackPanel Spacing="4">
+                        <Label Content="PullDirection" Target="DirectionBox" />
+                        <ComboBox
+                            x:Name="DirectionBox"
+                            HorizontalAlignment="Stretch"
+                            ItemsSource="{Binding PullDirections}"
+                            SelectedItem="{Binding PullDirection}" />
+                    </StackPanel>
+                    <CheckBox Content="IsMouseEnabled" IsChecked="{Binding IsMouseEnabled}" />
+                    <Button
+                        HorizontalAlignment="Stretch"
+                        Content="Refresh"
+                        Click="OnRefreshButtonClick" />
+                </StackPanel>
+            </controls:ControlExample.Options>
+        </controls:ControlExample>
+    </ScrollViewer>
+
+</UserControl>

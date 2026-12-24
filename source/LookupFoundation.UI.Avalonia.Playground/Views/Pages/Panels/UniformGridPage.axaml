@@ -1,0 +1,154 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Panels.UniformGridPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:panels="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Panels"
+    xmlns:sys="using:System"
+    x:DataType="panels:UniformGridViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <!--
+            The days of the calendar share one quiet fill.
+            The empty cells before the first day stand out.
+        -->
+        <Style Selector="controls|NumberedTile.day">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Uniform grid"
+                Description="A uniform grid gives every item a cell of the same size. Set Rows or Columns to 0, and the grid picks a number that fits all the items."
+                XamlCode="{Binding CellsXaml}">
+                <ItemsControl ItemsSource="{Binding Tiles}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid
+                                Rows="{Binding Rows}"
+                                Columns="{Binding Columns}"
+                                ColumnSpacing="{Binding ColumnSpacing}"
+                                RowSpacing="{Binding RowSpacing}" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sys:Int32">
+                            <controls:NumberedTile Number="{Binding}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Rows" Target="RowsBox" />
+                            <NumericUpDown
+                                x:Name="RowsBox"
+                                Minimum="0"
+                                Maximum="6"
+                                FormatString="0"
+                                Value="{Binding Rows}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Columns" Target="ColumnsBox" />
+                            <NumericUpDown
+                                x:Name="ColumnsBox"
+                                Minimum="0"
+                                Maximum="6"
+                                FormatString="0"
+                                Value="{Binding Columns}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="ColumnSpacing" Target="ColumnSpacingBox" />
+                            <NumericUpDown
+                                x:Name="ColumnSpacingBox"
+                                Minimum="0"
+                                Maximum="32"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding ColumnSpacing}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="RowSpacing" Target="RowSpacingBox" />
+                            <NumericUpDown
+                                x:Name="RowSpacingBox"
+                                Minimum="0"
+                                Maximum="32"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding RowSpacing}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Number of items" Target="CountBox" />
+                            <NumericUpDown
+                                x:Name="CountBox"
+                                Minimum="1"
+                                Maximum="12"
+                                FormatString="0"
+                                Value="{Binding TileCount}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Month calendar"
+                Description="Set FirstColumn to put empty cells before the first item, like the days before the first of a month."
+                XamlCode="{Binding CalendarXaml}">
+                <StackPanel Spacing="8">
+                    <ItemsControl ItemsSource="{Binding Weekdays}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="7" ColumnSpacing="4" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="sys:String">
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                    Text="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <ItemsControl ItemsSource="{Binding Days}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid
+                                    Columns="7"
+                                    FirstColumn="{Binding FirstColumn}"
+                                    ColumnSpacing="4"
+                                    RowSpacing="4" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="sys:Int32">
+                                <controls:NumberedTile Classes="day" Number="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="4">
+                        <Label Content="FirstColumn" Target="FirstColumnBox" />
+                        <NumericUpDown
+                            x:Name="FirstColumnBox"
+                            Minimum="0"
+                            Maximum="6"
+                            FormatString="0"
+                            Value="{Binding FirstColumn}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

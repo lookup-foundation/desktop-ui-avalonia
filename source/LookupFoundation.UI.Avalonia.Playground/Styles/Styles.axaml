@@ -1,0 +1,22 @@
+<Styles
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <StyleInclude Source="/Styles/Page.axaml" />
+
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <MergeResourceInclude Source="/Styles/Tiles.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/CopyButton.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/CodeBlock.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/ControlExample.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/NavigationMenu.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/BrushSwatch.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/StateMatrix.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/NumberedTile.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+</Styles>

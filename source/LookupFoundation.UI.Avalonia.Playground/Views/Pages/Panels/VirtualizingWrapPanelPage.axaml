@@ -1,0 +1,133 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Panels.VirtualizingWrapPanelPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:panels="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Panels"
+    xmlns:sys="using:System"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="panels:VirtualizingWrapPanelViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="ui|VirtualizingItemsControl">
+            <Setter Property="Height" Value="240" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+            <Setter Property="Padding" Value="4" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                x:Name="LongListExample"
+                Header="Virtualizing wrap panel"
+                Description="A virtualizing wrap panel creates only the items you can see, plus a buffer before and after them. CacheLength sets the buffer as a multiple of the visible area. Scroll the list to see the range of created items change."
+                XamlCode="{Binding LongListXaml}">
+                <ui:VirtualizingItemsControl
+                    x:Name="LongList"
+                    ScrollViewer.HorizontalScrollBarVisibility="{Binding HorizontalScrollBarVisibility}"
+                    ScrollViewer.VerticalScrollBarVisibility="{Binding VerticalScrollBarVisibility}"
+                    ItemsSource="{Binding Tiles}">
+                    <ui:VirtualizingItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ui:VirtualizingWrapPanel
+                                Orientation="{Binding Orientation}"
+                                ItemSize="{Binding ItemSize}"
+                                SpacingMode="{Binding SpacingMode}"
+                                IsItemStretchingEnabled="{Binding IsItemStretchingEnabled}"
+                                IsGridLayoutEnabled="{Binding IsGridLayoutEnabled}"
+                                CacheLength="{Binding CacheLength}" />
+                        </ItemsPanelTemplate>
+                    </ui:VirtualizingItemsControl.ItemsPanel>
+                    <ui:VirtualizingItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sys:Int32">
+                            <controls:NumberedTile
+                                MinWidth="56"
+                                Margin="4"
+                                Number="{Binding}" />
+                        </DataTemplate>
+                    </ui:VirtualizingItemsControl.ItemTemplate>
+                </ui:VirtualizingItemsControl>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Orientation" Target="OrientationBox" />
+                            <ComboBox
+                                x:Name="OrientationBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Orientations}"
+                                SelectedItem="{Binding Orientation}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="SpacingMode" Target="SpacingModeBox" />
+                            <ComboBox
+                                x:Name="SpacingModeBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding SpacingModes}"
+                                SelectedItem="{Binding SpacingMode}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="ItemSize" Target="ItemSizeBox" />
+                            <ComboBox
+                                x:Name="ItemSizeBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding ItemSizes}"
+                                SelectedItem="{Binding ItemSizeChoice}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="CacheLength" Target="CacheLengthBox" />
+                            <ComboBox
+                                x:Name="CacheLengthBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding CacheLengths}"
+                                SelectedItem="{Binding CacheLength}" />
+                        </StackPanel>
+                        <CheckBox Content="IsItemStretchingEnabled" IsChecked="{Binding IsItemStretchingEnabled}" />
+                        <CheckBox Content="IsGridLayoutEnabled" IsChecked="{Binding IsGridLayoutEnabled}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Items of different sizes"
+                Description="Turn on IsVariableItemSizeEnabled to give each item its own size. ItemAlignment lines up the smaller items of a line with the larger ones."
+                XamlCode="{Binding SizesXaml}">
+                <ui:VirtualizingItemsControl ItemsSource="{Binding SizedTiles}">
+                    <ui:VirtualizingItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ui:VirtualizingWrapPanel IsVariableItemSizeEnabled="True" ItemAlignment="{Binding ItemAlignment}" />
+                        </ItemsPanelTemplate>
+                    </ui:VirtualizingItemsControl.ItemsPanel>
+                    <ui:VirtualizingItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="panels:SizedTile">
+                            <controls:NumberedTile
+                                Width="{Binding Width}"
+                                MinHeight="{Binding Height}"
+                                Margin="4"
+                                Number="{Binding Number}" />
+                        </DataTemplate>
+                    </ui:VirtualizingItemsControl.ItemTemplate>
+                </ui:VirtualizingItemsControl>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="4">
+                        <Label Content="ItemAlignment" Target="ItemAlignmentBox" />
+                        <ComboBox
+                            x:Name="ItemAlignmentBox"
+                            HorizontalAlignment="Stretch"
+                            ItemsSource="{Binding ItemAlignments}"
+                            SelectedItem="{Binding ItemAlignment}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

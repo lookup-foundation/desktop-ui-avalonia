@@ -1,0 +1,123 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Scrolling.PipsPagerPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:scrolling="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Scrolling"
+    x:DataType="scrolling:PipsPagerViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Pips pager"
+                        Description="A pips pager shows one dot for each page and marks the current one. Click a dot or an arrow to go to another page. Set MaxVisiblePips below NumberOfPages, and the pips scroll to the current page."
+                        XamlCode="{Binding PagerXaml}"
+                        Output="{Binding PagerOutput}">
+                        <PipsPager
+                            NumberOfPages="{Binding NumberOfPages}"
+                            MaxVisiblePips="{Binding MaxVisiblePips}"
+                            Orientation="{Binding Orientation}"
+                            IsPreviousButtonVisible="{Binding IsPreviousButtonVisible}"
+                            IsNextButtonVisible="{Binding IsNextButtonVisible}"
+                            SelectedPageIndex="{Binding SelectedPageIndex}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="NumberOfPages" Target="PagesBox" />
+                                    <NumericUpDown
+                                        x:Name="PagesBox"
+                                        Minimum="1"
+                                        Maximum="20"
+                                        Increment="1"
+                                        FormatString="0"
+                                        Value="{Binding NumberOfPages}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="MaxVisiblePips" Target="VisiblePipsBox" />
+                                    <NumericUpDown
+                                        x:Name="VisiblePipsBox"
+                                        Minimum="1"
+                                        Maximum="10"
+                                        Increment="1"
+                                        FormatString="0"
+                                        Value="{Binding MaxVisiblePips}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Orientation" Target="OrientationBox" />
+                                    <ComboBox
+                                        x:Name="OrientationBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Orientations}"
+                                        SelectedItem="{Binding Orientation}" />
+                                </StackPanel>
+                                <CheckBox Content="IsPreviousButtonVisible" IsChecked="{Binding IsPreviousButtonVisible}" />
+                                <CheckBox Content="IsNextButtonVisible" IsChecked="{Binding IsNextButtonVisible}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Pips pager with a carousel"
+                        Description="Bind the selected page of the pager and the selected item of a carousel to one property. The pager and the carousel then follow each other."
+                        XamlCode="{x:Static scrolling:PipsPagerViewModel.CarouselXaml}">
+                        <StackPanel Spacing="12">
+                            <Carousel
+                                Height="160"
+                                ItemsSource="{Binding CityNames}"
+                                SelectedIndex="{Binding SelectedCityIndex}">
+                                <Carousel.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <Border CornerRadius="{DynamicResource OverlayCornerRadius}" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+                                            <TextBlock
+                                                Theme="{StaticResource SubtitleTextBlockStyle}"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Text="{Binding}" />
+                                        </Border>
+                                    </DataTemplate>
+                                </Carousel.ItemTemplate>
+                            </Carousel>
+                            <PipsPager
+                                HorizontalAlignment="Center"
+                                NumberOfPages="{Binding CityNames.Count}"
+                                SelectedPageIndex="{Binding SelectedCityIndex}" />
+                        </StackPanel>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Pip">
+                        <DataTemplate>
+                            <!-- The inspection doesn't resolve the resources of the theme -->
+                            <!-- ReSharper disable once Xaml.StaticResourceNotResolved -->
+                            <ListBoxItem Theme="{StaticResource PipsPagerItemTheme}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Pip, selected">
+                        <DataTemplate>
+                            <!-- ReSharper disable once Xaml.StaticResourceNotResolved -->
+                            <ListBoxItem Theme="{StaticResource PipsPagerItemTheme}" IsSelected="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Next button" StatePartName="PART_NextButton">
+                        <DataTemplate>
+                            <PipsPager NumberOfPages="3" SelectedPageIndex="1" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

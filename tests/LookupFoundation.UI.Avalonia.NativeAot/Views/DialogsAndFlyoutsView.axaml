@@ -1,0 +1,25 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.NativeAot.Views.DialogsAndFlyoutsView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <StackPanel Spacing="16">
+        <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Dialogs and flyouts" />
+
+        <Button x:Name="FlyoutTarget" Content="Flyout target">
+            <Button.Flyout>
+                <Flyout>
+                    <TextBlock Text="A flyout shows content above a control." />
+                </Flyout>
+            </Button.Flyout>
+        </Button>
+
+        <NotificationCard
+            HorizontalAlignment="Left"
+            Content="The changes are saved."
+            NotificationType="Success" />
+
+        <ContentPresenter x:Name="DialogHost" Height="200" />
+    </StackPanel>
+
+</UserControl>

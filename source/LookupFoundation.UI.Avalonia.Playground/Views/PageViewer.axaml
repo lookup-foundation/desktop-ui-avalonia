@@ -1,0 +1,26 @@
+<Window
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.PageViewer"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="300"
+    d:DesignWidth="300"
+    Width="708"
+    Height="708"
+    SizeToContent="Manual"
+    WindowStartupLocation="CenterScreen"
+    Title="Page preview"
+    Icon="/Assets/Images/ProductIcon.png"
+    CanResize="True"
+    mc:Ignorable="d">
+
+    <Grid>
+        <DockPanel>
+            <ContentControl x:Name="Viewer" />
+        </DockPanel>
+
+        <ContentPresenter x:Name="RootContentDialog" />
+    </Grid>
+
+</Window>

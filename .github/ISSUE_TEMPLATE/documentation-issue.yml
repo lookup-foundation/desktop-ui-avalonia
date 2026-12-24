@@ -1,0 +1,30 @@
+name: 📃 Documentation Issue
+description: Report issues in our documentation
+type: Task 🔧
+labels:
+  - documentation 📃
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Provide a description of requested docs changes
+      description: Briefly describe which document needs to be corrected and why
+      placeholder: |
+        Document: [e.g., Installation Guide, API Reference]
+        Issue: [What's wrong or missing?]
+        Suggested fix: [How should it be corrected?]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of documentation issue
+      options:
+        - Incorrect information
+        - Missing information
+        - Typo or formatting
+        - Outdated content
+        - New documentation needed
+    validations:
+      required: true

@@ -1,0 +1,236 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Collections.TableViewPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:collections="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Collections"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="collections:TableViewViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <!-- The comparison places the data grid under the table view in an example narrower than 720 pixels -->
+        <ContainerQuery Name="TabularComparison" Query="max-width:719">
+            <Style Selector="UniformGrid#TabularComparisonGrid">
+                <Setter Property="Columns" Value="1" />
+            </Style>
+        </ContainerQuery>
+    </UserControl.Styles>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Table view"
+                        Description="A table view lists items in rows under column headers: drag the edge of a header to resize its column. It doesn't sort or group the items. Your view model puts them in order."
+                        XamlCode="{Binding TableXaml}"
+                        Output="{Binding TableOutput}">
+                        <TableView
+                            Height="360"
+                            ItemsSource="{Binding Cities}"
+                            SelectedItem="{Binding SelectedCity}"
+                            SelectionMode="{Binding SelectionMode}"
+                            CanUserResizeColumns="{Binding CanUserResizeColumns}"
+                            IsEnabled="{Binding IsTableEnabled}">
+                            <TableView.Columns>
+                                <TableViewColumn
+                                    Width="*"
+                                    Header="City"
+                                    Binding="{Binding Name, x:DataType=sampleData:City}" />
+                                <TableViewColumn
+                                    Width="*"
+                                    Header="Country"
+                                    Binding="{Binding Country, x:DataType=sampleData:City}" />
+                                <TableViewColumn
+                                    Width="*"
+                                    Header="Continent"
+                                    Binding="{Binding Continent, x:DataType=sampleData:City}"
+                                    IsVisible="{Binding IsContinentVisible}" />
+                                <TableViewColumn
+                                    Width="120"
+                                    HorizontalContentAlignment="Right"
+                                    Header="Population"
+                                    Binding="{Binding Population, StringFormat=N0, x:DataType=sampleData:City}" />
+                            </TableView.Columns>
+                        </TableView>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <CheckBox Content="Order by name" IsChecked="{Binding IsSortedByName}" />
+                                <CheckBox Content="Show the continent column" IsChecked="{Binding IsContinentVisible}" />
+                                <CheckBox Content="CanUserResizeColumns" IsChecked="{Binding CanUserResizeColumns}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsTableEnabled}" />
+                                <StackPanel Spacing="4">
+                                    <Label Content="SelectionMode" Target="SelectionModeBox" />
+                                    <ComboBox
+                                        x:Name="SelectionModeBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding SelectionModes}"
+                                        SelectedItem="{Binding SelectionMode}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Cells from a data template"
+                        Description="Set CellTemplate of a column to draw its cells with your own template. Here, a star next to the name of a city marks a capital."
+                        XamlCode="{Binding CellTemplateXaml}">
+                        <TableView ItemsSource="{Binding ComparedCities}">
+                            <TableView.Columns>
+                                <TableViewColumn Width="*" Header="City">
+                                    <TableViewColumn.CellTemplate>
+                                        <DataTemplate x:DataType="sampleData:City">
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <TextBlock VerticalAlignment="Center" Text="{Binding Name}" />
+                                                <ui:SymbolIcon
+                                                    FontSize="16"
+                                                    Symbol="Star"
+                                                    IsVisible="{Binding IsCapital}"
+                                                    ToolTip.Tip="Capital" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </TableViewColumn.CellTemplate>
+                                </TableViewColumn>
+                                <TableViewColumn
+                                    Width="*"
+                                    Header="Country"
+                                    Binding="{Binding Country, x:DataType=sampleData:City}" />
+                            </TableView.Columns>
+                        </TableView>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Table view beside a data grid"
+                        Description="The table view and the data grid share the row height, header, grid lines, and selection. Turn on Compact in the title bar to compare them at compact density."
+                        XamlCode="{Binding ComparisonXaml}">
+                        <Border Container.Name="TabularComparison" Container.Sizing="Width">
+                            <UniformGrid
+                                x:Name="TabularComparisonGrid"
+                                Columns="2"
+                                ColumnSpacing="16"
+                                RowSpacing="16">
+                                <TableView ItemsSource="{Binding ComparedCities}" controls:TabularStatePreview.Part="SelectedRow">
+                                    <TableView.Columns>
+                                        <TableViewColumn
+                                            Width="*"
+                                            Header="City"
+                                            Binding="{Binding Name, x:DataType=sampleData:City}" />
+                                        <TableViewColumn
+                                            Width="*"
+                                            Header="Country"
+                                            Binding="{Binding Country, x:DataType=sampleData:City}" />
+                                    </TableView.Columns>
+                                </TableView>
+                                <DataGrid
+                                    ItemsSource="{Binding ComparedCities}"
+                                    IsReadOnly="True"
+                                    controls:TabularStatePreview.Part="SelectedRow">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn
+                                            Width="*"
+                                            Header="City"
+                                            Binding="{Binding Name, x:DataType=sampleData:City}" />
+                                        <DataGridTextColumn
+                                            Width="*"
+                                            Header="Country"
+                                            Binding="{Binding Country, x:DataType=sampleData:City}" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </UniformGrid>
+                        </Border>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Column header">
+                        <DataTemplate>
+                            <TableView
+                                Width="200"
+                                controls:TabularStatePreview.Part="ColumnHeader"
+                                ItemsSource="{x:Static collections:TableViewViewModel.StateCities}">
+                                <TableView.Columns>
+                                    <TableViewColumn
+                                        Width="*"
+                                        Header="City"
+                                        Binding="{Binding Name, x:DataType=sampleData:City}" />
+                                    <TableViewColumn
+                                        Width="*"
+                                        Header="Country"
+                                        Binding="{Binding Country, x:DataType=sampleData:City}" />
+                                </TableView.Columns>
+                            </TableView>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Row">
+                        <DataTemplate>
+                            <TableView
+                                Width="200"
+                                controls:TabularStatePreview.Part="Row"
+                                ItemsSource="{x:Static collections:TableViewViewModel.StateCities}">
+                                <TableView.Columns>
+                                    <TableViewColumn
+                                        Width="*"
+                                        Header="City"
+                                        Binding="{Binding Name, x:DataType=sampleData:City}" />
+                                    <TableViewColumn
+                                        Width="*"
+                                        Header="Country"
+                                        Binding="{Binding Country, x:DataType=sampleData:City}" />
+                                </TableView.Columns>
+                            </TableView>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Row, selected">
+                        <DataTemplate>
+                            <TableView
+                                Width="200"
+                                ItemsSource="{x:Static collections:TableViewViewModel.StateCities}"
+                                controls:TabularStatePreview.Part="SelectedRow">
+                                <TableView.Columns>
+                                    <TableViewColumn
+                                        Width="*"
+                                        Header="City"
+                                        Binding="{Binding Name, x:DataType=sampleData:City}" />
+                                    <TableViewColumn
+                                        Width="*"
+                                        Header="Country"
+                                        Binding="{Binding Country, x:DataType=sampleData:City}" />
+                                </TableView.Columns>
+                            </TableView>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <TableView
+                                Width="140"
+                                controls:TabularStatePreview.Part="Row"
+                                ItemsSource="{x:Static collections:TableViewViewModel.StateCities}">
+                                <TableView.Columns>
+                                    <TableViewColumn
+                                        Width="*"
+                                        Header="City"
+                                        Binding="{Binding Name, x:DataType=sampleData:City}" />
+                                    <TableViewColumn
+                                        Width="*"
+                                        Header="Country or region"
+                                        Binding="{Binding Country, x:DataType=sampleData:City}" />
+                                </TableView.Columns>
+                            </TableView>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

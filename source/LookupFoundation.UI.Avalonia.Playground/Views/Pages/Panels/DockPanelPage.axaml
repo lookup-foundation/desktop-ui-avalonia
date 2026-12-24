@@ -1,0 +1,83 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Panels.DockPanelPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:panels="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Panels"
+    x:DataType="panels:DockPanelViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Dock panel"
+                Description="Set DockPanel.Dock to dock an item to an edge. The panel docks the items in order: an earlier item gets the full length of its edge. The last item fills the space in the middle."
+                XamlCode="{Binding EdgesXaml}">
+                <DockPanel
+                    Height="240"
+                    LastChildFill="{Binding ShouldLastChildFill}"
+                    HorizontalSpacing="{Binding HorizontalSpacing}"
+                    VerticalSpacing="{Binding VerticalSpacing}">
+                    <controls:NumberedTile DockPanel.Dock="{Binding FirstTileDock}" Number="1" />
+                    <controls:NumberedTile DockPanel.Dock="Left" Number="2" />
+                    <controls:NumberedTile DockPanel.Dock="Right" Number="3" />
+                    <controls:NumberedTile DockPanel.Dock="Bottom" Number="4" />
+                    <controls:NumberedTile Number="5" />
+                </DockPanel>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="DockPanel.Dock of item 1" Target="DockBox" />
+                            <ComboBox
+                                x:Name="DockBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Edges}"
+                                SelectedItem="{Binding FirstTileDock}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="HorizontalSpacing" Target="HorizontalSpacingBox" />
+                            <NumericUpDown
+                                x:Name="HorizontalSpacingBox"
+                                Minimum="0"
+                                Maximum="32"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding HorizontalSpacing}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="VerticalSpacing" Target="VerticalSpacingBox" />
+                            <NumericUpDown
+                                x:Name="VerticalSpacingBox"
+                                Minimum="0"
+                                Maximum="32"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding VerticalSpacing}" />
+                        </StackPanel>
+                        <CheckBox Content="LastChildFill" IsChecked="{Binding ShouldLastChildFill}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Button docked to the right"
+                Description="Dock a button to the right. The text box after it fills the rest of the row."
+                XamlCode="{Binding SearchXaml}">
+                <DockPanel HorizontalSpacing="8">
+                    <!-- ReSharper disable once Xaml.StyleClassNotFound -->
+                    <Button
+                        Classes="accent"
+                        DockPanel.Dock="Right"
+                        Content="Search" />
+                    <TextBox PlaceholderText="Search files" />
+                </DockPanel>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

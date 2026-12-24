@@ -1,0 +1,70 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.NativeAot.Views.LayoutView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="https://github.com/lookup-foundation">
+
+    <StackPanel Spacing="16">
+        <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Layout" />
+
+        <ui:Card Footer="Footer">
+            <TextBlock TextWrapping="Wrap" Text="A card groups related content." />
+        </ui:Card>
+
+        <Expander Header="Expander" IsExpanded="True">
+            <TextBlock Text="The content of the expander" />
+        </Expander>
+
+        <GroupBox Header="Group box">
+            <TextBlock Text="The content of the group box" />
+        </GroupBox>
+
+        <HeaderedContentControl Header="Headered content">
+            <TextBlock Text="The content under the header" />
+        </HeaderedContentControl>
+
+        <Separator />
+
+        <Grid Height="80" ColumnDefinitions="*,Auto,*">
+            <TextBlock Text="Left pane" />
+            <GridSplitter Grid.Column="1" />
+            <TextBlock Grid.Column="2" Text="Right pane" />
+        </Grid>
+
+        <SplitView
+            Height="120"
+            DisplayMode="Inline"
+            IsPaneOpen="True"
+            OpenPaneLength="160">
+            <SplitView.Pane>
+                <TextBlock Text="Pane" />
+            </SplitView.Pane>
+            <TextBlock Text="Content" />
+        </SplitView>
+
+        <ThemeVariantScope RequestedThemeVariant="Dark">
+            <TextBlock Text="Dark theme variant" />
+        </ThemeVariantScope>
+
+        <ui:SettingsCard Header="Notifications" Description="Show a banner for new messages">
+            <ui:SettingsCard.HeaderIcon>
+                <ui:SymbolIcon Symbol="Alert" />
+            </ui:SettingsCard.HeaderIcon>
+            <ToggleSwitch IsChecked="True" />
+        </ui:SettingsCard>
+
+        <ui:SettingsExpander
+            Header="Backups"
+            Description="Copy the files to a second drive every day"
+            IsExpanded="True">
+            <ui:SettingsExpander.HeaderIcon>
+                <ui:SymbolIcon Symbol="Storage" />
+            </ui:SettingsExpander.HeaderIcon>
+            <ToggleSwitch IsChecked="True" />
+            <ui:SettingsExpander.Items>
+                <ui:SettingsCard Header="Keep old copies" />
+            </ui:SettingsExpander.Items>
+        </ui:SettingsExpander>
+    </StackPanel>
+
+</UserControl>

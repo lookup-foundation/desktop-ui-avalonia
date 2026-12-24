@@ -1,0 +1,87 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.BasicInput.CheckBoxPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:basicInput="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.BasicInput"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    x:DataType="basicInput:CheckBoxViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Check box"
+                        Description="Click a check box to turn an option on or off. Set IsThreeState to True to click through a third, indeterminate state."
+                        XamlCode="{Binding StandardXaml}">
+                        <CheckBox
+                            Content="{Binding StandardContent}"
+                            IsThreeState="{Binding IsStandardThreeState}"
+                            IsEnabled="{Binding IsStandardEnabled}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Content" Target="StandardContentBox" />
+                                    <TextBox x:Name="StandardContentBox" Text="{Binding StandardContent}" />
+                                </StackPanel>
+                                <CheckBox Content="IsThreeState" IsChecked="{Binding IsStandardThreeState}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsStandardEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Parent check box"
+                        Description="The parent check box turns all options on or off. It shows the indeterminate state when only some are on."
+                        XamlCode="{x:Static basicInput:CheckBoxViewModel.GroupXaml}"
+                        Output="{Binding GroupOutput}">
+                        <StackPanel>
+                            <CheckBox Content="All file types" IsChecked="{Binding IsAllSelected}" />
+                            <StackPanel Margin="24,0,0,0">
+                                <CheckBox Content="Documents" IsChecked="{Binding IsDocumentsSelected}" />
+                                <CheckBox Content="Pictures" IsChecked="{Binding IsPicturesSelected}" />
+                                <CheckBox Content="Music" IsChecked="{Binding IsMusicSelected}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Unchecked">
+                        <DataTemplate>
+                            <CheckBox Content="Option" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Checked">
+                        <DataTemplate>
+                            <CheckBox Content="Option" IsChecked="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Indeterminate">
+                        <DataTemplate>
+                            <CheckBox
+                                Content="Option"
+                                IsThreeState="True"
+                                IsChecked="{x:Null}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <CheckBox MaxWidth="160" Content="Email me when someone comments on my documents" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

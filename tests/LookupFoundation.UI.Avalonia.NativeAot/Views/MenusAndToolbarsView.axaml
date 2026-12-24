@@ -1,0 +1,46 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.NativeAot.Views.MenusAndToolbarsView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="https://github.com/lookup-foundation">
+
+    <StackPanel Spacing="16">
+        <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Menus and toolbars" />
+
+        <Menu>
+            <MenuItem x:Name="FileMenu" Header="File">
+                <MenuItem Header="Open" InputGesture="Ctrl+O" />
+                <Separator />
+                <MenuItem Header="Save" InputGesture="Ctrl+S" />
+            </MenuItem>
+        </Menu>
+
+        <Border x:Name="ContextMenuTarget" Padding="8">
+            <Border.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Copy" />
+                    <MenuItem Header="Paste" />
+                </ContextMenu>
+            </Border.ContextMenu>
+            <TextBlock Text="Context menu target" />
+        </Border>
+
+        <CommandBar x:Name="Commands">
+            <CommandBarButton Label="Add">
+                <CommandBarButton.Icon>
+                    <ui:SymbolIcon Symbol="Add" />
+                </CommandBarButton.Icon>
+            </CommandBarButton>
+            <CommandBarSeparator />
+            <CommandBarToggleButton Label="Favorite" IsChecked="True">
+                <CommandBarToggleButton.Icon>
+                    <ui:SymbolIcon Symbol="Star" />
+                </CommandBarToggleButton.Icon>
+            </CommandBarToggleButton>
+            <CommandBar.SecondaryCommands>
+                <CommandBarButton Label="Settings" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </StackPanel>
+
+</UserControl>

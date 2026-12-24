@@ -1,0 +1,39 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <icons:ImageIcon>
+                <icons:ImageIcon.Source>
+                    <DrawingImage>
+                        <GeometryDrawing Brush="{DynamicResource AccentFillColorDefaultBrush}" Geometry="M 10,0 A 10,10 0 1 1 10,20 A 10,10 0 1 1 10,0 Z" />
+                    </DrawingImage>
+                </icons:ImageIcon.Source>
+            </icons:ImageIcon>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="{x:Type icons:ImageIcon}" TargetType="icons:ImageIcon">
+        <Setter Property="Width" Value="{DynamicResource IconElementThemeWidth}" />
+        <Setter Property="Height" Value="{DynamicResource IconElementThemeHeight}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Image
+                        RenderOptions.BitmapInterpolationMode="HighQuality"
+                        Source="{TemplateBinding Source}"
+                        Stretch="Uniform" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

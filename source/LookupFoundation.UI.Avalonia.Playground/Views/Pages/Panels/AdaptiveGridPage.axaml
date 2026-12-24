@@ -1,0 +1,109 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Panels.AdaptiveGridPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:panels="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Panels"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:sys="using:System"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="panels:AdaptiveGridViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Adaptive grid"
+                Description="An adaptive grid fills its width with as many columns as fit, each at least MinItemWidth wide. Make the window narrower to see fewer columns."
+                XamlCode="{Binding ColumnsXaml}">
+                <ItemsControl ItemsSource="{Binding Tiles}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ui:AdaptiveGrid
+                                MinItemWidth="{Binding MinItemWidth}"
+                                ColumnSpacing="{Binding ColumnSpacing}"
+                                RowSpacing="{Binding RowSpacing}" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sys:Int32">
+                            <controls:NumberedTile Number="{Binding}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="MinItemWidth" Target="MinItemWidthBox" />
+                            <NumericUpDown
+                                x:Name="MinItemWidthBox"
+                                Minimum="48"
+                                Maximum="320"
+                                Increment="16"
+                                FormatString="0"
+                                Value="{Binding MinItemWidth}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="ColumnSpacing" Target="ColumnSpacingBox" />
+                            <NumericUpDown
+                                x:Name="ColumnSpacingBox"
+                                Minimum="0"
+                                Maximum="32"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding ColumnSpacing}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="RowSpacing" Target="RowSpacingBox" />
+                            <NumericUpDown
+                                x:Name="RowSpacingBox"
+                                Minimum="0"
+                                Maximum="32"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding RowSpacing}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Number of items" Target="CountBox" />
+                            <NumericUpDown
+                                x:Name="CountBox"
+                                Minimum="1"
+                                Maximum="16"
+                                FormatString="0"
+                                Value="{Binding TileCount}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Cards of equal height"
+                Description="The cards of a row take the height of the tallest card. The rows line up even when a comment wraps. Make the window narrower to see the rows grow."
+                XamlCode="{Binding CardsXaml}">
+                <ItemsControl ItemsSource="{Binding Comments}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ui:AdaptiveGrid MinItemWidth="200" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sampleData:Comment">
+                            <ui:Card VerticalAlignment="Stretch" VerticalContentAlignment="Top">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding Author}" />
+                                    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </ui:Card>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

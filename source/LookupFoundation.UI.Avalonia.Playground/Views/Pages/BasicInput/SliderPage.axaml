@@ -1,0 +1,179 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.BasicInput.SliderPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:basicInput="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.BasicInput"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    x:DataType="basicInput:SliderViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Slider"
+                        Description="Drag the thumb or click the track to change the value between Minimum and Maximum. A vertical slider has its maximum at the top, and IsDirectionReversed swaps the ends of the track. Set TickPlacement to draw a tick mark every TickFrequency, and IsSnapToTickEnabled to True to move the thumb only to the ticks."
+                        XamlCode="{Binding RangeXaml}"
+                        Output="{Binding RangeOutput}">
+                        <StackPanel Spacing="8">
+                            <Label
+                                Padding="0"
+                                Content="{Binding Header}"
+                                Target="VolumeSlider"
+                                IsVisible="{Binding IsHeaderVisible}" />
+                            <Slider
+                                x:Name="VolumeSlider"
+                                Height="{Binding RangeHeight}"
+                                HorizontalAlignment="{Binding RangeAlignment}"
+                                Minimum="{Binding Minimum}"
+                                Maximum="{Binding Maximum}"
+                                Orientation="{Binding Orientation}"
+                                IsDirectionReversed="{Binding IsDirectionReversed}"
+                                TickPlacement="{Binding TickPlacement}"
+                                TickFrequency="{Binding TickFrequency}"
+                                IsSnapToTickEnabled="{Binding IsSnapToTickEnabled}"
+                                IsEnabled="{Binding IsRangeEnabled}"
+                                Value="{Binding RangeValue}" />
+                        </StackPanel>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Header" Target="HeaderBox" />
+                                    <TextBox x:Name="HeaderBox" Text="{Binding Header}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Minimum" Target="MinimumBox" />
+                                    <NumericUpDown
+                                        x:Name="MinimumBox"
+                                        Increment="10"
+                                        FormatString="0"
+                                        Value="{Binding Minimum}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Maximum" Target="MaximumBox" />
+                                    <NumericUpDown
+                                        x:Name="MaximumBox"
+                                        Increment="10"
+                                        FormatString="0"
+                                        Value="{Binding Maximum}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Orientation" Target="OrientationBox" />
+                                    <ComboBox
+                                        x:Name="OrientationBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Orientations}"
+                                        SelectedItem="{Binding Orientation}" />
+                                </StackPanel>
+                                <CheckBox Content="IsDirectionReversed" IsChecked="{Binding IsDirectionReversed}" />
+                                <StackPanel Spacing="4">
+                                    <Label Content="TickPlacement" Target="TickPlacementBox" />
+                                    <ComboBox
+                                        x:Name="TickPlacementBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding TickPlacements}"
+                                        SelectedItem="{Binding TickPlacement}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="TickFrequency" Target="TickFrequencyBox" />
+                                    <NumericUpDown
+                                        x:Name="TickFrequencyBox"
+                                        Minimum="5"
+                                        Maximum="50"
+                                        Increment="5"
+                                        FormatString="0"
+                                        Value="{Binding TickFrequency}" />
+                                </StackPanel>
+                                <CheckBox Content="IsSnapToTickEnabled" IsChecked="{Binding IsSnapToTickEnabled}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsRangeEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Keyboard steps"
+                        Description="Focus the slider and press the arrow keys to step by SmallChange, or Page Up and Page Down to step by LargeChange."
+                        XamlCode="{Binding KeyboardXaml}"
+                        Output="{Binding KeyboardOutput}">
+                        <Slider
+                            SmallChange="{Binding SmallChange}"
+                            LargeChange="{Binding LargeChange}"
+                            Value="{Binding KeyboardValue}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="SmallChange" Target="SmallChangeBox" />
+                                    <NumericUpDown
+                                        x:Name="SmallChangeBox"
+                                        Minimum="1"
+                                        Maximum="20"
+                                        Increment="1"
+                                        FormatString="0"
+                                        Value="{Binding SmallChange}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="LargeChange" Target="LargeChangeBox" />
+                                    <NumericUpDown
+                                        x:Name="LargeChangeBox"
+                                        Minimum="5"
+                                        Maximum="50"
+                                        Increment="5"
+                                        FormatString="0"
+                                        Value="{Binding LargeChange}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Slider">
+                        <DataTemplate>
+                            <Slider Width="100" Value="40" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Slider, tick marks">
+                        <DataTemplate>
+                            <Slider
+                                Width="100"
+                                Value="40"
+                                TickFrequency="20"
+                                TickPlacement="Outside" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Slider, vertical">
+                        <DataTemplate>
+                            <Slider
+                                Height="80"
+                                Value="40"
+                                Orientation="Vertical" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Slider, error">
+                        <DataTemplate>
+                            <Slider Width="100" Value="40">
+                                <DataValidationErrors.Error>
+                                    <DataValidationException>
+                                        <x:Arguments>
+                                            <x:String>Out of range</x:String>
+                                        </x:Arguments>
+                                    </DataValidationException>
+                                </DataValidationErrors.Error>
+                            </Slider>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

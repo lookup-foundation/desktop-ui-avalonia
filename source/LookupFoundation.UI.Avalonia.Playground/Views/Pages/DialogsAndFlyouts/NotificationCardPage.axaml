@@ -1,0 +1,136 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.DialogsAndFlyouts.NotificationCardPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:dialogsAndFlyouts="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.DialogsAndFlyouts"
+    x:DataType="dialogsAndFlyouts:NotificationCardViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <!-- The theme draws a notification only inside a window notification manager -->
+    <UserControl.DataTemplates>
+        <DataTemplate x:DataType="INotification">
+            <StackPanel Margin="0,14,0,16" Spacing="4">
+                <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding Title}" />
+                <TextBlock
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="{Binding Message}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.DataTemplates>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Notification"
+                        Description="Show a notification from a view model with INotificationService.Show. It appears in the top-right corner of the window, runs its OnClick action when you click it, and closes by itself after its Expiration. With an Expiration of zero, it stays on screen until you click its close button."
+                        CSharpCode="{Binding NotificationCode}"
+                        Output="{Binding ClickOutput}">
+                        <Button Content="Show notification" Command="{Binding ShowNotificationCommand}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Type" Target="TypeBox" />
+                                    <ComboBox
+                                        x:Name="TypeBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Severities}"
+                                        SelectedItem="{Binding Type}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Title" Target="TitleBox" />
+                                    <TextBox x:Name="TitleBox" Text="{Binding Title}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Message" Target="MessageBox" />
+                                    <TextBox
+                                        x:Name="MessageBox"
+                                        Text="{Binding Message}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="{Binding ExpirationLabel}" Target="ExpirationSlider" />
+                                    <Slider
+                                        x:Name="ExpirationSlider"
+                                        Minimum="0"
+                                        Maximum="10"
+                                        TickFrequency="1"
+                                        IsSnapToTickEnabled="True"
+                                        TickPlacement="BottomRight"
+                                        Value="{Binding ExpirationSeconds}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Stacked notifications"
+                        Description="The window shows up to five notifications at once, and a new one closes the oldest. Click Show six notifications and watch the oldest one close when the sixth appears."
+                        CSharpCode="{Binding StackCode}"
+                        Output="{Binding StackOutput}">
+                        <Button Content="Show six notifications" Command="{Binding ShowStackNotificationsCommand}" />
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Information" StatePartName="CloseButton">
+                        <DataTemplate>
+                            <NotificationCard>
+                                <Notification Title="Title" Message="Message" />
+                            </NotificationCard>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Success" StatePartName="CloseButton">
+                        <DataTemplate>
+                            <NotificationCard>
+                                <Notification
+                                    Title="Title"
+                                    Message="Message"
+                                    Type="Success" />
+                            </NotificationCard>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Warning" StatePartName="CloseButton">
+                        <DataTemplate>
+                            <NotificationCard>
+                                <Notification
+                                    Title="Title"
+                                    Message="Message"
+                                    Type="Warning" />
+                            </NotificationCard>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Error" StatePartName="CloseButton">
+                        <DataTemplate>
+                            <NotificationCard>
+                                <Notification
+                                    Title="Title"
+                                    Message="Message"
+                                    Type="Error" />
+                            </NotificationCard>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text" StatePartName="CloseButton">
+                        <DataTemplate>
+                            <NotificationCard Width="240">
+                                <Notification Title="The quarterly report is ready to download" Message="The report covers every project of the team from January to March." />
+                            </NotificationCard>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

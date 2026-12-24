@@ -1,0 +1,52 @@
+{
+  // An element with one or two attributes stays on one line.
+  // An element with three or more puts each attribute on its own line, one indent deeper than the element.
+  "AttributesTolerance": 2,
+  "KeepFirstAttributeOnSameLine": false,
+  "MaxAttributesPerLine": 1,
+  "MaxAttributeCharactersPerLine": 0,
+  "SeparateByGroups": false,
+  "AttributeIndentation": 0,
+  "AttributeIndentationStyle": "Spaces",
+  "RootElementLineBreakRule": "Always",
+  "NewlineExemptionElements": "Setter, StaticResource, GradientStop, RotateTransform, ScaleTransform, SkewTransform, TranslateTransform",
+
+  // XAML Styler orders the attributes by group, then by their entry in the group.
+  // Attributes that match one entry follow the order of the author.
+  // The custom namespaces follow the first letter of their prefix: a sort by name would also sort the other properties.
+  "EnableAttributeReordering": true,
+  "OrderAttributesByName": false,
+  "IgnoreDesignTimeReferencePrefix": false,
+  "FirstLineAttributes": "",
+  "AttributeOrderingRuleGroups": [
+    "x:Class",
+    "xmlns, xmlns:x, xmlns:d, xmlns:mc",
+    "xmlns:a*, xmlns:b*, xmlns:c*, xmlns:d*, xmlns:e*, xmlns:f*, xmlns:g*, xmlns:h*, xmlns:i*, xmlns:j*, xmlns:k*, xmlns:l*, xmlns:m*, xmlns:n*, xmlns:o*, xmlns:p*, xmlns:q*, xmlns:r*, xmlns:s*, xmlns:t*, xmlns:u*, xmlns:v*, xmlns:w*, xmlns:x*, xmlns:y*, xmlns:z*, xmlns:*",
+    "x:Key, x:Name, Name, x:DataType, x:ClassModifier",
+    "d:*",
+    "Classes, Classes.*, Theme",
+    "Grid.Row, Grid.RowSpan, Grid.Column, Grid.ColumnSpan, DockPanel.Dock, Canvas.Left, Canvas.Top, Canvas.Right, Canvas.Bottom",
+    "Width, Height, MinWidth, MinHeight, MaxWidth, MaxHeight",
+    "Margin, Padding, HorizontalAlignment, VerticalAlignment, HorizontalContentAlignment, VerticalContentAlignment, ZIndex",
+    "*",
+    "Click, Tapped, DoubleTapped, Holding, KeyDown, KeyUp, TextInput, GotFocus, LostFocus, PointerEntered, PointerExited, PointerMoved, PointerPressed, PointerReleased, PointerCaptureLost, PointerWheelChanged, ContextRequested, Loaded, Unloaded, AttachedToVisualTree, DetachedFromVisualTree, SizeChanged, DataContextChanged, TextChanged, SelectionChanged, ValueChanged, IsCheckedChanged, Opening, Opened, Closing, Closed, Expanded, Collapsed, ActionButtonClick, CloseButtonClick, ItemClicked, Navigated",
+    "mc:Ignorable"
+  ],
+
+  "PutEndingBracketOnNewLine": false,
+  "RemoveEndingTagOfEmptyElement": true,
+  "SpaceBeforeClosingSlash": true,
+  "RemoveDesignTimeReferences": false,
+  "ReorderVSM": "None",
+  "ReorderGridChildren": false,
+  "ReorderCanvasChildren": false,
+  "ReorderSetters": "None",
+
+  // A markup extension stays on the line of its attribute.
+  "FormatMarkupExtension": false,
+  "ThicknessSeparator": "Comma",
+  "ThicknessAttributes": "Margin, Padding, BorderThickness",
+  "CommentPadding": 1,
+  "IndentSize": 4,
+  "IndentWithTabs": false
+}

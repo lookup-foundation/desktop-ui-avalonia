@@ -1,0 +1,75 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.NativeAot.Views.NavigationView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="https://github.com/lookup-foundation">
+
+    <StackPanel Spacing="16">
+        <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Navigation" />
+
+        <ui:BreadcrumbBar>
+            <x:String>Home</x:String>
+            <x:String>Documents</x:String>
+            <x:String>Reports</x:String>
+        </ui:BreadcrumbBar>
+
+        <ui:NavigationAnchor HorizontalAlignment="Left" Label="Documentation" />
+
+        <TabControl>
+            <TabItem Header="First">
+                <TextBlock Text="First tab" />
+            </TabItem>
+            <TabItem Header="Second">
+                <TextBlock Text="Second tab" />
+            </TabItem>
+        </TabControl>
+
+        <TabStrip SelectedIndex="0">
+            <TabStripItem Content="Overview" />
+            <TabStripItem Content="Activity" />
+        </TabStrip>
+
+        <Carousel Height="80" SelectedIndex="0">
+            <TextBlock Text="First slide" />
+            <TextBlock Text="Second slide" />
+        </Carousel>
+
+        <TransitioningContentControl Content="Transitioning content" />
+
+        <NavigationPage x:Name="Pages" Height="160" />
+
+        <TabbedPage Height="160">
+            <ContentPage Header="Home">
+                <TextBlock Text="Home page" />
+            </ContentPage>
+            <ContentPage Header="Photos">
+                <TextBlock Text="Photos page" />
+            </ContentPage>
+        </TabbedPage>
+
+        <CarouselPage Height="160">
+            <ContentPage Header="Welcome">
+                <TextBlock Text="Welcome page" />
+            </ContentPage>
+            <ContentPage Header="Get started">
+                <TextBlock Text="Get started page" />
+            </ContentPage>
+        </CarouselPage>
+
+        <DrawerPage
+            Height="160"
+            DrawerLayoutBehavior="Split"
+            DrawerLength="160"
+            IsOpen="True">
+            <DrawerPage.Drawer>
+                <TextBlock Text="Drawer" />
+            </DrawerPage.Drawer>
+            <DrawerPage.Content>
+                <ContentPage Header="Files">
+                    <TextBlock Text="Files page" />
+                </ContentPage>
+            </DrawerPage.Content>
+        </DrawerPage>
+    </StackPanel>
+
+</UserControl>

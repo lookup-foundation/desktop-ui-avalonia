@@ -1,0 +1,159 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Text.AutoCompleteBoxPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:text="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Text"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="text:AutoCompleteBoxViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Auto-complete box"
+                        Description="Start typing a city name, and the auto-complete box suggests the cities that match. Pick one with the arrow keys and Enter, or click it. Set IsTextCompletionEnabled to True to fill in the rest of the first match as you type."
+                        XamlCode="{Binding AutoCompleteXaml}">
+                        <AutoCompleteBox
+                            Width="280"
+                            HorizontalAlignment="Left"
+                            PlaceholderText="{Binding PlaceholderText}"
+                            UseFloatingPlaceholder="{Binding IsPlaceholderFloating}"
+                            FilterMode="{Binding FilterMode}"
+                            MinimumPrefixLength="{Binding MinimumPrefixLength}"
+                            IsTextCompletionEnabled="{Binding IsTextCompletionEnabled}"
+                            ItemsSource="{Binding CityNames}">
+                            <AutoCompleteBox.InnerLeftContent>
+                                <ui:SymbolIcon Symbol="Location" IsVisible="{Binding HasIcon}" />
+                            </AutoCompleteBox.InnerLeftContent>
+                        </AutoCompleteBox>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="PlaceholderText" Target="PlaceholderBox" />
+                                    <TextBox x:Name="PlaceholderBox" Text="{Binding PlaceholderText}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="FilterMode" Target="FilterModeBox" />
+                                    <ComboBox
+                                        x:Name="FilterModeBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding FilterModes}"
+                                        SelectedItem="{Binding FilterMode}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="MinimumPrefixLength" Target="PrefixLengthBox" />
+                                    <ComboBox
+                                        x:Name="PrefixLengthBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding PrefixLengths}"
+                                        SelectedItem="{Binding MinimumPrefixLength}" />
+                                </StackPanel>
+                                <CheckBox Content="UseFloatingPlaceholder" IsChecked="{Binding IsPlaceholderFloating}" />
+                                <CheckBox Content="IsTextCompletionEnabled" IsChecked="{Binding IsTextCompletionEnabled}" />
+                                <CheckBox Content="InnerLeftContent" IsChecked="{Binding HasIcon}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Auto-complete box with a data template"
+                        Description="Set ItemTemplate to draw each suggestion your way. ValueMemberBinding chooses the text of a suggestion: the filter matches it, and a pick puts it in the box."
+                        XamlCode="{x:Static text:AutoCompleteBoxViewModel.TemplateXaml}"
+                        Output="{Binding TemplateOutput}">
+                        <AutoCompleteBox
+                            Width="280"
+                            HorizontalAlignment="Left"
+                            PlaceholderText="City"
+                            FilterMode="Contains"
+                            ItemsSource="{Binding Cities}"
+                            SelectedItem="{Binding SelectedCity}"
+                            ValueMemberBinding="{Binding Name, x:DataType=sampleData:City}">
+                            <AutoCompleteBox.ItemTemplate>
+                                <DataTemplate x:DataType="sampleData:City">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" />
+                                        <TextBlock
+                                            Theme="{StaticResource CaptionTextBlockStyle}"
+                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                            Text="{Binding Country}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </AutoCompleteBox.ItemTemplate>
+                        </AutoCompleteBox>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <!--
+                    An auto-complete box draws every state on its text box.
+                    The text box takes the focus in place of the box and draws no focus visual.
+                -->
+                <controls:StateMatrix>
+                    <controls:StateMatrix.CellPseudoClasses>
+                        <controls:StateMatrixPseudoClass
+                            Name=":focus"
+                            State="Focused"
+                            PartName="PART_TextBox" />
+                    </controls:StateMatrix.CellPseudoClasses>
+                    <controls:StateMatrixRow Header="Placeholder" StatePartName="PART_TextBox">
+                        <DataTemplate>
+                            <AutoCompleteBox
+                                Width="160"
+                                FocusAdorner="{x:Null}"
+                                PlaceholderText="City" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Text" StatePartName="PART_TextBox">
+                        <DataTemplate>
+                            <AutoCompleteBox
+                                Width="160"
+                                FocusAdorner="{x:Null}"
+                                Text="Lisbon" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Icon" StatePartName="PART_TextBox">
+                        <DataTemplate>
+                            <AutoCompleteBox
+                                Width="160"
+                                FocusAdorner="{x:Null}"
+                                PlaceholderText="Search">
+                                <AutoCompleteBox.InnerLeftContent>
+                                    <ui:SymbolIcon Symbol="Search" />
+                                </AutoCompleteBox.InnerLeftContent>
+                            </AutoCompleteBox>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Error" StatePartName="PART_TextBox">
+                        <DataTemplate>
+                            <AutoCompleteBox
+                                Width="160"
+                                FocusAdorner="{x:Null}"
+                                Text="Atlantis"
+                                DataValidationErrors.Errors="{x:Static text:AutoCompleteBoxViewModel.StateErrors}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text" StatePartName="PART_TextBox">
+                        <DataTemplate>
+                            <AutoCompleteBox
+                                Width="160"
+                                FocusAdorner="{x:Null}"
+                                PlaceholderText="Pick the city of the head office" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

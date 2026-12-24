@@ -1,0 +1,89 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Layout.BorderPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:layout="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Layout"
+    x:DataType="layout:BorderViewModel"
+    d:DesignHeight="800"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Border"
+                Description="A border draws a background and an outline around one child. Set CornerRadius to round the corners, and Padding to add space between the child and the outline."
+                XamlCode="{Binding BorderXaml}">
+                <Border
+                    Padding="{Binding Padding}"
+                    HorizontalAlignment="Left"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="{Binding BorderThickness}"
+                    CornerRadius="{Binding CornerRadius}">
+                    <TextBlock Text="{Binding DocumentName}" TextWrapping="Wrap" />
+                </Border>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="BorderThickness" Target="ThicknessBox" />
+                            <NumericUpDown
+                                x:Name="ThicknessBox"
+                                Minimum="0"
+                                Maximum="8"
+                                Increment="1"
+                                FormatString="0"
+                                Value="{Binding OutlineWidth}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="CornerRadius" Target="RadiusBox" />
+                            <NumericUpDown
+                                x:Name="RadiusBox"
+                                Minimum="0"
+                                Maximum="32"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding CornerSize}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Padding" Target="PaddingBox" />
+                            <NumericUpDown
+                                x:Name="PaddingBox"
+                                Minimum="0"
+                                Maximum="32"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding PaddingSize}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Border that clips its content"
+                Description="A child with square corners sticks out of a rounded border. Turn on ClipToBounds to cut the child to the rounded corners."
+                XamlCode="{Binding ClipXaml}">
+                <Border
+                    Width="240"
+                    HorizontalAlignment="Left"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="16"
+                    ClipToBounds="{Binding IsClippedToBounds}">
+                    <StackPanel>
+                        <Border Height="48" Background="{DynamicResource AccentFillColorDefaultBrush}" />
+                        <TextBlock Margin="12" Text="{Binding PlaceName}" />
+                    </StackPanel>
+                </Border>
+                <controls:ControlExample.Options>
+                    <CheckBox Content="ClipToBounds" IsChecked="{Binding IsClippedToBounds}" />
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

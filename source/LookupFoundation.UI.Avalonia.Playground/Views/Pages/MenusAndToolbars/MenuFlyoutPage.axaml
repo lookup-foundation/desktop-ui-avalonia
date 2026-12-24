@@ -1,0 +1,272 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.MenusAndToolbars.MenuFlyoutPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:menusAndToolbars="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.MenusAndToolbars"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="menusAndToolbars:MenuFlyoutViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Menu flyout"
+                        Description="A menu flyout lists the commands of a button and closes when you pick one. With ShowMode set to TransientWithDismissOnPointerMoveAway, it also closes when the pointer moves away."
+                        XamlCode="{Binding ButtonXaml}"
+                        Output="{Binding ButtonOutput}">
+                        <Button>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ui:SymbolIcon Symbol="Add" />
+                                <TextBlock Text="New" />
+                            </StackPanel>
+                            <Button.Flyout>
+                                <MenuFlyout Placement="{Binding Placement}" ShowMode="{Binding ShowMode}">
+                                    <MenuItem
+                                        Header="Folder"
+                                        InputGesture="Ctrl+Shift+N"
+                                        Command="{Binding CreateCommand}"
+                                        CommandParameter="Folder">
+                                        <MenuItem.Icon>
+                                            <ui:SymbolIcon Symbol="Folder" />
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                    <MenuItem
+                                        Header="Text document"
+                                        Command="{Binding CreateCommand}"
+                                        CommandParameter="Text document">
+                                        <MenuItem.Icon>
+                                            <ui:SymbolIcon Symbol="Document" />
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                    <MenuItem
+                                        Header="Spreadsheet"
+                                        Command="{Binding CreateCommand}"
+                                        CommandParameter="Spreadsheet">
+                                        <MenuItem.Icon>
+                                            <ui:SymbolIcon Symbol="Grid" />
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                </MenuFlyout>
+                            </Button.Flyout>
+                        </Button>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Placement" Target="PlacementBox" />
+                                    <ComboBox
+                                        x:Name="PlacementBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Placements}"
+                                        SelectedItem="{Binding Placement}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="ShowMode" Target="ShowModeBox" />
+                                    <ComboBox
+                                        x:Name="ShowModeBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding ShowModes}"
+                                        SelectedItem="{Binding ShowMode}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Context flyout"
+                        Description="Set ContextFlyout of a control to open the menu at the pointer when you right-click. An item with child items opens a submenu."
+                        XamlCode="{x:Static menusAndToolbars:MenuFlyoutViewModel.ContextXaml}"
+                        Output="{Binding ContextOutput}">
+                        <Border
+                            Padding="24,16"
+                            HorizontalAlignment="Left"
+                            CornerRadius="{DynamicResource OverlayCornerRadius}"
+                            Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <ui:SymbolIcon Symbol="Document" FontSize="24" />
+                                <TextBlock VerticalAlignment="Center" Text="Right-click the document" />
+                            </StackPanel>
+                            <Border.ContextFlyout>
+                                <MenuFlyout>
+                                    <MenuItem
+                                        Header="Open"
+                                        Command="{Binding RunCommand}"
+                                        CommandParameter="Open">
+                                        <MenuItem.Icon>
+                                            <ui:SymbolIcon Symbol="Open" />
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                    <MenuItem
+                                        Header="Rename"
+                                        InputGesture="F2"
+                                        Command="{Binding RunCommand}"
+                                        CommandParameter="Rename">
+                                        <MenuItem.Icon>
+                                            <ui:SymbolIcon Symbol="Rename" />
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                    <MenuItem Header="Share">
+                                        <MenuItem.Icon>
+                                            <ui:SymbolIcon Symbol="Share" />
+                                        </MenuItem.Icon>
+                                        <MenuItem
+                                            Header="Email"
+                                            Command="{Binding RunCommand}"
+                                            CommandParameter="Share › Email">
+                                            <MenuItem.Icon>
+                                                <ui:SymbolIcon Symbol="Mail" />
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                        <MenuItem
+                                            Header="Copy link"
+                                            Command="{Binding RunCommand}"
+                                            CommandParameter="Share › Copy link">
+                                            <MenuItem.Icon>
+                                                <ui:SymbolIcon Symbol="Copy" />
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                    </MenuItem>
+                                    <Separator />
+                                    <MenuItem
+                                        Header="Delete"
+                                        InputGesture="Delete"
+                                        Command="{Binding RunCommand}"
+                                        CommandParameter="Delete">
+                                        <MenuItem.Icon>
+                                            <ui:SymbolIcon Symbol="Delete" />
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                </MenuFlyout>
+                            </Border.ContextFlyout>
+                        </Border>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Check and radio items"
+                        Description="Radio items pick one sort field, and a check item turns descending order on or off. Set StaysOpenOnClick to change both without opening the flyout again."
+                        XamlCode="{Binding SortXaml}">
+                        <Button>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ui:SymbolIcon Symbol="ArrowSort" />
+                                <TextBlock Text="{Binding SortField, StringFormat='Sort by {0}'}" />
+                            </StackPanel>
+                            <Button.Flyout>
+                                <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                                    <MenuItem
+                                        Header="Name"
+                                        ToggleType="Radio"
+                                        GroupName="SortField"
+                                        StaysOpenOnClick="{Binding StaysOpenOnClick}"
+                                        IsChecked="{Binding IsSortedByName}" />
+                                    <MenuItem
+                                        Header="Date modified"
+                                        ToggleType="Radio"
+                                        GroupName="SortField"
+                                        StaysOpenOnClick="{Binding StaysOpenOnClick}"
+                                        IsChecked="{Binding IsSortedByDate}" />
+                                    <MenuItem
+                                        Header="Size"
+                                        ToggleType="Radio"
+                                        GroupName="SortField"
+                                        StaysOpenOnClick="{Binding StaysOpenOnClick}"
+                                        IsChecked="{Binding IsSortedBySize}" />
+                                    <Separator />
+                                    <MenuItem
+                                        Header="Descending"
+                                        ToggleType="CheckBox"
+                                        StaysOpenOnClick="{Binding StaysOpenOnClick}"
+                                        IsChecked="{Binding IsDescending}" />
+                                </MenuFlyout>
+                            </Button.Flyout>
+                        </Button>
+                        <controls:ControlExample.Options>
+                            <CheckBox Content="StaysOpenOnClick" IsChecked="{Binding StaysOpenOnClick}" />
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <!--
+                    A menu item draws the pointer-over look through :selected.
+                    It draws the pressed look through :pressed with :pointerover on its layout root.
+                -->
+                <controls:StateMatrix>
+                    <controls:StateMatrix.CellPseudoClasses>
+                        <controls:StateMatrixPseudoClass Name=":selected" State="PointerOver" />
+                        <controls:StateMatrixPseudoClass Name=":selected" State="Pressed" />
+                        <controls:StateMatrixPseudoClass
+                            Name=":pointerover"
+                            State="Pressed"
+                            PartName="PART_LayoutRoot" />
+                    </controls:StateMatrix.CellPseudoClasses>
+                    <controls:StateMatrixRow Header="Item">
+                        <DataTemplate>
+                            <MenuItem Header="Open" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Icon">
+                        <DataTemplate>
+                            <MenuItem Header="Copy">
+                                <MenuItem.Icon>
+                                    <ui:SymbolIcon Symbol="Copy" />
+                                </MenuItem.Icon>
+                            </MenuItem>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Gesture">
+                        <DataTemplate>
+                            <MenuItem Header="Rename" InputGesture="F2" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Submenu">
+                        <DataTemplate>
+                            <MenuItem Header="Share">
+                                <MenuItem Header="Email" />
+                            </MenuItem>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Check, checked">
+                        <DataTemplate>
+                            <MenuItem
+                                Header="Pinned"
+                                ToggleType="CheckBox"
+                                IsChecked="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Radio, checked">
+                        <DataTemplate>
+                            <MenuItem
+                                Header="Name"
+                                ToggleType="Radio"
+                                IsChecked="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <MenuItem
+                                MaxWidth="180"
+                                Header="Export the selected rows"
+                                InputGesture="Ctrl+E">
+                                <MenuItem.Icon>
+                                    <ui:SymbolIcon Symbol="Share" />
+                                </MenuItem.Icon>
+                            </MenuItem>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

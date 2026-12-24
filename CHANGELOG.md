@@ -1,0 +1,8 @@
+# 0.1.0
+
+The first release of the packages:
+
+- `LookupFoundation.UI.Avalonia.Theme` is the Fluent 2 theme of Avalonia 12.2.2 with fixes of its bugs and with text of 13 pixels centered for Segoe UI.
+- `LookupFoundation.UI.Avalonia` contains the controls, the icons, the converters, the navigation, and the dialog and notification services.
+- `LookupFoundation.UI.Avalonia.DataGrid` is a Fluent 2 theme of the ProDataGrid `DataGrid`, switched by the density of the application.
+- `LookupFoundation.UI.Avalonia.Playground` contains the pages of the gallery.

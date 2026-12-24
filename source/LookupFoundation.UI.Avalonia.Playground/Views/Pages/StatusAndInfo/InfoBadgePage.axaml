@@ -1,0 +1,212 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.StatusAndInfo.InfoBadgePage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:statusAndInfo="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.StatusAndInfo"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="statusAndInfo:InfoBadgeViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="ui|InfoBadge.symbolIcon">
+            <Setter Property="Icon">
+                <Template>
+                    <ui:SymbolIcon Symbol="Alert" />
+                </Template>
+            </Setter>
+        </Style>
+        <Style Selector="ui|InfoBadge.fontIcon">
+            <Setter Property="Icon">
+                <Template>
+                    <ui:FontIcon Glyph="{x:Static statusAndInfo:InfoBadgeViewModel.FontIconGlyph}" />
+                </Template>
+            </Setter>
+        </Style>
+        <Style Selector="ui|InfoBadge.attention">
+            <Setter Property="Theme" Value="{StaticResource AttentionDotInfoBadgeTheme}" />
+        </Style>
+        <Style Selector="ui|InfoBadge.informational">
+            <Setter Property="Theme" Value="{StaticResource InformationalDotInfoBadgeTheme}" />
+        </Style>
+        <Style Selector="ui|InfoBadge.success">
+            <Setter Property="Theme" Value="{StaticResource SuccessDotInfoBadgeTheme}" />
+        </Style>
+        <Style Selector="ui|InfoBadge.caution">
+            <Setter Property="Theme" Value="{StaticResource CautionDotInfoBadgeTheme}" />
+        </Style>
+        <Style Selector="ui|InfoBadge.critical">
+            <Setter Property="Theme" Value="{StaticResource CriticalDotInfoBadgeTheme}" />
+        </Style>
+        <Style Selector="ui|InfoBadge.attention.themeIcon">
+            <Setter Property="Theme" Value="{StaticResource AttentionIconInfoBadgeTheme}" />
+        </Style>
+        <Style Selector="ui|InfoBadge.informational.themeIcon">
+            <Setter Property="Theme" Value="{StaticResource InformationalIconInfoBadgeTheme}" />
+        </Style>
+        <Style Selector="ui|InfoBadge.success.themeIcon">
+            <Setter Property="Theme" Value="{StaticResource SuccessIconInfoBadgeTheme}" />
+        </Style>
+        <Style Selector="ui|InfoBadge.caution.themeIcon">
+            <Setter Property="Theme" Value="{StaticResource CautionIconInfoBadgeTheme}" />
+        </Style>
+        <Style Selector="ui|InfoBadge.critical.themeIcon">
+            <Setter Property="Theme" Value="{StaticResource CriticalIconInfoBadgeTheme}" />
+        </Style>
+        <Style Selector="ui|InfoBadge.square">
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
+        <Style Selector="ui|InfoBadge.rounded">
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
+    </UserControl.Styles>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Info badge"
+                        Description="An info badge shows its Value when the value is 0 or more. Without a value, it shows its Icon, or a dot when it has no icon. Each severity theme comes in a dot, a value, and an icon version, and the icon version draws an icon of its own."
+                        XamlCode="{Binding BadgeXaml}">
+                        <ui:InfoBadge
+                            Classes.symbolIcon="{Binding HasSymbolIcon}"
+                            Classes.fontIcon="{Binding HasFontIcon}"
+                            Classes.themeIcon="{Binding HasThemeIcon}"
+                            Classes.attention="{Binding IsAttention}"
+                            Classes.informational="{Binding IsInformational}"
+                            Classes.success="{Binding IsSuccess}"
+                            Classes.caution="{Binding IsCaution}"
+                            Classes.critical="{Binding IsCritical}"
+                            Classes.square="{Binding IsSquare}"
+                            Classes.rounded="{Binding IsRounded}"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Value="{Binding Value}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Value" Target="ValueBox" />
+                                    <NumericUpDown
+                                        x:Name="ValueBox"
+                                        Minimum="-1"
+                                        Maximum="9999"
+                                        Increment="1"
+                                        FormatString="0"
+                                        Value="{Binding Value}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Icon" Target="IconBox" />
+                                    <ComboBox
+                                        x:Name="IconBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Icons}"
+                                        SelectedItem="{Binding Icon}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Theme" Target="SeverityBox" />
+                                    <ComboBox
+                                        x:Name="SeverityBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Severities}"
+                                        SelectedItem="{Binding Severity}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="CornerRadius" Target="CornerRadiusBox" />
+                                    <ComboBox
+                                        x:Name="CornerRadiusBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding CornerRadii}"
+                                        SelectedItem="{Binding CornerRadius}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Info badge on a button"
+                        Description="A badge doesn't place itself: put it in the same grid cell as the button and align it to a corner. Click the button to read the messages and clear the count."
+                        XamlCode="{Binding InboxXaml}"
+                        Output="{Binding InboxOutput}">
+                        <Grid HorizontalAlignment="Left">
+                            <Button
+                                Classes="subtle"
+                                Padding="8"
+                                ToolTip.Tip="Inbox"
+                                AutomationProperties.Name="Inbox"
+                                Command="{Binding OpenInboxCommand}">
+                                <ui:SymbolIcon Symbol="Mail" FontSize="20" />
+                            </Button>
+                            <ui:InfoBadge
+                                Margin="0,-4,-4,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                IsHitTestVisible="False"
+                                Value="{Binding UnreadCount}"
+                                IsVisible="{Binding HasUnreadMessages}" />
+                        </Grid>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="4">
+                                <Label Content="Value" Target="UnreadBox" />
+                                <NumericUpDown
+                                    x:Name="UnreadBox"
+                                    Minimum="0"
+                                    Maximum="999"
+                                    Increment="1"
+                                    FormatString="0"
+                                    Value="{Binding UnreadCount}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix States="Rest">
+                    <controls:StateMatrixRow Header="Dot">
+                        <DataTemplate>
+                            <ui:InfoBadge />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="One digit">
+                        <DataTemplate>
+                            <ui:InfoBadge Value="5" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Two digits">
+                        <DataTemplate>
+                            <ui:InfoBadge Value="23" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Three digits">
+                        <DataTemplate>
+                            <ui:InfoBadge Value="128" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Icon">
+                        <DataTemplate>
+                            <ui:InfoBadge Classes="symbolIcon" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Font icon">
+                        <DataTemplate>
+                            <ui:InfoBadge Classes="fontIcon" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Critical value">
+                        <DataTemplate>
+                            <ui:InfoBadge Theme="{StaticResource CriticalValueInfoBadgeTheme}" Value="3" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

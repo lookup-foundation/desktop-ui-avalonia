@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+    </PropertyGroup>
+
+    <!-- NuGet package -->
+    <PropertyGroup>
+        <IsPackable>true</IsPackable>
+        <Description>Controls, styles, navigation, and presentation services of Lookup Foundation for Avalonia applications.</Description>
+        <PackageTags>lookup-foundation;avalonia;ui</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <EnablePackageValidation>true</EnablePackageValidation>
+    </PropertyGroup>
+
+    <!-- GitHub Packages does not support symbol packages -->
+    <PropertyGroup>
+        <DebugType>embedded</DebugType>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="../../README.md" Pack="true" PackagePath=""/>
+        <None Include="Assets/Fonts/FluentSystemIcons-LICENSE.txt" Pack="true" PackagePath="licenses/FluentSystemIcons"/>
+        <None Include="Assets/Fonts/CommitMono-LICENSE.txt" Pack="true" PackagePath="licenses/CommitMono"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <AvaloniaResource Include="Assets/Fonts/*.ttf"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia"/>
+        <PackageReference Include="CommunityToolkit.Mvvm"/>
+        <PackageReference Include="Humanizer.Core"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\LookupFoundation.UI.Avalonia.Theme\LookupFoundation.UI.Avalonia.Theme.csproj"/>
+    </ItemGroup>
+
+</Project>

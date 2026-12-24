@@ -1,0 +1,74 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.NativeAot.Views.CollectionsView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.NativeAot.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation">
+
+    <StackPanel Spacing="16">
+        <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Collections" />
+
+        <ItemsControl>
+            <TextBlock Text="First item" />
+            <TextBlock Text="Second item" />
+        </ItemsControl>
+
+        <ListBox SelectedIndex="0">
+            <ListBoxItem Content="First item" />
+            <ListBoxItem Content="Second item" />
+        </ListBox>
+
+        <TreeView>
+            <TreeViewItem Header="Folder" IsExpanded="True">
+                <TreeViewItem Header="File" />
+            </TreeViewItem>
+        </TreeView>
+
+        <ui:VirtualizingItemsControl x:Name="Tiles" Height="120">
+            <ui:VirtualizingItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <ui:VirtualizingWrapPanel ItemSize="80,40" />
+                </ItemsPanelTemplate>
+            </ui:VirtualizingItemsControl.ItemsPanel>
+            <ui:VirtualizingItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:Int32">
+                    <TextBlock Text="{Binding}" />
+                </DataTemplate>
+            </ui:VirtualizingItemsControl.ItemTemplate>
+        </ui:VirtualizingItemsControl>
+
+        <TableView x:Name="PlanetTable" Height="240">
+            <TableView.Columns>
+                <TableViewColumn
+                    Width="160"
+                    Header="Planet"
+                    Binding="{Binding Name, x:DataType=sampleData:Planet}" />
+                <TableViewColumn
+                    Width="*"
+                    Header="Moons"
+                    Binding="{Binding MoonCount, x:DataType=sampleData:Planet}" />
+            </TableView.Columns>
+        </TableView>
+
+        <DataGrid
+            x:Name="PlanetGrid"
+            Height="240"
+            CanUserSortColumns="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Width="160"
+                    Header="Planet"
+                    Binding="{Binding Name, x:DataType=sampleData:Planet}" />
+                <DataGridTextColumn
+                    Width="100"
+                    Header="Moons"
+                    Binding="{Binding MoonCount, x:DataType=sampleData:Planet}" />
+                <DataGridCheckBoxColumn
+                    Width="*"
+                    Header="Rings"
+                    Binding="{Binding HasRings, x:DataType=sampleData:Planet}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </StackPanel>
+
+</UserControl>

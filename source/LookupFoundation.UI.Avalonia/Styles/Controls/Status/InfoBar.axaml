@@ -1,0 +1,370 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons">
+
+    <Design.PreviewWith>
+        <StackPanel
+            Width="480"
+            Margin="20"
+            Spacing="8">
+            <controls:InfoBar
+                IsOpen="True"
+                Title="Title"
+                Message="Essential app message." />
+            <controls:InfoBar
+                IsOpen="True"
+                Severity="Success"
+                Title="Title"
+                Message="Essential app message." />
+            <controls:InfoBar
+                IsOpen="True"
+                Severity="Warning"
+                Title="Title"
+                Message="Essential app message." />
+            <controls:InfoBar
+                IsOpen="True"
+                Severity="Error"
+                Title="Title"
+                Message="Essential app message." />
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <!--
+        The filled symbol draws the circle in the severity color with the glyph cut out.
+        A smaller filled circle under it shows the text color of the severity fill through the glyph.
+    -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="InfoBarErrorSeverityBackgroundBrush" ResourceKey="SystemFillColorCriticalBackgroundBrush" />
+            <StaticResource x:Key="InfoBarWarningSeverityBackgroundBrush" ResourceKey="SystemFillColorCautionBackgroundBrush" />
+            <StaticResource x:Key="InfoBarSuccessSeverityBackgroundBrush" ResourceKey="SystemFillColorSuccessBackgroundBrush" />
+            <StaticResource x:Key="InfoBarInformationalSeverityBackgroundBrush" ResourceKey="SystemFillColorAttentionBackgroundBrush" />
+            <StaticResource x:Key="InfoBarErrorSeverityIconBackground" ResourceKey="SystemFillColorCriticalBrush" />
+            <StaticResource x:Key="InfoBarWarningSeverityIconBackground" ResourceKey="SystemFillColorCautionBrush" />
+            <StaticResource x:Key="InfoBarSuccessSeverityIconBackground" ResourceKey="SystemFillColorSuccessBrush" />
+            <StaticResource x:Key="InfoBarInformationalSeverityIconBackground" ResourceKey="SystemFillColorAttentionBrush" />
+            <StaticResource x:Key="InfoBarErrorSeverityIconForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarWarningSeverityIconForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarSuccessSeverityIconForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarInformationalSeverityIconForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarTitleForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarHyperlinkButtonForeground" ResourceKey="AccentTextFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonBackgroundDisabled" ResourceKey="SubtleFillColorDisabledBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonBorderBrush" ResourceKey="ControlFillColorTransparentBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="InfoBarErrorSeverityBackgroundBrush" ResourceKey="SystemFillColorCriticalBackgroundBrush" />
+            <StaticResource x:Key="InfoBarWarningSeverityBackgroundBrush" ResourceKey="SystemFillColorCautionBackgroundBrush" />
+            <StaticResource x:Key="InfoBarSuccessSeverityBackgroundBrush" ResourceKey="SystemFillColorSuccessBackgroundBrush" />
+            <StaticResource x:Key="InfoBarInformationalSeverityBackgroundBrush" ResourceKey="SystemFillColorAttentionBackgroundBrush" />
+            <StaticResource x:Key="InfoBarErrorSeverityIconBackground" ResourceKey="SystemFillColorCriticalBrush" />
+            <StaticResource x:Key="InfoBarWarningSeverityIconBackground" ResourceKey="SystemFillColorCautionBrush" />
+            <StaticResource x:Key="InfoBarSuccessSeverityIconBackground" ResourceKey="SystemFillColorSuccessBrush" />
+            <StaticResource x:Key="InfoBarInformationalSeverityIconBackground" ResourceKey="SystemFillColorAttentionBrush" />
+            <StaticResource x:Key="InfoBarErrorSeverityIconForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarWarningSeverityIconForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarSuccessSeverityIconForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarInformationalSeverityIconForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarTitleForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarHyperlinkButtonForeground" ResourceKey="AccentTextFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonBackgroundDisabled" ResourceKey="SubtleFillColorDisabledBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="InfoBarCloseButtonBorderBrush" ResourceKey="ControlFillColorTransparentBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <x:Double x:Key="InfoBarMinHeight">48</x:Double>
+    <Thickness x:Key="InfoBarBorderThickness">1</Thickness>
+    <Thickness x:Key="InfoBarContentRootPadding">16,0,0,0</Thickness>
+    <Thickness x:Key="InfoBarPanelMargin">0,0,16,0</Thickness>
+
+    <!-- The margin separates the content from the right edge of a bar without a close button -->
+    <Thickness x:Key="InfoBarContentMargin">0,0,16,0</Thickness>
+
+    <Thickness x:Key="InfoBarIconMargin">0,16,14,16</Thickness>
+    <x:Double x:Key="InfoBarIconFontSize">16</x:Double>
+    <icons:Symbol x:Key="InfoBarInformationalIconSymbol">Info</icons:Symbol>
+    <icons:Symbol x:Key="InfoBarSuccessIconSymbol">CheckmarkCircle</icons:Symbol>
+    <icons:Symbol x:Key="InfoBarWarningIconSymbol">ErrorCircle</icons:Symbol>
+    <icons:Symbol x:Key="InfoBarErrorIconSymbol">DismissCircle</icons:Symbol>
+    <icons:Symbol x:Key="InfoBarIconBackgroundSymbol">Circle</icons:Symbol>
+    <x:Double x:Key="InfoBarIconBackgroundFontSize">12</x:Double>
+
+    <StaticResource x:Key="InfoBarTitleFontSize" ResourceKey="ControlContentThemeFontSize" />
+    <FontWeight x:Key="InfoBarTitleFontWeight">SemiBold</FontWeight>
+    <StaticResource x:Key="InfoBarMessageFontSize" ResourceKey="ControlContentThemeFontSize" />
+    <FontWeight x:Key="InfoBarMessageFontWeight">Normal</FontWeight>
+    <Thickness x:Key="InfoBarPanelHorizontalOrientationPadding">0,0,0,0</Thickness>
+    <Thickness x:Key="InfoBarPanelVerticalOrientationPadding">0,14,0,18</Thickness>
+    <Thickness x:Key="InfoBarTitleHorizontalOrientationMargin">0,14,0,0</Thickness>
+    <Thickness x:Key="InfoBarTitleVerticalOrientationMargin">0,14,0,0</Thickness>
+    <Thickness x:Key="InfoBarMessageHorizontalOrientationMargin">12,14,0,0</Thickness>
+    <Thickness x:Key="InfoBarMessageVerticalOrientationMargin">0,4,0,0</Thickness>
+    <Thickness x:Key="InfoBarActionHorizontalOrientationMargin">16,8,0,0</Thickness>
+    <Thickness x:Key="InfoBarActionVerticalOrientationMargin">0,12,0,0</Thickness>
+
+    <!-- The text of a link lines up with the title -->
+    <Thickness x:Key="InfoBarHyperlinkButtonMargin">-12,0,0,0</Thickness>
+
+    <x:Double x:Key="InfoBarCloseButtonSize">38</x:Double>
+    <x:Double x:Key="InfoBarCloseButtonGlyphSize">16</x:Double>
+    <Thickness x:Key="InfoBarCloseButtonMargin">5</Thickness>
+    <icons:Symbol x:Key="InfoBarCloseButtonSymbol">Dismiss</icons:Symbol>
+
+    <x:String x:Key="InfoBarCloseButtonName">Close</x:String>
+    <x:String x:Key="InfoBarCloseButtonTooltip">Close</x:String>
+    <x:String x:Key="InfoBarClosedNotification">Info bar closed</x:String>
+    <x:String x:Key="InfoBarIconSeverityInformationalName">Informational icon</x:String>
+    <x:String x:Key="InfoBarIconSeveritySuccessName">Success icon</x:String>
+    <x:String x:Key="InfoBarIconSeverityWarningName">Warning icon</x:String>
+    <x:String x:Key="InfoBarIconSeverityErrorName">Error icon</x:String>
+
+    <ControlTheme
+        x:Key="InfoBarCloseButtonTheme"
+        TargetType="Button"
+        BasedOn="{StaticResource DefaultButtonTheme}">
+        <Setter Property="Width" Value="{StaticResource InfoBarCloseButtonSize}" />
+        <Setter Property="Height" Value="{StaticResource InfoBarCloseButtonSize}" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Margin" Value="{StaticResource InfoBarCloseButtonMargin}" />
+        <Setter Property="Background" Value="{DynamicResource InfoBarCloseButtonBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource InfoBarCloseButtonForeground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InfoBarCloseButtonBorderBrush}" />
+
+        <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource InfoBarCloseButtonBackgroundPointerOver}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InfoBarCloseButtonBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InfoBarCloseButtonForegroundPointerOver}" />
+        </Style>
+
+        <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource InfoBarCloseButtonBackgroundPressed}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InfoBarCloseButtonBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InfoBarCloseButtonForegroundPressed}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource InfoBarCloseButtonBackgroundDisabled}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InfoBarCloseButtonBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InfoBarCloseButtonForegroundDisabled}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:InfoBar}" TargetType="controls:InfoBar">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="CloseButtonTheme" Value="{StaticResource InfoBarCloseButtonTheme}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource InfoBarTitleForeground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InfoBarBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource InfoBarBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="ContentRoot"
+                    VerticalAlignment="Top"
+                    IsVisible="False"
+                    Background="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <!-- A Background set on the bar overrides the severity color -->
+                    <Border
+                        Padding="{DynamicResource InfoBarContentRootPadding}"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                        <Grid
+                            MinHeight="{DynamicResource InfoBarMinHeight}"
+                            ColumnDefinitions="Auto,*,Auto"
+                            RowDefinitions="Auto,Auto">
+                            <Panel
+                                Name="StandardIconArea"
+                                Grid.Column="0"
+                                Margin="{DynamicResource InfoBarIconMargin}"
+                                VerticalAlignment="Top">
+                                <Panel.IsVisible>
+                                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                        <Binding Path="IsIconVisible" RelativeSource="{RelativeSource TemplatedParent}" />
+                                        <Binding
+                                            Path="Icon"
+                                            RelativeSource="{RelativeSource TemplatedParent}"
+                                            Converter="{x:Static ObjectConverters.IsNull}" />
+                                    </MultiBinding>
+                                </Panel.IsVisible>
+                                <icons:SymbolIcon
+                                    Name="IconBackground"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Symbol="{StaticResource InfoBarIconBackgroundSymbol}"
+                                    Variant="Filled"
+                                    FontSize="{StaticResource InfoBarIconBackgroundFontSize}"
+                                    Foreground="{DynamicResource InfoBarInformationalSeverityIconForeground}"
+                                    AutomationProperties.AccessibilityView="Raw" />
+                                <icons:SymbolIcon
+                                    Name="StandardIcon"
+                                    Symbol="{StaticResource InfoBarInformationalIconSymbol}"
+                                    Variant="Filled"
+                                    FontSize="{StaticResource InfoBarIconFontSize}"
+                                    Foreground="{DynamicResource InfoBarInformationalSeverityIconBackground}"
+                                    AutomationProperties.Name="{DynamicResource InfoBarIconSeverityInformationalName}" />
+                            </Panel>
+                            <Viewbox
+                                Name="UserIconBox"
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                MaxWidth="{DynamicResource InfoBarIconFontSize}"
+                                MaxHeight="{DynamicResource InfoBarIconFontSize}"
+                                Margin="{DynamicResource InfoBarIconMargin}"
+                                VerticalAlignment="Top">
+                                <Viewbox.IsVisible>
+                                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                        <Binding Path="IsIconVisible" RelativeSource="{RelativeSource TemplatedParent}" />
+                                        <Binding
+                                            Path="Icon"
+                                            RelativeSource="{RelativeSource TemplatedParent}"
+                                            Converter="{x:Static ObjectConverters.IsNotNull}" />
+                                    </MultiBinding>
+                                </Viewbox.IsVisible>
+                                <ContentPresenter Content="{TemplateBinding Icon}">
+                                    <ContentPresenter.Resources>
+                                        <StaticResource x:Key="IconElementThemeHeight" ResourceKey="InfoBarIconFontSize" />
+                                    </ContentPresenter.Resources>
+                                </ContentPresenter>
+                            </Viewbox>
+                            <controls:InfoBarPanel
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Margin="{DynamicResource InfoBarPanelMargin}"
+                                HorizontalOrientationPadding="{DynamicResource InfoBarPanelHorizontalOrientationPadding}"
+                                VerticalOrientationPadding="{DynamicResource InfoBarPanelVerticalOrientationPadding}">
+                                <TextBlock
+                                    Name="Title"
+                                    Text="{TemplateBinding Title}"
+                                    Foreground="{TemplateBinding Foreground}"
+                                    FontSize="{DynamicResource InfoBarTitleFontSize}"
+                                    FontWeight="{DynamicResource InfoBarTitleFontWeight}"
+                                    TextWrapping="Wrap"
+                                    controls:InfoBarPanel.HorizontalOrientationMargin="{DynamicResource InfoBarTitleHorizontalOrientationMargin}"
+                                    controls:InfoBarPanel.VerticalOrientationMargin="{DynamicResource InfoBarTitleVerticalOrientationMargin}" />
+                                <TextBlock
+                                    Name="Message"
+                                    Text="{TemplateBinding Message}"
+                                    Foreground="{TemplateBinding Foreground}"
+                                    FontSize="{DynamicResource InfoBarMessageFontSize}"
+                                    FontWeight="{DynamicResource InfoBarMessageFontWeight}"
+                                    TextWrapping="Wrap"
+                                    controls:InfoBarPanel.HorizontalOrientationMargin="{DynamicResource InfoBarMessageHorizontalOrientationMargin}"
+                                    controls:InfoBarPanel.VerticalOrientationMargin="{DynamicResource InfoBarMessageVerticalOrientationMargin}" />
+                                <ContentPresenter
+                                    Name="ActionButtonPresenter"
+                                    VerticalAlignment="Top"
+                                    Content="{TemplateBinding ActionButton}"
+                                    controls:InfoBarPanel.HorizontalOrientationMargin="{DynamicResource InfoBarActionHorizontalOrientationMargin}"
+                                    controls:InfoBarPanel.VerticalOrientationMargin="{DynamicResource InfoBarActionVerticalOrientationMargin}">
+                                    <ContentPresenter.Styles>
+                                        <Style Selector=":is(HyperlinkButton)">
+                                            <Setter Property="Margin" Value="{DynamicResource InfoBarHyperlinkButtonMargin}" />
+                                            <Setter Property="Foreground" Value="{DynamicResource InfoBarHyperlinkButtonForeground}" />
+                                        </Style>
+                                    </ContentPresenter.Styles>
+                                </ContentPresenter>
+                            </controls:InfoBarPanel>
+                            <ContentPresenter
+                                Name="PART_ContentPresenter"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Margin="{DynamicResource InfoBarContentMargin}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}" />
+                            <Button
+                                Name="PART_CloseButton"
+                                Theme="{TemplateBinding CloseButtonTheme}"
+                                Grid.Row="0"
+                                Grid.Column="2"
+                                Command="{TemplateBinding CloseButtonCommand}"
+                                CommandParameter="{TemplateBinding CloseButtonCommandParameter}"
+                                IsVisible="{TemplateBinding IsClosable}"
+                                AutomationProperties.Name="{DynamicResource InfoBarCloseButtonName}"
+                                ToolTip.Tip="{DynamicResource InfoBarCloseButtonTooltip}">
+                                <icons:SymbolIcon Symbol="{StaticResource InfoBarCloseButtonSymbol}" FontSize="{StaticResource InfoBarCloseButtonGlyphSize}" />
+                            </Button>
+                        </Grid>
+                    </Border>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:open /template/ Border#ContentRoot">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:no-banner-content /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Grid.Row" Value="0" />
+        </Style>
+
+        <Style Selector="^[Severity=Error]">
+            <Style Selector="^ /template/ Border#ContentRoot">
+                <Setter Property="Background" Value="{DynamicResource InfoBarErrorSeverityBackgroundBrush}" />
+            </Style>
+            <Style Selector="^ /template/ icons|SymbolIcon#IconBackground">
+                <Setter Property="Foreground" Value="{DynamicResource InfoBarErrorSeverityIconForeground}" />
+            </Style>
+            <Style Selector="^ /template/ icons|SymbolIcon#StandardIcon">
+                <Setter Property="Symbol" Value="{StaticResource InfoBarErrorIconSymbol}" />
+                <Setter Property="Foreground" Value="{DynamicResource InfoBarErrorSeverityIconBackground}" />
+                <Setter Property="AutomationProperties.Name" Value="{DynamicResource InfoBarIconSeverityErrorName}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^[Severity=Warning]">
+            <Style Selector="^ /template/ Border#ContentRoot">
+                <Setter Property="Background" Value="{DynamicResource InfoBarWarningSeverityBackgroundBrush}" />
+            </Style>
+            <Style Selector="^ /template/ icons|SymbolIcon#IconBackground">
+                <Setter Property="Foreground" Value="{DynamicResource InfoBarWarningSeverityIconForeground}" />
+            </Style>
+            <Style Selector="^ /template/ icons|SymbolIcon#StandardIcon">
+                <Setter Property="Symbol" Value="{StaticResource InfoBarWarningIconSymbol}" />
+                <Setter Property="Foreground" Value="{DynamicResource InfoBarWarningSeverityIconBackground}" />
+                <Setter Property="AutomationProperties.Name" Value="{DynamicResource InfoBarIconSeverityWarningName}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^[Severity=Success]">
+            <Style Selector="^ /template/ Border#ContentRoot">
+                <Setter Property="Background" Value="{DynamicResource InfoBarSuccessSeverityBackgroundBrush}" />
+            </Style>
+            <Style Selector="^ /template/ icons|SymbolIcon#IconBackground">
+                <Setter Property="Foreground" Value="{DynamicResource InfoBarSuccessSeverityIconForeground}" />
+            </Style>
+            <Style Selector="^ /template/ icons|SymbolIcon#StandardIcon">
+                <Setter Property="Symbol" Value="{StaticResource InfoBarSuccessIconSymbol}" />
+                <Setter Property="Foreground" Value="{DynamicResource InfoBarSuccessSeverityIconBackground}" />
+                <Setter Property="AutomationProperties.Name" Value="{DynamicResource InfoBarIconSeveritySuccessName}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

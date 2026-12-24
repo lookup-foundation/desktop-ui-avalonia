@@ -1,0 +1,112 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Panels.RelativePanelPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:panels="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Panels"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="panels:RelativePanelViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Relative panel"
+                Description="Each item of a relative panel takes its place from another item or from an edge of the panel. Move item 1, and items 2 and 3 follow it."
+                XamlCode="{Binding NeighborsXaml}">
+                <RelativePanel Height="200">
+                    <controls:NumberedTile
+                        x:Name="Tile1"
+                        RelativePanel.AlignHorizontalCenterWithPanel="{Binding IsCenteredHorizontally}"
+                        RelativePanel.AlignVerticalCenterWithPanel="{Binding IsCenteredVertically}"
+                        Number="1" />
+                    <!-- RelativePanel resolves a neighbor name only in XAML: each placement option has its own tile -->
+                    <controls:NumberedTile
+                        Margin="8,0"
+                        IsVisible="{Binding IsSecondTileRightOf}"
+                        RelativePanel.RightOf="Tile1"
+                        RelativePanel.AlignVerticalCenterWith="Tile1"
+                        Number="2" />
+                    <controls:NumberedTile
+                        Margin="8,0"
+                        IsVisible="{Binding !IsSecondTileRightOf}"
+                        RelativePanel.LeftOf="Tile1"
+                        RelativePanel.AlignVerticalCenterWith="Tile1"
+                        Number="2" />
+                    <controls:NumberedTile
+                        Margin="0,8"
+                        IsVisible="{Binding IsThirdTileBelow}"
+                        RelativePanel.Below="Tile1"
+                        RelativePanel.AlignHorizontalCenterWith="Tile1"
+                        Number="3" />
+                    <controls:NumberedTile
+                        Margin="0,8"
+                        IsVisible="{Binding !IsThirdTileBelow}"
+                        RelativePanel.Above="Tile1"
+                        RelativePanel.AlignHorizontalCenterWith="Tile1"
+                        Number="3" />
+                    <controls:NumberedTile
+                        RelativePanel.AlignRightWithPanel="True"
+                        RelativePanel.AlignBottomWithPanel="True"
+                        Number="4" />
+                </RelativePanel>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Item 1" />
+                        <CheckBox Content="AlignHorizontalCenterWithPanel" IsChecked="{Binding IsCenteredHorizontally}" />
+                        <CheckBox Content="AlignVerticalCenterWithPanel" IsChecked="{Binding IsCenteredVertically}" />
+                        <StackPanel Spacing="4">
+                            <Label Content="Item 2" Target="SecondTileBox" />
+                            <ComboBox
+                                x:Name="SecondTileBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding SecondTilePlacements}"
+                                SelectedItem="{Binding SecondTilePlacement}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Item 3" Target="ThirdTileBox" />
+                            <ComboBox
+                                x:Name="ThirdTileBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding ThirdTilePlacements}"
+                                SelectedItem="{Binding ThirdTilePlacement}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="File row"
+                Description="A relative panel lays out a row without nested panels. Each text block names its neighbor, and AlignRightWithPanel puts the button at the right edge."
+                XamlCode="{Binding FileRowXaml}">
+                <RelativePanel>
+                    <ui:SymbolIcon
+                        x:Name="FileIcon"
+                        Margin="0,0,12,0"
+                        RelativePanel.AlignVerticalCenterWithPanel="True"
+                        FontSize="32"
+                        Symbol="Document" />
+                    <TextBlock
+                        x:Name="FileName"
+                        RelativePanel.RightOf="FileIcon"
+                        Text="{Binding File.Name}" />
+                    <TextBlock
+                        RelativePanel.Below="FileName"
+                        RelativePanel.AlignLeftWith="FileName"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="{Binding File.Details}" />
+                    <Button
+                        RelativePanel.AlignRightWithPanel="True"
+                        RelativePanel.AlignVerticalCenterWithPanel="True"
+                        Content="Open" />
+                </RelativePanel>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

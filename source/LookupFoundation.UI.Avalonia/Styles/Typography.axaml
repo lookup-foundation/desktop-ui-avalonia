@@ -1,0 +1,123 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <StackPanel Margin="20" Spacing="8">
+            <TextBlock Theme="{StaticResource CaptionTextBlockStyle}" Text="Caption" />
+            <TextBlock Theme="{StaticResource BodyTextBlockStyle}" Text="Body" />
+            <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="Body Strong" />
+            <TextBlock Theme="{StaticResource BodyLargeTextBlockStyle}" Text="Body Large" />
+            <TextBlock Theme="{StaticResource BodyLargeStrongTextBlockStyle}" Text="Body Large Strong" />
+            <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Subtitle" />
+            <TextBlock Theme="{StaticResource TitleTextBlockStyle}" Text="Title" />
+            <TextBlock Theme="{StaticResource TitleLargeTextBlockStyle}" Text="Title Large" />
+            <TextBlock Theme="{StaticResource DisplayTextBlockStyle}" Text="Display" />
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <!--
+        Segoe UI is the typeface of Fluent 2 on Windows: the paddings of the theme center its line.
+        A system without Segoe UI draws the text in its default font.
+    -->
+    <FontFamily x:Key="ContentControlThemeFontFamily">Segoe UI, $Default</FontFamily>
+    <FontFamily x:Key="ContentControlMonoThemeFontFamily">avares://LookupFoundation.UI.Avalonia/Assets/Fonts#CommitMono</FontFamily>
+
+    <!--
+        The body size equals the text size of the controls.
+        Each line height is at least 1.33 times the size, the line of Segoe UI: a lower line cuts the descenders.
+    -->
+    <x:Double x:Key="CaptionTextBlockFontSize">12</x:Double>
+    <x:Double x:Key="BodyTextBlockFontSize">13</x:Double>
+    <x:Double x:Key="BodyLargeTextBlockFontSize">16</x:Double>
+    <x:Double x:Key="SubtitleTextBlockFontSize">20</x:Double>
+    <x:Double x:Key="TitleTextBlockFontSize">24</x:Double>
+    <x:Double x:Key="TitleLargeTextBlockFontSize">40</x:Double>
+    <x:Double x:Key="DisplayTextBlockFontSize">68</x:Double>
+    <x:Double x:Key="CaptionTextBlockLineHeight">16</x:Double>
+    <x:Double x:Key="BodyTextBlockLineHeight">18</x:Double>
+    <x:Double x:Key="BodyLargeTextBlockLineHeight">22</x:Double>
+    <x:Double x:Key="SubtitleTextBlockLineHeight">28</x:Double>
+    <x:Double x:Key="TitleTextBlockLineHeight">32</x:Double>
+    <x:Double x:Key="TitleLargeTextBlockLineHeight">56</x:Double>
+    <x:Double x:Key="DisplayTextBlockLineHeight">92</x:Double>
+
+    <ControlTheme x:Key="BaseTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource BodyTextBlockFontSize}" />
+        <Setter Property="LineHeight" Value="{StaticResource BodyTextBlockLineHeight}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="CaptionTextBlockStyle"
+        TargetType="TextBlock"
+        BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontSize" Value="{StaticResource CaptionTextBlockFontSize}" />
+        <Setter Property="LineHeight" Value="{StaticResource CaptionTextBlockLineHeight}" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="BodyTextBlockStyle"
+        TargetType="TextBlock"
+        BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontWeight" Value="Normal" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="BodyStrongTextBlockStyle"
+        TargetType="TextBlock"
+        BasedOn="{StaticResource BaseTextBlockStyle}" />
+
+    <ControlTheme
+        x:Key="BodyLargeTextBlockStyle"
+        TargetType="TextBlock"
+        BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontSize" Value="{StaticResource BodyLargeTextBlockFontSize}" />
+        <Setter Property="LineHeight" Value="{StaticResource BodyLargeTextBlockLineHeight}" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="BodyLargeStrongTextBlockStyle"
+        TargetType="TextBlock"
+        BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontSize" Value="{StaticResource BodyLargeTextBlockFontSize}" />
+        <Setter Property="LineHeight" Value="{StaticResource BodyLargeTextBlockLineHeight}" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="SubtitleTextBlockStyle"
+        TargetType="TextBlock"
+        BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontSize" Value="{StaticResource SubtitleTextBlockFontSize}" />
+        <Setter Property="LineHeight" Value="{StaticResource SubtitleTextBlockLineHeight}" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="TitleTextBlockStyle"
+        TargetType="TextBlock"
+        BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontSize" Value="{StaticResource TitleTextBlockFontSize}" />
+        <Setter Property="LineHeight" Value="{StaticResource TitleTextBlockLineHeight}" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="TitleLargeTextBlockStyle"
+        TargetType="TextBlock"
+        BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontSize" Value="{StaticResource TitleLargeTextBlockFontSize}" />
+        <Setter Property="LineHeight" Value="{StaticResource TitleLargeTextBlockLineHeight}" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="DisplayTextBlockStyle"
+        TargetType="TextBlock"
+        BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontSize" Value="{StaticResource DisplayTextBlockFontSize}" />
+        <Setter Property="LineHeight" Value="{StaticResource DisplayTextBlockLineHeight}" />
+    </ControlTheme>
+
+</ResourceDictionary>

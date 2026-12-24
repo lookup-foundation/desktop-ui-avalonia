@@ -1,0 +1,224 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Layout.SettingsCardPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:layout="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Layout"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="layout:SettingsCardViewModel"
+    d:DesignHeight="1400"
+    d:DesignWidth="900"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="ui|SettingsCard.withIcon">
+            <Setter Property="HeaderIcon">
+                <Template>
+                    <ui:SymbolIcon Symbol="Color" />
+                </Template>
+            </Setter>
+        </Style>
+    </UserControl.Styles>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Settings card"
+                        Description="A settings card shows an icon, a header, and a description on the left, with the control for the setting on the right. Make the card narrower than 476 pixels to see the control move under the header, and narrower than 286 pixels to hide the icon."
+                        XamlCode="{Binding Xaml}"
+                        Output="{Binding Output}">
+                        <!-- The card takes the chosen width up to the width of the example area -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition MaxWidth="{Binding Width}" />
+                            </Grid.ColumnDefinitions>
+                            <ui:SettingsCard
+                                Classes.withIcon="{Binding HasHeaderIcon}"
+                                Header="Theme"
+                                Description="{Binding Description}"
+                                IsClickEnabled="{Binding IsClickEnabled}"
+                                IsEnabled="{Binding IsEnabled}"
+                                ContentAlignment="{Binding ContentAlignment}"
+                                Command="{Binding ClickCommand}">
+                                <ComboBox ItemsSource="{Binding Themes}" SelectedIndex="0" />
+                            </ui:SettingsCard>
+                        </Grid>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Width" Target="WidthSlider" />
+                                    <Slider
+                                        x:Name="WidthSlider"
+                                        Minimum="200"
+                                        Maximum="600"
+                                        Value="{Binding Width}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="ContentAlignment" Target="AlignmentBox" />
+                                    <ComboBox
+                                        x:Name="AlignmentBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding ContentAlignments}"
+                                        SelectedItem="{Binding ContentAlignment}" />
+                                </StackPanel>
+                                <CheckBox Content="HeaderIcon" IsChecked="{Binding HasHeaderIcon}" />
+                                <CheckBox Content="Description" IsChecked="{Binding HasDescription}" />
+                                <CheckBox Content="IsClickEnabled" IsChecked="{Binding IsClickEnabled}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Clickable settings card"
+                        Description="A clickable settings card works like a button and runs its command. It shows a chevron by default: set ActionIcon to draw another icon, or IsActionIconVisible to False to hide it. Hover over the icon of Online help to see its ActionIconToolTip."
+                        Output="{Binding ClickableOutput}"
+                        XamlCode="{Binding ClickableXaml}">
+                        <StackPanel Spacing="4">
+                            <ui:SettingsCard
+                                Header="Notifications"
+                                Description="Choose which events show a notification"
+                                IsClickEnabled="True"
+                                Command="{Binding OpenCommand}"
+                                CommandParameter="Notifications">
+                                <ui:SettingsCard.HeaderIcon>
+                                    <ui:SymbolIcon Symbol="Alert" />
+                                </ui:SettingsCard.HeaderIcon>
+                            </ui:SettingsCard>
+                            <ui:SettingsCard
+                                Header="Online help"
+                                IsClickEnabled="True"
+                                ActionIconToolTip="Opens in the browser"
+                                Command="{Binding OpenCommand}"
+                                CommandParameter="Online help">
+                                <ui:SettingsCard.HeaderIcon>
+                                    <ui:SymbolIcon Symbol="QuestionCircle" />
+                                </ui:SettingsCard.HeaderIcon>
+                                <ui:SettingsCard.ActionIcon>
+                                    <ui:SymbolIcon Symbol="Open" />
+                                </ui:SettingsCard.ActionIcon>
+                            </ui:SettingsCard>
+                            <ui:SettingsCard
+                                Header="Storage"
+                                Description="See what takes up space on this device"
+                                IsClickEnabled="True"
+                                IsActionIconVisible="False"
+                                Command="{Binding OpenCommand}"
+                                CommandParameter="Storage">
+                                <ui:SettingsCard.HeaderIcon>
+                                    <ui:SymbolIcon Symbol="Storage" />
+                                </ui:SettingsCard.HeaderIcon>
+                                <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding FreeSpace}" />
+                            </ui:SettingsCard>
+                        </StackPanel>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Content alignment"
+                        Description="Set ContentAlignment to Vertical to put the control under the header and description. Use Left for a control with its own text, like a check box."
+                        XamlCode="{Binding AlignmentXaml}">
+                        <StackPanel Spacing="4">
+                            <ui:SettingsCard
+                                HorizontalContentAlignment="Stretch"
+                                Header="Signature"
+                                Description="Added to the end of every message"
+                                ContentAlignment="Vertical">
+                                <ui:SettingsCard.HeaderIcon>
+                                    <ui:SymbolIcon Symbol="Signature" />
+                                </ui:SettingsCard.HeaderIcon>
+                                <TextBox
+                                    Height="64"
+                                    AcceptsReturn="True"
+                                    Text="{Binding SignatureName}" />
+                            </ui:SettingsCard>
+                            <ui:SettingsCard ContentAlignment="Left">
+                                <CheckBox Content="Show the tips on startup" IsChecked="True" />
+                            </ui:SettingsCard>
+                        </StackPanel>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Settings page"
+                        Description="A settings page lists one card for each setting under a section heading. Drag the font size or turn on compact mode."
+                        XamlCode="{Binding PageXaml}">
+                        <StackPanel Spacing="4">
+                            <TextBlock
+                                Theme="{StaticResource BodyStrongTextBlockStyle}"
+                                Margin="1,0,0,6"
+                                Text="Appearance" />
+                            <ui:SettingsCard Header="Font size" Description="Text size in the editor">
+                                <ui:SettingsCard.HeaderIcon>
+                                    <ui:SymbolIcon Symbol="TextFont" />
+                                </ui:SettingsCard.HeaderIcon>
+                                <Slider
+                                    Minimum="10"
+                                    Maximum="20"
+                                    Value="13" />
+                            </ui:SettingsCard>
+                            <ui:SettingsCard Header="Compact mode" Description="Show more content on the screen">
+                                <ui:SettingsCard.HeaderIcon>
+                                    <ui:SymbolIcon Symbol="ArrowMinimize" />
+                                </ui:SettingsCard.HeaderIcon>
+                                <ToggleSwitch />
+                            </ui:SettingsCard>
+                            <TextBlock
+                                Theme="{StaticResource BodyStrongTextBlockStyle}"
+                                Margin="1,30,0,6"
+                                Text="About" />
+                            <ui:SettingsCard Header="Version" Description="Include the version in a support request">
+                                <ui:SettingsCard.HeaderIcon>
+                                    <ui:SymbolIcon Symbol="Info" />
+                                </ui:SettingsCard.HeaderIcon>
+                                <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding AppVersion}" />
+                            </ui:SettingsCard>
+                        </StackPanel>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Card">
+                        <DataTemplate>
+                            <ui:SettingsCard
+                                Width="130"
+                                MinWidth="0"
+                                Header="Header"
+                                Description="Description">
+                                <ToggleSwitch />
+                            </ui:SettingsCard>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Clickable">
+                        <DataTemplate>
+                            <ui:SettingsCard
+                                Width="130"
+                                MinWidth="0"
+                                Header="Header"
+                                Description="Description"
+                                IsClickEnabled="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <ui:SettingsCard
+                                Width="200"
+                                MinWidth="0"
+                                Header="Sync files on a metered connection"
+                                Description="Downloads can count against the data limit of your plan.">
+                                <ToggleSwitch />
+                            </ui:SettingsCard>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

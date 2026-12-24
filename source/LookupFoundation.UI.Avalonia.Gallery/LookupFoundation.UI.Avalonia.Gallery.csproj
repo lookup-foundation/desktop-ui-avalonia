@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <IsAotCompatible>false</IsAotCompatible>
+        <TargetFramework>net11.0</TargetFramework>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+        <ApplicationIcon>Assets/TitleBarIcon.ico</ApplicationIcon>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia.Desktop"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="AvaloniaUI.DiagnosticsSupport" PrivateAssets="all"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\LookupFoundation.UI.Avalonia.Playground\LookupFoundation.UI.Avalonia.Playground.csproj"/>
+    </ItemGroup>
+
+</Project>

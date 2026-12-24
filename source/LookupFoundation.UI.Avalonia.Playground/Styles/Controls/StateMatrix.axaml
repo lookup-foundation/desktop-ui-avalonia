@@ -1,0 +1,66 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls">
+
+    <Design.PreviewWith>
+        <controls:StateMatrix Margin="20">
+            <controls:StateMatrixRow Header="Button">
+                <DataTemplate>
+                    <Button Content="Button" />
+                </DataTemplate>
+            </controls:StateMatrixRow>
+        </controls:StateMatrix>
+    </Design.PreviewWith>
+
+    <Thickness x:Key="StateMatrixPadding">16,8,16,8</Thickness>
+    <Thickness x:Key="StateMatrixStateHeaderMargin">12,8,12,8</Thickness>
+    <Thickness x:Key="StateMatrixRowHeaderMargin">0,0,24,0</Thickness>
+    <Thickness x:Key="StateMatrixCellPadding">12</Thickness>
+
+    <ControlTheme x:Key="{x:Type controls:StateMatrix}" TargetType="controls:StateMatrix">
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+        <Setter Property="Padding" Value="{DynamicResource StateMatrixPadding}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    ClipToBounds="True">
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <!-- The cells that the matrix creates in code, outside the template, take their look from the styles of the grid -->
+                        <Grid Name="PART_Cells" Margin="{TemplateBinding Padding}">
+                            <Grid.Styles>
+                                <Style Selector="TextBlock.stateHeader">
+                                    <Setter Property="Margin" Value="{DynamicResource StateMatrixStateHeaderMargin}" />
+                                    <Setter Property="FontSize" Value="12" />
+                                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                                </Style>
+                                <Style Selector="TextBlock.rowHeader">
+                                    <Setter Property="Margin" Value="{DynamicResource StateMatrixRowHeaderMargin}" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                                </Style>
+                                <Style Selector="Border.separator">
+                                    <Setter Property="BorderThickness" Value="0,1,0,0" />
+                                    <Setter Property="BorderBrush" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
+                                </Style>
+                                <Style Selector="Border.cell">
+                                    <Setter Property="Padding" Value="{DynamicResource StateMatrixCellPadding}" />
+                                </Style>
+                            </Grid.Styles>
+                        </Grid>
+                    </ScrollViewer>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

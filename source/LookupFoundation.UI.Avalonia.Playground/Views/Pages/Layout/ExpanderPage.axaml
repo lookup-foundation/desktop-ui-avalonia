@@ -1,0 +1,113 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Layout.ExpanderPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:layout="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Layout"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="layout:ExpanderViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Expander"
+                        Description="Click the header to show or hide the content. Set ExpandDirection to open the content to another side."
+                        XamlCode="{Binding HeaderXaml}">
+                        <Expander
+                            Header="Shipping address"
+                            ExpandDirection="{Binding ExpandDirection}"
+                            IsExpanded="{Binding IsExpanded, Mode=TwoWay}"
+                            IsEnabled="{Binding IsHeaderExampleEnabled}">
+                            <TextBlock Text="{Binding Address}" />
+                        </Expander>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="ExpandDirection" Target="DirectionBox" />
+                                    <ComboBox
+                                        x:Name="DirectionBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding ExpandDirections}"
+                                        SelectedItem="{Binding ExpandDirection}" />
+                                </StackPanel>
+                                <CheckBox Content="IsExpanded" IsChecked="{Binding IsExpanded}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsHeaderExampleEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Icon and description"
+                        Description="The header takes any content, not only text. This one has an icon and a second line. Set HorizontalAlignment to Stretch to make the expander as wide as its panel."
+                        XamlCode="{Binding RichHeaderXaml}">
+                        <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                            <Expander.Header>
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <ui:SymbolIcon FontSize="20" Symbol="Alert" />
+                                    <StackPanel>
+                                        <TextBlock Text="Notifications" />
+                                        <TextBlock
+                                            Theme="{StaticResource CaptionTextBlockStyle}"
+                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                            Text="Choose what you hear about" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Expander.Header>
+                            <StackPanel Spacing="8">
+                                <CheckBox Content="New comments" IsChecked="True" />
+                                <CheckBox Content="Mentions" IsChecked="True" />
+                                <CheckBox Content="Weekly summary" />
+                            </StackPanel>
+                        </Expander>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Collapsed" StatePartName="ExpanderHeader">
+                        <DataTemplate>
+                            <Expander Header="Details">
+                                <TextBlock Text="Content" />
+                            </Expander>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Expanded" StatePartName="ExpanderHeader">
+                        <DataTemplate>
+                            <Expander Header="Details" IsExpanded="True">
+                                <TextBlock Text="Content" />
+                            </Expander>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Expanded up" StatePartName="ExpanderHeader">
+                        <DataTemplate>
+                            <Expander
+                                Header="Details"
+                                ExpandDirection="Up"
+                                IsExpanded="True">
+                                <TextBlock Text="Content" />
+                            </Expander>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text" StatePartName="ExpanderHeader">
+                        <DataTemplate>
+                            <Expander Width="200" Header="Advanced options of the export">
+                                <TextBlock Text="Content" />
+                            </Expander>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

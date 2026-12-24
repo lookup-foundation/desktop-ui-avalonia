@@ -1,0 +1,127 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Panels.CanvasPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:panels="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Panels"
+    x:DataType="panels:CanvasViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="controls|NumberedTile">
+            <Setter Property="Width" Value="64" />
+            <Setter Property="Height" Value="64" />
+        </Style>
+        <!-- The shaded area shows the bounds of the canvas because the canvas draws no background -->
+        <Style Selector="Canvas.example">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Canvas"
+                Description="Canvas.Left and Canvas.Top set the position of an item in pixels. Items can overlap, and the canvas draws the item with the higher ZIndex on top."
+                XamlCode="{Binding PositionXaml}">
+                <Canvas Classes="example" Height="200">
+                    <controls:NumberedTile
+                        Canvas.Left="{Binding TileLeft}"
+                        Canvas.Top="{Binding TileTop}"
+                        ZIndex="{Binding TileZIndex}"
+                        Number="1" />
+                    <controls:NumberedTile
+                        Canvas.Left="40"
+                        Canvas.Top="40"
+                        ZIndex="1"
+                        Number="2" />
+                    <controls:NumberedTile
+                        Canvas.Left="80"
+                        Canvas.Top="80"
+                        ZIndex="2"
+                        Number="3" />
+                    <controls:NumberedTile
+                        Canvas.Left="120"
+                        Canvas.Top="120"
+                        ZIndex="3"
+                        Number="4" />
+                </Canvas>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Canvas.Left of item 1" Target="LeftBox" />
+                            <NumericUpDown
+                                x:Name="LeftBox"
+                                Minimum="0"
+                                Maximum="240"
+                                Increment="8"
+                                FormatString="0"
+                                Value="{Binding TileLeft}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Canvas.Top of item 1" Target="TopBox" />
+                            <NumericUpDown
+                                x:Name="TopBox"
+                                Minimum="0"
+                                Maximum="136"
+                                Increment="8"
+                                FormatString="0"
+                                Value="{Binding TileTop}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="ZIndex of item 1" Target="ZIndexBox" />
+                            <NumericUpDown
+                                x:Name="ZIndexBox"
+                                Minimum="0"
+                                Maximum="4"
+                                FormatString="0"
+                                Value="{Binding TileZIndex}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Items at the corners"
+                Description="Canvas.Right and Canvas.Bottom measure the position from the right and bottom edges. Make the window narrower to see the items on the right move with the edge."
+                XamlCode="{Binding CornersXaml}">
+                <Canvas Classes="example" Height="160">
+                    <controls:NumberedTile
+                        Canvas.Left="{Binding Inset}"
+                        Canvas.Top="{Binding Inset}"
+                        Number="1" />
+                    <controls:NumberedTile
+                        Canvas.Top="{Binding Inset}"
+                        Canvas.Right="{Binding Inset}"
+                        Number="2" />
+                    <controls:NumberedTile
+                        Canvas.Left="{Binding Inset}"
+                        Canvas.Bottom="{Binding Inset}"
+                        Number="3" />
+                    <controls:NumberedTile
+                        Canvas.Right="{Binding Inset}"
+                        Canvas.Bottom="{Binding Inset}"
+                        Number="4" />
+                </Canvas>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="4">
+                        <Label Content="Distance from the edges" Target="InsetBox" />
+                        <NumericUpDown
+                            x:Name="InsetBox"
+                            Minimum="0"
+                            Maximum="48"
+                            Increment="8"
+                            FormatString="0"
+                            Value="{Binding Inset}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

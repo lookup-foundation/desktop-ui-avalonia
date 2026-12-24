@@ -1,0 +1,81 @@
+name: 🗺 Epic
+description: A capability delivered by several tasks
+type: Feature 📬
+labels:
+  - needs triage 🔍
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: Business goal of the whole capability
+      placeholder: A user keeps working while the connection is down
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected Behavior
+      description: Observable behavior once the capability is delivered
+      placeholder: |
+        - The user keeps working when the connection drops
+        - A change made offline reaches the server once the connection returns
+        - The user sees which changes have not been sent yet
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of Scope
+      description: What this capability does not cover
+      placeholder: |
+        - Working offline on a shared document
+        - Resolving a conflict automatically
+    validations:
+      required: true
+
+  - type: textarea
+    id: where-the-work-stands
+    attributes:
+      label: Where the Work Stands
+      description: What each part delivers and what remains
+      placeholder: |
+        | Part          | Delivers                           | Remaining             |
+        |---------------|------------------------------------|-----------------------|
+        | Local storage | A change survives a restart        | Storage limits        |
+        | Sending       | A queued change reaches the server | Retry after a failure |
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Definition of done for the capability
+      placeholder: |
+        - Every behavior above holds after a restart
+        - Nothing listed out of scope became a release dependency
+    validations:
+      required: true
+
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open Questions
+      description: Decisions still needed, and who decides
+      placeholder: |
+        - How long is an unsent change kept? — product owner
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Design, documentation, examples
+      placeholder: |
+        - UI Mockups: [link]
+    validations:
+      required: false

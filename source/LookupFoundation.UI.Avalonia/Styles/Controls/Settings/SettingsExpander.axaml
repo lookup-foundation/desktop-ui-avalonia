@@ -1,0 +1,281 @@
+<!--
+    Portions of this file derive from the Windows Community Toolkit (https://github.com/CommunityToolkit/Windows), copyright .NET Foundation and Contributors, licensed under the MIT license.
+    See THIRD-PARTY-NOTICES.md in the repository root.
+-->
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls"
+    xmlns:density="using:LookupFoundation.UI.Avalonia.Density"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons">
+
+    <Design.PreviewWith>
+        <StackPanel
+            Width="520"
+            Margin="20"
+            Spacing="4">
+            <controls:SettingsExpander
+                Header="Header"
+                Description="Description"
+                IsExpanded="True">
+                <controls:SettingsExpander.HeaderIcon>
+                    <icons:SymbolIcon Symbol="Settings" />
+                </controls:SettingsExpander.HeaderIcon>
+                <controls:SettingsExpander.Items>
+                    <controls:SettingsCard Header="Nested setting">
+                        <ComboBox />
+                    </controls:SettingsCard>
+                    <controls:SettingsCard Header="Clickable nested setting" IsClickEnabled="True" />
+                </controls:SettingsExpander.Items>
+            </controls:SettingsExpander>
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.MergedDictionaries>
+        <density:DensityResources>
+            <density:DensityResources.Normal>
+                <ResourceDictionary>
+                    <Thickness x:Key="SettingsExpanderHeaderPadding">16,16,4,16</Thickness>
+                    <Thickness x:Key="SettingsExpanderItemPadding">58,8,44,8</Thickness>
+                    <Thickness x:Key="ClickableSettingsExpanderItemPadding">58,8,16,8</Thickness>
+                    <x:Double x:Key="SettingsExpanderItemMinHeight">52</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Normal>
+            <density:DensityResources.Compact>
+                <ResourceDictionary>
+                    <Thickness x:Key="SettingsExpanderHeaderPadding">16,8,4,8</Thickness>
+                    <Thickness x:Key="SettingsExpanderItemPadding">58,4,44,4</Thickness>
+                    <Thickness x:Key="ClickableSettingsExpanderItemPadding">58,4,16,4</Thickness>
+                    <x:Double x:Key="SettingsExpanderItemMinHeight">40</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Compact>
+        </density:DensityResources>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Thickness x:Key="SettingsExpanderItemBorderThickness">0,1,0,0</Thickness>
+    <x:Double x:Key="SettingsExpanderContentMinHeight">16</x:Double>
+    <Thickness x:Key="SettingsExpanderContentMargin">0,-2,0,0</Thickness>
+
+    <x:Double x:Key="SettingsExpanderChevronButtonWidth">32</x:Double>
+    <x:Double x:Key="SettingsExpanderChevronButtonHeight">32</x:Double>
+    <Thickness x:Key="SettingsExpanderChevronButtonMargin">0,0,8,0</Thickness>
+    <x:Double x:Key="SettingsExpanderChevronFontSize">16</x:Double>
+
+    <x:String x:Key="SettingsExpanderChevronToolTip">Show all settings</x:String>
+
+    <!-- The text of a nested card lines up under the header text of the expander -->
+    <ControlTheme
+        x:Key="SettingsExpanderItemTheme"
+        TargetType="controls:SettingsCard"
+        BasedOn="{StaticResource {x:Type controls:SettingsCard}}">
+        <Setter Property="BorderThickness" Value="{DynamicResource SettingsExpanderItemBorderThickness}" />
+        <Setter Property="MinHeight" Value="{DynamicResource SettingsExpanderItemMinHeight}" />
+        <Setter Property="Padding" Value="{DynamicResource SettingsExpanderItemPadding}" />
+        <Setter Property="CornerRadius" Value="0" />
+
+        <Style Selector="^[IsClickEnabled=True]">
+            <Setter Property="Padding" Value="{DynamicResource ClickableSettingsExpanderItemPadding}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="SettingsExpanderToggleButtonTheme" TargetType="ToggleButton">
+        <Setter Property="Background" Value="{DynamicResource SettingsCardBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource ExpanderHeaderBorderThickness}" />
+        <Setter Property="Foreground" Value="{DynamicResource SettingsCardForeground}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="ToggleButtonBackground"
+                    Background="{TemplateBinding Background}"
+                    BackgroundSizing="InnerBorderEdge"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Border.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Background" Duration="{DynamicResource ControlFasterAnimationDuration}" />
+                        </Transitions>
+                    </Border.Transitions>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <ContentPresenter
+                            Name="PART_ContentPresenter"
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}" />
+                        <Border
+                            Name="ExpandCollapseChevronBorder"
+                            Grid.Column="1"
+                            Width="{DynamicResource SettingsExpanderChevronButtonWidth}"
+                            Height="{DynamicResource SettingsExpanderChevronButtonHeight}"
+                            Margin="{DynamicResource SettingsExpanderChevronButtonMargin}"
+                            VerticalAlignment="Center"
+                            CornerRadius="{DynamicResource ControlCornerRadius}"
+                            Background="{DynamicResource ExpanderChevronBackground}"
+                            BorderBrush="{DynamicResource ExpanderChevronBorderBrush}"
+                            BorderThickness="{DynamicResource ExpanderChevronBorderThickness}"
+                            ToolTip.Tip="{DynamicResource SettingsExpanderChevronToolTip}">
+                            <icons:SymbolIcon
+                                Name="ExpandCollapseChevron"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Symbol="ChevronDown"
+                                FontSize="{DynamicResource SettingsExpanderChevronFontSize}"
+                                Foreground="{DynamicResource ExpanderChevronForeground}"
+                                RenderTransform="rotate(0deg)">
+                                <icons:SymbolIcon.Transitions>
+                                    <Transitions>
+                                        <TransformOperationsTransition Property="RenderTransform" Duration="{DynamicResource ControlFastAnimationDuration}" />
+                                    </Transitions>
+                                </icons:SymbolIcon.Transitions>
+                            </icons:SymbolIcon>
+                        </Border>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:checked /template/ icons|SymbolIcon#ExpandCollapseChevron">
+            <Setter Property="RenderTransform" Value="rotate(180deg)" />
+        </Style>
+
+        <Style Selector="^:pointerover">
+            <Style Selector="^ /template/ Border#ToggleButtonBackground">
+                <Setter Property="Background" Value="{DynamicResource SettingsCardBackgroundPointerOver}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushPointerOver}" />
+            </Style>
+            <Style Selector="^ /template/ icons|SymbolIcon#ExpandCollapseChevron">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronForegroundPointerOver}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:pressed">
+            <Style Selector="^ /template/ Border#ToggleButtonBackground">
+                <Setter Property="Background" Value="{DynamicResource SettingsCardBackgroundPressed}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SettingsCardBorderBrushPressed}" />
+            </Style>
+            <Style Selector="^ /template/ icons|SymbolIcon#ExpandCollapseChevron">
+                <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronForegroundPressed}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:disabled /template/ icons|SymbolIcon#ExpandCollapseChevron">
+            <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronForegroundDisabled}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="SettingsExpanderExpanderTheme" TargetType="Expander">
+        <Setter Property="Background" Value="{DynamicResource ExpanderContentBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ExpanderContentBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource ExpanderContentDownBorderThickness}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DockPanel MinWidth="{TemplateBinding MinWidth}">
+                    <ToggleButton
+                        Name="ExpanderHeader"
+                        Theme="{StaticResource SettingsExpanderToggleButtonTheme}"
+                        DockPanel.Dock="Top"
+                        MinHeight="{TemplateBinding MinHeight}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        IsEnabled="{TemplateBinding IsEnabled}"
+                        Content="{TemplateBinding Header}"
+                        ContentTemplate="{TemplateBinding HeaderTemplate}"
+                        IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}" />
+                    <Border
+                        Name="ExpanderContent"
+                        MinHeight="{DynamicResource SettingsExpanderContentMinHeight}"
+                        Margin="{DynamicResource SettingsExpanderContentMargin}"
+                        Padding="{TemplateBinding Padding}"
+                        IsVisible="{TemplateBinding IsExpanded}"
+                        Background="{TemplateBinding Background}"
+                        BackgroundSizing="InnerBorderEdge"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        ClipToBounds="True">
+                        <ContentPresenter
+                            Name="PART_ContentPresenter"
+                            HorizontalContentAlignment="Stretch"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </Border>
+                </DockPanel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:expanded">
+            <Style Selector="^ /template/ ToggleButton#ExpanderHeader">
+                <Setter Property="CornerRadius" Value="{TemplateBinding CornerRadius, Converter={StaticResource TopCornerRadiusFilterConverter}}" />
+            </Style>
+            <Style Selector="^ /template/ Border#ExpanderContent">
+                <Setter Property="CornerRadius" Value="{TemplateBinding CornerRadius, Converter={StaticResource BottomCornerRadiusFilterConverter}}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:SettingsExpander}" TargetType="controls:SettingsExpander">
+        <Setter Property="Foreground" Value="{DynamicResource SettingsCardForeground}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="MinHeight" Value="{DynamicResource SettingsCardMinHeight}" />
+        <Setter Property="MinWidth" Value="{DynamicResource SettingsCardMinWidth}" />
+        <Setter Property="Padding" Value="{DynamicResource SettingsExpanderHeaderPadding}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="ItemContainerTheme" Value="{StaticResource SettingsExpanderItemTheme}" />
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate>
+                <StackPanel />
+            </ItemsPanelTemplate>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Expander
+                    Name="PART_Expander"
+                    Theme="{StaticResource SettingsExpanderExpanderTheme}"
+                    MinWidth="{TemplateBinding MinWidth}"
+                    MinHeight="{TemplateBinding MinHeight}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    IsExpanded="{TemplateBinding IsExpanded, Mode=TwoWay}">
+                    <Expander.Header>
+                        <controls:SettingsCard
+                            Name="PART_HeaderCard"
+                            MinWidth="0"
+                            MinHeight="0"
+                            Padding="{TemplateBinding Padding}"
+                            VerticalAlignment="Center"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            IsClickEnabled="False"
+                            Header="{TemplateBinding Header}"
+                            Description="{TemplateBinding Description}"
+                            HeaderIcon="{TemplateBinding HeaderIcon}"
+                            Content="{TemplateBinding Content}" />
+                    </Expander.Header>
+                    <Grid RowDefinitions="Auto,*,Auto">
+                        <ContentPresenter Content="{TemplateBinding ItemsHeader}" />
+                        <ItemsPresenter
+                            Name="PART_ItemsPresenter"
+                            Grid.Row="1"
+                            ItemsPanel="{TemplateBinding ItemsPanel}" />
+                        <ContentPresenter Grid.Row="2" Content="{TemplateBinding ItemsFooter}" />
+                    </Grid>
+                </Expander>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

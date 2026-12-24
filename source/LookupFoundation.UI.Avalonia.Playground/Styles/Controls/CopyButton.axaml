@@ -1,0 +1,15 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls">
+
+    <Design.PreviewWith>
+        <controls:CopyButton Margin="20" Text="Copied text" />
+    </Design.PreviewWith>
+
+    <ControlTheme
+        x:Key="{x:Type controls:CopyButton}"
+        TargetType="controls:CopyButton"
+        BasedOn="{StaticResource {x:Type Button}}" />
+
+</ResourceDictionary>

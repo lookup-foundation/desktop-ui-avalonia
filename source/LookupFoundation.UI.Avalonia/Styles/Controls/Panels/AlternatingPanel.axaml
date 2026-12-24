@@ -1,0 +1,37 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <controls:AlternatingPanel Width="240">
+                <StackPanel>
+                    <TextBlock Margin="12,8" Text="First row" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Margin="12,8" Text="Second row" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Margin="12,8" Text="Third row" />
+                </StackPanel>
+            </controls:AlternatingPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <!-- The theme has no brush for alternating rows -->
+    <Color x:Key="PanelAlternatingColorPrimary">#00000000</Color>
+    <Color x:Key="PanelAlternatingColorSecondary">#0A8F8F8F</Color>
+
+    <ControlTheme x:Key="{x:Type controls:AlternatingPanel}" TargetType="controls:AlternatingPanel">
+        <Setter Property="AlternationBrushes">
+            <Setter.Value>
+                <controls:BrushCollection>
+                    <SolidColorBrush Color="{StaticResource PanelAlternatingColorPrimary}" />
+                    <SolidColorBrush Color="{StaticResource PanelAlternatingColorSecondary}" />
+                </controls:BrushCollection>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

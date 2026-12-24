@@ -1,0 +1,99 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Layout.ViewboxPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:layout="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Layout"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="layout:ViewboxViewModel"
+    d:DesignHeight="800"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="Border.box">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Viewbox"
+                Description="A viewbox scales its child to fill its own size. Set Stretch to change how the child fills the viewbox, and StretchDirection to limit the scale to growing or shrinking."
+                XamlCode="{Binding ScaleXaml}">
+                <Border Classes="box">
+                    <Viewbox
+                        Width="{Binding BoxWidth}"
+                        Height="120"
+                        Stretch="{Binding Stretch}"
+                        StretchDirection="{Binding StretchDirection}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ui:SymbolIcon Symbol="Star" />
+                            <TextBlock Text="Favorites" />
+                        </StackPanel>
+                    </Viewbox>
+                </Border>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Width" Target="WidthBox" />
+                            <NumericUpDown
+                                x:Name="WidthBox"
+                                Minimum="40"
+                                Maximum="400"
+                                Increment="40"
+                                FormatString="0"
+                                Value="{Binding BoxWidth}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Stretch" Target="StretchBox" />
+                            <ComboBox
+                                x:Name="StretchBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Stretches}"
+                                SelectedItem="{Binding Stretch}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="StretchDirection" Target="DirectionBox" />
+                            <ComboBox
+                                x:Name="DirectionBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding StretchDirections}"
+                                SelectedItem="{Binding StretchDirection}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Text that shrinks to fit"
+                Description="Set StretchDirection to DownOnly to shrink a title that is wider than its box without ever making a short title larger."
+                XamlCode="{Binding FitTextXaml}">
+                <StackPanel Spacing="8">
+                    <Border Classes="box">
+                        <Viewbox Width="320" StretchDirection="DownOnly">
+                            <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="{Binding Title}" />
+                        </Viewbox>
+                    </Border>
+                    <Border Classes="box">
+                        <Viewbox Width="140" StretchDirection="DownOnly">
+                            <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="{Binding Title}" />
+                        </Viewbox>
+                    </Border>
+                    <Border Classes="box">
+                        <Viewbox Width="80" StretchDirection="DownOnly">
+                            <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="{Binding Title}" />
+                        </Viewbox>
+                    </Border>
+                </StackPanel>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

@@ -1,0 +1,96 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.BasicInput.ToggleSwitchPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:basicInput="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.BasicInput"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    x:DataType="basicInput:ToggleSwitchViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Toggle switch"
+                        Description="Flip the switch to turn a setting on or off. The content is the header above the switch, and OnContent and OffContent name the state next to it."
+                        XamlCode="{Binding StandardXaml}">
+                        <ToggleSwitch
+                            Content="{Binding StandardHeader}"
+                            OnContent="{Binding OnContent}"
+                            OffContent="{Binding OffContent}"
+                            IsEnabled="{Binding IsStandardEnabled}"
+                            IsChecked="True" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Content" Target="HeaderBox" />
+                                    <TextBox x:Name="HeaderBox" Text="{Binding Header}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="OnContent" Target="OnContentBox" />
+                                    <TextBox x:Name="OnContentBox" Text="{Binding OnContent}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="OffContent" Target="OffContentBox" />
+                                    <TextBox x:Name="OffContentBox" Text="{Binding OffContent}" />
+                                </StackPanel>
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsStandardEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Toggle switch bound to a setting"
+                        Description="The change applies when you flip the switch, with no button to confirm it. Flip this switch to turn the wrapping of a paragraph on or off."
+                        XamlCode="{Binding SettingXaml}">
+                        <StackPanel Spacing="12">
+                            <ToggleSwitch Content="Wrap long lines" IsChecked="{Binding IsWrapEnabled}" />
+                            <TextBlock
+                                TextWrapping="{Binding TextWrapping}"
+                                TextTrimming="CharacterEllipsis"
+                                Text="{Binding Paragraph}" />
+                        </StackPanel>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Off">
+                        <DataTemplate>
+                            <ToggleSwitch />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="On">
+                        <DataTemplate>
+                            <ToggleSwitch IsChecked="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Off, header">
+                        <DataTemplate>
+                            <ToggleSwitch Content="Notifications" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="On, header">
+                        <DataTemplate>
+                            <ToggleSwitch Content="Notifications" IsChecked="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <ToggleSwitch MaxWidth="160" Content="Notify me about new comments on my documents" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

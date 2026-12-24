@@ -1,0 +1,14 @@
+<Application
+    x:Class="LookupFoundation.UI.Avalonia.Playground.PlaygroundApplication"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Name="Avalonia Playground"
+    RequestedThemeVariant="Default">
+
+    <Application.Styles>
+        <StyleInclude Source="avares://LookupFoundation.UI.Avalonia/Styles/Styles.axaml" />
+        <StyleInclude Source="avares://LookupFoundation.UI.Avalonia.DataGrid/Styles/Styles.axaml" />
+        <StyleInclude Source="/Styles/Styles.axaml" />
+    </Application.Styles>
+
+</Application>

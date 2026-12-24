@@ -1,0 +1,31 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.NativeAot.Views.PanelsView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="https://github.com/lookup-foundation">
+
+    <StackPanel Spacing="16">
+        <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Panels" />
+
+        <ui:AdaptiveGrid
+            MinItemWidth="160"
+            ColumnSpacing="8"
+            RowSpacing="8">
+            <Border Height="40" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+            <Border Height="40" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+            <Border Height="40" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+        </ui:AdaptiveGrid>
+
+        <ui:EqualPanel Spacing="8">
+            <Button Content="Short" />
+            <Button Content="A longer label" />
+        </ui:EqualPanel>
+
+        <ui:AlternatingPanel>
+            <TextBlock Text="First row" />
+            <TextBlock Text="Second row" />
+            <TextBlock Text="Third row" />
+        </ui:AlternatingPanel>
+    </StackPanel>
+
+</UserControl>

@@ -1,0 +1,224 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <controls:InfoBadge />
+                <controls:InfoBadge Value="5" />
+                <controls:InfoBadge Value="128" />
+                <controls:InfoBadge Theme="{StaticResource CriticalIconInfoBadgeTheme}" />
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="InfoBadgeBackground" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="InfoBadgeForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="InfoBadgeBackground" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="InfoBadgeForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <x:Double x:Key="InfoBadgeMinHeight">4</x:Double>
+    <x:Double x:Key="InfoBadgeMinWidth">4</x:Double>
+    <x:Double x:Key="InfoBadgeMaxHeight">16</x:Double>
+    <Thickness x:Key="InfoBadgePadding">0,0,0,0</Thickness>
+
+    <x:Double x:Key="InfoBadgeValueLineHeight">16</x:Double>
+    <x:Double x:Key="InfoBadgeValueFontSize">12</x:Double>
+    <FontWeight x:Key="InfoBadgeValueFontWeight">SemiBold</FontWeight>
+    <!-- Segoe UI draws its digits 1 pixel below the center of a line -->
+    <Thickness x:Key="ValueInfoBadgeTextMargin">4,-1,4,1</Thickness>
+
+    <!-- The badge scales its icon to 8 pixels: the smallest design size of Fluent System Icons scales down the least -->
+    <x:Double x:Key="InfoBadgeIconSize">12</x:Double>
+    <Thickness x:Key="IconInfoBadgeIconMargin">4,4,4,4</Thickness>
+    <Thickness x:Key="IconInfoBadgeFontIconMargin">4,0,4,2</Thickness>
+
+    <ControlTheme x:Key="{x:Type controls:InfoBadge}" TargetType="controls:InfoBadge">
+        <Setter Property="MinHeight" Value="{DynamicResource InfoBadgeMinHeight}" />
+        <Setter Property="MinWidth" Value="{DynamicResource InfoBadgeMinWidth}" />
+        <Setter Property="MaxHeight" Value="{DynamicResource InfoBadgeMaxHeight}" />
+        <Setter Property="Background" Value="{DynamicResource InfoBadgeBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource InfoBadgeForeground}" />
+        <Setter Property="Padding" Value="{DynamicResource InfoBadgePadding}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="RootGrid"
+                    Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="{Binding TemplateSettings.InfoBadgeCornerRadius, RelativeSource={RelativeSource TemplatedParent}}">
+                    <Panel>
+                        <!-- A centered text block draws a single digit a pixel left of center: it rounds its width up and its offset down -->
+                        <TextBlock
+                            Name="ValueTextBlock"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            Text="{TemplateBinding Value}"
+                            FontSize="{DynamicResource InfoBadgeValueFontSize}"
+                            FontWeight="{DynamicResource InfoBadgeValueFontWeight}"
+                            LineHeight="{DynamicResource InfoBadgeValueLineHeight}"
+                            TextAlignment="Center"
+                            IsVisible="False" />
+                        <Viewbox
+                            Name="IconPresenter"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Stretch"
+                            IsVisible="False">
+                            <ContentPresenter Content="{TemplateBinding Icon}">
+                                <ContentPresenter.Resources>
+                                    <StaticResource x:Key="IconElementThemeHeight" ResourceKey="InfoBadgeIconSize" />
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+                        </Viewbox>
+                    </Panel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:value /template/ TextBlock#ValueTextBlock">
+            <Setter Property="IsVisible" Value="True" />
+            <Setter Property="Margin" Value="{DynamicResource ValueInfoBadgeTextMargin}" />
+        </Style>
+
+        <Style Selector="^:icon /template/ Viewbox#IconPresenter">
+            <Setter Property="IsVisible" Value="True" />
+            <Setter Property="Margin" Value="{DynamicResource IconInfoBadgeIconMargin}" />
+        </Style>
+
+        <Style Selector="^:font-icon /template/ Viewbox#IconPresenter">
+            <Setter Property="IsVisible" Value="True" />
+            <Setter Property="Margin" Value="{DynamicResource IconInfoBadgeFontIconMargin}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="AttentionDotInfoBadgeTheme"
+        TargetType="controls:InfoBadge"
+        BasedOn="{StaticResource {x:Type controls:InfoBadge}}">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorAttentionBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="AttentionValueInfoBadgeTheme"
+        TargetType="controls:InfoBadge"
+        BasedOn="{StaticResource AttentionDotInfoBadgeTheme}" />
+
+    <ControlTheme
+        x:Key="AttentionIconInfoBadgeTheme"
+        TargetType="controls:InfoBadge"
+        BasedOn="{StaticResource AttentionDotInfoBadgeTheme}">
+        <Setter Property="Icon">
+            <Template>
+                <icons:SymbolIcon Symbol="TextAsterisk" />
+            </Template>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="InformationalDotInfoBadgeTheme"
+        TargetType="controls:InfoBadge"
+        BasedOn="{StaticResource {x:Type controls:InfoBadge}}">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorSolidNeutralBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="InformationalValueInfoBadgeTheme"
+        TargetType="controls:InfoBadge"
+        BasedOn="{StaticResource InformationalDotInfoBadgeTheme}" />
+
+    <ControlTheme
+        x:Key="InformationalIconInfoBadgeTheme"
+        TargetType="controls:InfoBadge"
+        BasedOn="{StaticResource InformationalDotInfoBadgeTheme}">
+        <Setter Property="Icon">
+            <Template>
+                <icons:SymbolIcon Symbol="Info" />
+            </Template>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="SuccessDotInfoBadgeTheme"
+        TargetType="controls:InfoBadge"
+        BasedOn="{StaticResource {x:Type controls:InfoBadge}}">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="SuccessValueInfoBadgeTheme"
+        TargetType="controls:InfoBadge"
+        BasedOn="{StaticResource SuccessDotInfoBadgeTheme}" />
+
+    <ControlTheme
+        x:Key="SuccessIconInfoBadgeTheme"
+        TargetType="controls:InfoBadge"
+        BasedOn="{StaticResource SuccessDotInfoBadgeTheme}">
+        <Setter Property="Icon">
+            <Template>
+                <icons:SymbolIcon Symbol="Checkmark" />
+            </Template>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="CautionDotInfoBadgeTheme"
+        TargetType="controls:InfoBadge"
+        BasedOn="{StaticResource {x:Type controls:InfoBadge}}">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="CautionValueInfoBadgeTheme"
+        TargetType="controls:InfoBadge"
+        BasedOn="{StaticResource CautionDotInfoBadgeTheme}" />
+
+    <ControlTheme
+        x:Key="CautionIconInfoBadgeTheme"
+        TargetType="controls:InfoBadge"
+        BasedOn="{StaticResource CautionDotInfoBadgeTheme}">
+        <Setter Property="Icon">
+            <Template>
+                <icons:SymbolIcon Symbol="Important" />
+            </Template>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="CriticalDotInfoBadgeTheme"
+        TargetType="controls:InfoBadge"
+        BasedOn="{StaticResource {x:Type controls:InfoBadge}}">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="CriticalValueInfoBadgeTheme"
+        TargetType="controls:InfoBadge"
+        BasedOn="{StaticResource CriticalDotInfoBadgeTheme}" />
+
+    <ControlTheme
+        x:Key="CriticalIconInfoBadgeTheme"
+        TargetType="controls:InfoBadge"
+        BasedOn="{StaticResource CriticalDotInfoBadgeTheme}">
+        <Setter Property="Icon">
+            <Template>
+                <icons:SymbolIcon Symbol="Dismiss" />
+            </Template>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

@@ -1,0 +1,108 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation.CarouselPagePage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:navigation="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Navigation"
+    xmlns:navigationViews="using:LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation"
+    x:DataType="navigation:CarouselPageViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <!-- The frame shows the bounds of the carousel page inside the example -->
+        <Style Selector="Border.frame">
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+            <Setter Property="ClipToBounds" Value="True" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Carousel page"
+                Description="A carousel page shows one of its pages at a time, like the steps of a tour. Swipe or press the arrow keys to move between the pages, and the pips pager shows where you are."
+                XamlCode="{Binding TourXaml}">
+                <StackPanel Spacing="12">
+                    <Border Classes="frame" Height="200">
+                        <CarouselPage
+                            x:Name="TourPages"
+                            PageTransition="{Binding Transition, Converter={x:Static navigationViews:PageTransitionConverters.FromKind}}"
+                            IsGestureEnabled="{Binding IsGestureEnabled}"
+                            IsKeyboardNavigationEnabled="{Binding IsKeyboardNavigationEnabled}">
+                            <ContentPage
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Header="Welcome">
+                                <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Welcome" />
+                            </ContentPage>
+                            <ContentPage
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Header="Sync your files">
+                                <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Sync your files" />
+                            </ContentPage>
+                            <ContentPage
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Header="Get started">
+                                <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Get started" />
+                            </ContentPage>
+                        </CarouselPage>
+                    </Border>
+                    <PipsPager
+                        HorizontalAlignment="Center"
+                        NumberOfPages="3"
+                        SelectedPageIndex="{Binding #TourPages.SelectedIndex}" />
+                </StackPanel>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="PageTransition" Target="TransitionBox" />
+                            <ComboBox
+                                x:Name="TransitionBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Transitions}"
+                                SelectedItem="{Binding Transition}" />
+                        </StackPanel>
+                        <CheckBox Content="IsGestureEnabled" IsChecked="{Binding IsGestureEnabled}" />
+                        <CheckBox Content="IsKeyboardNavigationEnabled" IsChecked="{Binding IsKeyboardNavigationEnabled}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Pages from a collection"
+                Description="Bind ItemsSource to a collection, and PageTemplate creates a page for each item."
+                XamlCode="{x:Static navigation:CarouselPageViewModel.CollectionXaml}">
+                <StackPanel Spacing="12">
+                    <Border Classes="frame" Height="200">
+                        <CarouselPage x:Name="CityPages" ItemsSource="{Binding CityNames}">
+                            <CarouselPage.PageTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <ContentPage
+                                        HorizontalContentAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        Header="{Binding}">
+                                        <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="{Binding}" />
+                                    </ContentPage>
+                                </DataTemplate>
+                            </CarouselPage.PageTemplate>
+                        </CarouselPage>
+                    </Border>
+                    <PipsPager
+                        HorizontalAlignment="Center"
+                        NumberOfPages="{Binding CityNames.Count}"
+                        SelectedPageIndex="{Binding #CityPages.SelectedIndex}" />
+                </StackPanel>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

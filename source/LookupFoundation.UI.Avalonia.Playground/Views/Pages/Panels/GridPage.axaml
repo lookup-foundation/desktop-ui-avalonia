@@ -1,0 +1,223 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Panels.GridPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:panels="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Panels"
+    x:DataType="panels:GridViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="Border.cell">
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Grid"
+                Description="Auto fits a column to its content, and a number sets its width in pixels. A star shares the free space: a column of 2* gets twice the share of *."
+                XamlCode="{Binding ColumnsXaml}">
+                <Grid
+                    RowDefinitions="Auto,Auto"
+                    ColumnSpacing="{Binding ColumnSpacing}"
+                    RowSpacing="{Binding RowSpacing}"
+                    ShowGridLines="{Binding ShouldShowGridLines}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{Binding FirstColumnLength}" />
+                        <ColumnDefinition Width="{Binding SecondColumnLength}" />
+                        <ColumnDefinition Width="{Binding ThirdColumnLength}" />
+                    </Grid.ColumnDefinitions>
+                    <controls:NumberedTile
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Number="1" />
+                    <controls:NumberedTile
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Number="2" />
+                    <controls:NumberedTile
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        Number="3" />
+                    <controls:NumberedTile
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Number="4" />
+                    <controls:NumberedTile
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Number="5" />
+                    <controls:NumberedTile
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        Number="6" />
+                </Grid>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Width of column 0" Target="FirstColumnBox" />
+                            <ComboBox
+                                x:Name="FirstColumnBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding ColumnWidths}"
+                                SelectedItem="{Binding FirstColumnWidth}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Width of column 1" Target="SecondColumnBox" />
+                            <ComboBox
+                                x:Name="SecondColumnBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding ColumnWidths}"
+                                SelectedItem="{Binding SecondColumnWidth}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Width of column 2" Target="ThirdColumnBox" />
+                            <ComboBox
+                                x:Name="ThirdColumnBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding ColumnWidths}"
+                                SelectedItem="{Binding ThirdColumnWidth}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="ColumnSpacing" Target="ColumnSpacingBox" />
+                            <NumericUpDown
+                                x:Name="ColumnSpacingBox"
+                                Minimum="0"
+                                Maximum="32"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding ColumnSpacing}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="RowSpacing" Target="RowSpacingBox" />
+                            <NumericUpDown
+                                x:Name="RowSpacingBox"
+                                Minimum="0"
+                                Maximum="32"
+                                Increment="4"
+                                FormatString="0"
+                                Value="{Binding RowSpacing}" />
+                        </StackPanel>
+                        <CheckBox Content="ShowGridLines" IsChecked="{Binding ShouldShowGridLines}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Cell and span of an item"
+                Description="Set Grid.Row and Grid.Column to put an item in a cell. Rows and columns count from 0. Set a span to stretch the item over more cells."
+                XamlCode="{Binding PlacementXaml}">
+                <Grid
+                    Height="184"
+                    ColumnDefinitions="*,*,*,*"
+                    RowDefinitions="*,*,*"
+                    ColumnSpacing="4"
+                    RowSpacing="4">
+                    <Border
+                        Classes="cell"
+                        Grid.Row="0"
+                        Grid.Column="0" />
+                    <Border
+                        Classes="cell"
+                        Grid.Row="0"
+                        Grid.Column="1" />
+                    <Border
+                        Classes="cell"
+                        Grid.Row="0"
+                        Grid.Column="2" />
+                    <Border
+                        Classes="cell"
+                        Grid.Row="0"
+                        Grid.Column="3" />
+                    <Border
+                        Classes="cell"
+                        Grid.Row="1"
+                        Grid.Column="0" />
+                    <Border
+                        Classes="cell"
+                        Grid.Row="1"
+                        Grid.Column="1" />
+                    <Border
+                        Classes="cell"
+                        Grid.Row="1"
+                        Grid.Column="2" />
+                    <Border
+                        Classes="cell"
+                        Grid.Row="1"
+                        Grid.Column="3" />
+                    <Border
+                        Classes="cell"
+                        Grid.Row="2"
+                        Grid.Column="0" />
+                    <Border
+                        Classes="cell"
+                        Grid.Row="2"
+                        Grid.Column="1" />
+                    <Border
+                        Classes="cell"
+                        Grid.Row="2"
+                        Grid.Column="2" />
+                    <Border
+                        Classes="cell"
+                        Grid.Row="2"
+                        Grid.Column="3" />
+                    <controls:NumberedTile
+                        Grid.Row="{Binding TileRow}"
+                        Grid.RowSpan="{Binding TileRowSpan}"
+                        Grid.Column="{Binding TileColumn}"
+                        Grid.ColumnSpan="{Binding TileColumnSpan}"
+                        Number="1" />
+                </Grid>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Grid.Row" Target="RowBox" />
+                            <NumericUpDown
+                                x:Name="RowBox"
+                                Minimum="0"
+                                Maximum="2"
+                                FormatString="0"
+                                Value="{Binding TileRow}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Grid.Column" Target="ColumnBox" />
+                            <NumericUpDown
+                                x:Name="ColumnBox"
+                                Minimum="0"
+                                Maximum="3"
+                                FormatString="0"
+                                Value="{Binding TileColumn}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Grid.RowSpan" Target="RowSpanBox" />
+                            <NumericUpDown
+                                x:Name="RowSpanBox"
+                                Minimum="1"
+                                Maximum="3"
+                                FormatString="0"
+                                Value="{Binding TileRowSpan}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Grid.ColumnSpan" Target="ColumnSpanBox" />
+                            <NumericUpDown
+                                x:Name="ColumnSpanBox"
+                                Minimum="1"
+                                Maximum="4"
+                                FormatString="0"
+                                Value="{Binding TileColumnSpan}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

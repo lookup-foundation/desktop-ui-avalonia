@@ -1,0 +1,130 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Collections.TreeViewPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:collections="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Collections"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="collections:TreeViewViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Tree view"
+                        Description="A tree view shows items in a hierarchy, and a tree data template reads the children of each item from one of its properties. Click a chevron to expand or collapse a folder."
+                        XamlCode="{Binding FoldersXaml}"
+                        Output="{Binding FoldersOutput}">
+                        <TreeView
+                            Classes.everyFolderExpanded="{Binding IsEveryFolderExpanded}"
+                            MaxHeight="360"
+                            ItemsSource="{Binding Folders}"
+                            SelectedItem="{Binding SelectedEntry}"
+                            SelectionMode="{Binding SelectionMode}"
+                            IsEnabled="{Binding IsTreeEnabled}">
+                            <TreeView.Styles>
+                                <Style Selector="TreeView.everyFolderExpanded TreeViewItem">
+                                    <Setter Property="IsExpanded" Value="True" />
+                                </Style>
+                            </TreeView.Styles>
+                            <TreeView.ItemTemplate>
+                                <TreeDataTemplate x:DataType="sampleData:FileEntry" ItemsSource="{Binding Children}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <ui:SymbolIcon Symbol="Folder" IsVisible="{Binding IsFolder}" />
+                                        <ui:SymbolIcon Symbol="Document" IsVisible="{Binding !IsFolder}" />
+                                        <TextBlock Text="{Binding Name}" />
+                                    </StackPanel>
+                                </TreeDataTemplate>
+                            </TreeView.ItemTemplate>
+                        </TreeView>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="SelectionMode" Target="SelectionModeBox" />
+                                    <ComboBox
+                                        x:Name="SelectionModeBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding SelectionModes}"
+                                        SelectedItem="{Binding SelectionMode}" />
+                                </StackPanel>
+                                <CheckBox Content="Expand every folder" IsChecked="{Binding IsEveryFolderExpanded}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsTreeEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Items in XAML"
+                        Description="Declare a fixed tree directly in XAML. Set IsExpanded to open a branch when the view loads."
+                        XamlCode="{Binding StaticItemsXaml}">
+                        <TreeView>
+                            <TreeViewItem Header="Getting started" IsExpanded="True">
+                                <TreeViewItem Header="Installation" />
+                                <TreeViewItem Header="First steps" />
+                            </TreeViewItem>
+                            <TreeViewItem Header="Guides">
+                                <TreeViewItem Header="Layout" />
+                                <TreeViewItem Header="Styling" />
+                            </TreeViewItem>
+                            <TreeViewItem Header="Glossary" />
+                        </TreeView>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Item">
+                        <DataTemplate>
+                            <TreeView Width="128" controls:TabularStatePreview.Part="Row">
+                                <TreeViewItem Header="Glossary" />
+                            </TreeView>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Collapsed">
+                        <DataTemplate>
+                            <TreeView Width="128" controls:TabularStatePreview.Part="Row">
+                                <TreeViewItem Header="Guides">
+                                    <TreeViewItem Header="Layout" />
+                                </TreeViewItem>
+                            </TreeView>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Expanded">
+                        <DataTemplate>
+                            <TreeView Width="128" controls:TabularStatePreview.Part="Row">
+                                <TreeViewItem Header="Guides" IsExpanded="True">
+                                    <TreeViewItem Header="Layout" />
+                                </TreeViewItem>
+                            </TreeView>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Selected">
+                        <DataTemplate>
+                            <TreeView Width="128" controls:TabularStatePreview.Part="SelectedRow">
+                                <TreeViewItem Header="Glossary" />
+                            </TreeView>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <TreeView Width="128" controls:TabularStatePreview.Part="Row">
+                                <TreeViewItem Header="Architectural guidelines" />
+                            </TreeView>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

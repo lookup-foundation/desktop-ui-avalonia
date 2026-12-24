@@ -1,0 +1,114 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.BasicInput.RadioButtonPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:basicInput="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.BasicInput"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    x:DataType="basicInput:RadioButtonViewModel"
+    d:DesignHeight="1100"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Radio button"
+                        Description="Click a radio button to pick one option of a group. Radio buttons with the same GroupName work together, and checking one unchecks the others."
+                        XamlCode="{Binding GroupXaml}">
+                        <StackPanel Orientation="{Binding Orientation}" Spacing="{Binding GroupSpacing}">
+                            <RadioButton
+                                GroupName="Size"
+                                Content="Small"
+                                IsEnabled="{Binding IsGroupEnabled}" />
+                            <RadioButton
+                                GroupName="Size"
+                                Content="Medium"
+                                IsEnabled="{Binding IsGroupEnabled}"
+                                IsChecked="True" />
+                            <RadioButton
+                                GroupName="Size"
+                                Content="Large"
+                                IsEnabled="{Binding IsGroupEnabled}" />
+                        </StackPanel>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Orientation" Target="OrientationBox" />
+                                    <ComboBox
+                                        x:Name="OrientationBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Orientations}"
+                                        SelectedItem="{Binding Orientation}" />
+                                </StackPanel>
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsGroupEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Radio buttons with a description"
+                        Description="A radio button can show more than a label. Here, a second line explains each option."
+                        XamlCode="{x:Static basicInput:RadioButtonViewModel.DescriptionXaml}"
+                        IsXamlExpanded="False">
+                        <StackPanel>
+                            <RadioButton GroupName="Backup">
+                                <StackPanel>
+                                    <TextBlock Text="Daily" />
+                                    <TextBlock
+                                        Theme="{StaticResource CaptionTextBlockStyle}"
+                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                        Text="Runs every night at 2:00" />
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton GroupName="Backup" IsChecked="True">
+                                <StackPanel>
+                                    <TextBlock Text="Weekly" />
+                                    <TextBlock
+                                        Theme="{StaticResource CaptionTextBlockStyle}"
+                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                        Text="Runs on Sunday night" />
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton GroupName="Backup">
+                                <StackPanel>
+                                    <TextBlock Text="Manually" />
+                                    <TextBlock
+                                        Theme="{StaticResource CaptionTextBlockStyle}"
+                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                        Text="Runs when you start it" />
+                                </StackPanel>
+                            </RadioButton>
+                        </StackPanel>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Unchecked">
+                        <DataTemplate>
+                            <RadioButton Content="Option" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Checked">
+                        <DataTemplate>
+                            <RadioButton Content="Option" IsChecked="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <RadioButton MaxWidth="160" Content="Keep the files on this device and in the cloud" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

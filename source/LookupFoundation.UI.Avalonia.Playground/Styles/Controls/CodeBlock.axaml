@@ -1,0 +1,47 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls">
+
+    <Design.PreviewWith>
+        <controls:CodeBlock Margin="20" Code="&lt;Button Content=&quot;Save&quot; /&gt;" />
+    </Design.PreviewWith>
+
+    <!--
+        The code palette is the XAML colors of the Light+ and Dark+ themes of Visual Studio Code.
+        The theme doesn't define these colors.
+    -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="CodeBlockElementBrush" Color="#800000" />
+            <SolidColorBrush x:Key="CodeBlockAttributeBrush" Color="#E50000" />
+            <SolidColorBrush x:Key="CodeBlockValueBrush" Color="#0000FF" />
+            <SolidColorBrush x:Key="CodeBlockDelimiterBrush" Color="#800000" />
+            <SolidColorBrush x:Key="CodeBlockCommentBrush" Color="#008000" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="CodeBlockElementBrush" Color="#569CD6" />
+            <SolidColorBrush x:Key="CodeBlockAttributeBrush" Color="#9CDCFE" />
+            <SolidColorBrush x:Key="CodeBlockValueBrush" Color="#CE9178" />
+            <SolidColorBrush x:Key="CodeBlockDelimiterBrush" Color="#808080" />
+            <SolidColorBrush x:Key="CodeBlockCommentBrush" Color="#6A9955" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!-- The only text of the playground in a monospaced font -->
+    <ControlTheme
+        x:Key="{x:Type controls:CodeBlock}"
+        TargetType="controls:CodeBlock"
+        BasedOn="{StaticResource {x:Type SelectableTextBlock}}">
+        <Setter Property="FontFamily" Value="{DynamicResource ContentControlMonoThemeFontFamily}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="ElementBrush" Value="{DynamicResource CodeBlockElementBrush}" />
+        <Setter Property="AttributeBrush" Value="{DynamicResource CodeBlockAttributeBrush}" />
+        <Setter Property="ValueBrush" Value="{DynamicResource CodeBlockValueBrush}" />
+        <Setter Property="DelimiterBrush" Value="{DynamicResource CodeBlockDelimiterBrush}" />
+        <Setter Property="CommentBrush" Value="{DynamicResource CodeBlockCommentBrush}" />
+    </ControlTheme>
+
+</ResourceDictionary>

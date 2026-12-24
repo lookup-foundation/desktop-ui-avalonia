@@ -1,0 +1,79 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.NativeAot.Views.BasicInputView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <StackPanel Spacing="16">
+        <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Basic input" />
+
+        <WrapPanel>
+            <Button Margin="0,0,8,8" Content="Button" />
+            <!-- ReSharper disable once Xaml.StyleClassNotFound -->
+            <Button
+                Classes="accent"
+                Margin="0,0,8,8"
+                Content="Accent button" />
+            <Button
+                Classes="subtle"
+                Margin="0,0,8,8"
+                Content="Subtle button" />
+            <Button
+                Classes="danger"
+                Margin="0,0,8,8"
+                Content="Danger button" />
+        </WrapPanel>
+
+        <RepeatButton Content="Repeat button" />
+
+        <ToggleButton Content="Toggle button" IsChecked="True" />
+
+        <HyperlinkButton Content="Hyperlink button" NavigateUri="https://example.com" />
+
+        <DropDownButton Content="Drop-down button">
+            <DropDownButton.Flyout>
+                <MenuFlyout>
+                    <MenuItem Header="Name" />
+                    <MenuItem Header="Size" />
+                </MenuFlyout>
+            </DropDownButton.Flyout>
+        </DropDownButton>
+
+        <SplitButton Content="Split button">
+            <SplitButton.Flyout>
+                <MenuFlyout>
+                    <MenuItem Header="Copy" />
+                    <MenuItem Header="Move" />
+                </MenuFlyout>
+            </SplitButton.Flyout>
+        </SplitButton>
+
+        <ToggleSplitButton Content="Toggle split button" IsChecked="True">
+            <ToggleSplitButton.Flyout>
+                <MenuFlyout>
+                    <MenuItem Header="Bullets" />
+                    <MenuItem Header="Numbers" />
+                </MenuFlyout>
+            </ToggleSplitButton.Flyout>
+        </ToggleSplitButton>
+
+        <ButtonSpinner Content="Button spinner" />
+
+        <CheckBox Content="Check box" IsChecked="True" />
+
+        <RadioButton Content="Radio button" IsChecked="True" />
+
+        <ToggleSwitch IsChecked="True" />
+
+        <Slider
+            Minimum="0"
+            Maximum="100"
+            Value="40" />
+
+        <ComboBox x:Name="Sizes" SelectedIndex="0">
+            <ComboBoxItem Content="Small" />
+            <ComboBoxItem Content="Medium" />
+            <ComboBoxItem Content="Large" />
+        </ComboBox>
+    </StackPanel>
+
+</UserControl>

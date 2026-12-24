@@ -1,0 +1,103 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Collections.ListBoxPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:collections="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Collections"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="collections:ListBoxViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="List box"
+                        Description="A list box shows items to choose from, one at a time by default. Set SelectionMode to Multiple to select several items, to Toggle to clear a selected item with a click, or to AlwaysSelected to have one item selected at all times."
+                        XamlCode="{Binding SelectionXaml}"
+                        Output="{Binding SelectionOutput}">
+                        <ListBox
+                            MaxHeight="240"
+                            ItemsSource="{Binding Cities}"
+                            Selection="{Binding CitySelection}"
+                            SelectionMode="{Binding SelectionMode}"
+                            IsEnabled="{Binding IsSelectionEnabled}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <CheckBox Content="Multiple" IsChecked="{Binding IsMultiple}" />
+                                <CheckBox Content="Toggle" IsChecked="{Binding IsToggle}" />
+                                <CheckBox Content="AlwaysSelected" IsChecked="{Binding IsAlwaysSelected}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsSelectionEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Items with a data template"
+                        Description="Set ItemTemplate to lay out each item your way: this list shows an icon next to the name and the details of each file."
+                        XamlCode="{Binding FileXaml}"
+                        Output="{Binding FileOutput}">
+                        <ListBox ItemsSource="{Binding Files}" SelectedItem="{Binding SelectedFile}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="sampleData:FileEntry">
+                                    <Grid
+                                        Margin="0,8"
+                                        ColumnDefinitions="Auto,*"
+                                        RowDefinitions="Auto,Auto"
+                                        ColumnSpacing="12">
+                                        <ui:SymbolIcon
+                                            Grid.RowSpan="2"
+                                            Symbol="Document"
+                                            FontSize="20" />
+                                        <TextBlock
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            Text="{Binding Name}" />
+                                        <TextBlock
+                                            Theme="{StaticResource CaptionTextBlockStyle}"
+                                            Grid.Row="1"
+                                            Grid.Column="1"
+                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                            Text="{Binding Details}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Item">
+                        <DataTemplate>
+                            <ListBoxItem Width="120" Content="Lisbon" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Item, selected">
+                        <DataTemplate>
+                            <ListBoxItem
+                                Width="120"
+                                Content="Lisbon"
+                                IsSelected="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <ListBoxItem Width="120" Content="Santa Maria da Feira" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

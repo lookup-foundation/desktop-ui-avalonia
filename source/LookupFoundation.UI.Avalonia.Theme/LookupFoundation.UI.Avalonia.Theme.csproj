@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+    </PropertyGroup>
+
+    <!-- The upstream source documents only some of its members -->
+    <PropertyGroup>
+        <NoWarn>$(NoWarn);CS1591</NoWarn>
+        <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    </PropertyGroup>
+
+    <!-- NuGet package -->
+    <PropertyGroup>
+        <IsPackable>true</IsPackable>
+        <Description>The Avalonia Fluent 2 theme with the bug fixes of Lookup Foundation.</Description>
+        <PackageTags>lookup-foundation;avalonia;ui;theme;fluent</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <EnablePackageValidation>true</EnablePackageValidation>
+    </PropertyGroup>
+
+    <!-- GitHub Packages does not support symbol packages -->
+    <PropertyGroup>
+        <DebugType>embedded</DebugType>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="../../README.md" Pack="true" PackagePath=""/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia"/>
+    </ItemGroup>
+
+    <!-- The upstream sources reference the types of the Avalonia namespace without a using directive -->
+    <ItemGroup>
+        <Using Include="Avalonia"/>
+    </ItemGroup>
+
+</Project>

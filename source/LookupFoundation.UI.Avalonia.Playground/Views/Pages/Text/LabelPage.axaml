@@ -1,0 +1,128 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Text.LabelPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:text="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Text"
+    x:DataType="text:LabelViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Label"
+                        Description="Set Target to the control that the label names, and click the label to move the focus there. An underscore in Content marks the access key: hold Alt to show it, then press the key to jump to the text box."
+                        XamlCode="{Binding AccessKeyXaml}">
+                        <StackPanel Spacing="4">
+                            <Label
+                                Content="{Binding AccessKeyContent}"
+                                Target="FileNameBox"
+                                IsEnabled="{Binding IsAccessKeyEnabled}" />
+                            <TextBox x:Name="FileNameBox" IsEnabled="{Binding IsAccessKeyEnabled}" />
+                        </StackPanel>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Content" Target="AccessKeyContentBox" />
+                                    <TextBox x:Name="AccessKeyContentBox" Text="{Binding AccessKeyContent}" />
+                                </StackPanel>
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsAccessKeyEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Labels in a form"
+                        Description="Give each field of a form a label with its own access key. Hold Alt and press the key of a label to jump to its field."
+                        XamlCode="{Binding FormXaml}">
+                        <Panel>
+                            <StackPanel Spacing="12" IsVisible="{Binding IsLabelAbove}">
+                                <StackPanel Spacing="4">
+                                    <Label Content="_Name" Target="AboveNameBox" />
+                                    <TextBox x:Name="AboveNameBox" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="_Email" Target="AboveEmailBox" />
+                                    <TextBox x:Name="AboveEmailBox" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="_City" Target="AboveCityBox" />
+                                    <TextBox x:Name="AboveCityBox" />
+                                </StackPanel>
+                            </StackPanel>
+                            <Grid
+                                ColumnDefinitions="Auto,*"
+                                RowDefinitions="Auto,Auto,Auto"
+                                ColumnSpacing="12"
+                                RowSpacing="8"
+                                IsVisible="{Binding !IsLabelAbove}">
+                                <Label
+                                    VerticalAlignment="Center"
+                                    Content="_Name"
+                                    Target="BesideNameBox" />
+                                <TextBox
+                                    x:Name="BesideNameBox"
+                                    Grid.Row="0"
+                                    Grid.Column="1" />
+                                <Label
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Content="_Email"
+                                    Target="BesideEmailBox" />
+                                <TextBox
+                                    x:Name="BesideEmailBox"
+                                    Grid.Row="1"
+                                    Grid.Column="1" />
+                                <Label
+                                    Grid.Row="2"
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Content="_City"
+                                    Target="BesideCityBox" />
+                                <TextBox
+                                    x:Name="BesideCityBox"
+                                    Grid.Row="2"
+                                    Grid.Column="1" />
+                            </Grid>
+                        </Panel>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="4">
+                                <Label Content="Label position" Target="LabelPositionBox" />
+                                <ComboBox
+                                    x:Name="LabelPositionBox"
+                                    HorizontalAlignment="Stretch"
+                                    ItemsSource="{Binding LabelPositions}"
+                                    SelectedItem="{Binding LabelPosition}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Label">
+                        <DataTemplate>
+                            <Label Content="_File name" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <Label MaxWidth="120" Content="_Name of the exported file" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

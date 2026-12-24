@@ -1,0 +1,66 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using LookupFoundation.UI.Avalonia.Playground.Markup;
+
+namespace LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.BasicInput;
+
+/// <summary>
+///     Represents the view model of the toggle button page: the options of the first example and the XAML of each example.
+/// </summary>
+[UsedImplicitly]
+public sealed partial class ToggleButtonViewModel : ObservableObject
+{
+    /// <summary>
+    ///     The toggle buttons of the toolbar example: the name of the format, its symbol, and whether the button is checked at start.
+    /// </summary>
+    private static readonly (string Name, string Symbol, bool IsChecked)[] Formats =
+    [
+        ("Bold", "TextBold", true),
+        ("Italic", "TextItalic", false),
+        ("Underline", "TextUnderline", false)
+    ];
+
+    /// <summary>
+    ///     Gets the XAML of the toolbar example: a row of toggle buttons with only an icon.
+    /// </summary>
+    public static string ToolbarXaml { get; } = XamlSnippet.WriteElement("StackPanel",
+        [("Orientation", "Horizontal"), ("Spacing", "4")],
+        Formats.Select(format => XamlSnippet.WriteElement("ToggleButton",
+            [
+                ("Padding", "8"),
+                ("ToolTip.Tip", format.Name),
+                ("AutomationProperties.Name", format.Name),
+                XamlSnippet.Attribute("IsChecked", format.IsChecked, defaultValue: false)
+            ],
+            XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", format.Symbol)]))));
+
+    /// <summary>
+    ///     Gets or sets the content of the standard toggle button.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(StandardXaml))]
+    public partial string StandardContent { get; set; } = "Mute";
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether the standard toggle button cycles through the indeterminate state.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(StandardXaml))]
+    public partial bool IsStandardThreeState { get; set; }
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether the standard toggle button is enabled.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(StandardXaml))]
+    public partial bool IsStandardEnabled { get; set; } = true;
+
+    /// <summary>
+    ///     Gets the XAML of the standard toggle button with the current options.
+    /// </summary>
+    public string StandardXaml => XamlSnippet.WriteElement("ToggleButton",
+    [
+        ("Content", StandardContent),
+        XamlSnippet.Attribute("IsThreeState", IsStandardThreeState, defaultValue: false),
+        XamlSnippet.Attribute("IsEnabled", IsStandardEnabled, defaultValue: true)
+    ]);
+}

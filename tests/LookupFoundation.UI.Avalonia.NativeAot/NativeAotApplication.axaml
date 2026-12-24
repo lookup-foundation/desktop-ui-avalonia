@@ -1,0 +1,12 @@
+<Application
+    x:Class="LookupFoundation.UI.Avalonia.NativeAot.NativeAotApplication"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    RequestedThemeVariant="Default">
+
+    <Application.Styles>
+        <StyleInclude Source="avares://LookupFoundation.UI.Avalonia/Styles/Styles.axaml" />
+        <StyleInclude Source="avares://LookupFoundation.UI.Avalonia.DataGrid/Styles/Styles.axaml" />
+    </Application.Styles>
+
+</Application>

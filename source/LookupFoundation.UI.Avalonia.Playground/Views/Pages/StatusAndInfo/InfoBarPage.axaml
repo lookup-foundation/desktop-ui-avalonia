@@ -1,0 +1,205 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.StatusAndInfo.InfoBarPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:statusAndInfo="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.StatusAndInfo"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="statusAndInfo:InfoBarViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="ui|InfoBar.customIcon">
+            <Setter Property="Icon">
+                <Template>
+                    <ui:SymbolIcon Symbol="CloudOff" />
+                </Template>
+            </Setter>
+        </Style>
+    </UserControl.Styles>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Info bar"
+                        Description="An info bar shows a message about the app on the page until someone closes it. Severity sets its color and its icon. Click the close button or clear IsOpen to close the bar."
+                        XamlCode="{Binding Xaml}"
+                        Output="{Binding Output}">
+                        <ui:InfoBar
+                            Classes.customIcon="{Binding HasCustomIcon}"
+                            IsOpen="{Binding IsOpen, Mode=TwoWay}"
+                            Severity="{Binding Severity}"
+                            Title="{Binding Title}"
+                            Message="{Binding Message}"
+                            IsClosable="{Binding IsClosable}"
+                            IsIconVisible="{Binding IsIconVisible}"
+                            Closed="OnInfoBarClosed" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Severity" Target="SeverityBox" />
+                                    <ComboBox
+                                        x:Name="SeverityBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Severities}"
+                                        SelectedItem="{Binding Severity}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Title" Target="TitleBox" />
+                                    <TextBox x:Name="TitleBox" Text="{Binding Title}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Message" Target="MessageBox" />
+                                    <TextBox
+                                        x:Name="MessageBox"
+                                        Text="{Binding Message}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                                <CheckBox Content="IsOpen" IsChecked="{Binding IsOpen}" />
+                                <CheckBox Content="IsClosable" IsChecked="{Binding IsClosable}" />
+                                <CheckBox Content="IsIconVisible" IsChecked="{Binding IsIconVisible}" />
+                                <CheckBox Content="Icon" IsChecked="{Binding HasCustomIcon}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Info bar with an action"
+                        Description="Set ActionButton to put a button after the message. A hyperlink button takes the accent color. When the message wraps, the button moves below it."
+                        XamlCode="{Binding ActionXaml}"
+                        Output="{Binding ActionOutput}">
+                        <Panel>
+                            <ui:InfoBar
+                                IsOpen="True"
+                                IsClosable="False"
+                                Severity="Warning"
+                                Title="Newer version"
+                                Message="{Binding ActionMessage}"
+                                IsVisible="{Binding IsButtonAction}">
+                                <ui:InfoBar.ActionButton>
+                                    <Button Content="Reload" Command="{Binding ReloadCommand}" />
+                                </ui:InfoBar.ActionButton>
+                            </ui:InfoBar>
+                            <ui:InfoBar
+                                IsOpen="True"
+                                IsClosable="False"
+                                Severity="Warning"
+                                Title="Newer version"
+                                Message="{Binding ActionMessage}"
+                                IsVisible="{Binding IsHyperlinkAction}">
+                                <ui:InfoBar.ActionButton>
+                                    <HyperlinkButton Content="Reload" Command="{Binding ReloadCommand}" />
+                                </ui:InfoBar.ActionButton>
+                            </ui:InfoBar>
+                        </Panel>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="ActionButton" Target="ActionBox" />
+                                    <ComboBox
+                                        x:Name="ActionBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding ActionKinds}"
+                                        SelectedItem="{Binding ActionKind}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Message" Target="ActionMessageBox" />
+                                    <TextBox
+                                        x:Name="ActionMessageBox"
+                                        Text="{Binding ActionMessage}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Info bar with content"
+                        Description="Set Content to add a control under the title and the message, like the progress bar of an upload. Clear both Title and Message to move the content up next to the icon."
+                        XamlCode="{Binding ContentXaml}">
+                        <ui:InfoBar
+                            IsOpen="True"
+                            IsClosable="False"
+                            Title="{Binding ContentTitle}"
+                            Message="{Binding ContentMessage}">
+                            <ProgressBar Margin="0,0,0,16" Value="38" />
+                        </ui:InfoBar>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Title" Target="ContentTitleBox" />
+                                    <TextBox x:Name="ContentTitleBox" Text="{Binding ContentTitle}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Message" Target="ContentMessageBox" />
+                                    <TextBox
+                                        x:Name="ContentMessageBox"
+                                        Text="{Binding ContentMessage}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Informational" StatePartName="PART_CloseButton">
+                        <DataTemplate>
+                            <ui:InfoBar
+                                IsOpen="True"
+                                Title="Title"
+                                Message="Message" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Success" StatePartName="PART_CloseButton">
+                        <DataTemplate>
+                            <ui:InfoBar
+                                IsOpen="True"
+                                Severity="Success"
+                                Title="Title"
+                                Message="Message" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Warning" StatePartName="PART_CloseButton">
+                        <DataTemplate>
+                            <ui:InfoBar
+                                IsOpen="True"
+                                Severity="Warning"
+                                Title="Title"
+                                Message="Message" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Error" StatePartName="PART_CloseButton">
+                        <DataTemplate>
+                            <ui:InfoBar
+                                IsOpen="True"
+                                Severity="Error"
+                                Title="Title"
+                                Message="Message" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text" StatePartName="PART_CloseButton">
+                        <DataTemplate>
+                            <ui:InfoBar
+                                Width="200"
+                                IsOpen="True"
+                                Title="Update available"
+                                Message="A new version of the library is ready. Restart the application to install it." />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

@@ -1,0 +1,113 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation.BreadcrumbBarPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:navigation="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Navigation"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="navigation:BreadcrumbBarViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Breadcrumb bar"
+                        Description="The last entry is the current page, and you can't click it. When the bar is too narrow, the first entries move into an ellipsis menu. Press Left or Right to move the focus between the entries, and Enter to click one."
+                        XamlCode="{Binding TextBarXaml}"
+                        Output="{Binding TextBarOutput}">
+                        <ui:BreadcrumbBar
+                            x:Name="TextBar"
+                            MaxWidth="{Binding TextBarMaxWidth}"
+                            HorizontalAlignment="Left"
+                            ItemsSource="{Binding Breadcrumbs}"
+                            IsEnabled="{Binding IsTextBarEnabled}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="{Binding TextBarMaxWidth, StringFormat='MaxWidth: {0:0}'}" Target="MaxWidthSlider" />
+                                    <Slider
+                                        x:Name="MaxWidthSlider"
+                                        Minimum="120"
+                                        Maximum="560"
+                                        Value="{Binding TextBarMaxWidth}" />
+                                </StackPanel>
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsTextBarEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Item template"
+                        Description="Set ItemTemplate to draw each entry your way, for example with a folder icon before the name. Click a folder to open it, and the path ends at that folder."
+                        XamlCode="{x:Static navigation:BreadcrumbBarViewModel.FolderXaml}"
+                        Output="{Binding FolderOutput}">
+                        <ui:BreadcrumbBar x:Name="FolderBar" ItemsSource="{Binding Folders}">
+                            <ui:BreadcrumbBar.ItemTemplate>
+                                <DataTemplate x:DataType="navigation:BreadcrumbFolder">
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <ui:SymbolIcon Symbol="Folder" />
+                                        <TextBlock Text="{Binding Name}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ui:BreadcrumbBar.ItemTemplate>
+                        </ui:BreadcrumbBar>
+                        <controls:ControlExample.Options>
+                            <Button
+                                HorizontalAlignment="Stretch"
+                                Content="Restore the path"
+                                Command="{Binding ResetFoldersCommand}" />
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Entry">
+                        <DataTemplate>
+                            <ui:BreadcrumbBarItem Content="Documents" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Last entry">
+                        <controls:StateMatrixRow.PseudoClasses>
+                            <controls:StateMatrixPseudoClass Name=":last" />
+                        </controls:StateMatrixRow.PseudoClasses>
+                        <DataTemplate>
+                            <ui:BreadcrumbBarItem Content="Reports" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Ellipsis">
+                        <controls:StateMatrixRow.PseudoClasses>
+                            <controls:StateMatrixPseudoClass Name=":ellipsis" />
+                        </controls:StateMatrixRow.PseudoClasses>
+                        <DataTemplate>
+                            <ui:BreadcrumbBarItem Content="Documents" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Overflow entry">
+                        <controls:StateMatrixRow.PseudoClasses>
+                            <controls:StateMatrixPseudoClass Name=":drop-down" />
+                        </controls:StateMatrixRow.PseudoClasses>
+                        <DataTemplate>
+                            <ui:BreadcrumbBarItem Content="Documents" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <ui:BreadcrumbBarItem MaxWidth="120" Content="Quarterly reports and forecasts" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

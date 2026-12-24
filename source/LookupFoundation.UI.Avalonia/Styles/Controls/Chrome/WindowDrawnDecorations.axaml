@@ -1,0 +1,22 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:ClassModifier="internal">
+
+    <!-- No designer preview: the decorations render only around a window that the platform shows -->
+
+    <!-- A window that extends its client area draws its own title bar under the decorations -->
+    <ControlTheme
+        x:Key="ExtendedWindowDrawnDecorationsTheme"
+        TargetType="WindowDrawnDecorations"
+        BasedOn="{StaticResource DefaultWindowDrawnDecorationsTheme}">
+        <Style Selector="^ /template/ Panel#PART_TitleBar">
+            <Setter Property="Background" Value="{DynamicResource SystemControlTransparentBrush}" />
+        </Style>
+
+        <Style Selector="^ /template/ StackPanel#PART_OverlayPanel > Button">
+            <Setter Property="Height" Value="{TemplateBinding TitleBarHeight}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

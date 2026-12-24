@@ -1,0 +1,236 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.DesignGuidance.IconsPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:designGuidance="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.DesignGuidance"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="designGuidance:IconsViewModel"
+    d:DesignHeight="750"
+    d:DesignWidth="900"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <!-- The detail pane is beside the list, or above it when the page is narrower than 721 pixels -->
+        <Style Selector="ListBox#SymbolList">
+            <Setter Property="Grid.Row" Value="0" />
+            <Setter Property="Grid.RowSpan" Value="2" />
+            <Setter Property="Grid.ColumnSpan" Value="1" />
+        </Style>
+        <Style Selector="Border#DetailPane">
+            <Setter Property="Grid.Row" Value="0" />
+            <Setter Property="Grid.RowSpan" Value="2" />
+            <Setter Property="Grid.Column" Value="1" />
+            <Setter Property="Grid.ColumnSpan" Value="1" />
+            <Setter Property="Width" Value="320" />
+            <Setter Property="Margin" Value="12,0,0,0" />
+        </Style>
+        <!-- A gap separates the fills of neighboring tiles -->
+        <Style Selector="ListBox#SymbolList ListBoxItem">
+            <Setter Property="Margin" Value="4,2" />
+        </Style>
+        <ContainerQuery Name="IconsPage" Query="max-width:720">
+            <Style Selector="ListBox#SymbolList">
+                <Setter Property="Grid.Row" Value="1" />
+                <Setter Property="Grid.RowSpan" Value="1" />
+                <Setter Property="Grid.ColumnSpan" Value="2" />
+            </Style>
+            <Style Selector="Border#DetailPane">
+                <Setter Property="Grid.Row" Value="0" />
+                <Setter Property="Grid.RowSpan" Value="1" />
+                <Setter Property="Grid.Column" Value="0" />
+                <Setter Property="Grid.ColumnSpan" Value="2" />
+                <Setter Property="Width" Value="NaN" />
+                <Setter Property="Margin" Value="0,0,0,12" />
+            </Style>
+        </ContainerQuery>
+
+        <Style Selector="Border#DetailPane controls|CodeBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border#DetailPane controls|CopyButton">
+            <Setter Property="Margin" Value="8,0,0,0" />
+            <Setter Property="Padding" Value="4" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="ToolTip.Tip" Value="Copy the XAML" />
+            <Setter Property="AutomationProperties.Name" Value="Copy the XAML" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid
+        Classes="page"
+        RowDefinitions="Auto,Auto,*"
+        Container.Name="IconsPage"
+        Container.Sizing="Width">
+        <TextBlock Grid.Row="0" TextWrapping="Wrap">
+            <InlineUIContainer BaselineAlignment="TextBottom">
+                <HyperlinkButton
+                    Padding="0"
+                    Content="Fluent System Icons"
+                    NavigateUri="https://github.com/microsoft/fluentui-system-icons" />
+            </InlineUIContainer><Run Text=", the open-source icon set from Microsoft, is the default font for all icons in Lookup Foundation apps. Each icon comes in a regular and a filled variant and in various sizes. To draw one, add a symbol icon, set Symbol to the name of the glyph, like Home, and set Variant to Filled for the filled glyph." />
+        </TextBlock>
+
+        <Grid
+            Grid.Row="1"
+            Margin="0,16"
+            ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="400" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox
+                PlaceholderText="Search icons"
+                AutomationProperties.Name="Search icons"
+                Text="{Binding SearchInput}">
+                <TextBox.InnerLeftContent>
+                    <ui:SymbolIcon Symbol="Search" />
+                </TextBox.InnerLeftContent>
+            </TextBox>
+            <StackPanel
+                Grid.Column="1"
+                Orientation="Horizontal"
+                Spacing="8">
+                <Label
+                    VerticalAlignment="Center"
+                    Content="Size"
+                    Target="SizePicker" />
+                <ComboBox
+                    x:Name="SizePicker"
+                    ItemsSource="{Binding PreviewSizes}"
+                    SelectedItem="{Binding PreviewSize}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="x:Double">
+                            <TextBlock Text="{Binding StringFormat='{}{0} px'}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+            <ToggleButton
+                Grid.Column="2"
+                VerticalAlignment="Center"
+                Content="Filled"
+                ToolTip.Tip="Show the filled icons"
+                IsChecked="{Binding IsFilledPreview}" />
+            <TextBlock
+                Grid.Column="3"
+                VerticalAlignment="Center"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="{}{0} of {1} icons">
+                        <Binding Path="FilteredSymbols.Count" />
+                        <Binding Path="SymbolCount" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Grid>
+
+        <Grid
+            Grid.Row="2"
+            ColumnDefinitions="*,Auto"
+            RowDefinitions="Auto,*">
+            <ListBox
+                x:Name="SymbolList"
+                AutomationProperties.Name="Icons"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                ItemsSource="{Binding FilteredSymbols}"
+                SelectedItem="{Binding SelectedSymbol}">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <!-- The list realizes only the visible tiles: a jump of the scroll bar realizes one viewport of tiles, not three -->
+                        <ui:VirtualizingWrapPanel CacheLength="0" />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="ui:Symbol">
+                        <Grid
+                            Width="136"
+                            Height="96"
+                            RowDefinitions="*,Auto"
+                            ToolTip.Tip="{Binding}">
+                            <ui:SymbolIcon
+                                Symbol="{Binding}"
+                                Variant="{Binding $parent[ListBox].((designGuidance:IconsViewModel)DataContext).PreviewVariant, FallbackValue=Regular}"
+                                FontSize="{Binding $parent[ListBox].((designGuidance:IconsViewModel)DataContext).PreviewSize, FallbackValue=48}" />
+                            <TextBlock
+                                Theme="{StaticResource CaptionTextBlockStyle}"
+                                Grid.Row="1"
+                                Margin="4,0,4,8"
+                                HorizontalAlignment="Center"
+                                TextWrapping="NoWrap"
+                                TextTrimming="CharacterEllipsis"
+                                Text="{Binding}" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <TextBlock
+                Grid.Row="0"
+                Grid.RowSpan="2"
+                Grid.Column="0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Text="No icons match your search."
+                IsVisible="{Binding !FilteredSymbols.Count}" />
+
+            <!--
+                The styles of the page place the detail pane.
+                A local row or column would override them.
+            -->
+            <!-- ReSharper disable Xaml.MissingGridIndex -->
+            <Border
+                x:Name="DetailPane"
+                Padding="16"
+                VerticalAlignment="Top"
+                CornerRadius="{DynamicResource OverlayCornerRadius}"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                IsVisible="{Binding SelectedSymbol, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Spacing="12">
+                    <TextBlock
+                        Theme="{StaticResource SubtitleTextBlockStyle}"
+                        Text="{Binding SelectedSymbol}"
+                        TextWrapping="Wrap" />
+                    <ContentControl Content="{Binding SelectedSymbol}">
+                        <ContentControl.ContentTemplate>
+                            <DataTemplate x:DataType="ui:Symbol">
+                                <StackPanel Orientation="Horizontal" Spacing="24">
+                                    <ui:SymbolIcon Symbol="{Binding}" FontSize="48" />
+                                    <ui:SymbolIcon
+                                        Symbol="{Binding}"
+                                        Variant="Filled"
+                                        FontSize="48" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ContentControl.ContentTemplate>
+                    </ContentControl>
+                    <StackPanel Spacing="4">
+                        <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="Regular" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <controls:CodeBlock Code="{Binding RegularMarkup}" />
+                            <controls:CopyButton Grid.Column="1" Text="{Binding RegularMarkup}" />
+                        </Grid>
+                    </StackPanel>
+                    <StackPanel Spacing="4">
+                        <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="Filled" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <controls:CodeBlock Code="{Binding FilledMarkup}" />
+                            <controls:CopyButton Grid.Column="1" Text="{Binding FilledMarkup}" />
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <!-- ReSharper restore Xaml.MissingGridIndex -->
+        </Grid>
+    </Grid>
+
+</UserControl>

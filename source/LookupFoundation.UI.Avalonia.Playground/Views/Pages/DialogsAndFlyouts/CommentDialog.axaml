@@ -1,0 +1,34 @@
+<ui:ContentDialog
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.DialogsAndFlyouts.CommentDialog"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dialogsAndFlyouts="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.DialogsAndFlyouts"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="dialogsAndFlyouts:ContentDialogViewModel"
+    HorizontalContentAlignment="{Binding HorizontalContentAlignment}"
+    VerticalContentAlignment="{Binding VerticalContentAlignment}"
+    DialogWidth="{Binding DialogWidthValue}"
+    DialogHeight="{Binding DialogHeightValue}"
+    Title="{Binding Title}"
+    PrimaryButtonText="{Binding PrimaryButtonText}"
+    SecondaryButtonText="{Binding SecondaryButtonText}"
+    CloseButtonText="{Binding CloseButtonText}"
+    DefaultButton="{Binding DefaultButton}"
+    IsPrimaryButtonEnabled="{Binding Comment, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+
+    <StackPanel Spacing="4">
+        <TextBox
+            MinHeight="120"
+            AcceptsReturn="True"
+            MaxLength="{x:Static dialogsAndFlyouts:ContentDialogViewModel.MaxCommentLength}"
+            PlaceholderText="Write a comment"
+            Text="{Binding Comment}"
+            TextWrapping="Wrap" />
+        <TextBlock
+            Theme="{StaticResource CaptionTextBlockStyle}"
+            HorizontalAlignment="Right"
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="{Binding CommentCounter}" />
+    </StackPanel>
+
+</ui:ContentDialog>

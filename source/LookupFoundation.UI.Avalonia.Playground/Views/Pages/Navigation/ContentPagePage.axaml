@@ -1,0 +1,113 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation.ContentPagePage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:navigation="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Navigation"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="navigation:ContentPageViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <!-- The frame shows the bounds of the page inside the example -->
+        <Style Selector="Border.frame">
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+            <Setter Property="ClipToBounds" Value="True" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Content page"
+                Description="A content page shows one piece of content. Set TopCommandBar and BottomCommandBar to dock a bar above and below it. A navigation page or a tabbed page shows the Header of the page."
+                XamlCode="{Binding CommandBarsXaml}"
+                Output="{Binding CommandOutput}">
+                <Border Classes="frame" Height="320">
+                    <ContentPage Header="Files">
+                        <ContentPage.TopCommandBar>
+                            <CommandBar IsVisible="{Binding IsTopCommandBarVisible}">
+                                <CommandBarButton
+                                    Label="New"
+                                    Command="{Binding RunCommand}"
+                                    CommandParameter="New">
+                                    <CommandBarButton.Icon>
+                                        <ui:SymbolIcon Symbol="Add" />
+                                    </CommandBarButton.Icon>
+                                </CommandBarButton>
+                                <CommandBarButton
+                                    Label="Share"
+                                    Command="{Binding RunCommand}"
+                                    CommandParameter="Share">
+                                    <CommandBarButton.Icon>
+                                        <ui:SymbolIcon Symbol="Share" />
+                                    </CommandBarButton.Icon>
+                                </CommandBarButton>
+                                <CommandBarButton
+                                    Label="Delete"
+                                    Command="{Binding RunCommand}"
+                                    CommandParameter="Delete">
+                                    <CommandBarButton.Icon>
+                                        <ui:SymbolIcon Symbol="Delete" />
+                                    </CommandBarButton.Icon>
+                                </CommandBarButton>
+                            </CommandBar>
+                        </ContentPage.TopCommandBar>
+                        <ContentPage.BottomCommandBar>
+                            <TextBlock
+                                Margin="12,8"
+                                Text="{Binding FilesSummary}"
+                                IsVisible="{Binding IsBottomCommandBarVisible}" />
+                        </ContentPage.BottomCommandBar>
+                        <ListBox ItemsSource="{Binding FileNames}" />
+                    </ContentPage>
+                </Border>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <CheckBox Content="TopCommandBar" IsChecked="{Binding IsTopCommandBarVisible}" />
+                        <CheckBox Content="BottomCommandBar" IsChecked="{Binding IsBottomCommandBarVisible}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Content alignment"
+                Description="Set HorizontalContentAlignment and VerticalContentAlignment to place content that is smaller than the page, like a message on an empty page."
+                XamlCode="{Binding AlignmentXaml}">
+                <Border Classes="frame" Height="200">
+                    <ContentPage HorizontalContentAlignment="{Binding HorizontalContentAlignment}" VerticalContentAlignment="{Binding VerticalContentAlignment}">
+                        <TextBlock Text="Nothing to show yet" />
+                    </ContentPage>
+                </Border>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="HorizontalContentAlignment" Target="HorizontalBox" />
+                            <ComboBox
+                                x:Name="HorizontalBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding HorizontalAlignments}"
+                                SelectedItem="{Binding HorizontalContentAlignment}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="VerticalContentAlignment" Target="VerticalBox" />
+                            <ComboBox
+                                x:Name="VerticalBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding VerticalAlignments}"
+                                SelectedItem="{Binding VerticalContentAlignment}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

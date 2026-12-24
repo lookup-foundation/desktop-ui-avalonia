@@ -1,0 +1,202 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.Media;
+using Avalonia.Styling;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using LookupFoundation.UI.Avalonia.Tests.Theme;
+using LookupFoundation.UI.Avalonia.Theme;
+using TUnit.Core.Executors;
+
+namespace LookupFoundation.UI.Avalonia.Tests.DataGrid;
+
+[TestExecutor<HeadlessTestExecutor>]
+public sealed class DataGridThemeTests
+{
+    [Test]
+    [Arguments(DensityStyle.Normal, 32d)]
+    [Arguments(DensityStyle.Compact, 24d)]
+    public async Task RowHeight_DensityChangesWhileShown_FollowsTheDensity(DensityStyle density, double expectedHeight)
+    {
+        // Arrange
+        var theme = ThemeLookup.FindTheme(Application.Current!);
+        var dataGrid = DataGridFixtures.CreateDataGrid(DataGridFixtures.CreateItems());
+        var window = DataGridFixtures.Show(dataGrid);
+
+        // Act
+        theme.DensityStyle = density;
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        try
+        {
+            await Assert.That(DataGridFixtures.Find<DataGridRow>(dataGrid).Bounds.Height).IsEqualTo(expectedHeight);
+        }
+        finally
+        {
+            window.Close();
+            theme.DensityStyle = DensityStyle.Normal;
+        }
+    }
+
+    [Test]
+    [Arguments(DensityStyle.Normal, 32d)]
+    [Arguments(DensityStyle.Compact, 24d)]
+    public async Task RowGroupHeader_GroupedItems_ShowsEachKeyOnTheGroupFillAtTheRowHeight(DensityStyle density, double expectedHeight)
+    {
+        // Arrange
+        var theme = ThemeLookup.FindTheme(Application.Current!);
+        var dataGrid = DataGridFixtures.CreateDataGrid(DataGridFixtures.GroupByGroup(DataGridFixtures.CreateItems()));
+
+        theme.DensityStyle = density;
+
+        // Act
+        var window = DataGridFixtures.Show(dataGrid, ThemeVariant.Dark);
+        var groupFill = ((ISolidColorBrush)window.FindResource(ThemeVariant.Dark, "SubtleFillColorSecondaryBrush")!).Color;
+        var groupHeaders = dataGrid.GetVisualDescendants().OfType<DataGridRowGroupHeader>().ToList();
+        var shownTexts = groupHeaders
+            .SelectMany(header => header.GetVisualDescendants().OfType<TextBlock>())
+            .Where(text => text.IsEffectivelyVisible)
+            .Select(text => text.Text)
+            .ToList();
+
+        // Assert
+        try
+        {
+            using (Assert.Multiple())
+            {
+                await Assert.That(groupHeaders).Count().IsEqualTo(2);
+                await Assert.That(shownTexts).Contains("Engineering");
+                await Assert.That(shownTexts).Contains("Research");
+
+                foreach (var groupHeader in groupHeaders)
+                {
+                    await Assert.That(((ISolidColorBrush)groupHeader.Background!).Color).IsEqualTo(groupFill);
+                    await Assert.That(groupHeader.Bounds.Height).IsEqualTo(expectedHeight);
+                }
+            }
+        }
+        finally
+        {
+            window.Close();
+            theme.DensityStyle = DensityStyle.Normal;
+        }
+    }
+
+    [Test]
+    public async Task RowGroupHeader_ItemsSortedAfterTheFirstLayout_KeepsTheRowsWithoutAnIndent()
+    {
+        // Arrange
+        var view = DataGridFixtures.GroupByGroup(DataGridFixtures.CreateItems());
+        var dataGrid = DataGridFixtures.CreateDataGrid(view);
+        var window = DataGridFixtures.Show(dataGrid);
+        var borderWidth = dataGrid.BorderThickness.Left;
+        var firstLayoutOffset = FirstColumnOffset(dataGrid);
+
+        // Act
+        var header = dataGrid.GetVisualDescendants().OfType<DataGridColumnHeader>().First(columnHeader => Equals(columnHeader.Content, "Name"));
+        var center = header.TranslatePoint(new Point(header.Bounds.Width / 2, header.Bounds.Height / 2), window)!.Value;
+        window.MouseDown(center, MouseButton.Left);
+        window.MouseUp(center, MouseButton.Left);
+        Dispatcher.UIThread.RunJobs();
+        var sortCount = view.SortDescriptions.Count;
+
+        // Assert
+        var sortedOffset = FirstColumnOffset(dataGrid);
+        window.Close();
+        using (Assert.Multiple())
+        {
+            await Assert.That(sortCount).IsEqualTo(1);
+            await Assert.That(firstLayoutOffset).IsEqualTo(borderWidth);
+            await Assert.That(sortedOffset).IsEqualTo(borderWidth).Because("a sort groups the rows again with the same indent: the row group header of the theme declares no indent");
+        }
+    }
+
+    [Test]
+    [Arguments(NavigationMethod.Tab, true)]
+    [Arguments(NavigationMethod.Pointer, false)]
+    public async Task CurrentCell_GridFocused_ShowsTheFocusVisualOnlyForKeyboardFocus(NavigationMethod navigationMethod, bool expectedVisible)
+    {
+        // Arrange
+        var dataGrid = DataGridFixtures.CreateDataGrid(DataGridFixtures.CreateItems());
+        var window = DataGridFixtures.Show(dataGrid);
+
+        dataGrid.SelectedIndex = 0;
+        dataGrid.CurrentColumn = dataGrid.Columns[0];
+
+        // Act
+        dataGrid.Focus(navigationMethod);
+        Dispatcher.UIThread.RunJobs();
+
+        var currentCell = dataGrid.GetVisualDescendants().OfType<DataGridCell>().First(cell => cell.Classes.Contains(":current"));
+
+        // Assert
+        await Assert.That(DataGridFixtures.FindPart<Panel>(currentCell, "FocusVisual").IsVisible).IsEqualTo(expectedVisible);
+
+        window.Close();
+    }
+
+    [Test]
+    public async Task ColumnHeader_LongerThanTheColumn_EndsInAnEllipsisBeforeTheSortIcon()
+    {
+        // Arrange
+        const string longHeader = "Country or region of the office";
+        var dataGrid = DataGridFixtures.CreateDataGrid(DataGridFixtures.CreateItems());
+        dataGrid.Columns[1].Header = longHeader;
+        dataGrid.Columns[1].Width = new DataGridLength(120);
+
+        // Act
+        var window = DataGridFixtures.Show(dataGrid);
+
+        // Assert
+        try
+        {
+            var header = dataGrid.GetVisualDescendants().OfType<DataGridColumnHeader>().Single(columnHeader => Equals(columnHeader.Content, longHeader));
+            var label = header.GetVisualDescendants().OfType<TextBlock>().Single(text => text.Text == longHeader);
+            var sortIcon = header.GetVisualDescendants().OfType<Control>().Single(control => control.Name == "SortIcon");
+            var labelEnd = label.TranslatePoint(new Point(label.Bounds.Width, 0), header)!.Value.X;
+            var contentGrid = (Grid)sortIcon.GetVisualParent()!;
+            var sortColumnStart = contentGrid.TranslatePoint(new Point(contentGrid.ColumnDefinitions[0].ActualWidth, 0), header)!.Value.X;
+            using (Assert.Multiple())
+            {
+                await Assert.That(label.TextLayout.TextLines.Count).IsEqualTo(1);
+                await Assert.That(label.TextLayout.TextLines[0].HasCollapsed).IsTrue().Because("the header ends in an ellipsis");
+                await Assert.That(label.TextLayout.Width).IsLessThanOrEqualTo(label.Bounds.Width);
+                await Assert.That(labelEnd).IsLessThanOrEqualTo(sortColumnStart).Because("the label of the header ends before the column of the sort icon");
+            }
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [Test]
+    public async Task DataGrid_BoundToTypedItems_ShowsNoPlaceholderRow()
+    {
+        // Arrange
+        var dataGrid = DataGridFixtures.CreateDataGrid(DataGridFixtures.CreateItems());
+
+        // Act
+        var window = DataGridFixtures.Show(dataGrid);
+
+        // Assert
+        await Assert.That(dataGrid.GetVisualDescendants().OfType<DataGridRow>().Any(row => row.IsPlaceholder)).IsFalse()
+            .Because("the typed bindings of the columns can't read the placeholder item");
+
+        window.Close();
+    }
+
+    /// <summary>
+    ///     Reads the horizontal offset of the header of the first column from the left edge of the grid.
+    /// </summary>
+    /// <remarks>The offset includes the indent of the row groups.</remarks>
+    private static double FirstColumnOffset(global::Avalonia.Controls.DataGrid dataGrid)
+    {
+        var header = dataGrid.GetVisualDescendants().OfType<DataGridColumnHeader>().First(columnHeader => Equals(columnHeader.Content, "Name"));
+
+        return header.TranslatePoint(new Point(x: 0, y: 0), dataGrid)!.Value.X;
+    }
+}

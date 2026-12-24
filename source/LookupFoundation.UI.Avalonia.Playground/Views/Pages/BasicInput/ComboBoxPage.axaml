@@ -1,0 +1,162 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.BasicInput.ComboBoxPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:basicInput="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.BasicInput"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    x:DataType="basicInput:ComboBoxViewModel"
+    d:DesignHeight="1400"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="CityItemTemplate" x:DataType="sampleData:City">
+            <StackPanel>
+                <TextBlock Text="{Binding Name}" />
+                <TextBlock
+                    Theme="{StaticResource CaptionTextBlockStyle}"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="{Binding TimeZone}" />
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate x:Key="CityNameTemplate" x:DataType="sampleData:City">
+            <TextBlock Text="{Binding Name}" />
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Combo box"
+                        Description="Click the combo box and pick a color, or focus it and press the arrow keys or the first letter of a color. The placeholder shows until you pick one. Set WrapSelection to True to step from the last color to the first."
+                        XamlCode="{Binding HeaderXaml}">
+                        <StackPanel Spacing="8">
+                            <Label
+                                Padding="0"
+                                Content="{Binding Header}"
+                                Target="ColorBox"
+                                IsVisible="{Binding IsHeaderVisible}" />
+                            <ComboBox
+                                x:Name="ColorBox"
+                                MinWidth="200"
+                                PlaceholderText="{Binding PlaceholderText}"
+                                WrapSelection="{Binding IsSelectionWrapped}"
+                                IsEnabled="{Binding IsHeaderExampleEnabled}"
+                                ItemsSource="{Binding Colors}"
+                                SelectedItem="{Binding SelectedColor}" />
+                        </StackPanel>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Header" Target="HeaderBox" />
+                                    <TextBox x:Name="HeaderBox" Text="{Binding Header}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="PlaceholderText" Target="PlaceholderBox" />
+                                    <TextBox x:Name="PlaceholderBox" Text="{Binding PlaceholderText}" />
+                                </StackPanel>
+                                <CheckBox Content="WrapSelection" IsChecked="{Binding IsSelectionWrapped}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsHeaderExampleEnabled}" />
+                                <Button Content="Clear selection" Command="{Binding ClearColorCommand}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Editable combo box"
+                        Description="Type any font size or pick one from the list. The Text property contains the result."
+                        XamlCode="{Binding EditableXaml}">
+                        <ComboBox
+                            MinWidth="120"
+                            IsEditable="{Binding IsEditable}"
+                            ItemsSource="{Binding FontSizes}"
+                            Text="{Binding FontSizeText}" />
+                        <controls:ControlExample.Options>
+                            <CheckBox Content="IsEditable" IsChecked="{Binding IsEditable}" />
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Combo box with a data template"
+                        Description="The item template draws each city in the list, and the selection box template draws the selected city when the list is closed. Set SelectedValueBinding to read the time zone of the selected city from SelectedValue."
+                        XamlCode="{Binding TemplateXaml}"
+                        Output="{Binding TemplateOutput}">
+                        <Panel>
+                            <ComboBox
+                                MinWidth="200"
+                                ItemsSource="{Binding Cities}"
+                                SelectedValueBinding="{Binding TimeZone, x:DataType=sampleData:City}"
+                                SelectedValue="{Binding SelectedTimeZone}"
+                                ItemTemplate="{StaticResource CityItemTemplate}"
+                                SelectionBoxItemTemplate="{StaticResource CityNameTemplate}"
+                                IsVisible="{Binding IsSelectionBoxTemplateUsed}" />
+                            <ComboBox
+                                MinWidth="200"
+                                ItemsSource="{Binding Cities}"
+                                SelectedValueBinding="{Binding TimeZone, x:DataType=sampleData:City}"
+                                SelectedValue="{Binding SelectedTimeZone}"
+                                ItemTemplate="{StaticResource CityItemTemplate}"
+                                IsVisible="{Binding !IsSelectionBoxTemplateUsed}" />
+                        </Panel>
+                        <controls:ControlExample.Options>
+                            <CheckBox Content="SelectionBoxItemTemplate" IsChecked="{Binding IsSelectionBoxTemplateUsed}" />
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Placeholder">
+                        <DataTemplate>
+                            <ComboBox Width="120" PlaceholderText="Pick a color" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Selected item">
+                        <DataTemplate>
+                            <ComboBox Width="120" SelectedIndex="0">
+                                <ComboBoxItem Content="Blue" />
+                            </ComboBox>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Editable">
+                        <DataTemplate>
+                            <ComboBox
+                                Width="120"
+                                IsEditable="True"
+                                Text="14" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Error">
+                        <DataTemplate>
+                            <ComboBox Width="120" PlaceholderText="Pick a color">
+                                <DataValidationErrors.Error>
+                                    <DataValidationException>
+                                        <x:Arguments>
+                                            <x:String>Pick a color</x:String>
+                                        </x:Arguments>
+                                    </DataValidationException>
+                                </DataValidationErrors.Error>
+                            </ComboBox>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <ComboBox Width="120" SelectedIndex="0">
+                                <ComboBoxItem Content="Light ultramarine blue" />
+                            </ComboBox>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

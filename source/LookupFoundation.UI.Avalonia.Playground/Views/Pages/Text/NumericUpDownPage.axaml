@@ -1,0 +1,165 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Text.NumericUpDownPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:text="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Text"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="text:NumericUpDownViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Numeric up-down"
+                        Description="Click the spin buttons, press the arrow keys, or turn the mouse wheel to step the value by Increment. Type a number outside Minimum and Maximum, and the box returns to the last valid value when it loses the focus. Set ClipValueToMinMax to True to move that number to the nearest limit."
+                        XamlCode="{Binding QuantityXaml}"
+                        Output="{Binding QuantityOutput}">
+                        <NumericUpDown
+                            Value="{Binding Quantity}"
+                            Minimum="{Binding Minimum}"
+                            Maximum="{Binding Maximum}"
+                            Increment="{Binding Increment}"
+                            ButtonSpinnerLocation="{Binding SpinnerLocation}"
+                            ShowButtonSpinner="{Binding IsButtonSpinnerVisible}"
+                            ClipValueToMinMax="{Binding IsValueClipped}"
+                            IsReadOnly="{Binding IsReadOnly}"
+                            IsEnabled="{Binding IsQuantityEnabled}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Minimum" Target="MinimumBox" />
+                                    <NumericUpDown
+                                        x:Name="MinimumBox"
+                                        Value="{Binding Minimum}"
+                                        FormatString="0" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Maximum" Target="MaximumBox" />
+                                    <NumericUpDown
+                                        x:Name="MaximumBox"
+                                        Value="{Binding Maximum}"
+                                        FormatString="0" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Increment" Target="IncrementBox" />
+                                    <NumericUpDown
+                                        x:Name="IncrementBox"
+                                        Value="{Binding Increment}"
+                                        Minimum="0.5"
+                                        Maximum="50"
+                                        Increment="0.5" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="ButtonSpinnerLocation" Target="SpinnerLocationBox" />
+                                    <ComboBox
+                                        x:Name="SpinnerLocationBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding SpinnerLocations}"
+                                        SelectedItem="{Binding SpinnerLocation}" />
+                                </StackPanel>
+                                <CheckBox Content="ShowButtonSpinner" IsChecked="{Binding IsButtonSpinnerVisible}" />
+                                <CheckBox Content="ClipValueToMinMax" IsChecked="{Binding IsValueClipped}" />
+                                <CheckBox Content="IsReadOnly" IsChecked="{Binding IsReadOnly}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsQuantityEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Formatted number"
+                        Description="Set FormatString to a .NET number format to show fixed decimals, group separators, or the currency of the current culture. Value is the plain number in every format."
+                        XamlCode="{Binding FormatXaml}"
+                        Output="{Binding PriceOutput}">
+                        <NumericUpDown
+                            Value="{Binding Price}"
+                            Increment="0.5"
+                            FormatString="{Binding FormatString}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="4">
+                                <Label Content="FormatString" Target="FormatStringBox" />
+                                <ComboBox
+                                    x:Name="FormatStringBox"
+                                    HorizontalAlignment="Stretch"
+                                    ItemsSource="{Binding FormatStrings}"
+                                    SelectedItem="{Binding FormatString}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Numeric up-down with a clear button"
+                        Description="Add the clearButton class to show a button that clears the value while the box has the focus. An empty box shows its placeholder, and InnerLeftContent puts an icon before the number."
+                        XamlCode="{Binding ClearXaml}">
+                        <NumericUpDown
+                            Classes.clearButton="{Binding HasClearButton}"
+                            PlaceholderText="{Binding PlaceholderText}"
+                            Minimum="0">
+                            <NumericUpDown.InnerLeftContent>
+                                <ui:SymbolIcon Symbol="Box" IsVisible="{Binding HasIcon}" />
+                            </NumericUpDown.InnerLeftContent>
+                        </NumericUpDown>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="PlaceholderText" Target="PlaceholderTextBox" />
+                                    <TextBox x:Name="PlaceholderTextBox" Text="{Binding PlaceholderText}" />
+                                </StackPanel>
+                                <CheckBox Content="clearButton class" IsChecked="{Binding HasClearButton}" />
+                                <CheckBox Content="InnerLeftContent" IsChecked="{Binding HasIcon}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Value">
+                        <DataTemplate>
+                            <NumericUpDown Width="120" Value="10" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Placeholder">
+                        <DataTemplate>
+                            <NumericUpDown Width="120" PlaceholderText="Size" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Left spinner">
+                        <DataTemplate>
+                            <NumericUpDown
+                                Width="120"
+                                Value="10"
+                                ButtonSpinnerLocation="Left" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="No spinner">
+                        <DataTemplate>
+                            <NumericUpDown
+                                Width="120"
+                                Value="10"
+                                ShowButtonSpinner="False" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Error">
+                        <DataTemplate>
+                            <NumericUpDown
+                                Width="120"
+                                Value="2.5"
+                                DataValidationErrors.Errors="{x:Static text:NumericUpDownViewModel.StateErrors}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

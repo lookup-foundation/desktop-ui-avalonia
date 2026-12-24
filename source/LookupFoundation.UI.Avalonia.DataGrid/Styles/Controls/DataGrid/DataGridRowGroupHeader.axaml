@@ -1,0 +1,128 @@
+<!--
+    Portions of this file derive from ProDataGrid (https://github.com/wieslawsoltes/ProDataGrid), copyright Wiesław Šoltés, licensed under the MIT license.
+    See THIRD-PARTY-NOTICES.md in the repository root.
+-->
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:collections="using:Avalonia.Collections"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons">
+
+    <!--
+        No designer preview: a group header renders only in a data grid over a grouped collection view.
+        A preview can't declare that view in XAML.
+    -->
+
+    <ControlTheme x:Key="DataGridRowGroupHeaderButtonTheme" TargetType="ToggleButton">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Width="12"
+                    Height="12"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Background="Transparent">
+                    <icons:SymbolIcon
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Symbol="ChevronRight"
+                        FontSize="12"
+                        RenderTransform="none">
+                        <icons:SymbolIcon.Transitions>
+                            <Transitions>
+                                <TransformOperationsTransition Duration="{StaticResource ControlFastAnimationDuration}" Property="RenderTransform" />
+                            </Transitions>
+                        </icons:SymbolIcon.Transitions>
+                    </icons:SymbolIcon>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:checked /template/ icons|SymbolIcon">
+            <Setter Property="RenderTransform" Value="rotate(90deg)" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type DataGridRowGroupHeader}" TargetType="DataGridRowGroupHeader">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Foreground" Value="{DynamicResource TabularSurfaceGroupHeaderForeground}" />
+        <Setter Property="Background" Value="{DynamicResource TabularSurfaceGroupHeaderBackground}" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="MinHeight" Value="{DynamicResource DataGridRowGroupHeaderMinHeight}" />
+        <Setter Property="SublevelIndent" Value="0" />
+        <Setter Property="Template">
+            <ControlTemplate x:DataType="collections:DataGridCollectionViewGroup">
+                <DataGridFrozenGrid
+                    Name="PART_Root"
+                    MinHeight="{TemplateBinding MinHeight}"
+                    Background="{TemplateBinding Background}"
+                    ColumnDefinitions="Auto,Auto,Auto,Auto,*"
+                    RowDefinitions="*,Auto">
+                    <Rectangle Name="PART_IndentSpacer" Grid.Column="1" />
+                    <ToggleButton
+                        Name="PART_ExpanderButton"
+                        Theme="{StaticResource DataGridRowGroupHeaderButtonTheme}"
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        Width="12"
+                        Height="12"
+                        Margin="12,0,0,0"
+                        Focusable="False"
+                        Foreground="{TemplateBinding Foreground}" />
+
+                    <StackPanel
+                        Grid.Row="0"
+                        Grid.Column="3"
+                        Margin="12,0,0,0"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Name="PART_PropertyNameElement"
+                            Margin="4,0,0,0"
+                            IsVisible="{TemplateBinding IsPropertyNameVisible}"
+                            Foreground="{TemplateBinding Foreground}" />
+                        <TextBlock
+                            Margin="4,0,0,0"
+                            Text="{Binding Key}"
+                            Foreground="{TemplateBinding Foreground}" />
+                        <TextBlock
+                            Name="PART_ItemCountElement"
+                            Margin="4,0,0,0"
+                            IsVisible="{TemplateBinding IsItemCountVisible}"
+                            Foreground="{TemplateBinding Foreground}" />
+                    </StackPanel>
+
+                    <!-- The Styles.axaml of the theme shows the focus visual on the current group header of a data grid focused from the keyboard -->
+                    <Panel
+                        Name="FocusVisual"
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="5"
+                        IsVisible="False"
+                        IsHitTestVisible="False">
+                        <Rectangle Stroke="{DynamicResource FocusStrokeColorOuterBrush}" StrokeThickness="2" />
+                        <Rectangle
+                            Margin="2"
+                            Stroke="{DynamicResource FocusStrokeColorInnerBrush}"
+                            StrokeThickness="1" />
+                    </Panel>
+
+                    <DataGridRowHeader
+                        Name="PART_RowHeader"
+                        Grid.Row="0"
+                        Grid.RowSpan="2"
+                        Grid.Column="0"
+                        DataGridFrozenGrid.IsFrozen="True" />
+
+                    <Rectangle
+                        Name="PART_BottomGridLine"
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="5"
+                        Height="1" />
+                </DataGridFrozenGrid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

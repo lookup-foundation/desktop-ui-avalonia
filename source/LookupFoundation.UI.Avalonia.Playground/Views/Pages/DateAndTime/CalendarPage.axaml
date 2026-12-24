@@ -1,0 +1,173 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.DateAndTime.CalendarPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:dateAndTime="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.DateAndTime"
+    x:DataType="dateAndTime:CalendarViewModel"
+    d:DesignHeight="1400"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Calendar"
+                        Description="Click a date to select it. In a range mode of SelectionMode, Shift-click the last date of a range, and with multiple ranges, hold Ctrl to add a date. Set AllowTapRangeSelection to False to end a single range only with Shift-click, and add a CalendarDateRange to BlackoutDates to stop a person from selecting its days."
+                        XamlCode="{Binding SelectionXaml}"
+                        Output="{Binding SelectionOutput}">
+                        <Calendar
+                            x:Name="SelectionCalendar"
+                            HorizontalAlignment="Left"
+                            SelectionMode="{Binding SelectionMode}"
+                            AllowTapRangeSelection="{Binding IsTapRangeSelectionAllowed}"
+                            FirstDayOfWeek="{Binding FirstDayOfWeek}"
+                            IsTodayHighlighted="{Binding IsTodayHighlighted}"
+                            IsWeekNumberVisible="{Binding IsWeekNumberVisible}"
+                            WeekNumberRule="{Binding WeekNumberRule}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="SelectionMode" Target="SelectionModeBox" />
+                                    <ComboBox
+                                        x:Name="SelectionModeBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding SelectionModes}"
+                                        SelectedItem="{Binding SelectionMode}" />
+                                </StackPanel>
+                                <CheckBox
+                                    Content="AllowTapRangeSelection"
+                                    IsEnabled="{Binding IsSingleRange}"
+                                    IsChecked="{Binding IsTapRangeSelectionAllowed}" />
+                                <StackPanel Spacing="4">
+                                    <Label Content="FirstDayOfWeek" Target="FirstDayBox" />
+                                    <ComboBox
+                                        x:Name="FirstDayBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding FirstDaysOfWeek}"
+                                        SelectedItem="{Binding FirstDayOfWeek}" />
+                                </StackPanel>
+                                <CheckBox Content="IsTodayHighlighted" IsChecked="{Binding IsTodayHighlighted}" />
+                                <CheckBox Content="IsWeekNumberVisible" IsChecked="{Binding IsWeekNumberVisible}" />
+                                <StackPanel Spacing="4">
+                                    <Label Content="WeekNumberRule" Target="WeekNumberRuleBox" />
+                                    <ComboBox
+                                        x:Name="WeekNumberRuleBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding WeekNumberRules}"
+                                        SelectedItem="{Binding WeekNumberRule}"
+                                        IsEnabled="{Binding IsWeekNumberVisible}" />
+                                </StackPanel>
+                                <CheckBox
+                                    Content="BlackoutDates"
+                                    IsChecked="{Binding IsBlackoutShown}"
+                                    IsCheckedChanged="OnBlackoutCheckBoxIsCheckedChanged" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Calendar with a date range"
+                        Description="Set DisplayDateStart and DisplayDateEnd to show only the dates in a range. Click the header to see the months of the year, and click it again to see the years of the decade."
+                        XamlCode="{Binding RangeXaml}"
+                        Output="{Binding RangeOutput}">
+                        <Calendar
+                            HorizontalAlignment="Left"
+                            DisplayMode="{Binding DisplayMode, Mode=TwoWay}"
+                            DisplayDateStart="{Binding DisplayDateStart}"
+                            DisplayDateEnd="{Binding DisplayDateEnd}"
+                            SelectedDate="{Binding BookingDate}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="DisplayMode" Target="DisplayModeBox" />
+                                    <ComboBox
+                                        x:Name="DisplayModeBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding DisplayModes}"
+                                        SelectedItem="{Binding DisplayMode}" />
+                                </StackPanel>
+                                <CheckBox Content="DisplayDateStart and DisplayDateEnd" IsChecked="{Binding IsRangeLimited}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <!--
+                    A calendar draws its states on its day and month buttons.
+                    The buttons take :today, :selected, :inactive, and :blackout from the calendar.
+                -->
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Day">
+                        <DataTemplate>
+                            <CalendarDayButton Content="14" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Today">
+                        <controls:StateMatrixRow.PseudoClasses>
+                            <controls:StateMatrixPseudoClass Name=":today" />
+                        </controls:StateMatrixRow.PseudoClasses>
+                        <DataTemplate>
+                            <CalendarDayButton Content="14" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Selected">
+                        <controls:StateMatrixRow.PseudoClasses>
+                            <controls:StateMatrixPseudoClass Name=":selected" />
+                        </controls:StateMatrixRow.PseudoClasses>
+                        <DataTemplate>
+                            <CalendarDayButton Content="14" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Today, selected">
+                        <controls:StateMatrixRow.PseudoClasses>
+                            <controls:StateMatrixPseudoClass Name=":today" />
+                            <controls:StateMatrixPseudoClass Name=":selected" />
+                        </controls:StateMatrixRow.PseudoClasses>
+                        <DataTemplate>
+                            <CalendarDayButton Content="14" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Other month">
+                        <controls:StateMatrixRow.PseudoClasses>
+                            <controls:StateMatrixPseudoClass Name=":inactive" />
+                        </controls:StateMatrixRow.PseudoClasses>
+                        <DataTemplate>
+                            <CalendarDayButton Content="30" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Blackout">
+                        <controls:StateMatrixRow.PseudoClasses>
+                            <controls:StateMatrixPseudoClass Name=":blackout" />
+                        </controls:StateMatrixRow.PseudoClasses>
+                        <DataTemplate>
+                            <CalendarDayButton Content="14" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Month">
+                        <DataTemplate>
+                            <CalendarButton Content="Nov" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Month, selected">
+                        <controls:StateMatrixRow.PseudoClasses>
+                            <controls:StateMatrixPseudoClass Name=":selected" />
+                        </controls:StateMatrixRow.PseudoClasses>
+                        <DataTemplate>
+                            <CalendarButton Content="Nov" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

@@ -1,0 +1,155 @@
+<!--
+    Portions of this file derive from ProDataGrid (https://github.com/wieslawsoltes/ProDataGrid), copyright Wiesław Šoltés, licensed under the MIT license.
+    See THIRD-PARTY-NOTICES.md in the repository root.
+-->
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:density="using:LookupFoundation.UI.Avalonia.Density">
+
+    <Design.PreviewWith>
+        <DataGrid
+            Width="320"
+            Height="160"
+            Margin="20">
+            <DataGrid.Columns>
+                <DataGridTextColumn Width="*" Header="City" />
+                <DataGridTextColumn Width="120" Header="Country" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Design.PreviewWith>
+
+    <!--
+        The data grid shares the tabular surface of the table view that LookupFoundation.UI.Avalonia defines: the TabularSurface brushes, the row height TableViewRowMinHeight, and the cell and header paddings.
+        This theme adds only the metrics of the parts a table view doesn't have.
+    -->
+    <ResourceDictionary.MergedDictionaries>
+        <density:DensityResources>
+            <density:DensityResources.Normal>
+                <ResourceDictionary>
+                    <x:Double x:Key="DataGridRowGroupHeaderMinHeight">32</x:Double>
+                    <x:Double x:Key="DataGridSortIconMinWidth">32</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Normal>
+            <density:DensityResources.Compact>
+                <ResourceDictionary>
+                    <x:Double x:Key="DataGridRowGroupHeaderMinHeight">24</x:Double>
+                    <x:Double x:Key="DataGridSortIconMinWidth">24</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Compact>
+        </density:DensityResources>
+        <ResourceInclude Source="/Styles/Controls/DataGrid/DataGridCell.axaml" />
+        <ResourceInclude Source="/Styles/Controls/DataGrid/DataGridColumnHeader.axaml" />
+        <ResourceInclude Source="/Styles/Controls/DataGrid/DataGridRowGroupHeader.axaml" />
+        <ResourceInclude Source="/Styles/Controls/DataGrid/DataGridRowHeader.axaml" />
+        <ResourceInclude Source="/Styles/Controls/DataGrid/DataGridRow.axaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <ControlTheme x:Key="{x:Type DataGrid}" TargetType="DataGrid">
+        <Setter Property="Background" Value="{DynamicResource TabularSurfaceBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource TabularSurfaceRowForeground}" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource TabularSurfaceGridLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="RowBackground" Value="Transparent" />
+        <Setter Property="HeadersVisibility" Value="Column" />
+        <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="SelectionMode" Value="Extended" />
+        <Setter Property="GridLinesVisibility" Value="All" />
+        <Setter Property="CanUserReorderColumns" Value="False" />
+        <Setter Property="CanUserAddRows" Value="False" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource TabularSurfaceGridLine}" />
+        <Setter Property="VerticalGridLinesBrush" Value="{DynamicResource TabularSurfaceGridLine}" />
+        <Setter Property="DropLocationIndicatorTemplate">
+            <Template>
+                <Rectangle Width="2" Fill="{DynamicResource AccentFillColorDefaultBrush}" />
+            </Template>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="DataGridBorder"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    ClipToBounds="True">
+                    <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,*,Auto,Auto">
+                        <DataGridColumnHeader Name="PART_TopLeftCornerHeader" Theme="{StaticResource DataGridTopLeftColumnHeader}" />
+                        <DataGridColumnHeadersPresenter
+                            Name="PART_ColumnHeadersPresenter"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Grid.ColumnSpan="2" />
+                        <!--
+                            The grid line covers the bottom edge of the header row, as in the table view.
+                            The header row is as high as a row.
+                        -->
+                        <Rectangle
+                            Name="PART_ColumnHeadersAndRowsSeparator"
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="3"
+                            Height="1"
+                            VerticalAlignment="Bottom"
+                            IsHitTestVisible="False"
+                            Fill="{DynamicResource TabularSurfaceGridLine}" />
+
+                        <DataGridRowsPresenter
+                            Name="PART_RowsPresenter"
+                            Grid.Row="1"
+                            Grid.RowSpan="2"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="3">
+                            <DataGridRowsPresenter.GestureRecognizers>
+                                <ScrollGestureRecognizer CanHorizontallyScroll="True" CanVerticallyScroll="True" />
+                            </DataGridRowsPresenter.GestureRecognizers>
+                        </DataGridRowsPresenter>
+                        <Rectangle
+                            Name="PART_BottomRightCorner"
+                            Grid.Row="2"
+                            Grid.Column="2"
+                            Fill="{DynamicResource ScrollViewerScrollBarsSeparatorBackground}" />
+                        <ScrollBar
+                            Name="PART_VerticalScrollbar"
+                            Grid.Row="1"
+                            Grid.Column="2"
+                            Width="{DynamicResource ScrollBarSize}"
+                            Orientation="Vertical" />
+
+                        <Grid
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            ColumnDefinitions="Auto,*">
+                            <Rectangle Name="PART_FrozenColumnScrollBarSpacer" />
+                            <ScrollBar
+                                Name="PART_HorizontalScrollbar"
+                                Grid.Column="1"
+                                Height="{DynamicResource ScrollBarSize}"
+                                Orientation="Horizontal" />
+                        </Grid>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource TabularSurfaceRowForegroundDisabled}" />
+        </Style>
+
+        <Style Selector="^:empty-columns">
+            <Style Selector="^ /template/ DataGridColumnHeader#PART_TopLeftCornerHeader">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^ /template/ DataGridColumnHeadersPresenter#PART_ColumnHeadersPresenter">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^ /template/ Rectangle#PART_ColumnHeadersAndRowsSeparator">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

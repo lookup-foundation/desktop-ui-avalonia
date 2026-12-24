@@ -1,0 +1,132 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Collections.VirtualizingItemsControlPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:collections="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Collections"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="collections:VirtualizingItemsControlViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="ui|VirtualizingItemsControl.framed">
+            <Setter Property="Height" Value="240" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+            <Setter Property="Padding" Value="4" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Virtualizing items control"
+                Description="A virtualizing items control creates only the items you can see. A long list opens fast and scrolls smoothly. By default, it places the items side by side in rows that wrap. Set ItemsPanel to a virtualizing wrap panel with IsItemStretchingEnabled to stretch the items across each row."
+                XamlCode="{Binding GridXaml}">
+                <!-- The panel matches the default panel while the cards don't stretch -->
+                <ui:VirtualizingItemsControl Classes="framed" ItemsSource="{Binding Files}">
+                    <ui:VirtualizingItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ui:VirtualizingWrapPanel SpacingMode="StartAndEndOnly" IsItemStretchingEnabled="{Binding IsItemStretchingEnabled}" />
+                        </ItemsPanelTemplate>
+                    </ui:VirtualizingItemsControl.ItemsPanel>
+                    <ui:VirtualizingItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sampleData:FileEntry">
+                            <Border
+                                Margin="4"
+                                Padding="12"
+                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource OverlayCornerRadius}">
+                                <StackPanel Width="120" Spacing="8">
+                                    <ui:SymbolIcon Symbol="Document" FontSize="32" />
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        TextTrimming="CharacterEllipsis"
+                                        Text="{Binding Name}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ui:VirtualizingItemsControl.ItemTemplate>
+                </ui:VirtualizingItemsControl>
+                <controls:ControlExample.Options>
+                    <CheckBox Content="IsItemStretchingEnabled" IsChecked="{Binding IsItemStretchingEnabled}" />
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Items in a list"
+                Description="Set ItemsPanel to a virtualizing stack panel to show one item per row."
+                XamlCode="{Binding ListXaml}">
+                <ui:VirtualizingItemsControl Classes="framed" ItemsSource="{Binding Files}">
+                    <ui:VirtualizingItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <VirtualizingStackPanel />
+                        </ItemsPanelTemplate>
+                    </ui:VirtualizingItemsControl.ItemsPanel>
+                    <ui:VirtualizingItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sampleData:FileEntry">
+                            <Grid
+                                Margin="12,8"
+                                ColumnDefinitions="Auto,*"
+                                RowDefinitions="Auto,Auto"
+                                ColumnSpacing="12">
+                                <ui:SymbolIcon
+                                    Grid.RowSpan="2"
+                                    Symbol="Document"
+                                    FontSize="20" />
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    Text="{Binding Name}" />
+                                <TextBlock
+                                    Theme="{StaticResource CaptionTextBlockStyle}"
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                    Text="{Binding Details}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ui:VirtualizingItemsControl.ItemTemplate>
+                </ui:VirtualizingItemsControl>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="In a flyout"
+                Description="Put a virtualizing items control in a flyout to choose from a long list of options. Click the button and check a few items."
+                XamlCode="{Binding FlyoutXaml}"
+                Output="{Binding CityOutput}">
+                <DropDownButton Content="Cities">
+                    <DropDownButton.Flyout>
+                        <Flyout>
+                            <ui:VirtualizingItemsControl
+                                Width="240"
+                                MaxHeight="320"
+                                ItemsSource="{Binding Cities}">
+                                <ui:VirtualizingItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <VirtualizingStackPanel />
+                                    </ItemsPanelTemplate>
+                                </ui:VirtualizingItemsControl.ItemsPanel>
+                                <ui:VirtualizingItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="sampleData:FilterOption">
+                                        <CheckBox Content="{Binding Name}" IsChecked="{Binding IsChecked}" />
+                                    </DataTemplate>
+                                </ui:VirtualizingItemsControl.ItemTemplate>
+                            </ui:VirtualizingItemsControl>
+                        </Flyout>
+                    </DropDownButton.Flyout>
+                </DropDownButton>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

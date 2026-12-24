@@ -1,0 +1,300 @@
+<Window
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.PlaygroundWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:ui="https://github.com/lookup-foundation"
+    xmlns:viewModels="using:LookupFoundation.UI.Avalonia.Playground.ViewModels"
+    xmlns:views="using:LookupFoundation.UI.Avalonia.Playground.Views"
+    x:DataType="viewModels:PlaygroundViewModel"
+    d:DesignHeight="770"
+    d:DesignWidth="1260"
+    Width="1260"
+    Height="770"
+    MinWidth="500"
+    MinHeight="400"
+    Title="Playground"
+    Icon="/Assets/Images/ProductIcon.png"
+    WindowStartupLocation="CenterScreen"
+    ExtendClientAreaToDecorationsHint="True"
+    ExtendClientAreaTitleBarHeightHint="48"
+    WindowDrawnDecorations.TitleBarDecorations="MinimizeButton, MaximizeButton, CloseButton"
+    mc:Ignorable="d">
+
+    <Window.Styles>
+        <Style Selector="Grid#TitleBar.narrow TextBlock.applicationTitle,Grid#TitleBar.narrow StackPanel#AppearanceBar TextBlock.label">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="Button#SearchButton">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="Grid#TitleBar.searchCollapsed Button#SearchButton">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="Grid#TitleBar.searchCollapsed AutoCompleteBox#SearchBox">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="Grid#TitleBar.searchCollapsed.searchOpen AutoCompleteBox#SearchBox">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="Grid#TitleBar.searchCollapsed.searchOpen StackPanel#ApplicationHeader, Grid#TitleBar.searchCollapsed.searchOpen StackPanel#AppearanceBar, Grid#TitleBar.searchCollapsed.searchOpen Button#SearchButton">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="Button.densitySwitch">
+            <Setter Property="ToolTip.Tip" Value="Switch to the compact density" />
+            <Setter Property="AutomationProperties.Name" Value="Switch to the compact density" />
+            <Style Selector="^ ui|SymbolIcon">
+                <Setter Property="Symbol" Value="ArrowMaximize" />
+            </Style>
+            <Style Selector="^ TextBlock.label">
+                <Setter Property="Text" Value="Normal" />
+            </Style>
+        </Style>
+        <Style Selector="Button.densitySwitch.compact">
+            <Setter Property="ToolTip.Tip" Value="Switch to the normal density" />
+            <Setter Property="AutomationProperties.Name" Value="Switch to the normal density" />
+            <Style Selector="^ ui|SymbolIcon">
+                <Setter Property="Symbol" Value="ArrowMinimize" />
+            </Style>
+            <Style Selector="^ TextBlock.label">
+                <Setter Property="Text" Value="Compact" />
+            </Style>
+        </Style>
+
+        <Style Selector="Button.themeSwitch">
+            <Setter Property="ToolTip.Tip" Value="Switch to the dark theme" />
+            <Setter Property="AutomationProperties.Name" Value="Switch to the dark theme" />
+            <Style Selector="^ ui|SymbolIcon">
+                <Setter Property="Symbol" Value="WeatherSunny" />
+            </Style>
+            <Style Selector="^ TextBlock.label">
+                <Setter Property="Text" Value="Light" />
+            </Style>
+        </Style>
+        <Style Selector="Button.themeSwitch.dark">
+            <Setter Property="ToolTip.Tip" Value="Switch to the light theme" />
+            <Setter Property="AutomationProperties.Name" Value="Switch to the light theme" />
+            <Style Selector="^ ui|SymbolIcon">
+                <Setter Property="Symbol" Value="WeatherMoon" />
+            </Style>
+            <Style Selector="^ TextBlock.label">
+                <Setter Property="Text" Value="Dark" />
+            </Style>
+        </Style>
+
+        <!-- The pane toggle is in the title bar, over the icon column of the rail -->
+        <Style Selector="DrawerPage#Drawer /template/ ToggleButton#PART_CompactPaneToggle">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="DrawerPage#Drawer /template/ Border#PART_TopBar">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="DrawerPage#Drawer">
+            <Setter Property="DrawerLayoutBehavior" Value="CompactInline" />
+        </Style>
+        <ContainerQuery Name="Shell" Query="max-width:1007">
+            <Style Selector="DrawerPage#Drawer">
+                <Setter Property="DrawerLayoutBehavior" Value="CompactOverlay" />
+            </Style>
+        </ContainerQuery>
+
+        <!-- The page header has the margins of a page -->
+        <Style Selector="StackPanel#PageHeader">
+            <Setter Property="Margin" Value="36,24,36,16" />
+        </Style>
+
+        <ContainerQuery Name="Shell" Query="max-width:640">
+            <Style Selector="StackPanel#PageHeader">
+                <Setter Property="Margin" Value="16,12,16,12" />
+            </Style>
+        </ContainerQuery>
+    </Window.Styles>
+
+    <Grid
+        RowDefinitions="Auto,*"
+        Container.Name="Shell"
+        Container.Sizing="Width">
+        <!-- The title bar fits a 32-pixel control with 8-pixel margins -->
+        <Grid
+            x:Name="TitleBar"
+            Height="{Binding $parent[Window].ExtendClientAreaTitleBarHeightHint}"
+            Margin="{Binding $parent[Window].(ui:WindowTitleBar.CaptionButtonsMargin)}"
+            ColumnDefinitions="48,Auto,*,Auto"
+            Background="Transparent"
+            WindowDecorationProperties.ElementRole="TitleBar">
+
+            <Button
+                Classes="subtle"
+                Grid.Column="0"
+                Width="40"
+                Height="36"
+                Padding="0"
+                HorizontalAlignment="Center"
+                HorizontalContentAlignment="Center"
+                ToolTip.Tip="Navigation"
+                AutomationProperties.Name="Navigation"
+                WindowDecorationProperties.ElementRole="User"
+                Click="OnPaneToggleClick">
+                <ui:SymbolIcon Symbol="Navigation" />
+            </Button>
+
+            <StackPanel
+                x:Name="ApplicationHeader"
+                Grid.Column="1"
+                Margin="4,0,0,0"
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                IsHitTestVisible="False">
+                <Image
+                    Width="20"
+                    Height="20"
+                    Margin="0,0,12,0"
+                    RenderOptions.BitmapInterpolationMode="HighQuality"
+                    Source="/Assets/Images/ProductLogo.png" />
+                <TextBlock
+                    Classes="applicationTitle"
+                    Theme="{StaticResource BodyStrongTextBlockStyle}"
+                    Margin="0,0,8,0"
+                    VerticalAlignment="Center"
+                    Text="LookupFoundation UI" />
+                <TextBlock
+                    Classes="applicationTitle"
+                    Theme="{StaticResource CaptionTextBlockStyle}"
+                    Margin="0,0,16,0"
+                    VerticalAlignment="Center"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="Playground" />
+            </StackPanel>
+
+            <AutoCompleteBox
+                x:Name="SearchBox"
+                Grid.Column="2"
+                MinWidth="200"
+                MaxWidth="520"
+                VerticalAlignment="Center"
+                PlaceholderText="Search controls and pages"
+                FilterMode="Contains"
+                ItemsSource="{Binding SearchableItems}"
+                SelectedItem="{Binding SearchSelection, Mode=TwoWay}"
+                WindowDecorationProperties.ElementRole="User">
+                <AutoCompleteBox.InnerRightContent>
+                    <ui:SymbolIcon Symbol="Search" />
+                </AutoCompleteBox.InnerRightContent>
+            </AutoCompleteBox>
+
+            <Button
+                x:Name="SearchButton"
+                Classes="subtle"
+                Grid.Column="2"
+                HorizontalAlignment="Right"
+                ToolTip.Tip="Search (Ctrl+F)"
+                AutomationProperties.Name="Search"
+                WindowDecorationProperties.ElementRole="User"
+                Click="OnSearchButtonClick">
+                <ui:SymbolIcon Symbol="Search" />
+            </Button>
+
+            <!-- The window assigns the view model of the appearance controls -->
+            <StackPanel
+                x:Name="AppearanceBar"
+                x:DataType="viewModels:AppearanceViewModel"
+                Grid.Column="3"
+                Margin="16,0,4,0"
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="4"
+                WindowDecorationProperties.ElementRole="User">
+                <!-- The theme aligns a combo box to the top -->
+                <ComboBox
+                    MinWidth="120"
+                    VerticalAlignment="Center"
+                    ItemsSource="{Binding Backdrops}"
+                    SelectedItem="{Binding Backdrop}"
+                    ToolTip.Tip="Window backdrop"
+                    AutomationProperties.Name="Window backdrop">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="WindowTransparencyLevel">
+                            <TextBlock Text="{Binding Converter={x:Static views:BackdropConverters.DisplayName}}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Button
+                    Classes="subtle densitySwitch"
+                    Classes.compact="{Binding IsCompact}"
+                    Command="{Binding ToggleDensityCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ui:SymbolIcon />
+                        <TextBlock Classes="label" />
+                    </StackPanel>
+                </Button>
+                <Button
+                    Classes="subtle themeSwitch"
+                    Classes.dark="{Binding IsDarkTheme}"
+                    Command="{Binding ToggleThemeCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ui:SymbolIcon />
+                        <TextBlock Classes="label" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <DrawerPage
+            x:Name="Drawer"
+            Grid.Row="1"
+            Background="Transparent"
+            DrawerBreakpointLength="641"
+            IsOpen="True">
+            <DrawerPage.Drawer>
+                <controls:NavigationMenu ItemsSource="{Binding MenuItems}" SelectedItem="{Binding SelectedMenuItem, Mode=TwoWay}" />
+            </DrawerPage.Drawer>
+
+            <DrawerPage.Content>
+                <!-- The drawer page wraps its content in a page whose data context is the content itself -->
+                <Grid
+                    x:DataType="viewModels:PlaygroundViewModel"
+                    RowDefinitions="Auto,*"
+                    DataContext="{Binding $parent[Window].DataContext}">
+                    <StackPanel
+                        x:Name="PageHeader"
+                        Spacing="8"
+                        IsVisible="{Binding IsPageHeaderVisible}">
+                        <ui:BreadcrumbBar x:Name="BreadcrumbBar" ItemsSource="{Binding Breadcrumbs}">
+                            <!-- The template of the breadcrumb bar reads these keys -->
+                            <!-- ReSharper disable Xaml.RedundantResource -->
+                            <ui:BreadcrumbBar.Resources>
+                                <x:Double x:Key="BreadcrumbBarItemThemeFontSize">28</x:Double>
+                                <x:Double x:Key="BreadcrumbBarItemLineHeight">40</x:Double>
+                                <x:Double x:Key="BreadcrumbBarChevronFontSize">16</x:Double>
+                                <Thickness x:Key="BreadcrumbBarChevronPadding">8,0</Thickness>
+                                <x:Double x:Key="BreadcrumbBarEllipsisFontSize">24</x:Double>
+                            </ui:BreadcrumbBar.Resources>
+                            <!-- ReSharper restore Xaml.RedundantResource -->
+                        </ui:BreadcrumbBar>
+                        <TextBlock
+                            MaxWidth="800"
+                            HorizontalAlignment="Left"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap"
+                            Text="{Binding SelectedMenuItem?.Description}"
+                            IsVisible="{Binding SelectedMenuItem?.Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}, FallbackValue=False}" />
+                    </StackPanel>
+
+                    <NavigationPage x:Name="Pages" Grid.Row="1" />
+                </Grid>
+            </DrawerPage.Content>
+        </DrawerPage>
+
+        <ContentPresenter
+            x:Name="DialogHost"
+            Grid.Row="0"
+            Grid.RowSpan="2" />
+    </Grid>
+
+</Window>

@@ -1,0 +1,88 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <controls:Badge Content="Oak Veneer" />
+                <controls:Badge Content="Yes">
+                    <controls:Badge.Icon>
+                        <icons:SymbolIcon Symbol="Checkmark" />
+                    </controls:Badge.Icon>
+                </controls:Badge>
+                <controls:Badge Content="No">
+                    <controls:Badge.Icon>
+                        <icons:SymbolIcon Symbol="SubtractCircle" />
+                    </controls:Badge.Icon>
+                </controls:Badge>
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="BadgeBackground" ResourceKey="ControlAltFillColorTertiaryBrush" />
+            <StaticResource x:Key="BadgeForeground" ResourceKey="TextFillColorSecondaryBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="BadgeBackground" ResourceKey="ControlAltFillColorTertiaryBrush" />
+            <StaticResource x:Key="BadgeForeground" ResourceKey="TextFillColorSecondaryBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Thickness x:Key="BadgePadding">6,4,6,4</Thickness>
+    <x:Double x:Key="BadgeIconSize">12</x:Double>
+
+    <ControlTheme x:Key="{x:Type controls:Badge}" TargetType="controls:Badge">
+        <Setter Property="Background" Value="{DynamicResource BadgeBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource BadgeForeground}" />
+        <Setter Property="Padding" Value="{DynamicResource BadgePadding}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="{DynamicResource CaptionTextBlockFontSize}" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <ContentPresenter
+                            Name="IconPresenter"
+                            Margin="0,0,4,0"
+                            VerticalAlignment="Center"
+                            Content="{TemplateBinding Icon}"
+                            IsVisible="False">
+                            <ContentPresenter.Resources>
+                                <StaticResource x:Key="IconElementThemeHeight" ResourceKey="BadgeIconSize" />
+                                <StaticResource x:Key="IconElementThemeWidth" ResourceKey="BadgeIconSize" />
+                            </ContentPresenter.Resources>
+                        </ContentPresenter>
+                        <ContentPresenter
+                            Name="PART_ContentPresenter"
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            LineHeight="{DynamicResource CaptionTextBlockLineHeight}"
+                            TextTrimming="CharacterEllipsis" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:icon /template/ ContentPresenter#IconPresenter">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>
