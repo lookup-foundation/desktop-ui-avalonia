@@ -60,10 +60,6 @@
                             Grid.Row="1"
                             Grid.Column="1"
                             Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}" />
-                        <!--
-                            ProDataGrid clears the fill of the part when the data grid returns to a window, such as on a cached page.
-                            The part sets the visibility and the clip of the line under it.
-                        -->
                         <Rectangle
                             Name="PART_BottomGridLine"
                             Grid.Row="2"

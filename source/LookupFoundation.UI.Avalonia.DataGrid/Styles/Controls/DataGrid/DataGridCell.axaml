@@ -17,10 +17,9 @@
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
     </ControlTheme>
 
-    <!-- ProDataGrid draws the controls of the cells with square corners -->
     <StaticResource x:Key="DataGridCellCornerRadius" ResourceKey="ControlCornerRadius" />
 
-    <!-- A check box is as high as a row: the negative margin makes room for the grid line -->
+    <!-- The height of a row includes the 1-pixel grid line -->
     <ControlTheme
         x:Key="DataGridCellCheckBoxTheme"
         TargetType="CheckBox"
