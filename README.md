@@ -1,4 +1,10 @@
-# Lookup Foundation UI Avalonia
+<div align="center">
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/7e70d7f3-47fb-4ac7-8ec2-e249188c3a39">
+        <img alt="Lookup Foundation UI" src="https://github.com/user-attachments/assets/ec108e8b-2498-4373-9f09-e967b3db72d4">
+    </picture>
+</div>
+<br/>
 
 Controls, icons, and navigation for Avalonia desktop applications based on the Fluent 2 theme.
 
