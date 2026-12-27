@@ -143,9 +143,8 @@ internal sealed class SystemAccentColors : ResourceProvider
         
         var hslAccent = accentColor.ToHsl();
 
-        // Lookup Foundation: a fixed step turns a light accent color into white, and its dark shades are unreadable on a light page.
-        // An accent color lighter than the default one goes the same share of the way to white and to black as the default one.
-        // The shades that Windows gives its light accent colors are close to these.
+        // Lookup Foundation: an accent color lighter than the default one goes the same share of the way to white and to black as the default one.
+        // The fixed step of upstream turns it into white.
         var defaultLightness = s_defaultSystemAccentColor.ToHsl().L;
         var darkScale = Math.Max(1, hslAccent.L / defaultLightness);
         var lightScale = Math.Min(1, (1 - hslAccent.L) / (1 - defaultLightness));
