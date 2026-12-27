@@ -140,7 +140,6 @@
         </Style>
     </ControlTheme>
 
-    <!-- The chevron of a tree view item, with a pointer target as high as the row -->
     <ControlTheme x:Key="TreeDataGridExpandCollapseChevron" TargetType="ToggleButton">
         <Setter Property="Template">
             <ControlTemplate>
