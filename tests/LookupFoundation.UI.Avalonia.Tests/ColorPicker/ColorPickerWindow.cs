@@ -10,7 +10,6 @@ using Avalonia.VisualTree;
 
 namespace LookupFoundation.UI.Avalonia.Tests.ColorPicker;
 
-// The namespace LookupFoundation.UI.Avalonia.ColorPicker hides the control type of the same name.
 using ColorPicker = global::Avalonia.Controls.ColorPicker;
 
 /// <summary>
