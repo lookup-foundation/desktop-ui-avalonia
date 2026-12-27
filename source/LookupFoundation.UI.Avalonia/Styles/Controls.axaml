@@ -25,6 +25,7 @@
         <ResourceInclude Source="/Styles/Controls/Status/InfoBadge.axaml" />
         <ResourceInclude Source="/Styles/Controls/Status/InfoBar.axaml" />
         <ResourceInclude Source="/Styles/Controls/Status/ProgressRing.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Status/Skeleton.axaml" />
         <ResourceInclude Source="/Styles/Controls/TableView/TableViewCell.axaml" />
         <ResourceInclude Source="/Styles/Controls/TableView/TableViewColumnHeader.axaml" />
         <ResourceInclude Source="/Styles/Controls/TableView/TableView.axaml" />

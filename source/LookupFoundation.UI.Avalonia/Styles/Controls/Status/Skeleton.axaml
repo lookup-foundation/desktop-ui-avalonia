@@ -1,0 +1,50 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls">
+
+    <Design.PreviewWith>
+        <StackPanel
+            Width="240"
+            Margin="20"
+            Spacing="12">
+            <controls:Skeleton />
+            <controls:Skeleton Width="160" />
+            <controls:Skeleton
+                Width="40"
+                Height="40"
+                CornerRadius="20" />
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="SkeletonBackground" ResourceKey="ControlAltFillColorQuarternaryBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="SkeletonBackground" ResourceKey="ControlAltFillColorQuarternaryBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <x:TimeSpan x:Key="SkeletonDelay">0:0:0.3</x:TimeSpan>
+    <x:Double x:Key="SkeletonHeight">12</x:Double>
+
+    <ControlTheme x:Key="{x:Type controls:Skeleton}" TargetType="controls:Skeleton">
+        <Setter Property="Height" Value="{DynamicResource SkeletonHeight}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Background" Value="{DynamicResource SkeletonBackground}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    x:Name="PART_Bar"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Background="{TemplateBinding Background}" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>
