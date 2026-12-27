@@ -9,7 +9,6 @@ using Avalonia.VisualTree;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Tabular;
 
-// The namespace LookupFoundation.UI.Avalonia.DataGrid hides the control type of the same name.
 using DataGrid = global::Avalonia.Controls.DataGrid;
 
 /// <summary>

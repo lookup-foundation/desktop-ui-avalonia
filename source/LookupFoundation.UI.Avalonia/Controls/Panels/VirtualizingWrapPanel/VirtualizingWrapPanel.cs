@@ -376,21 +376,18 @@ public sealed partial class VirtualizingWrapPanel : VirtualizingPanel
                 _realizedElements.ItemsInserted(eventArgs.NewStartingIndex, eventArgs.NewItems!.Count, _updateElementIndex);
                 break;
             case NotifyCollectionChangedAction.Remove:
-                _realizedElements.ItemsRemoved(eventArgs.OldStartingIndex, eventArgs.OldItems!.Count, _updateElementIndex,
-                    _recycleElementOnItemRemoved);
+                _realizedElements.ItemsRemoved(eventArgs.OldStartingIndex, eventArgs.OldItems!.Count, _updateElementIndex, _recycleElementOnItemRemoved);
 
                 RemoveCachedSizes(eventArgs.OldItems);
                 break;
             case NotifyCollectionChangedAction.Replace:
-                _realizedElements.ItemsRemoved(eventArgs.OldStartingIndex, eventArgs.OldItems!.Count, _updateElementIndex,
-                    _recycleElementOnItemRemoved);
+                _realizedElements.ItemsRemoved(eventArgs.OldStartingIndex, eventArgs.OldItems!.Count, _updateElementIndex, _recycleElementOnItemRemoved);
 
                 _realizedElements.ItemsInserted(eventArgs.NewStartingIndex, eventArgs.NewItems!.Count, _updateElementIndex);
                 RemoveCachedSizes(eventArgs.OldItems);
                 break;
             case NotifyCollectionChangedAction.Move:
-                _realizedElements.ItemsRemoved(eventArgs.OldStartingIndex, eventArgs.OldItems!.Count, _updateElementIndex,
-                    _recycleElementOnItemRemoved);
+                _realizedElements.ItemsRemoved(eventArgs.OldStartingIndex, eventArgs.OldItems!.Count, _updateElementIndex, _recycleElementOnItemRemoved);
 
                 _realizedElements.ItemsInserted(eventArgs.NewStartingIndex, eventArgs.NewItems!.Count, _updateElementIndex);
                 break;
@@ -582,8 +579,7 @@ public sealed partial class VirtualizingWrapPanel : VirtualizingPanel
         return ScrollIntoView(toIndex);
     }
 
-    private void RealizeAndVirtualize(IReadOnlyList<object?> items, double rowLength, double startOffset,
-        double endOffset)
+    private void RealizeAndVirtualize(IReadOnlyList<object?> items, double rowLength, double startOffset, double endOffset)
     {
         var (startIndex, startMain, startCross) = FindStartIndex(items, rowLength, startOffset);
         _startIndex = startIndex;
@@ -664,8 +660,7 @@ public sealed partial class VirtualizingWrapPanel : VirtualizingPanel
         _measureElements!.ResetForReuse();
     }
 
-    private (int index, double startMain, double startCross) FindStartIndex(IReadOnlyList<object?> items, double rowLength,
-        double startOffset)
+    private (int index, double startMain, double startCross) FindStartIndex(IReadOnlyList<object?> items, double rowLength, double startOffset)
     {
         if (items.Count == 0)
         {
@@ -930,10 +925,7 @@ public sealed partial class VirtualizingWrapPanel : VirtualizingPanel
         return lineCrossLength;
     }
 
-    private static void CalculateRowSpacing(
-        double rowWidth, int itemsPerRow, double summedItemWidth,
-        VirtualizingWrapPanelSpacingMode spacingMode,
-        out double innerSpacing, out double outerSpacing)
+    private static void CalculateRowSpacing(double rowWidth, int itemsPerRow, double summedItemWidth, VirtualizingWrapPanelSpacingMode spacingMode, out double innerSpacing, out double outerSpacing)
     {
         var unusedWidth = Math.Max(val1: 0, rowWidth - summedItemWidth);
 

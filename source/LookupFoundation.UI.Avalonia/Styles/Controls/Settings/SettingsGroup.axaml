@@ -1,0 +1,122 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls">
+
+    <Design.PreviewWith>
+        <StackPanel Width="520" Margin="20">
+            <controls:SettingsGroup Header="Header" Description="Description">
+                <controls:SettingsCard Header="Setting">
+                    <ToggleSwitch />
+                </controls:SettingsCard>
+                <controls:SettingsCard Header="Clickable setting" IsClickEnabled="True" />
+                <controls:SettingsExpander Header="Expandable setting" IsExpanded="True">
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard Header="Nested setting">
+                            <ToggleSwitch />
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+            </controls:SettingsGroup>
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="SettingsGroupForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SettingsGroupForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="SettingsGroupDescriptionForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="SettingsGroupDescriptionForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="SettingsGroupBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SettingsGroupItemBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="SettingsGroupForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SettingsGroupForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="SettingsGroupDescriptionForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="SettingsGroupDescriptionForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="SettingsGroupBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SettingsGroupItemBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <x:Double x:Key="SettingsGroupMaxWidth">1000</x:Double>
+    <Thickness x:Key="SettingsGroupBorderThickness">1</Thickness>
+    <Thickness x:Key="SettingsGroupItemBorderThickness">0,1,0,0</Thickness>
+    <Thickness x:Key="SettingsGroupHeaderMargin">0,0,0,8</Thickness>
+    <x:Double x:Key="SettingsGroupDescriptionFontSize">12</x:Double>
+
+    <ControlTheme x:Key="SettingsGroupItemTheme" TargetType="ContentPresenter">
+        <Setter Property="BorderBrush" Value="{DynamicResource SettingsGroupItemBorderBrush}" />
+
+        <Style Selector="^:separated">
+            <Setter Property="BorderThickness" Value="{DynamicResource SettingsGroupItemBorderThickness}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:SettingsGroup}" TargetType="controls:SettingsGroup">
+        <Setter Property="Foreground" Value="{DynamicResource SettingsGroupForeground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SettingsGroupBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource SettingsGroupBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+        <Setter Property="MaxWidth" Value="{DynamicResource SettingsGroupMaxWidth}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="ItemContainerTheme" Value="{StaticResource SettingsGroupItemTheme}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <StackPanel>
+                    <ContentPresenter
+                        Name="PART_HeaderPresenter"
+                        Margin="{DynamicResource SettingsGroupHeaderMargin}"
+                        FontWeight="SemiBold"
+                        Foreground="{TemplateBinding Foreground}"
+                        Content="{TemplateBinding Header}"
+                        TextWrapping="Wrap"
+                        IsVisible="False" />
+                    <ContentPresenter
+                        Name="PART_DescriptionPresenter"
+                        Margin="{DynamicResource SettingsGroupHeaderMargin}"
+                        FontSize="{DynamicResource SettingsGroupDescriptionFontSize}"
+                        Foreground="{DynamicResource SettingsGroupDescriptionForeground}"
+                        Content="{TemplateBinding Description}"
+                        TextWrapping="Wrap"
+                        IsVisible="False" />
+                    <Border
+                        Name="RowsBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        ClipToBounds="True">
+                        <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                    </Border>
+                </StackPanel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:header /template/ ContentPresenter#PART_HeaderPresenter">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:description">
+            <Style Selector="^ /template/ ContentPresenter#PART_HeaderPresenter">
+                <Setter Property="Margin" Value="0" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_DescriptionPresenter">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource SettingsGroupForegroundDisabled}" />
+            <Style Selector="^ /template/ ContentPresenter#PART_DescriptionPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource SettingsGroupDescriptionForegroundDisabled}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:rows /template/ Border#RowsBorder">
+            <Setter Property="BorderThickness" Value="{TemplateBinding BorderThickness}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

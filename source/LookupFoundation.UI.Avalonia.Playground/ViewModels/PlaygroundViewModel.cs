@@ -371,6 +371,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "SettingsGroup",
+                        Description = "Related settings on one surface, under a common header.",
+                        PageType = typeof(SettingsGroupPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "SplitView",
                         Description = "A pane next to the content that opens, closes, or shrinks to icons.",
                         PageType = typeof(SplitViewPage)
@@ -724,6 +730,12 @@ public partial class PlaygroundViewModel : ObservableObject
                         Header = "Badge",
                         Description = "A small label with a short text, like the value of a property.",
                         PageType = typeof(BadgePage)
+                    },
+                    new NavigationItem
+                    {
+                        Header = "ColorSwatch",
+                        Description = "A small sample of a color, a translucent color, or a missing color.",
+                        PageType = typeof(ColorSwatchPage)
                     },
                     new NavigationItem
                     {

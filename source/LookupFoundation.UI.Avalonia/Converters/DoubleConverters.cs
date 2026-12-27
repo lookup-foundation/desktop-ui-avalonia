@@ -14,8 +14,7 @@ public static class DoubleConverters
     /// <summary>
     ///     Converts a <see cref="double" /> to a uniform <see cref="CornerRadius" /> of half its value, rounded down.
     /// </summary>
-    public static readonly IValueConverter ToCornerRadius
-        = new FuncValueConverter<double, CornerRadius>(static value => new CornerRadius(Math.Floor(value / 2)));
+    public static readonly IValueConverter ToCornerRadius = new FuncValueConverter<double, CornerRadius>(static value => new CornerRadius(Math.Floor(value / 2)));
 
     /// <summary>
     ///     Converts a <see cref="double" /> to <see langword="true" /> when it is greater than zero, such as the vertical offset of a scroll viewer that shows scrolled content.

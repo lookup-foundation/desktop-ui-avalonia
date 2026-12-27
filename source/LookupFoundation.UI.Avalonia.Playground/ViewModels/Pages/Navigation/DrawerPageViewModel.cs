@@ -78,8 +78,7 @@ public sealed partial class DrawerPageViewModel : ObservableObject
     /// <summary>
     ///     Gets the layouts the drawer offers.
     /// </summary>
-    public IReadOnlyList<DrawerLayoutBehavior> LayoutBehaviors { get; } =
-        [DrawerLayoutBehavior.Overlay, DrawerLayoutBehavior.Split, DrawerLayoutBehavior.CompactOverlay, DrawerLayoutBehavior.CompactInline];
+    public IReadOnlyList<DrawerLayoutBehavior> LayoutBehaviors { get; } = [DrawerLayoutBehavior.Overlay, DrawerLayoutBehavior.Split, DrawerLayoutBehavior.CompactOverlay, DrawerLayoutBehavior.CompactInline];
 
     /// <summary>
     ///     Gets the behaviors the drawer offers.

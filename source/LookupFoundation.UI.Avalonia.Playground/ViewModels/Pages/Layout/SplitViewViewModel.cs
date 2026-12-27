@@ -50,14 +50,12 @@ public sealed partial class SplitViewViewModel : ObservableObject
     /// <summary>
     ///     Gets the display modes the example offers.
     /// </summary>
-    public IReadOnlyList<SplitViewDisplayMode> DisplayModes { get; } =
-        [SplitViewDisplayMode.Inline, SplitViewDisplayMode.CompactInline, SplitViewDisplayMode.Overlay, SplitViewDisplayMode.CompactOverlay];
+    public IReadOnlyList<SplitViewDisplayMode> DisplayModes { get; } = [SplitViewDisplayMode.Inline, SplitViewDisplayMode.CompactInline, SplitViewDisplayMode.Overlay, SplitViewDisplayMode.CompactOverlay];
 
     /// <summary>
     ///     Gets the sides the pane can take.
     /// </summary>
-    public IReadOnlyList<SplitViewPanePlacement> PanePlacements { get; } =
-        [SplitViewPanePlacement.Left, SplitViewPanePlacement.Right, SplitViewPanePlacement.Top, SplitViewPanePlacement.Bottom];
+    public IReadOnlyList<SplitViewPanePlacement> PanePlacements { get; } = [SplitViewPanePlacement.Left, SplitViewPanePlacement.Right, SplitViewPanePlacement.Top, SplitViewPanePlacement.Bottom];
 
     /// <summary>
     ///     Gets the titles of the sections the pane lists, in the order of the list.

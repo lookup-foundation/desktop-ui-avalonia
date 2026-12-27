@@ -67,6 +67,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<SeparatorViewModel>();
             builder.Services.TryAddScoped<SettingsCardViewModel>();
             builder.Services.TryAddScoped<SettingsExpanderViewModel>();
+            builder.Services.TryAddScoped<SettingsGroupViewModel>();
             builder.Services.TryAddScoped<BorderViewModel>();
             builder.Services.TryAddScoped<ExpanderViewModel>();
             builder.Services.TryAddScoped<GridSplitterViewModel>();
@@ -101,6 +102,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<TabStripViewModel>();
             builder.Services.TryAddScoped<TransitioningContentControlViewModel>();
             builder.Services.TryAddScoped<BadgeViewModel>();
+            builder.Services.TryAddScoped<ColorSwatchViewModel>();
             builder.Services.TryAddScoped<EmptyStateViewModel>();
             builder.Services.TryAddScoped<InfoBadgeViewModel>();
             builder.Services.TryAddScoped<InfoBarViewModel>();

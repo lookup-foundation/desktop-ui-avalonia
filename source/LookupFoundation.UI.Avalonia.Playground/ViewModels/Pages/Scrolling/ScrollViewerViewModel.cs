@@ -22,8 +22,7 @@ public sealed partial class ScrollViewerViewModel : ObservableObject
     /// <summary>
     ///     Gets the scroll bar visibilities the first example offers.
     /// </summary>
-    public IReadOnlyList<ScrollBarVisibility> ScrollBarVisibilities { get; } =
-        [ScrollBarVisibility.Auto, ScrollBarVisibility.Visible, ScrollBarVisibility.Hidden, ScrollBarVisibility.Disabled];
+    public IReadOnlyList<ScrollBarVisibility> ScrollBarVisibilities { get; } = [ScrollBarVisibility.Auto, ScrollBarVisibility.Visible, ScrollBarVisibility.Hidden, ScrollBarVisibility.Disabled];
 
     /// <summary>
     ///     Gets the snap point types the snapping example offers.

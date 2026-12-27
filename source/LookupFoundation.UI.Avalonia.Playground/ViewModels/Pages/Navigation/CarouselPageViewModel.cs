@@ -43,8 +43,7 @@ public sealed partial class CarouselPageViewModel : ObservableObject
     /// <summary>
     ///     Gets the transitions between two pages that the first example offers.
     /// </summary>
-    public IReadOnlyList<PageTransitionKind> Transitions { get; } =
-        [PageTransitionKind.None, PageTransitionKind.HorizontalSlide, PageTransitionKind.VerticalSlide, PageTransitionKind.CrossFade];
+    public IReadOnlyList<PageTransitionKind> Transitions { get; } = [PageTransitionKind.None, PageTransitionKind.HorizontalSlide, PageTransitionKind.VerticalSlide, PageTransitionKind.CrossFade];
 
     /// <summary>
     ///     Gets the cities the example over a collection shows, one page each.

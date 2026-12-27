@@ -42,6 +42,21 @@
                         Output="{Binding ViewOutput}">
                         <ColorView HorizontalAlignment="Left" Color="{Binding ViewColor}" />
                     </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Color previewer"
+                        Description="Click a lighter shade on the left or a darker shade on the right to select it. Set IsAccentColorsVisible to False to show only the color."
+                        XamlCode="{Binding PreviewerXaml}"
+                        Output="{Binding PreviewerOutput}">
+                        <ColorPreviewer
+                            Width="240"
+                            HorizontalAlignment="Left"
+                            HsvColor="{Binding PreviewerColor}"
+                            IsAccentColorsVisible="{Binding IsAccentColorsVisible}" />
+                        <controls:ControlExample.Options>
+                            <CheckBox Content="IsAccentColorsVisible" IsChecked="{Binding IsAccentColorsVisible}" />
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
                 </StackPanel>
             </ScrollViewer>
         </TabItem>

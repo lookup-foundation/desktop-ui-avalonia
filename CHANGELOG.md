@@ -1,10 +1,15 @@
 # 0.1.1
 
+- `ColorSwatch` shows a sample of a color.
+  A translucent color has a checkerboard under it.
+  A missing color is a checkerboard with a diagonal line.
 - `EmptyState` shows why a page has no content and what to do next, with an icon, a header, a description, and an action in the center of the page.
   A screen reader announces the header and the description when the state appears and when they change.
 - `LookupFoundation.UI.Avalonia.Charts` draws the columns and the bars of ProCharts 12.2.0.1 in the colors, the font, and the density of the theme.
   A click on a column or a bar, or Enter on the focused one, raises `ItemClicked` of `ProChartView`.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
+- `SettingsGroup` shows related settings cards and settings expanders on one surface, under a header and a description.
+  A line separates the visible rows.
 - The `subtle` class of a `ToggleButton` removes the fill and the border of a button that is switched off.
   A button that is switched on has the fill of a selected item in the navigation menu and draws its icon and its text in the accent text color.
 - The `icon` class of a `Button` and a `ToggleButton` makes the button a square of 32 pixels, or of 28 pixels in the compact density.
@@ -12,6 +17,9 @@
   They were white or almost white.
 - `LookupFoundation.UI.Avalonia.ColorPicker` is a package with a theme of the Avalonia `ColorPicker`.
   The picker opens a spectrum, a bar for the hue, a bar for the opacity, and a field for the color code.
+- `LookupFoundation.UI.Avalonia.ColorPicker` contains a theme of the Avalonia `ColorPreviewer`.
+  The previewer is one strip with lighter shades on the left and darker shades on the right.
+  A click selects a shade.
 - With a light accent color, a link of the light theme is darker and easier to read.
 - `NavigationMenu` of the gallery is a control of `LookupFoundation.UI.Avalonia` in the namespace `LookupFoundation.UI.Avalonia.Navigation`.
   It replaces `LookupFoundation.UI.Avalonia.Playground.Controls.NavigationMenu`.
@@ -35,8 +43,9 @@
 - The controls of a row have equal heights at a display scaling of 125%, 150%, and 200%.
 - In a taller row, a combo box and an auto-complete box are in the vertical center.
   They were at the top.
-- A focused numeric up-down with a validation error keeps the color of the error.
-- A menu item shows `Enter` for the Enter key, and no longer `Return`.
+- A focused numeric up-down with a validation error has the border color of the error.
+- A menu item shows `Enter` for the Enter key.
+  It showed `Return`.
 - The `subtle` class removes the border, the rounded corners, and the background of a `DataGrid` inside a pane that has a frame.
 - `LookupFoundation.UI.Avalonia.TreeDataGrid` is a Fluent 2 theme of `TreeDataGrid` 12.2.0, a tree with columns.
   An application binds its rows to the `Model` property.

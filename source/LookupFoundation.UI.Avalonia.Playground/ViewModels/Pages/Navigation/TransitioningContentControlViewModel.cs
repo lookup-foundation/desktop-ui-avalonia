@@ -55,8 +55,7 @@ public sealed partial class TransitioningContentControlViewModel : ObservableObj
     /// <summary>
     ///     Gets the transitions the example with buttons offers.
     /// </summary>
-    public IReadOnlyList<PageTransitionKind> Transitions { get; } =
-        [PageTransitionKind.None, PageTransitionKind.HorizontalSlide, PageTransitionKind.VerticalSlide, PageTransitionKind.CrossFade];
+    public IReadOnlyList<PageTransitionKind> Transitions { get; } = [PageTransitionKind.None, PageTransitionKind.HorizontalSlide, PageTransitionKind.VerticalSlide, PageTransitionKind.CrossFade];
 
     /// <summary>
     ///     Gets the cities of the example with buttons.

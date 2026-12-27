@@ -90,6 +90,8 @@
 
         <ColorPicker x:Name="PenColor" Color="#1E90FF" />
 
+        <ColorPreviewer HsvColor="hsv(207, 61%, 71%)" />
+
         <ComboBox x:Name="Sizes" SelectedIndex="0">
             <ComboBoxItem Content="Small" />
             <ComboBoxItem Content="Medium" />

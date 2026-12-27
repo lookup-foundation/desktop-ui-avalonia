@@ -68,6 +68,7 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<SeparatorPage>();
             builder.Services.TryAddScoped<SettingsCardPage>();
             builder.Services.TryAddScoped<SettingsExpanderPage>();
+            builder.Services.TryAddScoped<SettingsGroupPage>();
             builder.Services.TryAddScoped<BorderPage>();
             builder.Services.TryAddScoped<ExpanderPage>();
             builder.Services.TryAddScoped<GridSplitterPage>();
@@ -103,6 +104,7 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<TabStripPage>();
             builder.Services.TryAddScoped<TransitioningContentControlPage>();
             builder.Services.TryAddScoped<BadgePage>();
+            builder.Services.TryAddScoped<ColorSwatchPage>();
             builder.Services.TryAddScoped<EmptyStatePage>();
             builder.Services.TryAddScoped<InfoBadgePage>();
             builder.Services.TryAddScoped<InfoBarPage>();

@@ -349,6 +349,11 @@
             </ControlTemplate>
         </Setter>
 
+        <Style Selector="^:grouped">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
+
         <Style Selector="^:icon /template/ Viewbox#PART_HeaderIconPresenterHolder">
             <Setter Property="IsVisible" Value="True" />
         </Style>
