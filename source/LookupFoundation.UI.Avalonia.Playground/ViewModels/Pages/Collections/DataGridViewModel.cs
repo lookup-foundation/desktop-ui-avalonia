@@ -44,8 +44,7 @@ public sealed partial class DataGridViewModel : ObservableObject
     /// <summary>
     ///     Gets the header options the grid example offers.
     /// </summary>
-    public IReadOnlyList<DataGridHeadersVisibility> HeadersVisibilities { get; } =
-        [DataGridHeadersVisibility.Column, DataGridHeadersVisibility.Row, DataGridHeadersVisibility.All, DataGridHeadersVisibility.None];
+    public IReadOnlyList<DataGridHeadersVisibility> HeadersVisibilities { get; } = [DataGridHeadersVisibility.Column, DataGridHeadersVisibility.Row, DataGridHeadersVisibility.All, DataGridHeadersVisibility.None];
 
     /// <summary>
     ///     Gets the numbers of frozen columns the grid example offers.

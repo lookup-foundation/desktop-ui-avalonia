@@ -77,8 +77,7 @@ public sealed partial class TabControlViewModel : ObservableObject
     /// <summary>
     ///     Gets the transitions between two tabs that the first example offers.
     /// </summary>
-    public IReadOnlyList<PageTransitionKind> Transitions { get; } =
-        [PageTransitionKind.None, PageTransitionKind.HorizontalSlide, PageTransitionKind.VerticalSlide, PageTransitionKind.CrossFade];
+    public IReadOnlyList<PageTransitionKind> Transitions { get; } = [PageTransitionKind.None, PageTransitionKind.HorizontalSlide, PageTransitionKind.VerticalSlide, PageTransitionKind.CrossFade];
 
     /// <summary>
     ///     Gets the number of photos that the first tab of the example with icons shows.
