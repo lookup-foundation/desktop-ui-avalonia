@@ -1,3 +1,7 @@
+# 0.1.1
+
+- `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
+
 # 0.1.0
 
 The first release of the packages:
