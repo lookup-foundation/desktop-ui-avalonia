@@ -90,18 +90,16 @@ public sealed class ValueTemplatesTests
         // Arrange
         var missingObject = CreateControl(new NullValue());
         var missingText = CreateControl(new NullValue(NullValueKind.Text));
-        var missingNumber = CreateControl(new NullValue(NullValueKind.Number));
         var missingColor = CreateControl(new NullValue(NullValueKind.Color));
 
         // Act
-        using var window = ControlWindow.Show(new StackPanel { Children = { missingObject, missingText, missingNumber, missingColor } });
+        using var window = ControlWindow.Show(new StackPanel { Children = { missingObject, missingText, missingColor } });
 
         // Assert
         using (Assert.Multiple())
         {
             await Assert.That(FindAll<Badge>(missingObject)).Count().IsEqualTo(1);
             await Assert.That(FindAll<Badge>(missingText)).IsEmpty();
-            await Assert.That(FindAll<Badge>(missingNumber)).IsEmpty();
             await Assert.That(FindAll<ColorSwatch>(missingColor).Single().Color).IsNull();
         }
     }
@@ -293,7 +291,6 @@ public sealed class ValueTemplatesTests
         yield return () => (new VectorValue("0", "-1", "0"), "X 0 Y -1 Z 0");
         yield return () => (new NullValue(), "null");
         yield return () => (new NullValue(NullValueKind.Text), "null");
-        yield return () => (new NullValue(NullValueKind.Number), "null");
         yield return () => (new NullValue(NullValueKind.Color), "null");
         yield return () => (new ErrorValue("InvalidOperationException", "The door is open."), "InvalidOperationException");
         yield return () => (new LinkValue("Entrance door", "Product", new RelayCommand(() => { })), "Entrance door Product");

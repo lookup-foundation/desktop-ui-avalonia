@@ -12,14 +12,9 @@ public enum NullValueKind
     Object,
 
     /// <summary>
-    ///     Shows a missing text as a quiet text.
+    ///     Shows a missing text or a missing number as a quiet text.
     /// </summary>
     Text,
-
-    /// <summary>
-    ///     Shows a missing number as a quiet text.
-    /// </summary>
-    Number,
 
     /// <summary>
     ///     Shows a missing color as a swatch without a color.

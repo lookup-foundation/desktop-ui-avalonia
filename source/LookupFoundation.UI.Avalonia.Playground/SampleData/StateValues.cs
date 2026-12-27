@@ -80,14 +80,9 @@ public static class StateValues
     public static FormattedValue MissingObject { get; } = new NullValue();
 
     /// <summary>
-    ///     Gets a missing text.
+    ///     Gets a missing text or a missing number.
     /// </summary>
     public static FormattedValue MissingText { get; } = new NullValue(NullValueKind.Text);
-
-    /// <summary>
-    ///     Gets a missing number.
-    /// </summary>
-    public static FormattedValue MissingNumber { get; } = new NullValue(NullValueKind.Number);
 
     /// <summary>
     ///     Gets a missing color.

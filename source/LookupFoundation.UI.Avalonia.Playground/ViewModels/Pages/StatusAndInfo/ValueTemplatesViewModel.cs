@@ -23,7 +23,7 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
                                       {
                                           public FormattedValue Value => field ??= sensor.Temperature is { } temperature
                                               ? new QuantityValue($"{temperature:N1}", "°C")
-                                              : new NullValue(NullValueKind.Number);
+                                              : new NullValue(NullValueKind.Text);
                                       }
                                       """;
 
@@ -60,7 +60,7 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
             new ValueExample("Color", new ColorValue(Colors.DodgerBlue), "new ColorValue(Colors.DodgerBlue)"),
             new ValueExample("Link", new LinkValue("Entrance door", "Product", OpenExampleCommand), """new LinkValue("Entrance door", "Product", OpenCommand)"""),
             new ValueExample("Missing object", new NullValue(), "new NullValue()"),
-            new ValueExample("Missing text", new NullValue(NullValueKind.Text), "new NullValue(NullValueKind.Text)"),
+            new ValueExample("Missing text or number", new NullValue(NullValueKind.Text), "new NullValue(NullValueKind.Text)"),
             new ValueExample("Missing color", new NullValue(NullValueKind.Color), "new NullValue(NullValueKind.Color)"),
             new ValueExample("Error", new ErrorValue("TimeoutException", "The price list answered after 30 seconds."), """new ErrorValue("TimeoutException", "The price list answered after 30 seconds.")"""),
             new ValueExample("State", new StateValue("Calculated at checkout", "The date depends on the delivery address."), """new StateValue("Calculated at checkout", "The date depends on the delivery address.")""")
@@ -81,7 +81,7 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
             new InspectedProperty { Name = "Second color", Value = new NullValue(NullValueKind.Color) },
             new InspectedProperty { Name = "Manufacturer", Value = new LinkValue(manufacturer, "Company", new RelayCommand(() => PropertiesOutput = $"Opened {manufacturer}")) },
             new InspectedProperty { Name = "Successor", Value = new NullValue() },
-            new InspectedProperty { Name = "Weight", Value = new NullValue(NullValueKind.Number) },
+            new InspectedProperty { Name = "Weight", Value = new NullValue(NullValueKind.Text) },
             new InspectedProperty { Name = "Price", Value = new ErrorValue("TimeoutException", "The price list answered after 30 seconds.") },
             new InspectedProperty { Name = "Delivery date", Value = new StateValue("Calculated at checkout", "The date depends on the delivery address.") }
         ];
@@ -164,7 +164,7 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
 
         return (number % 5) switch
         {
-            0 => new NullValue(NullValueKind.Number),
+            0 => new NullValue(NullValueKind.Text),
             1 => new QuantityValue($"{temperature:N1}", "°C"),
             2 => new ColorValue(StatusColors[number % StatusColors.Length]),
             3 => new VectorValue($"{temperature:N1}", $"{temperature / 2:N1}", "0"),

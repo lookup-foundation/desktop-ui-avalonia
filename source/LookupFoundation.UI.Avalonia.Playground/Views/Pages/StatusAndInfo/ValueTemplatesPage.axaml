@@ -153,14 +153,9 @@
                             <ContentControl Content="{x:Static sampleData:StateValues.MissingObject}" />
                         </DataTemplate>
                     </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Missing text">
+                    <controls:StateMatrixRow Header="Missing text or number">
                         <DataTemplate>
                             <ContentControl Content="{x:Static sampleData:StateValues.MissingText}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Missing number">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.MissingNumber}" />
                         </DataTemplate>
                     </controls:StateMatrixRow>
                     <controls:StateMatrixRow Header="Missing color">
