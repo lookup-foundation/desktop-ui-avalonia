@@ -184,6 +184,42 @@
                             </DataGrid.Columns>
                         </DataGrid>
                     </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Data grid in a pane"
+                        Description="Add the subtle class to a data grid inside a pane or a card. The data grid then has no border, no rounded corners, and no background of its own."
+                        XamlCode="{Binding PaneXaml}">
+                        <Border
+                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{DynamicResource OverlayCornerRadius}"
+                            ClipToBounds="True">
+                            <DockPanel>
+                                <TextBlock
+                                    Theme="{StaticResource BodyStrongTextBlockStyle}"
+                                    DockPanel.Dock="Top"
+                                    Margin="12"
+                                    Text="Cities" />
+                                <DataGrid
+                                    Classes="subtle"
+                                    MaxHeight="240"
+                                    ItemsSource="{Binding ListedCities}"
+                                    IsReadOnly="True">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn
+                                            Width="*"
+                                            Header="City"
+                                            Binding="{Binding Name, x:DataType=sampleData:City}" />
+                                        <DataGridTextColumn
+                                            Width="*"
+                                            Header="Country"
+                                            Binding="{Binding Country, x:DataType=sampleData:City}" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </DockPanel>
+                        </Border>
+                    </controls:ControlExample>
                 </StackPanel>
             </ScrollViewer>
         </TabItem>

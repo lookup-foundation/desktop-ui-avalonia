@@ -84,7 +84,7 @@ The gallery is the executable that runs the playground.
   `Styles/Styles.axaml` overrides the keys of the theme for this border.
   `WindowNotificationManager` puts the newest notification at the edge of the window.
 * A control of the library takes its colors, corner radii, and font sizes from the resources of the theme.
-* A style class of a stock control adds a variant that the theme lacks, as `subtle` and `danger` of `Button` do.
+* A style class of a stock control adds a variant that the theme lacks, as `subtle` and `danger` of `Button` and `subtle` of `DataGrid` do.
   It never changes the default look of the control.
 * A template has the fewest elements that draw the look.
 * The library draws a state, an animation, or a visible focus for every control that has one.
