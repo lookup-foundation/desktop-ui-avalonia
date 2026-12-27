@@ -17,6 +17,9 @@
   They were white or almost white.
 - `LookupFoundation.UI.Avalonia.ColorPicker` is a package with a theme of the Avalonia `ColorPicker`.
   The picker opens a spectrum, a bar for the hue, a bar for the opacity, and a field for the color code.
+- `LookupFoundation.UI.Avalonia.ColorPicker` contains a theme of the Avalonia `ColorPreviewer`.
+  The previewer is one strip with lighter shades on the left and darker shades on the right.
+  A click selects a shade.
 - With a light accent color, a link of the light theme is darker and easier to read.
 - `NavigationMenu` of the gallery is a control of `LookupFoundation.UI.Avalonia` in the namespace `LookupFoundation.UI.Avalonia.Navigation`.
   It replaces `LookupFoundation.UI.Avalonia.Playground.Controls.NavigationMenu`.

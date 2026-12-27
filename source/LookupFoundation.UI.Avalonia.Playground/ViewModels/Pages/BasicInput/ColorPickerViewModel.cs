@@ -63,6 +63,26 @@ public sealed partial class ColorPickerViewModel : ObservableObject
     public partial string ViewOutput { get; private set; } = string.Empty;
 
     /// <summary>
+    ///     Gets or sets the color of the previewer.
+    /// </summary>
+    [ObservableProperty]
+    public partial HsvColor PreviewerColor { get; set; } = Colors.SteelBlue.ToHsv();
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether the previewer shows lighter and darker shades of the color.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PreviewerXaml))]
+    public partial bool IsAccentColorsVisible { get; set; } = true;
+
+    /// <summary>
+    ///     Gets the line under the previewer that reports its color.
+    /// </summary>
+    /// <value>An empty string until the first change of the color.</value>
+    [ObservableProperty]
+    public partial string PreviewerOutput { get; private set; } = string.Empty;
+
+    /// <summary>
     ///     Gets the XAML of the picker with the current options.
     /// </summary>
     public string PickerXaml => XamlSnippet.WriteElement("ColorPicker",
@@ -73,6 +93,15 @@ public sealed partial class ColorPickerViewModel : ObservableObject
         XamlSnippet.Attribute("IsEnabled", IsPickerEnabled, defaultValue: true)
     ]);
 
+    /// <summary>
+    ///     Gets the XAML of the previewer with the current options.
+    /// </summary>
+    public string PreviewerXaml => XamlSnippet.WriteElement("ColorPreviewer",
+    [
+        ("HsvColor", "{Binding Color}"),
+        XamlSnippet.Attribute("IsAccentColorsVisible", IsAccentColorsVisible, defaultValue: true)
+    ]);
+
     partial void OnPickerColorChanged(Color value)
     {
         PickerOutput = FormatOutput(value);
@@ -81,6 +110,11 @@ public sealed partial class ColorPickerViewModel : ObservableObject
     partial void OnViewColorChanged(Color value)
     {
         ViewOutput = FormatOutput(value);
+    }
+
+    partial void OnPreviewerColorChanged(HsvColor value)
+    {
+        PreviewerOutput = FormatOutput(value.ToRgb());
     }
 
     private static string FormatOutput(Color color)
