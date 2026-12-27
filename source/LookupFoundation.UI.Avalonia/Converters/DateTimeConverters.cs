@@ -34,7 +34,10 @@ public static class DateTimeConverters
         var time = date.ToUniversalTime();
         var now = timeProvider.GetUtcNow().UtcDateTime;
 
-        if (IsWithinDay(time, now)) return Configurator.DateTimeHumanizeStrategy.Humanize(time, now, culture: null);
+        if (IsWithinDay(time, now))
+        {
+            return Configurator.DateTimeHumanizeStrategy.Humanize(time, now, culture: null);
+        }
 
         time = TimeZoneInfo.ConvertTimeFromUtc(time, timeProvider.LocalTimeZone);
         now = TimeZoneInfo.ConvertTimeFromUtc(now, timeProvider.LocalTimeZone);
@@ -42,8 +45,14 @@ public static class DateTimeConverters
         // After the clocks go back, local times 24 hours apart differ by 23 hours, and Humanizer returns days only from a difference of 24 hours
         if (IsWithinDay(time, now))
         {
-            if (time < now) time = time.Date;
-            else now = now.Date;
+            if (time < now)
+            {
+                time = time.Date;
+            }
+            else
+            {
+                now = now.Date;
+            }
         }
 
         return Configurator.DateTimeHumanizeStrategy.Humanize(time, now, culture: null);
