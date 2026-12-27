@@ -186,7 +186,7 @@
         <Setter Property="FontSize" Value="{DynamicResource TabbedPageTabItemHeaderIconSize}" />
     </Style>
 
-    <!-- The theme draws the line of a text box at the top of a box that is taller than the line -->
+    <!-- Centers the text of a single-line text box in a taller box -->
     <Style Selector="TextBox[AcceptsReturn=False][TextWrapping=NoWrap][VerticalContentAlignment=Stretch]">
         <Style Selector="^ /template/ TextPresenter#PART_TextPresenter, ^ /template/ TextBlock#PART_Placeholder">
             <Setter Property="VerticalAlignment" Value="Center" />
