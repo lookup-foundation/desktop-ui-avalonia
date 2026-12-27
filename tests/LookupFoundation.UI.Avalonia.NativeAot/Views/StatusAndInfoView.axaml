@@ -9,6 +9,12 @@
 
         <ui:Badge HorizontalAlignment="Left" Content="Oak veneer" />
 
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <ui:ColorSwatch Color="DodgerBlue" />
+            <ui:ColorSwatch Color="#801E90FF" />
+            <ui:ColorSwatch />
+        </StackPanel>
+
         <ui:EmptyState Header="No open document" Description="Open a document to see its elements.">
             <ui:EmptyState.Icon>
                 <ui:SymbolIcon Symbol="Document" />

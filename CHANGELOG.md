@@ -1,5 +1,8 @@
 # 0.1.1
 
+- `ColorSwatch` shows a sample of a color.
+  A translucent color has a checkerboard under it.
+  A missing color is a checkerboard with a diagonal line.
 - `EmptyState` shows why a page has no content and what to do next, with an icon, a header, a description, and an action in the center of the page.
   A screen reader announces the header and the description when the state appears and when they change.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
