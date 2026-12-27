@@ -16,6 +16,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///     <para>
 ///         The state doesn't take the focus.
 ///         A screen reader announces the header and the description when the state appears and when one of them changes.
+///         It announces nothing while the state or a control that contains it is hidden.
 ///     </para>
 /// </remarks>
 [PublicAPI]
@@ -44,17 +45,6 @@ public partial class EmptyState : ContentControl
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(EmptyState);
-
-    /// <inheritdoc />
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
-    {
-        base.OnPropertyChanged(change);
-
-        if (change.Property == HeaderProperty || change.Property == DescriptionProperty || (change.Property == IsVisibleProperty && IsVisible))
-        {
-            (ControlAutomationPeer.FromElement(this) as EmptyStateAutomationPeer)?.AnnounceName();
-        }
-    }
 
     /// <inheritdoc />
     protected override AutomationPeer OnCreateAutomationPeer()

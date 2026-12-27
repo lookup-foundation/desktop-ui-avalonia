@@ -227,7 +227,7 @@ public sealed class EmptyStateTests
     }
 
     [Test]
-    public async Task Description_Changed_AnnouncesTheHeaderAndTheDescription()
+    public async Task HeaderAndDescription_ChangedTogether_AnnounceTheNewTextOnce()
     {
         // Arrange
         var emptyState = CreateDocumentState();
@@ -235,10 +235,115 @@ public sealed class EmptyStateTests
         var announcements = RecordAnnouncements(emptyState);
 
         // Act
-        emptyState.Description = "The document is closed.";
+        emptyState.Header = "No elements";
+        emptyState.Description = "The document is empty.";
+        Dispatcher.UIThread.RunJobs();
 
         // Assert
-        await Assert.That(announcements).IsEquivalentTo(["No open document The document is closed."]);
+        await Assert.That(announcements).IsEquivalentTo(["No elements The document is empty."]);
+    }
+
+    [Test]
+    public async Task Header_ChangedWhileTheStateIsHidden_AnnouncesNothing()
+    {
+        // Arrange
+        var emptyState = CreateDocumentState();
+        emptyState.IsVisible = false;
+        using var window = ControlWindow.Show(emptyState);
+        var announcements = RecordAnnouncements(emptyState);
+
+        // Act
+        emptyState.Header = "No elements";
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        await Assert.That(announcements).IsEmpty();
+    }
+
+    [Test]
+    public async Task Header_ClearedBeforeTheStateHides_AnnouncesNothing()
+    {
+        // Arrange
+        var emptyState = CreateDocumentState();
+        using var window = ControlWindow.Show(emptyState);
+        var announcements = RecordAnnouncements(emptyState);
+
+        // Act
+        emptyState.Header = null;
+        emptyState.IsVisible = false;
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        await Assert.That(announcements).IsEmpty().Because("a page clears the text and hides the state in one change");
+    }
+
+    [Test]
+    public async Task Header_ChangedAfterTheStateIsRemoved_AnnouncesNothing()
+    {
+        // Arrange
+        var emptyState = CreateDocumentState();
+        var page = new Border { Child = emptyState };
+        using var window = ControlWindow.Show(page);
+        var announcements = RecordAnnouncements(emptyState);
+
+        // Act
+        page.Child = null;
+        emptyState.Header = "No elements";
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        await Assert.That(announcements).IsEmpty();
+    }
+
+    [Test]
+    public async Task Header_ChangedInAHiddenParent_AnnouncesTheTextWhenTheParentShows()
+    {
+        // Arrange
+        var emptyState = CreateDocumentState();
+        var page = new Border { Child = new Border { Child = emptyState }, IsVisible = false };
+        using var window = ControlWindow.Show(page);
+        var announcements = RecordAnnouncements(emptyState);
+
+        // Act
+        emptyState.Header = "No elements";
+        Dispatcher.UIThread.RunJobs();
+        var announcementsWhileHidden = announcements.ToArray();
+        page.IsVisible = true;
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(announcementsWhileHidden).IsEmpty();
+            await Assert.That(announcements).IsEquivalentTo(["No elements Open a document to see its elements."]);
+        }
+    }
+
+    [Test]
+    public async Task VisualTree_PageShownAgain_AnnouncesTheHeaderAndTheDescription()
+    {
+        // Arrange
+        var emptyState = CreateDocumentState();
+        var firstHost = new Border { Child = emptyState };
+        var secondHost = new Border { IsVisible = false };
+        using var window = ControlWindow.Show(new StackPanel { Children = { firstHost, secondHost } });
+        var announcements = RecordAnnouncements(emptyState);
+
+        // Act
+        firstHost.Child = null;
+        secondHost.Child = emptyState;
+        Dispatcher.UIThread.RunJobs();
+        var announcementsWhileHidden = announcements.ToArray();
+        firstHost.IsVisible = false;
+        secondHost.IsVisible = true;
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(announcementsWhileHidden).IsEmpty();
+            await Assert.That(announcements).IsEquivalentTo(["No open document Open a document to see its elements."]);
+        }
     }
 
     /// <summary>
