@@ -3,7 +3,6 @@
 - `EmptyState` shows why a page has no content and what to do next, with an icon, a header, a description, and an action in the center of the page.
   A screen reader announces the header and the description when the state appears and when they change.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
-- The `subtle` class of a `DataGrid` removes the border, the rounded corners, and the background, for a data grid inside a pane that draws its own frame.
 - With a light accent color, a link and an accent button of the dark theme have the hue of the accent color.
   They were white or almost white.
 - With a light accent color, a link of the light theme is darker and easier to read.
@@ -14,6 +13,7 @@
 - The text of an editable combo box is on the same line as the text of a combo box.
 - A focused numeric up-down with a validation error keeps the color of the error.
 - A menu item shows `Enter` for the Enter key, and no longer `Return`.
+- The `subtle` class of a `DataGrid` removes the border, the rounded corners, and the background, for a data grid inside a pane that draws its own frame.
 
 # 0.1.0
 
