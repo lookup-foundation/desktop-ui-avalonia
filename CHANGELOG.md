@@ -3,14 +3,34 @@
 - `EmptyState` shows why a page has no content and what to do next, with an icon, a header, a description, and an action in the center of the page.
   A screen reader announces the header and the description when the state appears and when they change.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
+- The `subtle` class of a `ToggleButton` removes the fill and the border of a button that is switched off.
+  A button that is switched on has the fill of a selected item in the navigation menu and draws its icon and its text in the accent text color.
+- The `icon` class of a `Button` and a `ToggleButton` makes the button a square of 32 pixels, or of 28 pixels in the compact density.
 - With a light accent color, a link and an accent button of the dark theme have the hue of the accent color.
   They were white or almost white.
 - With a light accent color, a link of the light theme is darker and easier to read.
+- `NavigationMenu` of the gallery is a control of `LookupFoundation.UI.Avalonia` in the namespace `LookupFoundation.UI.Avalonia.Navigation`.
+  It replaces `LookupFoundation.UI.Avalonia.Playground.Controls.NavigationMenu`.
+  The property `VisibleItems` is removed.
+- `FooterItemsSource` of a `NavigationMenu` lists the sections at the bottom of the menu.
+  The other sections scroll above them.
+- The arrow keys move the focus in a `NavigationMenu`.
+  Enter or Space opens the focused section.
+  An arrow key opened the next section and closed a drawer over the content.
 - A text box has the border of a combo box, without the dark line at the bottom.
 - A focused text box has an even neutral border of 1 pixel, without the line in the accent color.
 - The auto-complete box, the numeric up-down, the button spinner, the calendar date picker, and the editable combo box draw their focus in the same way.
 - The text of a single-line text box and of an auto-complete box is in the vertical center when the box is taller than the line.
 - The text of an editable combo box is on the same line as the text of a combo box.
+- In the compact density, a text box, an auto-complete box, a combo box, a numeric up-down, and the date and time pickers are 28 pixels high, as a button is.
+  They were 24 pixels high.
+- In the normal density, a date picker and a time picker are 32 pixels high.
+  They were 30 pixels high.
+- A button with an icon has the height of a button with a text.
+  It was 2 pixels higher.
+- The controls of a row have equal heights at a display scaling of 125%, 150%, and 200%.
+- In a taller row, a combo box and an auto-complete box are in the vertical center.
+  They were at the top.
 - A focused numeric up-down with a validation error keeps the color of the error.
 - A menu item shows `Enter` for the Enter key, and no longer `Return`.
 - The `subtle` class removes the border, the rounded corners, and the background of a `DataGrid` inside a pane that has a frame.

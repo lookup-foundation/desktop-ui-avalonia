@@ -583,6 +583,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "NavigationMenu",
+                        Description = "The menu of an app, with sections that fold into a strip of icons.",
+                        PageType = typeof(NavigationMenuPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "NavigationPage",
                         Description = "A stack of pages with a back button and a navigation bar.",
                         PageType = typeof(NavigationPagePage)

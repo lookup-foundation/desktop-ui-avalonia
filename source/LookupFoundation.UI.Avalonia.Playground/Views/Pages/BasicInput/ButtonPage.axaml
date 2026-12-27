@@ -59,10 +59,11 @@
 
                     <controls:ControlExample
                         Header="Button with an icon"
-                        Description="Put an icon before or after the text. A button with only an icon needs a tooltip that names its action."
+                        Description="Put an icon before or after the text. For a button with only an icon, add the icon class to make it square and a tooltip that names its action."
                         XamlCode="{Binding IconXaml}">
                         <Button
                             Classes.subtle="{Binding IsIconSubtle}"
+                            Classes.icon="{Binding !IsIconLabelVisible}"
                             ToolTip.Tip="{Binding IconToolTip}"
                             AutomationProperties.Name="{Binding IconToolTip}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
@@ -165,6 +166,13 @@
                     <controls:StateMatrixRow Header="Button, danger">
                         <DataTemplate>
                             <Button Classes="danger" Content="Button" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Button, icon">
+                        <DataTemplate>
+                            <Button Classes="icon">
+                                <ui:SymbolIcon Symbol="ArrowDownload" />
+                            </Button>
                         </DataTemplate>
                     </controls:StateMatrixRow>
                     <controls:StateMatrixRow Header="RepeatButton">

@@ -6,18 +6,19 @@ using Avalonia.Interactivity;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using LookupFoundation.UI.Avalonia.Navigation;
 using TreeDataGridCore.Selection;
 using IndexPath = TreeDataGridCore.IndexPath;
 
 namespace LookupFoundation.UI.Avalonia.Playground.Controls;
 
 /// <summary>
-///     Declares the attached properties that show the interaction states of the rows and the column headers of a <see cref="DataGrid" />, a <see cref="TableView" />, or a <see cref="TreeDataGrid" />, and of the items of a <see cref="TreeView" />, in a <see cref="StateMatrix" />.
+///     Declares the attached properties that show the interaction states of the rows and the column headers of a <see cref="DataGrid" />, a <see cref="TableView" />, or a <see cref="TreeDataGrid" />, and of the items of a <see cref="TreeView" /> or a <see cref="NavigationMenu" />, in a <see cref="StateMatrix" />.
 /// </summary>
 /// <remarks>
 ///     <para>
 ///         A state matrix forces each state on the control of a cell.
-///         A data grid, a table view, a tree data grid, or a tree view draws the states on its rows and cells, not on the control.
+///         A data grid, a table view, a tree data grid, a tree view, or a navigation menu draws the states on its rows and cells, not on the control.
 ///         After the control lays out its rows, the preview passes the pseudo-classes of the forced state to the part that <see cref="GetPart" /> names.
 ///     </para>
 ///     <para>
@@ -192,6 +193,9 @@ public static partial class TabularStatePreview
             case TreeView { Items: [var firstItem, ..] } tree:
                 tree.SelectedItem = firstItem;
                 break;
+            case NavigationMenu menu:
+                menu.SelectedItem = menu.ItemsSource?.FirstOrDefault();
+                break;
         }
     }
 
@@ -206,6 +210,7 @@ public static partial class TabularStatePreview
             (TreeDataGrid grid, TabularStatePart.Row or TabularStatePart.SelectedRow) => grid.TryGetRow(rowIndex: 0),
             (TreeDataGrid grid, TabularStatePart.ColumnHeader) => grid.GetVisualDescendants().OfType<TreeDataGridColumnHeader>().FirstOrDefault(),
             (TreeView tree, TabularStatePart.Row or TabularStatePart.SelectedRow) => tree.ContainerFromIndex(0),
+            (NavigationMenu menu, TabularStatePart.Row or TabularStatePart.SelectedRow) => menu.FindDescendantOfType<ListBoxItem>(),
             _ => null
         };
     }
