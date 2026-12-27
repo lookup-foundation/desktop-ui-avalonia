@@ -1,0 +1,99 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.StatusAndInfo.ColorSwatchPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:statusAndInfo="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.StatusAndInfo"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="statusAndInfo:ColorSwatchViewModel"
+    d:DesignHeight="800"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Color swatch"
+                        Description="A color swatch shows a sample of a color. Choose a translucent color to see the checkerboard under it, or None to see a diagonal line."
+                        XamlCode="{Binding Xaml}">
+                        <ui:ColorSwatch Color="{Binding SwatchColor}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="4">
+                                <Label Content="Color" Target="ColorBox" />
+                                <ComboBox
+                                    x:Name="ColorBox"
+                                    HorizontalAlignment="Stretch"
+                                    ItemsSource="{Binding ColorNames}"
+                                    SelectedItem="{Binding ColorName}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="In a list of labels"
+                        Description="Put a swatch before a name to make the items of a list easy to tell apart. Here, the last label has no color yet."
+                        XamlCode="{Binding ListXaml}">
+                        <ItemsControl ItemsSource="{Binding Labels}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Spacing="8" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="sampleData:LabelColor">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <ui:ColorSwatch Color="{Binding Color}" />
+                                        <TextBlock VerticalAlignment="Center" Text="{Binding Name}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix States="Rest">
+                    <controls:StateMatrixRow Header="Color">
+                        <DataTemplate>
+                            <ui:ColorSwatch Color="DodgerBlue" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="White">
+                        <DataTemplate>
+                            <ui:ColorSwatch Color="White" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Black">
+                        <DataTemplate>
+                            <ui:ColorSwatch Color="Black" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Translucent color">
+                        <DataTemplate>
+                            <ui:ColorSwatch Color="#801E90FF" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Transparent">
+                        <DataTemplate>
+                            <ui:ColorSwatch Color="Transparent" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="No color">
+                        <DataTemplate>
+                            <ui:ColorSwatch />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

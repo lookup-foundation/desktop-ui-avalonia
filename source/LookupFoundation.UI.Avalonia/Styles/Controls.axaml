@@ -20,6 +20,7 @@
         <ResourceInclude Source="/Styles/Controls/Settings/SettingsExpander.axaml" />
         <ResourceInclude Source="/Styles/Controls/Settings/SettingsGroup.axaml" />
         <ResourceInclude Source="/Styles/Controls/Status/Badge.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Status/ColorSwatch.axaml" />
         <ResourceInclude Source="/Styles/Controls/Status/EmptyState.axaml" />
         <ResourceInclude Source="/Styles/Controls/Status/InfoBadge.axaml" />
         <ResourceInclude Source="/Styles/Controls/Status/InfoBar.axaml" />

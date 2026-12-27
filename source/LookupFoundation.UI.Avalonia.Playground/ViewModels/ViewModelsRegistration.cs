@@ -101,6 +101,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<TabStripViewModel>();
             builder.Services.TryAddScoped<TransitioningContentControlViewModel>();
             builder.Services.TryAddScoped<BadgeViewModel>();
+            builder.Services.TryAddScoped<ColorSwatchViewModel>();
             builder.Services.TryAddScoped<EmptyStateViewModel>();
             builder.Services.TryAddScoped<InfoBadgeViewModel>();
             builder.Services.TryAddScoped<InfoBarViewModel>();
