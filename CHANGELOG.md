@@ -33,8 +33,9 @@
 - The controls of a row have equal heights at a display scaling of 125%, 150%, and 200%.
 - In a taller row, a combo box and an auto-complete box are in the vertical center.
   They were at the top.
-- A focused numeric up-down with a validation error keeps the color of the error.
-- A menu item shows `Enter` for the Enter key, and no longer `Return`.
+- A focused numeric up-down with a validation error has the border color of the error.
+- A menu item shows `Enter` for the Enter key.
+  It showed `Return`.
 - The `subtle` class removes the border, the rounded corners, and the background of a `DataGrid` inside a pane that has a frame.
 
 # 0.1.0
