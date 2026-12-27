@@ -51,6 +51,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<ToggleSwitchViewModel>();
             builder.Services.TryAddScoped<DataGridViewModel>();
             builder.Services.TryAddScoped<ListBoxViewModel>();
+            builder.Services.TryAddScoped<ProChartViewViewModel>();
             builder.Services.TryAddScoped<TableViewViewModel>();
             builder.Services.TryAddScoped<TreeViewViewModel>();
             builder.Services.TryAddScoped<VirtualizingItemsControlViewModel>();
@@ -88,6 +89,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<BreadcrumbBarViewModel>();
             builder.Services.TryAddScoped<MenuViewModel>();
             builder.Services.TryAddScoped<NavigationAnchorViewModel>();
+            builder.Services.TryAddScoped<NavigationMenuViewModel>();
             builder.Services.TryAddScoped<TabControlViewModel>();
             builder.Services.TryAddScoped<CarouselViewModel>();
             builder.Services.TryAddScoped<CarouselPageViewModel>();

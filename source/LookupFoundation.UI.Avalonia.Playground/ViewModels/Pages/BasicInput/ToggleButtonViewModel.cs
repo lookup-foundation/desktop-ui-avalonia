@@ -26,7 +26,7 @@ public sealed partial class ToggleButtonViewModel : ObservableObject
         [("Orientation", "Horizontal"), ("Spacing", "4")],
         Formats.Select(format => XamlSnippet.WriteElement("ToggleButton",
             [
-                ("Padding", "8"),
+                ("Classes", "subtle icon"),
                 ("ToolTip.Tip", format.Name),
                 ("AutomationProperties.Name", format.Name),
                 XamlSnippet.Attribute("IsChecked", format.IsChecked, defaultValue: false)
@@ -39,6 +39,13 @@ public sealed partial class ToggleButtonViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(StandardXaml))]
     public partial string StandardContent { get; set; } = "Mute";
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether the standard toggle button has the subtle class of a button without a frame.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(StandardXaml))]
+    public partial bool IsStandardSubtle { get; set; }
 
     /// <summary>
     ///     Gets or sets a value indicating whether the standard toggle button cycles through the indeterminate state.
@@ -59,6 +66,7 @@ public sealed partial class ToggleButtonViewModel : ObservableObject
     /// </summary>
     public string StandardXaml => XamlSnippet.WriteElement("ToggleButton",
     [
+        ("Classes", IsStandardSubtle ? "subtle" : null),
         ("Content", StandardContent),
         XamlSnippet.Attribute("IsThreeState", IsStandardThreeState, defaultValue: false),
         XamlSnippet.Attribute("IsEnabled", IsStandardEnabled, defaultValue: true)

@@ -1,6 +1,6 @@
 # Contributing
 
-This guide covers your machine: the tools, the build, the gallery, the tests, the icon and theme updates, and the release.
+This guide covers your machine: the tools, the build, the gallery, the tests, the updates of the icons and of the upstream code, and the release.
 The [readme](README.md) says what the library is and how an application installs it.
 [AGENTS.md](AGENTS.md) states the architecture and the conventions the code follows.
 
@@ -37,13 +37,11 @@ dotnet tool restore
 
 | Folder    | Contains                                                                           |
 |-----------|------------------------------------------------------------------------------------|
-| `source`  | The library, the theme, the DataGrid theme, the playground, and the gallery.       |
+| `source`  | The library, the theme, the opt-in packages, the playground, and the gallery.      |
 | `tests`   | The tests of the library and the playground, and the Native AOT check application. |
 | `build`   | The build pipeline.                                                                |
 | `.github` | The workflows and the templates of the issues and the pull requests.               |
 | `output`  | The packages and the applications that the build pipeline writes. Git ignores it.  |
-
-The [repository map](AGENTS.md#repository-map) describes each project.
 
 ## Building
 
@@ -157,57 +155,72 @@ Use this command in place of `dotnet xstyler`: the pipeline corrects the output 
 3. Build the solution and run the tests.
    If the release renames or removes a symbol, the build fails where the code uses the symbol.
 
-## Fluent 2 theme updates
+## Upstream code updates
 
-The `upstream/fluent2` branch stores the theme as Avalonia publishes it, with one commit per release.
-[AGENTS.md](AGENTS.md#layers) states how to mark a fix of the theme.
+An upstream branch stores the source of the Fluent 2 theme or of [ProCharts](https://github.com/wieslawsoltes/ProDataGrid) as its authors publish it.
+[AGENTS.md](AGENTS.md#upstream-code) states how to mark a change of this source.
 
-Update the theme together with the Avalonia packages, in a Bash shell:
+Update the theme together with the Avalonia packages.
+Run the commands in a Bash shell:
 
-1. Clone the Avalonia release beside the repository:
+1. Set the variables of the source that you update, with the tag of the release:
+
+   | Variable     | Fluent 2 theme                               | ProCharts                                                 |
+   |--------------|----------------------------------------------|-----------------------------------------------------------|
+   | `NAME`       | `the Fluent 2 theme of Avalonia`             | `ProCharts`                                               |
+   | `REPOSITORY` | `https://github.com/AvaloniaUI/Avalonia.git` | `https://github.com/wieslawsoltes/ProDataGrid.git`        |
+   | `TAG`        | `12.2.2`                                     | `v12.2.0.1`                                               |
+   | `FOLDERS`    | `src/Avalonia.Themes.Fluent2`                | `src/ProCharts src/ProCharts.Skia src/ProCharts.Avalonia` |
+   | `DEPTH`      | `2`                                          | `1`                                                       |
+   | `PROJECT`    | `source/LookupFoundation.UI.Avalonia.Theme`  | `source/LookupFoundation.UI.Avalonia.Charts`              |
+   | `BRANCH`     | `upstream/fluent2`                           | `upstream/procharts`                                      |
+
+   `DEPTH` is the number of parent folders that the import removes from each path.
+
+2. Clone the release beside the repository:
 
    ```shell
-   TAG=12.2.2
-   git clone --depth 1 --branch "$TAG" --no-checkout https://github.com/AvaloniaUI/Avalonia.git ../avalonia
+   git clone --depth 1 --branch "$TAG" --no-checkout "$REPOSITORY" ../upstream-source
    ```
 
-   If the clone exists, fetch the tag:
+3. Replace the source on the upstream branch:
 
    ```shell
-   git -C ../avalonia fetch --depth 1 origin tag "$TAG"
+   git worktree add ../upstream-import "$BRANCH"
+   cd ../upstream-import
+   git rm -rq "$PROJECT"
+   mkdir -p "$PROJECT"
+   git -C ../upstream-source archive "$TAG" $FOLDERS | tar -x --strip-components="$DEPTH" -C "$PROJECT"
+   find "$PROJECT" -name '*.csproj' -delete
    ```
 
-2. Replace the theme on the `upstream/fluent2` branch:
+4. If you update the theme, replace its namespace:
 
    ```shell
-   git worktree add ../fluent2 upstream/fluent2
-   cd ../fluent2
-   git rm -rq source/LookupFoundation.UI.Avalonia.Theme
-   mkdir -p source/LookupFoundation.UI.Avalonia.Theme
-   git -C ../avalonia archive "$TAG" src/Avalonia.Themes.Fluent2 | tar -x --strip-components=2 -C source/LookupFoundation.UI.Avalonia.Theme
-   rm source/LookupFoundation.UI.Avalonia.Theme/Avalonia.Themes.Fluent2.csproj
-   grep -rl 'Avalonia.Themes.Fluent2' source/LookupFoundation.UI.Avalonia.Theme | xargs perl -pi -e 's/Avalonia\.Themes\.Fluent2/LookupFoundation.UI.Avalonia.Theme/g'
-   git add source && git commit -m "[Upstream] Import the Fluent 2 theme of Avalonia $TAG"
+   grep -rl 'Avalonia.Themes.Fluent2' "$PROJECT" | xargs perl -pi -e 's/Avalonia\.Themes\.Fluent2/LookupFoundation.UI.Avalonia.Theme/g'
+   ```
+
+5. Commit the import, return to the repository, and remove the two folders:
+
+   ```shell
+   git add source && git commit -m "[Upstream] Import $NAME ${TAG#v}"
    git push
-   ```
-
-3. Return to the repository and remove the worktree:
-
-   ```shell
    cd -
-   git worktree remove ../fluent2
+   git worktree remove ../upstream-import
+   rm -rf ../upstream-source
    ```
 
-4. On your branch, record the import of Avalonia 12.2.2 as merged.
-   Only the first update needs this step: the history of `main` starts without the import.
+6. On your branch, record the import of Avalonia 12.2.2 as merged.
+   Only the first update of the theme needs this step: the history of `main` starts without the import.
 
    ```shell
    git merge --strategy ours --allow-unrelated-histories 54b72612f372 -m "[Upstream] Record the import of the Fluent 2 theme of Avalonia 12.2.2"
    ```
 
-5. Raise the Avalonia versions in [Directory.Packages.props](Directory.Packages.props) and merge `upstream/fluent2`.
-   Resolve the conflicts in the lines with a `Lookup Foundation` comment.
-6. Merge the pull request with a merge commit, never with a squash.
+7. If you update the theme, raise the Avalonia versions in [Directory.Packages.props](Directory.Packages.props).
+8. Merge the upstream branch into your branch and resolve the conflicts in the lines with a `Lookup Foundation` comment.
+9. Build the solution and run the tests.
+10. Merge the pull request with a merge commit, never with a squash.
 
 ## Releases
 

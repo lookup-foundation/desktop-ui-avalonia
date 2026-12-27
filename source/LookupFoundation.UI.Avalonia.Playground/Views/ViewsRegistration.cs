@@ -50,6 +50,7 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<ToggleSwitchPage>();
             builder.Services.TryAddScoped<DataGridPage>();
             builder.Services.TryAddScoped<ListBoxPage>();
+            builder.Services.TryAddScoped<ProChartViewPage>();
             builder.Services.TryAddScoped<TableViewPage>();
             builder.Services.TryAddScoped<TreeViewPage>();
             builder.Services.TryAddScoped<VirtualizingItemsControlPage>();
@@ -90,6 +91,7 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<BreadcrumbBarPage>();
             builder.Services.TryAddScoped<MenuPage>();
             builder.Services.TryAddScoped<NavigationAnchorPage>();
+            builder.Services.TryAddScoped<NavigationMenuPage>();
             builder.Services.TryAddScoped<TabControlPage>();
             builder.Services.TryAddScoped<CarouselPage>();
             builder.Services.TryAddScoped<CarouselPagePage>();

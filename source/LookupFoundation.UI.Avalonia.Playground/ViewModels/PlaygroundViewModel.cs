@@ -230,7 +230,7 @@ public partial class PlaygroundViewModel : ObservableObject
             new NavigationItem
             {
                 Header = "Collections",
-                Description = "Show items in lists, tables, and trees.",
+                Description = "Show items in lists, tables, trees, and charts.",
                 PageType = typeof(CategoryPage),
                 Icon = Symbol.Table,
                 Children =
@@ -252,6 +252,12 @@ public partial class PlaygroundViewModel : ObservableObject
                         Header = "ListBox",
                         Description = "A list where you select one or more items.",
                         PageType = typeof(ListBoxPage)
+                    },
+                    new NavigationItem
+                    {
+                        Header = "ProChartView",
+                        Description = "Columns and bars that show how often each value occurs.",
+                        PageType = typeof(ProChartViewPage)
                     },
                     new NavigationItem
                     {
@@ -580,6 +586,12 @@ public partial class PlaygroundViewModel : ObservableObject
                         Header = "NavigationAnchor",
                         Description = "A section header that opens the whole section.",
                         PageType = typeof(NavigationAnchorPage)
+                    },
+                    new NavigationItem
+                    {
+                        Header = "NavigationMenu",
+                        Description = "The menu of an app, with sections that fold into a strip of icons.",
+                        PageType = typeof(NavigationMenuPage)
                     },
                     new NavigationItem
                     {

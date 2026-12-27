@@ -26,7 +26,15 @@
 
         <RepeatButton Content="Repeat button" />
 
-        <ToggleButton Content="Toggle button" IsChecked="True" />
+        <WrapPanel>
+            <ToggleButton
+                Margin="0,0,8,0"
+                Content="Toggle button"
+                IsChecked="True" />
+            <ToggleButton Classes="subtle icon" IsChecked="True">
+                <ui:SymbolIcon Symbol="Link" />
+            </ToggleButton>
+        </WrapPanel>
 
         <HyperlinkButton Content="Hyperlink button" NavigateUri="https://example.com" />
 

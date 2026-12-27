@@ -27,6 +27,7 @@
         <Project Path="tests/LookupFoundation.UI.Avalonia.NativeAot/LookupFoundation.UI.Avalonia.NativeAot.csproj"/>
     </Folder>
     <Folder Name="/Upstream/">
+        <Project Path="source/LookupFoundation.UI.Avalonia.Charts/LookupFoundation.UI.Avalonia.Charts.csproj"/>
         <Project Path="source/LookupFoundation.UI.Avalonia.Theme/LookupFoundation.UI.Avalonia.Theme.csproj"/>
     </Folder>
 </Solution>
