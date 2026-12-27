@@ -45,12 +45,6 @@ Include the styles of the library in your application:
 The library draws its text in Segoe UI.
 On Linux and macOS, the text takes the default font of the system.
 
-If your application shows a data grid, add the `LookupFoundation.UI.Avalonia.DataGrid` package and include `avares://LookupFoundation.UI.Avalonia.DataGrid/Styles/Styles.axaml` next to the styles of the library.
-
-If your application shows a chart, add the `LookupFoundation.UI.Avalonia.Charts` package and include `avares://LookupFoundation.UI.Avalonia.Charts/Styles/Styles.axaml` in the same way.
-A chart with one series of columns or bars has the look of the library.
-The other kinds of ProCharts, such as lines and pies, take only the font and the colors.
-
 Declare the namespace of the library in each XAML file that uses its controls:
 
 ```xml
@@ -61,4 +55,28 @@ Declare the namespace of the library in each XAML file that uses its controls:
     <ui:InfoBar IsOpen="True" Title="Saved" />
 
 </UserControl>
+```
+
+### DataGrid
+
+If your application shows a data grid, add the theme of ProDataGrid and include its styles next to the styles of the library:
+
+```shell
+dotnet add package LookupFoundation.UI.Avalonia.DataGrid
+```
+
+```xml
+<StyleInclude Source="avares://LookupFoundation.UI.Avalonia.DataGrid/Styles/Styles.axaml" />
+```
+
+### Charts
+
+If your application shows a chart, add the charts and include their styles next to the styles of the library:
+
+```shell
+dotnet add package LookupFoundation.UI.Avalonia.Charts
+```
+
+```xml
+<StyleInclude Source="avares://LookupFoundation.UI.Avalonia.Charts/Styles/Styles.axaml" />
 ```
