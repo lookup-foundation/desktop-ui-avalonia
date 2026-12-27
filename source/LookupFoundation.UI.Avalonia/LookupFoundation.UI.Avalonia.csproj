@@ -38,4 +38,8 @@
         <ProjectReference Include="..\LookupFoundation.UI.Avalonia.Theme\LookupFoundation.UI.Avalonia.Theme.csproj"/>
     </ItemGroup>
 
+    <ItemGroup>
+        <InternalsVisibleTo Include="LookupFoundation.UI.Avalonia.Tests"/>
+    </ItemGroup>
+
 </Project>
