@@ -58,7 +58,7 @@
 
                     <controls:ControlExample
                         Header="Empty state with an action"
-                        Description="Put a button in Content to offer the next step, like opening a document."
+                        Description="Put a button in Content to suggest the next step, like opening a document."
                         XamlCode="{Binding ActionXaml}"
                         Output="{Binding ActionOutput}">
                         <ui:EmptyState Header="No open document" Description="Open a document to see its pages.">
