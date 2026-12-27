@@ -1,3 +1,10 @@
+# 0.1.1
+
+- A text box has the border of a combo box, without the dark line at the bottom.
+- A focused text box has an even neutral border of 1 pixel, without the line in the accent color.
+- The auto-complete box, the numeric up-down, the button spinner, the calendar date picker, and the editable combo box draw their focus in the same way.
+- A focused numeric up-down with a validation error keeps the color of the error.
+
 # 0.1.0
 
 The first release of the packages:

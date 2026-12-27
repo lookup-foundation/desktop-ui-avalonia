@@ -77,7 +77,11 @@ The gallery is the executable that runs the playground.
 
 * The Fluent 2 theme is the design of the library.
   A stock control without a style class looks as Avalonia draws it, with the text at 13.
-  `TableView` is the exception: it shares the look of the DataGrid theme through the `TabularSurface` resources of `Styles/Controls/TableView`.
+  `TableView` is an exception: it shares the look of the DataGrid theme through the `TabularSurface` resources of `Styles/Controls/TableView`.
+  A text control is an exception: it has no strong line at the bottom.
+  At rest and under the pointer, it has the border of a combo box.
+  With the focus, its border is 1 pixel of `ControlStrongStrokeColorDefaultBrush` on each side.
+  `Styles/Styles.axaml` overrides the keys of the theme for this border.
   `WindowNotificationManager` puts the newest notification at the edge of the window.
 * A control of the library takes its colors, corner radii, and font sizes from the resources of the theme.
 * A style class of a stock control adds a variant that the theme lacks, as `subtle` and `danger` of `Button` do.
