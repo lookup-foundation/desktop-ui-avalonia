@@ -140,6 +140,29 @@ public sealed class ControlRowTests
         await Assert.That(button.Bounds.Height).IsEqualTo(text.Bounds.Height + border.Top + border.Bottom);
     }
 
+    [Test]
+    [Arguments("Button")]
+    [Arguments("ToggleButton")]
+    [Arguments("RepeatButton")]
+    [Arguments("HyperlinkButton")]
+    [Arguments("DropDownButton")]
+    public async Task Height_ApplicationReplacesTheButtonPadding_IsTheHeightOfTheDensity(string controlName)
+    {
+        // Arrange
+        var button = CreateControl(controlName);
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Children = { button }, Resources = { ["ButtonPadding"] = new Thickness(20, 2) } };
+
+        // Act
+        using var window = ControlWindow.Show(row);
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(button.GetValue(TemplatedControl.PaddingProperty)).IsEqualTo(new Thickness(20, 2));
+            await Assert.That(button.Bounds.Height).IsEqualTo(32);
+        }
+    }
+
     private static double GetHeight(DensityStyle density)
     {
         return density == DensityStyle.Compact ? 28 : 32;
