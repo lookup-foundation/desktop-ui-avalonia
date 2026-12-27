@@ -15,7 +15,6 @@
     mc:Ignorable="d">
 
     <UserControl.Styles>
-        <!-- The frame shows the bounds of the drawer page inside the example -->
         <Style Selector="Border.frame">
             <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
             <Setter Property="BorderThickness" Value="1" />
@@ -66,7 +65,7 @@
 
                     <controls:ControlExample
                         Header="Sections at the bottom"
-                        Description="Add a section like the settings to FooterItemsSource. Scroll the menu: the section stays at the bottom."
+                        Description="Add a section like the settings to FooterItemsSource. It is at the bottom of the menu, and the other sections scroll above it."
                         XamlCode="{x:Static navigation:NavigationMenuViewModel.FooterXaml}">
                         <Border Classes="frame" Height="240">
                             <DrawerPage

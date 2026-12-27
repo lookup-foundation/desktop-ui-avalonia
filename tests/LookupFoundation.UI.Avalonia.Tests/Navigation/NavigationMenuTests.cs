@@ -265,7 +265,7 @@ public sealed class NavigationMenuTests
         using (Assert.Multiple())
         {
             await Assert.That(isObservedInTheWindow).IsTrue();
-            await Assert.That(items.Where(IsObservedByAMenu)).IsEmpty().Because("an entry that outlives the window doesn't hold its menu in memory");
+            await Assert.That(items.Where(IsObservedByAMenu)).IsEmpty().Because("the menu of a closed window observes no entry");
         }
     }
 
@@ -528,12 +528,7 @@ public sealed class NavigationMenuTests
             _window.Close();
         }
 
-        public static NavigationMenuWindow Show(
-            IReadOnlyList<NavigationItem> items,
-            DrawerLayoutBehavior layout,
-            bool isOpen,
-            double windowWidth = 1200,
-            IReadOnlyList<NavigationItem>? footerItems = null)
+        public static NavigationMenuWindow Show(IReadOnlyList<NavigationItem> items, DrawerLayoutBehavior layout, bool isOpen, double windowWidth = 1200, IReadOnlyList<NavigationItem>? footerItems = null)
         {
             var menu = new NavigationMenu
             {

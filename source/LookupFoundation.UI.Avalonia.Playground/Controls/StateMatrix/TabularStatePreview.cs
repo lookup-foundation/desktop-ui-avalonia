@@ -10,7 +10,7 @@ using LookupFoundation.UI.Avalonia.Navigation;
 namespace LookupFoundation.UI.Avalonia.Playground.Controls;
 
 /// <summary>
-///     Provides attached properties that show the interaction states of the rows and the column headers of a <see cref="DataGrid" /> or a <see cref="TableView" />, and of the items of a <see cref="TreeView" /> or a <see cref="NavigationMenu" />, in a <see cref="StateMatrix" />.
+///     Declares attached properties that show the interaction states of the rows and the column headers of a <see cref="DataGrid" /> or a <see cref="TableView" />, and of the items of a <see cref="TreeView" /> or a <see cref="NavigationMenu" />, in a <see cref="StateMatrix" />.
 /// </summary>
 /// <remarks>
 ///     <para>

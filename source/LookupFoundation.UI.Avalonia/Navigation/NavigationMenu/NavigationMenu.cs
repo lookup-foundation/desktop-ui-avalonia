@@ -95,9 +95,9 @@ public partial class NavigationMenu : TemplatedControl
     public partial IEnumerable<NavigationItem>? ItemsSource { get; set; }
 
     /// <summary>
-    ///     Gets or sets the top-level entries at the bottom of the menu, such as the settings.
+    ///     Gets or sets the top-level entries at the bottom of the menu.
     /// </summary>
-    /// <remarks>The footer stays in view while the entries of <see cref="ItemsSource" /> scroll.</remarks>
+    /// <remarks>The entries of <see cref="ItemsSource" /> scroll above the footer.</remarks>
     [GeneratedStyledProperty]
     public partial IEnumerable<NavigationItem>? FooterItemsSource { get; set; }
 

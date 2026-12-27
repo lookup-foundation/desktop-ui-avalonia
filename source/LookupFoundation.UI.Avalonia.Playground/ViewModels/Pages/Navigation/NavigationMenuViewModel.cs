@@ -35,20 +35,17 @@ public sealed partial class NavigationMenuViewModel : ObservableObject
     /// <summary>
     ///     Gets the XAML of the example with categories.
     /// </summary>
-    public static string CategoryXaml { get; } = WriteDrawer(DrawerLayoutBehavior.CompactInline, isOpen: true,
-        [("ItemsSource", "{Binding Categories}"), ("SelectedItem", "{Binding SelectedSection}")]);
+    public static string CategoryXaml { get; } = WriteDrawer(DrawerLayoutBehavior.CompactInline, isOpen: true, [("ItemsSource", "{Binding Categories}"), ("SelectedItem", "{Binding SelectedSection}")]);
 
     /// <summary>
-    ///     Gets the layouts that the drawer of the first example offers.
+    ///     Gets the layouts of the drawer in the first example.
     /// </summary>
-    public IReadOnlyList<DrawerLayoutBehavior> LayoutBehaviors { get; } =
-        [DrawerLayoutBehavior.CompactInline, DrawerLayoutBehavior.CompactOverlay, DrawerLayoutBehavior.Split, DrawerLayoutBehavior.Overlay];
+    public IReadOnlyList<DrawerLayoutBehavior> LayoutBehaviors { get; } = [DrawerLayoutBehavior.CompactInline, DrawerLayoutBehavior.CompactOverlay, DrawerLayoutBehavior.Split, DrawerLayoutBehavior.Overlay];
 
     /// <summary>
     ///     Gets the sections of the first example.
     /// </summary>
-    public IReadOnlyList<NavigationItem> Sections { get; } =
-        [CreateSection("Home", Symbol.Home), CreateSection("Mail", Symbol.Mail), CreateSection("Calendar", Symbol.Calendar)];
+    public IReadOnlyList<NavigationItem> Sections { get; } = [CreateSection("Home", Symbol.Home), CreateSection("Mail", Symbol.Mail), CreateSection("Calendar", Symbol.Calendar)];
 
     /// <summary>
     ///     Gets the sections that scroll in the example with sections at the bottom.
@@ -88,7 +85,7 @@ public sealed partial class NavigationMenuViewModel : ObservableObject
     /// <summary>
     ///     Gets or sets a value indicating whether the drawer of the first example is open.
     /// </summary>
-    /// <remarks>The menu closes a drawer over the content when a person opens a section, and the drawer writes the value back.</remarks>
+    /// <remarks>The menu closes a drawer over the content when a person opens a section. The drawer then writes the value back.</remarks>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(MenuXaml))]
     public partial bool IsOpen { get; set; } = true;

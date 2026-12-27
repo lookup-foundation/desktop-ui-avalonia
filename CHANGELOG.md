@@ -7,11 +7,13 @@
   They were white or almost white.
 - With a light accent color, a link of the light theme is darker and easier to read.
 - `NavigationMenu` of the gallery is a control of `LookupFoundation.UI.Avalonia` in the namespace `LookupFoundation.UI.Avalonia.Navigation`.
-  It replaces `LookupFoundation.UI.Avalonia.Playground.Controls.NavigationMenu`, and its property `VisibleItems` is removed.
-- `FooterItemsSource` of a `NavigationMenu` lists the sections at the bottom of the menu, such as the settings.
-  They stay in view while the other sections scroll.
-- The arrow keys move the focus in a `NavigationMenu`, and Enter or Space opens the focused section.
-  An arrow key opened every section that it reached and closed a drawer over the content.
+  It replaces `LookupFoundation.UI.Avalonia.Playground.Controls.NavigationMenu`.
+  The property `VisibleItems` is removed.
+- `FooterItemsSource` of a `NavigationMenu` lists the sections at the bottom of the menu.
+  The other sections scroll above them.
+- The arrow keys move the focus in a `NavigationMenu`.
+  Enter or Space opens the focused section.
+  An arrow key opened the next section and closed a drawer over the content.
 - A text box has the border of a combo box, without the dark line at the bottom.
 - A focused text box has an even neutral border of 1 pixel, without the line in the accent color.
 - The auto-complete box, the numeric up-down, the button spinner, the calendar date picker, and the editable combo box draw their focus in the same way.

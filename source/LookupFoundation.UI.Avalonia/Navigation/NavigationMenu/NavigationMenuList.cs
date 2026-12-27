@@ -7,7 +7,7 @@ namespace LookupFoundation.UI.Avalonia.Navigation;
 /// <summary>
 ///     Represents a list of a <see cref="NavigationMenu" /> in which no key changes the selection.
 /// </summary>
-/// <remarks>The arrow keys of a <see cref="ListBox" /> select an entry, and the menu opens the page of a selected entry.</remarks>
+/// <remarks>The arrow keys of a <see cref="ListBox" /> select an entry. The menu opens the page of a selected entry.</remarks>
 internal sealed class NavigationMenuList : ListBox
 {
     /// <inheritdoc />
