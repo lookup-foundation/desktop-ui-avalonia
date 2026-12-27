@@ -13,7 +13,7 @@
 - The text of an editable combo box is on the same line as the text of a combo box.
 - A focused numeric up-down with a validation error keeps the color of the error.
 - A menu item shows `Enter` for the Enter key, and no longer `Return`.
-- The `subtle` class of a `DataGrid` removes the border, the rounded corners, and the background, for a data grid inside a pane that draws its own frame.
+- The `subtle` class removes the border, the rounded corners, and the background of a `DataGrid` inside a pane that has a frame.
 
 # 0.1.0
 

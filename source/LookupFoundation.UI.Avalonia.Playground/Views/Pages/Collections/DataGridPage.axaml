@@ -187,7 +187,7 @@
 
                     <controls:ControlExample
                         Header="Data grid in a pane"
-                        Description="Add the subtle class to a data grid inside a pane or a card. The data grid then has no border, no rounded corners, and no background of its own."
+                        Description="Add the subtle class to a data grid inside a pane or a card. The class removes the border, the rounded corners, and the background of the data grid."
                         XamlCode="{Binding PaneXaml}">
                         <Border
                             Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
