@@ -15,6 +15,7 @@ Controls, icons, and navigation for Avalonia desktop applications based on the F
 - Every icon of Fluent System Icons, drawn the same on every platform
 - Page navigation with a navigation service and a breadcrumb path
 - A sortable, groupable data grid built on ProDataGrid
+- A tree with columns built on TreeDataGrid, for thousands of rows
 - Native AOT and trimming support for the packages an application ships
 
 ## Installation
@@ -56,4 +57,16 @@ Declare the namespace of the library in each XAML file that uses its controls:
     <ui:InfoBar IsOpen="True" Title="Saved" />
 
 </UserControl>
+```
+
+### TreeDataGrid
+
+If your application shows a tree with columns, add the theme of TreeDataGrid and include its styles next to the styles of the library:
+
+```shell
+dotnet add package LookupFoundation.UI.Avalonia.TreeDataGrid
+```
+
+```xml
+<StyleInclude Source="avares://LookupFoundation.UI.Avalonia.TreeDataGrid/Styles/Styles.axaml" />
 ```
