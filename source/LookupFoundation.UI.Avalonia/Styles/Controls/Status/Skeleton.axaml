@@ -19,10 +19,12 @@
 
     <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Default">
-            <StaticResource x:Key="SkeletonBackground" ResourceKey="ControlAltFillColorQuarternaryBrush" />
+            <!-- colorNeutralStencil1 of Fluent UI: the theme has no color for a skeleton -->
+            <SolidColorBrush x:Key="SkeletonBackground" Color="#E6E6E6" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
-            <StaticResource x:Key="SkeletonBackground" ResourceKey="ControlAltFillColorQuarternaryBrush" />
+            <!-- colorNeutralStencil1 of Fluent UI: the theme has no color for a skeleton -->
+            <SolidColorBrush x:Key="SkeletonBackground" Color="#575757" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
