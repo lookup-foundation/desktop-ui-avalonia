@@ -106,7 +106,6 @@
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
 
-            <!-- The bottom line of a focused text control is 2 pixels high in the theme -->
             <Thickness x:Key="TextControlThemeBorderThicknessFocused">1</Thickness>
 
             <!-- The Fluent 2 theme has only the accent class -->
@@ -186,6 +185,12 @@
         <Setter Property="FontSize" Value="{DynamicResource TabbedPageTabItemHeaderIconSize}" />
     </Style>
 
+    <Style Selector="TextBox[AcceptsReturn=False][TextWrapping=NoWrap][VerticalContentAlignment=Stretch]">
+        <Style Selector="^ /template/ TextPresenter#PART_TextPresenter, ^ /template/ TextBlock#PART_Placeholder">
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Style>
+
     <Style Selector="TextBox /template/ ContentPresenter > :is(IconElement)">
         <Setter Property="FontSize" Value="16" />
         <Setter Property="VerticalAlignment" Value="Center" />
@@ -199,12 +204,10 @@
         <Setter Property="Margin" Value="0,0,10,0" />
     </Style>
 
-    <!-- The theme replaces the error color of a numeric up-down with the color of the focus -->
     <Style Selector="NumericUpDown:error /template/ ButtonSpinner#PART_Spinner:focus-within /template/ Border#BorderElement">
         <Setter Property="BorderBrush" Value="{DynamicResource SystemFillColorCriticalBrush}" />
     </Style>
 
-    <!-- The theme draws no focus around the text of an editable combo box -->
     <Style Selector="ComboBox[IsEditable=True]:focus-within:not(:error) /template/ Border#Background">
         <Setter Property="BorderBrush" Value="{DynamicResource TextControlBorderBrushFocused}" />
     </Style>

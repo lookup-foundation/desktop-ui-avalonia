@@ -143,16 +143,23 @@ internal sealed class SystemAccentColors : ResourceProvider
         
         var hslAccent = accentColor.ToHsl();
 
+        // Lookup Foundation: the fixed step of upstream turns a light accent color into white
+        var defaultLightness = s_defaultSystemAccentColor.ToHsl().L;
+        var darkScale = Math.Max(1, hslAccent.L / defaultLightness);
+        var lightScale = Math.Min(1, (1 - hslAccent.L) / (1 - defaultLightness));
+
         return (
             // Darker shades
-            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L - dark1step).ToRgb(),
-            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L - dark2step).ToRgb(),
-            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L - dark3step).ToRgb(),
+            // Lookup Foundation
+            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L - dark1step * darkScale).ToRgb(),
+            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L - dark2step * darkScale).ToRgb(),
+            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L - dark3step * darkScale).ToRgb(),
 
             // Lighter shades
-            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L + light1step).ToRgb(),
-            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L + light2step).ToRgb(),
-            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L + light3step).ToRgb()
+            // Lookup Foundation
+            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L + light1step * lightScale).ToRgb(),
+            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L + light2step * lightScale).ToRgb(),
+            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L + light3step * lightScale).ToRgb()
         );
     }
     

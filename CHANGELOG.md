@@ -5,9 +5,14 @@
 - `LookupFoundation.UI.Avalonia.Charts` draws the columns and the bars of ProCharts 12.2.0.1 in the colors, the font, and the density of the theme.
   A click on a column or a bar, or Enter on the focused one, raises `ItemClicked` of `ProChartView`.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
+- With a light accent color, a link and an accent button of the dark theme have the hue of the accent color.
+  They were white or almost white.
+- With a light accent color, a link of the light theme is darker and easier to read.
 - A text box has the border of a combo box, without the dark line at the bottom.
 - A focused text box has an even neutral border of 1 pixel, without the line in the accent color.
 - The auto-complete box, the numeric up-down, the button spinner, the calendar date picker, and the editable combo box draw their focus in the same way.
+- The text of a single-line text box and of an auto-complete box is in the vertical center when the box is taller than the line.
+- The text of an editable combo box is on the same line as the text of a combo box.
 - A focused numeric up-down with a validation error keeps the color of the error.
 - A menu item shows `Enter` for the Enter key, and no longer `Return`.
 
