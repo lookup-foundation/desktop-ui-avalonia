@@ -138,6 +138,13 @@ public sealed class TextControlBorderTests
     {
         using var colors = ThemeColors.Open(ParseVariant(variantName));
         var window = ControlWindow.Show(control);
+
+        // A combo box fades its fill after a change of the theme variant: two frames of the fade have different colors
+        foreach (var visual in window.Window.GetVisualDescendants())
+        {
+            visual.Transitions = null;
+        }
+
         window.Window.RequestedThemeVariant = ParseVariant(variantName);
         window.Window.Background = new SolidColorBrush(colors.Page);
         window.Window.MouseMove(new Point(ControlWidth * 2, ControlHeight * 3));
