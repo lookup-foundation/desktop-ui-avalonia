@@ -177,7 +177,6 @@
                 Grid.Column="2"
                 MinWidth="200"
                 MaxWidth="520"
-                VerticalAlignment="Center"
                 PlaceholderText="Search controls and pages"
                 FilterMode="Contains"
                 ItemsSource="{Binding SearchableItems}"
@@ -210,10 +209,8 @@
                 Orientation="Horizontal"
                 Spacing="4"
                 WindowDecorationProperties.ElementRole="User">
-                <!-- The theme aligns a combo box to the top -->
                 <ComboBox
                     MinWidth="120"
-                    VerticalAlignment="Center"
                     ItemsSource="{Binding Backdrops}"
                     SelectedItem="{Binding Backdrop}"
                     ToolTip.Tip="Window backdrop"

@@ -4,7 +4,9 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Layout;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Controls;
+using LookupFoundation.UI.Avalonia.Icons;
 using LookupFoundation.UI.Avalonia.Tests.Theme;
 using LookupFoundation.UI.Avalonia.Theme;
 using TUnit.Core.Executors;
@@ -119,6 +121,25 @@ public sealed class ControlRowTests
         await Assert.That(button.Bounds.Height).IsEqualTo(20);
     }
 
+    [Test]
+    [Arguments("Button")]
+    [Arguments("ToggleButton")]
+    [Arguments("HyperlinkButton")]
+    public async Task Height_ButtonWithoutAPadding_IsTheHeightOfItsText(string controlName)
+    {
+        // Arrange
+        var button = CreateControl(controlName);
+        button.SetValue(TemplatedControl.PaddingProperty, new Thickness(0));
+
+        // Act
+        using var window = ControlWindow.Show(button);
+
+        // Assert
+        var text = button.GetVisualDescendants().OfType<TextBlock>().Single();
+        var border = button.GetValue(TemplatedControl.BorderThicknessProperty);
+        await Assert.That(button.Bounds.Height).IsEqualTo(text.Bounds.Height + border.Top + border.Bottom);
+    }
+
     private static double GetHeight(DensityStyle density)
     {
         return density == DensityStyle.Compact ? 28 : 32;
@@ -140,19 +161,28 @@ public sealed class ControlRowTests
     {
         string[] controlNames =
         [
-            "Button", "ToggleButton", "HyperlinkButton", "DropDownButton", "SplitButton", "ToggleSplitButton", "Segmented",
+            "Button", "ToggleButton", "RepeatButton", "HyperlinkButton", "DropDownButton", "SplitButton", "ToggleSplitButton", "Segmented",
             "TextBox", "AutoCompleteBox", "ComboBox", "EditableComboBox", "NumericUpDown", "CalendarDatePicker", "DatePicker", "TimePicker"
         ];
 
         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
         row.Children.AddRange(controlNames.Select(CreateControl));
+        row.Children.AddRange(controlNames.Select(CreateControl).OfType<ContentControl>().Select(AddIcon));
 
         return row;
     }
 
+    private static ContentControl AddIcon(ContentControl button)
+    {
+        var text = new TextBlock { Text = "Text", VerticalAlignment = VerticalAlignment.Center };
+        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { new SymbolIcon { Symbol = Symbol.Link }, text } };
+
+        return button;
+    }
+
     private static ControlWindow ShowScaled(Control content, double scaling)
     {
-        var window = ControlWindow.Show(content, width: 2400);
+        var window = ControlWindow.Show(content, width: 3200);
         window.Window.SetRenderScaling(scaling);
         Dispatcher.UIThread.RunJobs();
 
@@ -165,6 +195,7 @@ public sealed class ControlRowTests
         {
             "Button" => new Button { Content = "Text" },
             "ToggleButton" => new ToggleButton { Content = "Text" },
+            "RepeatButton" => new RepeatButton { Content = "Text" },
             "HyperlinkButton" => new HyperlinkButton { Content = "Text" },
             "DropDownButton" => new DropDownButton { Content = "Text" },
             "SplitButton" => new SplitButton { Content = "Text" },

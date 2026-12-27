@@ -14,6 +14,7 @@
 - In the compact density, a text box, an auto-complete box, a combo box, a numeric up-down, and the date and time pickers are 28 pixels high, as a button is.
   They were 24 pixels high.
 - In the normal density, a date picker and a time picker are 32 pixels high in place of 30.
+- A button with an icon has the height of a button with a text: 32 pixels in place of 34, and 28 pixels in place of 30 in the compact density.
 - The controls of a row have equal heights at a display scaling of 125%, 150%, and 200%.
 - In a taller row, a combo box and an auto-complete box are in the vertical center in place of the top.
 - A focused numeric up-down with a validation error keeps the color of the error.

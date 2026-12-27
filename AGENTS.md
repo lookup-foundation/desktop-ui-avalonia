@@ -85,6 +85,7 @@ The gallery is the executable that runs the playground.
   `WindowNotificationManager` puts the newest notification at the edge of the window.
 * A control of a single line is 32 pixels high in the normal density and 28 pixels high in the compact density: a button of each kind, a text box, an auto-complete box, a combo box, a numeric up-down, a date or time picker, and a segmented control.
   Its text is centered between its top and its bottom.
+  A button with a `Height` or a `Padding` of its own has the height that they give it.
   In a taller row, a combo box and an auto-complete box are in the vertical center, as a button is.
   `Styles/Styles.axaml` overrides the sizes of the theme for these heights.
   The rows of a list, a tree, a menu, a table view, and a data grid have the heights of the theme.

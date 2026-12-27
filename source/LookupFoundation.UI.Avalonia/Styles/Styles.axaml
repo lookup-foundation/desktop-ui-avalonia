@@ -32,6 +32,8 @@
                     <density:DensityResources.Normal>
                         <ResourceDictionary>
                             <x:Double x:Key="ButtonMinHeight">32</x:Double>
+                            <Thickness x:Key="ButtonPadding">11,4</Thickness>
+                            <Thickness x:Key="MenuScrollButtonPadding">11,6</Thickness>
                             <x:Double x:Key="DatePickerThemeMinHeight">32</x:Double>
                             <Thickness x:Key="DatePickerHostPadding">0,6,0,6</Thickness>
                             <Thickness x:Key="DatePickerHostMonthPadding">9,6,0,6</Thickness>
@@ -42,6 +44,8 @@
                     <density:DensityResources.Compact>
                         <ResourceDictionary>
                             <x:Double x:Key="ButtonMinHeight">28</x:Double>
+                            <Thickness x:Key="ButtonPadding">9,3</Thickness>
+                            <Thickness x:Key="MenuScrollButtonPadding">9,4</Thickness>
                             <x:Double x:Key="TextControlThemeMinHeight">28</x:Double>
                             <Thickness x:Key="TextControlThemePadding">10,4,6,4</Thickness>
                             <x:Double x:Key="ComboBoxMinHeight">28</x:Double>
@@ -143,9 +147,10 @@
                 x:Key="{x:Type Button}"
                 TargetType="Button"
                 BasedOn="{StaticResource DefaultButtonTheme}">
-                <!-- A minimum height outranks a lower height that an application sets on a button -->
-                <Style Selector="^[Height=NaN]">
+                <!-- A button with its own height or padding, such as a link inside a text, has no minimum height -->
+                <Style Selector="^[Height=NaN][Padding=11,4], ^[Height=NaN][Padding=9,3]">
                     <Setter Property="MinHeight" Value="{DynamicResource ButtonMinHeight}" />
+                    <Setter Property="VerticalContentAlignment" Value="Center" />
                 </Style>
 
                 <Style Selector="^.subtle">
@@ -200,8 +205,19 @@
                 x:Key="{x:Type ToggleButton}"
                 TargetType="ToggleButton"
                 BasedOn="{StaticResource DefaultToggleButtonTheme}">
-                <Style Selector="^[Height=NaN]">
+                <Style Selector="^[Height=NaN][Padding=11,4], ^[Height=NaN][Padding=9,3]">
                     <Setter Property="MinHeight" Value="{DynamicResource ButtonMinHeight}" />
+                    <Setter Property="VerticalContentAlignment" Value="Center" />
+                </Style>
+            </ControlTheme>
+
+            <ControlTheme
+                x:Key="{x:Type RepeatButton}"
+                TargetType="RepeatButton"
+                BasedOn="{StaticResource DefaultRepeatButtonTheme}">
+                <Style Selector="^[Height=NaN][Padding=11,4], ^[Height=NaN][Padding=9,3]">
+                    <Setter Property="MinHeight" Value="{DynamicResource ButtonMinHeight}" />
+                    <Setter Property="VerticalContentAlignment" Value="Center" />
                 </Style>
             </ControlTheme>
 
@@ -209,8 +225,9 @@
                 x:Key="{x:Type HyperlinkButton}"
                 TargetType="HyperlinkButton"
                 BasedOn="{StaticResource DefaultHyperlinkButtonTheme}">
-                <Style Selector="^[Height=NaN]">
+                <Style Selector="^[Height=NaN][Padding=11,4], ^[Height=NaN][Padding=9,3]">
                     <Setter Property="MinHeight" Value="{DynamicResource ButtonMinHeight}" />
+                    <Setter Property="VerticalContentAlignment" Value="Center" />
                 </Style>
             </ControlTheme>
 
@@ -253,6 +270,11 @@
             </ControlTheme>
         </ResourceDictionary>
     </Styles.Resources>
+
+    <!-- The arrows that scroll a long menu are lower than a button -->
+    <Style Selector="ScrollViewer /template/ RepeatButton">
+        <Setter Property="Padding" Value="{DynamicResource MenuScrollButtonPadding}" />
+    </Style>
 
     <!-- The menu item of the theme scales its icon into a 16-pixel box -->
     <Style Selector="MenuItem > icons|SymbolIcon, MenuItem > icons|FontIcon">
