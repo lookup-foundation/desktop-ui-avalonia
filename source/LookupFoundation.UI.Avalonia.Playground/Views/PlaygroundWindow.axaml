@@ -189,7 +189,7 @@
 
             <Button
                 x:Name="SearchButton"
-                Classes="subtle"
+                Classes="subtle icon"
                 Grid.Column="2"
                 HorizontalAlignment="Right"
                 ToolTip.Tip="Search (Ctrl+F)"

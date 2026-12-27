@@ -91,7 +91,7 @@ The gallery is the executable that runs the playground.
   The rows of a list, a tree, a menu, a table view, and a data grid have the heights of the theme.
   The editor of a data grid cell has the height of its row.
 * A control of the library takes its colors, corner radii, and font sizes from the resources of the theme.
-* A style class of a stock control adds a variant that the theme lacks, as `subtle` and `danger` of `Button` do.
+* A style class of a stock control adds a variant that the theme lacks, as `subtle`, `danger`, and `icon` of `Button` do.
   It never changes the default look of the control.
 * A template has the fewest elements that draw the look.
 * The library draws a state, an animation, or a visible focus for every control that has one.
@@ -99,7 +99,7 @@ The gallery is the executable that runs the playground.
   Only a code block uses Commit Mono.
 * A control takes the corner radius `ControlCornerRadius`.
   A card, a panel, and a flyout surface take `OverlayCornerRadius`.
-* Every list of the button classes reads default, accent, subtle, danger: in the gallery, in the styles, and in the documents.
+* Every list of the button classes reads default, accent, subtle, danger, icon: in the gallery, in the styles, and in the documents.
 
 ## Controls and styles
 
@@ -107,7 +107,7 @@ The gallery is the executable that runs the playground.
   A style in `Styles/Controls` templates the control, never markup inside a view.
 * `Styles/Styles.axaml` is the only file an application includes.
   It merges `Styles/Typography.axaml` (the type ramp) and `Styles/Controls.axaml` (the styles of the library controls).
-  `Styles/Styles.axaml` contains the additions to the stock Avalonia controls, such as the subtle and the danger button.
+  `Styles/Styles.axaml` contains the additions to the stock Avalonia controls, such as the subtle, the danger, and the icon button.
 * A style or a page takes its colors from theme resources.
   A comment beside a color literal states why no theme resource fits, as the code palette of `CodeBlock` and the shadow of `ContentDialog` do.
 * A value outside the theme that changes with the density is an entry of `DensityResources` with a normal and a compact value.

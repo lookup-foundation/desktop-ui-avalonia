@@ -1,0 +1,144 @@
+using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
+using Avalonia.Controls.Primitives;
+using Avalonia.Media;
+using Avalonia.Styling;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using LookupFoundation.UI.Avalonia.Tests.Theme;
+using TUnit.Core.Executors;
+
+namespace LookupFoundation.UI.Avalonia.Tests.Styles;
+
+[TestExecutor<HeadlessTestExecutor>]
+public sealed class ToggleButtonClassTests
+{
+    private const double TextContrast = 4.5;
+
+    [Test]
+    [MatrixDataSource]
+    public async Task SubtleToggleButton_SwitchedOffAtRestOrDisabled_HasNoFillAndNoBorder(
+        [Matrix("Light", "Dark")] string variantName,
+        [Matrix("Rest", "Disabled")] string state,
+        [Matrix(false, null)] bool? isChecked)
+    {
+        // Arrange
+        using var colors = ThemeColors.Open(ParseVariant(variantName));
+
+        // Act
+        var presenter = ShowToggleButton(colors, isChecked, state);
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(SolidBrush(presenter.Background).Color.A).IsEqualTo((byte)0);
+            await Assert.That(SolidBrush(presenter.BorderBrush).Color.A).IsEqualTo((byte)0);
+        }
+    }
+
+    [Test]
+    [MatrixDataSource]
+    public async Task SubtleToggleButton_SwitchedOn_HasTheFillOfASelectedItemWithoutABorder(
+        [Matrix("Light", "Dark")] string variantName,
+        [Matrix("Rest", "Disabled")] string state)
+    {
+        // Arrange
+        using var colors = ThemeColors.Open(ParseVariant(variantName));
+
+        // Act
+        var presenter = ShowToggleButton(colors, isChecked: true, state);
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(SolidBrush(presenter.Background).Color).IsEqualTo(colors.Resolve("SubtleFillColorSecondaryBrush").Color);
+            await Assert.That(presenter.BackgroundSizing).IsEqualTo(BackgroundSizing.OuterBorderEdge).Because("the fill covers the whole button");
+            await Assert.That(SolidBrush(presenter.BorderBrush).Color.A).IsEqualTo((byte)0);
+        }
+    }
+
+    [Test]
+    [MatrixDataSource]
+    public async Task SubtleToggleButton_PointerOverAndPressed_EachChangeTheFill(
+        [Matrix("Light", "Dark")] string variantName,
+        [Matrix(true, false)] bool isChecked)
+    {
+        // Arrange
+        using var colors = ThemeColors.Open(ParseVariant(variantName));
+
+        // Act
+        var rest = SolidBrush(ShowToggleButton(colors, isChecked, "Rest").Background).Color;
+        var pointerOver = SolidBrush(ShowToggleButton(colors, isChecked, "PointerOver").Background).Color;
+        var pressed = SolidBrush(ShowToggleButton(colors, isChecked, "Pressed").Background).Color;
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(pointerOver).IsNotEqualTo(rest);
+            await Assert.That(pressed).IsNotEqualTo(pointerOver);
+        }
+    }
+
+    [Test]
+    [MatrixDataSource]
+    public async Task SubtleToggleButton_EachInteractiveState_PaintsTextAboveTheTextContrast(
+        [Matrix("Light", "Dark")] string variantName,
+        [Matrix("Rest", "PointerOver", "Pressed")] string state,
+        [Matrix(true, false)] bool isChecked)
+    {
+        // Arrange
+        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        var page = colors.Page;
+
+        // Act
+        var presenter = ShowToggleButton(colors, isChecked, state);
+        var background = ThemeColors.Paint(SolidBrush(presenter.Background), page);
+        var foreground = ThemeColors.Paint(SolidBrush(presenter.Foreground), background);
+
+        // Assert
+        await Assert.That(ThemeColors.ContrastRatio(foreground, background)).IsGreaterThanOrEqualTo(TextContrast);
+    }
+
+    private static ContentPresenter ShowToggleButton(ThemeColors colors, bool? isChecked, string state)
+    {
+        var button = new ToggleButton
+        {
+            Classes = { "subtle" },
+            Content = "Button",
+            IsThreeState = isChecked is null,
+            IsChecked = isChecked,
+            IsEnabled = state != "Disabled"
+        };
+
+        colors.Show(button);
+        var presenter = button.GetVisualDescendants().OfType<ContentPresenter>().First(presenter => presenter.Name == "PART_ContentPresenter");
+
+        // The fill fades to the color of a state, and no time passes in the test
+        presenter.Transitions = null;
+
+        IPseudoClasses pseudoClasses = button.Classes;
+        if (state is "PointerOver" or "Pressed")
+        {
+            pseudoClasses.Add(":pointerover");
+        }
+
+        if (state == "Pressed")
+        {
+            pseudoClasses.Add(":pressed");
+        }
+
+        Dispatcher.UIThread.RunJobs();
+
+        return presenter;
+    }
+
+    private static ISolidColorBrush SolidBrush(IBrush? brush)
+    {
+        return brush as ISolidColorBrush ?? throw new InvalidOperationException($"The button paints {brush?.GetType().Name ?? "no brush"} in place of a solid color brush.");
+    }
+
+    private static ThemeVariant ParseVariant(string variantName)
+    {
+        return variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+    }
+}
