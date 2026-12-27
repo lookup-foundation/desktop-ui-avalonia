@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+    </PropertyGroup>
+
+    <!-- NuGet package -->
+    <PropertyGroup>
+        <IsPackable>true</IsPackable>
+        <Description>Values of an inspected object and their templates in the look of the Lookup Foundation theme for Avalonia applications.</Description>
+        <PackageTags>lookup-foundation;avalonia;ui;inspection</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <EnablePackageValidation>true</EnablePackageValidation>
+    </PropertyGroup>
+
+    <!-- GitHub Packages does not support symbol packages -->
+    <PropertyGroup>
+        <DebugType>embedded</DebugType>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="../../README.md" Pack="true" PackagePath=""/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\LookupFoundation.UI.Avalonia\LookupFoundation.UI.Avalonia.csproj"/>
+    </ItemGroup>
+
+</Project>

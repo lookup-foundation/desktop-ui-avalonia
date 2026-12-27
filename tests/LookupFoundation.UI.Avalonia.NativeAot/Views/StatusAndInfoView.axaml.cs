@@ -1,9 +1,12 @@
 using Avalonia.Controls;
+using Avalonia.Media;
+using CommunityToolkit.Mvvm.Input;
+using LookupFoundation.UI.Avalonia.Inspection;
 
 namespace LookupFoundation.UI.Avalonia.NativeAot.Views;
 
 /// <summary>
-///     Represents the view that shows the badges, the empty state, the progress controls, the info bar, and the tooltip.
+///     Represents the view that shows the badges, the empty state, the progress controls, the info bar, the values of an inspected object, and the tooltip.
 /// </summary>
 public sealed partial class StatusAndInfoView : UserControl
 {
@@ -13,6 +16,21 @@ public sealed partial class StatusAndInfoView : UserControl
     public StatusAndInfoView()
     {
         InitializeComponent();
+
+        FormattedValues.ItemsSource = new FormattedValue[]
+        {
+            new QuantityValue("5000", "mm"),
+            new VectorValue("0", "-1", "0"),
+            new TextValue("Oak veneer\nThree hinges\nOne lock"),
+            new PathValue("/srv/shared/door.pdf"),
+            new ColorValue(Colors.DodgerBlue),
+            new LinkValue("Entrance door", "Product", new RelayCommand(() => { })),
+            new NullValue(),
+            new NullValue(NullValueKind.Text),
+            new NullValue(NullValueKind.Color),
+            new ErrorValue("InvalidOperationException", "The door is open."),
+            new StateValue("Not evaluated", "The call changes the document.")
+        };
     }
 
     /// <summary>

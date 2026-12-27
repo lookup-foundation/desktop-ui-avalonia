@@ -2,6 +2,7 @@
     x:Class="LookupFoundation.UI.Avalonia.Playground.PlaygroundApplication"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection"
     Name="Avalonia Playground"
     RequestedThemeVariant="Default">
 
@@ -13,5 +14,9 @@
         <StyleInclude Source="avares://LookupFoundation.UI.Avalonia.TreeDataGrid/Styles/Styles.axaml" />
         <StyleInclude Source="/Styles/Styles.axaml" />
     </Application.Styles>
+
+    <Application.DataTemplates>
+        <inspection:ValueTemplates />
+    </Application.DataTemplates>
 
 </Application>

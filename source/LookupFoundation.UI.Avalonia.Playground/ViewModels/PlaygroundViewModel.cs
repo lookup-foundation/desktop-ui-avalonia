@@ -778,6 +778,12 @@ public partial class PlaygroundViewModel : ObservableObject
                         Header = "ToolTip",
                         Description = "A short text that appears when you point at a control.",
                         PageType = typeof(ToolTipPage)
+                    },
+                    new NavigationItem
+                    {
+                        Header = "ValueTemplates",
+                        Description = "The looks of a number, a color, a link, a missing value, and an error in a list of properties.",
+                        PageType = typeof(ValueTemplatesPage)
                     }
                 ]
             }
