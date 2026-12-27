@@ -19,8 +19,8 @@
 
     <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Default">
-            <!-- colorNeutralStencil1 of Fluent UI: the theme has no color for a skeleton -->
-            <SolidColorBrush x:Key="SkeletonBackground" Color="#E6E6E6" />
+            <!-- colorNeutralStencil1Alpha of Fluent UI: the theme has no color for a skeleton -->
+            <SolidColorBrush x:Key="SkeletonBackground" Color="#1A000000" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
             <!-- colorNeutralStencil1 of Fluent UI: the theme has no color for a skeleton -->
