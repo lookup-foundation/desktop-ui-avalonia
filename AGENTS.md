@@ -320,6 +320,21 @@ Each concept has one term, in the code and in the documents.
   The styles of the playground controls are the files of `Styles/Controls/`.
 * A test of the theme or of an opt-in package in `LookupFoundation.UI.Avalonia.Tests` is in the folder of its subject: `Theme/`, `DataGrid/`, or `Charts/`.
 
+## Repository map
+
+Put code into the project of its subject:
+
+* `source/LookupFoundation.UI.Avalonia` — A control, a style, an icon, a converter, or a service that needs no third-party control.
+* `source/LookupFoundation.UI.Avalonia.Theme` — A marked fix of the Fluent 2 theme.
+* `source/LookupFoundation.UI.Avalonia.DataGrid` — The theme of `DataGrid`.
+* `source/LookupFoundation.UI.Avalonia.Charts` — The theme of `ProChartView` and the additions to ProCharts.
+* `source/LookupFoundation.UI.Avalonia.Playground` — A page of a control, its view model, and the sample data.
+* `source/LookupFoundation.UI.Avalonia.Gallery` — The start of the gallery application.
+* `tests/LookupFoundation.UI.Avalonia.Tests` — A test of the library, the theme, or an opt-in package.
+* `tests/LookupFoundation.UI.Avalonia.Playground.Tests` — A test of the playground that the gallery of a consumer uses.
+* `tests/LookupFoundation.UI.Avalonia.NativeAot` — The use of a shipped control in the Native AOT check.
+* `build` — A step of the build, the packages, or the release.
+
 ## Build and verify
 
 [CONTRIBUTING.md](CONTRIBUTING.md) states the build, the gallery, the tests, the Native AOT check, the updates of the icons and of the upstream code, and the release.
