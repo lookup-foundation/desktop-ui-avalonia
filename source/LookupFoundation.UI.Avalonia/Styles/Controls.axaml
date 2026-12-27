@@ -11,6 +11,7 @@
         <ResourceInclude Source="/Styles/Controls/Layout/Card.axaml" />
         <ResourceInclude Source="/Styles/Controls/Navigation/BreadcrumbBar.axaml" />
         <ResourceInclude Source="/Styles/Controls/Navigation/NavigationAnchor.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Navigation/NavigationMenu.axaml" />
         <ResourceInclude Source="/Styles/Controls/Notifications/WindowNotificationManager.axaml" />
         <ResourceInclude Source="/Styles/Controls/Panels/AlternatingPanel.axaml" />
         <ResourceInclude Source="/Styles/Controls/Panels/VirtualizingItemsControl.axaml" />

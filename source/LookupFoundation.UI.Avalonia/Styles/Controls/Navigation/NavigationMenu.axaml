@@ -2,21 +2,27 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:collections="using:Avalonia.Collections"
-    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
     xmlns:converters="using:LookupFoundation.UI.Avalonia.Converters"
     xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons"
     xmlns:navigation="using:LookupFoundation.UI.Avalonia.Navigation">
 
     <Design.PreviewWith>
-        <controls:NavigationMenu Width="280" Margin="20">
-            <controls:NavigationMenu.ItemsSource>
+        <navigation:NavigationMenu
+            Width="280"
+            Height="240"
+            Margin="20">
+            <navigation:NavigationMenu.ItemsSource>
                 <collections:AvaloniaList x:TypeArguments="navigation:NavigationItem">
-                    <navigation:NavigationItem Header="Home" />
-                    <navigation:NavigationItem Header="Documents" />
-                    <navigation:NavigationItem Header="Settings" />
+                    <navigation:NavigationItem Header="Home" Icon="{x:Static icons:Symbol.Home}" />
+                    <navigation:NavigationItem Header="Documents" Icon="{x:Static icons:Symbol.Document}" />
                 </collections:AvaloniaList>
-            </controls:NavigationMenu.ItemsSource>
-        </controls:NavigationMenu>
+            </navigation:NavigationMenu.ItemsSource>
+            <navigation:NavigationMenu.FooterItemsSource>
+                <collections:AvaloniaList x:TypeArguments="navigation:NavigationItem">
+                    <navigation:NavigationItem Header="Settings" Icon="{x:Static icons:Symbol.Settings}" />
+                </collections:AvaloniaList>
+            </navigation:NavigationMenu.FooterItemsSource>
+        </navigation:NavigationMenu>
     </Design.PreviewWith>
 
     <ResourceDictionary.ThemeDictionaries>
@@ -100,7 +106,67 @@
         </Style>
     </ControlTheme>
 
-    <ControlTheme x:Key="{x:Type controls:NavigationMenu}" TargetType="controls:NavigationMenu">
+    <DataTemplate x:Key="NavigationMenuItemTemplate" DataType="navigation:NavigationItem">
+        <Grid
+            Margin="{DynamicResource NavigationMenuItemContentMargin}"
+            ColumnDefinitions="Auto,*,Auto"
+            Background="Transparent">
+            <ContentControl
+                Grid.Column="0"
+                Width="{DynamicResource NavigationMenuIconColumnWidth}"
+                Height="{DynamicResource NavigationMenuIconSize}"
+                Margin="{Binding Depth, Converter={x:Static converters:ThicknessConverters.ToLeftIndentation}, ConverterParameter={StaticResource NavigationMenuItemIndentation}}"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                Content="{Binding Icon}"
+                ContentTemplate="{Binding $parent[navigation:NavigationMenu].IconTemplate}"
+                IsTabStop="False">
+                <ContentControl.Resources>
+                    <StaticResource x:Key="IconElementThemeHeight" ResourceKey="NavigationMenuIconSize" />
+                </ContentControl.Resources>
+            </ContentControl>
+            <TextBlock
+                Grid.Column="1"
+                Margin="{DynamicResource NavigationMenuItemTitleMargin}"
+                VerticalAlignment="Center"
+                TextTrimming="CharacterEllipsis"
+                Text="{Binding Header}"
+                IsVisible="{Binding !$parent[navigation:NavigationMenu].IsCompact}" />
+            <Panel
+                Grid.Column="2"
+                Width="{DynamicResource NavigationMenuChevronColumnWidth}"
+                Margin="{DynamicResource NavigationMenuChevronMargin}"
+                Background="Transparent">
+                <Panel.IsVisible>
+                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                        <Binding Path="HasChildren" />
+                        <Binding Path="!$parent[navigation:NavigationMenu].IsCompact" />
+                    </MultiBinding>
+                </Panel.IsVisible>
+                <icons:SymbolIcon
+                    Classes="chevron"
+                    Classes.expanded="{Binding IsExpanded}"
+                    Symbol="ChevronDown"
+                    FontSize="{DynamicResource NavigationMenuChevronFontSize}">
+                    <icons:SymbolIcon.Styles>
+                        <Style Selector="icons|SymbolIcon.chevron">
+                            <Setter Property="RenderTransform" Value="rotate(0deg)" />
+                            <Setter Property="Transitions">
+                                <Transitions>
+                                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.1" />
+                                </Transitions>
+                            </Setter>
+                        </Style>
+                        <Style Selector="icons|SymbolIcon.chevron.expanded">
+                            <Setter Property="RenderTransform" Value="rotate(180deg)" />
+                        </Style>
+                    </icons:SymbolIcon.Styles>
+                </icons:SymbolIcon>
+            </Panel>
+        </Grid>
+    </DataTemplate>
+
+    <ControlTheme x:Key="{x:Type navigation:NavigationMenu}" TargetType="navigation:NavigationMenu">
         <Setter Property="IconTemplate">
             <DataTemplate DataType="icons:Symbol">
                 <icons:SymbolIcon Symbol="{Binding}" />
@@ -108,76 +174,26 @@
         </Setter>
         <Setter Property="Template">
             <ControlTemplate>
-                <ListBox
-                    Name="PART_ItemsList"
-                    Padding="{DynamicResource NavigationMenuItemsPadding}"
-                    ItemsSource="{TemplateBinding VisibleItems}"
-                    ItemContainerTheme="{StaticResource NavigationMenuItemTheme}"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate DataType="navigation:NavigationItem">
-                            <Grid
-                                Margin="{DynamicResource NavigationMenuItemContentMargin}"
-                                ColumnDefinitions="Auto,*,Auto"
-                                Background="Transparent">
-                                <ContentControl
-                                    Grid.Column="0"
-                                    Width="{DynamicResource NavigationMenuIconColumnWidth}"
-                                    Height="{DynamicResource NavigationMenuIconSize}"
-                                    Margin="{Binding Depth, Converter={x:Static converters:ThicknessConverters.ToLeftIndentation}, ConverterParameter={StaticResource NavigationMenuItemIndentation}}"
-                                    HorizontalContentAlignment="Center"
-                                    VerticalContentAlignment="Center"
-                                    Content="{Binding Icon}"
-                                    ContentTemplate="{Binding $parent[controls:NavigationMenu].IconTemplate}"
-                                    IsTabStop="False">
-                                    <ContentControl.Resources>
-                                        <StaticResource x:Key="IconElementThemeHeight" ResourceKey="NavigationMenuIconSize" />
-                                    </ContentControl.Resources>
-                                </ContentControl>
-                                <TextBlock
-                                    Grid.Column="1"
-                                    Margin="{DynamicResource NavigationMenuItemTitleMargin}"
-                                    VerticalAlignment="Center"
-                                    TextTrimming="CharacterEllipsis"
-                                    Text="{Binding Header}"
-                                    IsVisible="{Binding !$parent[controls:NavigationMenu].IsCompact}" />
-                                <Panel
-                                    Grid.Column="2"
-                                    Width="{DynamicResource NavigationMenuChevronColumnWidth}"
-                                    Margin="{DynamicResource NavigationMenuChevronMargin}"
-                                    Background="Transparent">
-                                    <Panel.IsVisible>
-                                        <MultiBinding Converter="{x:Static BoolConverters.And}">
-                                            <Binding Path="HasChildren" />
-                                            <Binding Path="!$parent[controls:NavigationMenu].IsCompact" />
-                                        </MultiBinding>
-                                    </Panel.IsVisible>
-                                    <icons:SymbolIcon
-                                        Classes="chevron"
-                                        Classes.expanded="{Binding IsExpanded}"
-                                        Symbol="ChevronDown"
-                                        FontSize="{DynamicResource NavigationMenuChevronFontSize}">
-                                        <icons:SymbolIcon.Styles>
-                                            <Style Selector="icons|SymbolIcon.chevron">
-                                                <Setter Property="RenderTransform" Value="rotate(0deg)" />
-                                                <Setter Property="Transitions">
-                                                    <Transitions>
-                                                        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.1" />
-                                                    </Transitions>
-                                                </Setter>
-                                            </Style>
-                                            <Style Selector="icons|SymbolIcon.chevron.expanded">
-                                                <Setter Property="RenderTransform" Value="rotate(180deg)" />
-                                            </Style>
-                                        </icons:SymbolIcon.Styles>
-                                    </icons:SymbolIcon>
-                                </Panel>
-                            </Grid>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
+                <DockPanel>
+                    <navigation:NavigationMenuList
+                        Name="PART_FooterItemsList"
+                        DockPanel.Dock="Bottom"
+                        Padding="{DynamicResource NavigationMenuItemsPadding}"
+                        ItemContainerTheme="{StaticResource NavigationMenuItemTheme}"
+                        ItemTemplate="{StaticResource NavigationMenuItemTemplate}"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        IsVisible="{Binding !!ItemCount, RelativeSource={RelativeSource Self}}"
+                        ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+                    <navigation:NavigationMenuList
+                        Name="PART_ItemsList"
+                        Padding="{DynamicResource NavigationMenuItemsPadding}"
+                        ItemContainerTheme="{StaticResource NavigationMenuItemTheme}"
+                        ItemTemplate="{StaticResource NavigationMenuItemTemplate}"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+                </DockPanel>
             </ControlTemplate>
         </Setter>
     </ControlTheme>

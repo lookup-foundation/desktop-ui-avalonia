@@ -1,10 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Presenters;
 using Avalonia.Headless;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Avalonia.Media.TextFormatting;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Icons;
@@ -52,7 +50,7 @@ public sealed class TextBoxLineTests
         using (Assert.Multiple())
         {
             await Assert.That(control.Bounds.Height).IsEqualTo(row.Bounds.Height);
-            await Assert.That(FindBaseline(control, row)).IsEqualTo(FindBaseline(button, row)).Within(SameLine);
+            await Assert.That(TextBaseline.Find(control, row)).IsEqualTo(TextBaseline.Find(button, row)).Within(SameLine);
         }
     }
 
@@ -72,7 +70,7 @@ public sealed class TextBoxLineTests
         using var window = ShowScaled(row, scaling);
 
         // Assert
-        await Assert.That(FindBaseline(editableComboBox, row)).IsEqualTo(FindBaseline(comboBox, row)).Within(SameLine);
+        await Assert.That(TextBaseline.Find(editableComboBox, row)).IsEqualTo(TextBaseline.Find(comboBox, row)).Within(SameLine);
     }
 
     [Test]
@@ -84,10 +82,10 @@ public sealed class TextBoxLineTests
         // Arrange
         var textBox = new TextBox { Text = "Text", Width = 160 };
         using var window = ControlWindow.Show(textBox);
-        var naturalBaseline = FindBaseline(textBox, textBox);
+        var naturalBaseline = TextBaseline.Find(textBox, textBox);
         textBox.Height = 96;
         Dispatcher.UIThread.RunJobs();
-        var singleLineBaseline = FindBaseline(textBox, textBox);
+        var singleLineBaseline = TextBaseline.Find(textBox, textBox);
 
         // Act
         textBox.AcceptsReturn = acceptsReturn;
@@ -98,7 +96,7 @@ public sealed class TextBoxLineTests
         using (Assert.Multiple())
         {
             await Assert.That(singleLineBaseline).IsEqualTo(naturalBaseline + 32).Because("the box is 64 pixels taller than its natural height");
-            await Assert.That(FindBaseline(textBox, textBox)).IsEqualTo(naturalBaseline);
+            await Assert.That(TextBaseline.Find(textBox, textBox)).IsEqualTo(naturalBaseline);
         }
     }
 
@@ -111,14 +109,14 @@ public sealed class TextBoxLineTests
         // Arrange
         var textBox = new TextBox { Text = "Text", Width = 160, VerticalContentAlignment = alignment };
         using var window = ControlWindow.Show(textBox);
-        var naturalBaseline = FindBaseline(textBox, textBox);
+        var naturalBaseline = TextBaseline.Find(textBox, textBox);
 
         // Act
         textBox.Height = 96;
         Dispatcher.UIThread.RunJobs();
 
         // Assert
-        await Assert.That(FindBaseline(textBox, textBox)).IsEqualTo(naturalBaseline + expectedOffset);
+        await Assert.That(TextBaseline.Find(textBox, textBox)).IsEqualTo(naturalBaseline + expectedOffset);
     }
 
     [Test]
@@ -177,32 +175,6 @@ public sealed class TextBoxLineTests
         Dispatcher.UIThread.RunJobs();
 
         return window;
-    }
-
-    /// <summary>
-    ///     Gets the vertical position of the baseline of the text that a control shows.
-    /// </summary>
-    /// <param name="control">The control with a single text.</param>
-    /// <param name="ancestor">The visual whose top edge is the origin of the position.</param>
-    /// <returns>The distance from the top edge of the ancestor to the baseline.</returns>
-    private static double FindBaseline(Control control, Visual ancestor)
-    {
-        var (text, layout) = control.GetVisualDescendants()
-            .Where(visual => visual.IsEffectivelyVisible)
-            .Select(visual => (Text: visual, Layout: FindTextLayout(visual)))
-            .First(candidate => candidate.Layout is not null);
-
-        return text.TranslatePoint(new Point(x: 0, layout!.TextLines[0].Baseline), ancestor)!.Value.Y;
-    }
-
-    private static TextLayout? FindTextLayout(Visual visual)
-    {
-        return visual switch
-        {
-            TextPresenter { Text.Length: > 0 } presenter => presenter.TextLayout,
-            TextBlock { Text.Length: > 0 } textBlock when textBlock.FontFamily.ToString() == HeadlessApplication.TestFontFamilyName => textBlock.TextLayout,
-            _ => null
-        };
     }
 
     private static Button FindInnerButton(Control control)
