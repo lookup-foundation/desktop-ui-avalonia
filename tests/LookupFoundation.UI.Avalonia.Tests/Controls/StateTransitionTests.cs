@@ -57,8 +57,9 @@ public sealed class StateTransitionTests
     {
         // Arrange
         var card = new SettingsCard { Header = "Clickable card", IsClickEnabled = true };
+        var segmented = new Segmented { ItemsSource = new[] { "Day", "Week" } };
         var expander = new SettingsExpander { Header = "Expander", Items = { new SettingsCard { Header = "Nested", IsClickEnabled = true } }, IsExpanded = true };
-        using var window = ControlWindow.Show(new StackPanel { Width = 520, Children = { card, expander } }, width: 600, height: 400);
+        using var window = ControlWindow.Show(new StackPanel { Width = 520, Children = { segmented, card, expander } }, width: 600, height: 400);
 
         // Act
         var transitions = window.Window.GetVisualDescendants()
@@ -80,6 +81,11 @@ public sealed class StateTransitionTests
     {
         (string From, string To)[] pairs =
         [
+            ("SegmentedItemBackground", "SegmentedItemBackgroundPointerOver"),
+            ("SegmentedItemBackgroundPointerOver", "SegmentedItemBackgroundPressed"),
+            ("SegmentedItemBackgroundPressed", "SegmentedItemBackground"),
+            ("SegmentedItemBackground", "SegmentedItemBackgroundSelected"),
+            ("SegmentedItemBackgroundSelected", "SegmentedItemBackground"),
             ("SettingsCardBackground", "SettingsCardBackgroundPointerOver"),
             ("SettingsCardBackgroundPointerOver", "SettingsCardBackgroundPressed"),
             ("SettingsCardBackgroundPressed", "SettingsCardBackgroundPointerOver"),
