@@ -703,6 +703,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "ColorSwatch",
+                        Description = "A small sample of a color, a translucent color, or a missing color.",
+                        PageType = typeof(ColorSwatchPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "EmptyState",
                         Description = "A message for a page without content, with a hint about the next step.",
                         PageType = typeof(EmptyStatePage)
