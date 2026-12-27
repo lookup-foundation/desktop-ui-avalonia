@@ -1,7 +1,7 @@
 namespace LookupFoundation.UI.Avalonia.Playground.Controls;
 
 /// <summary>
-///     Determines the part of a data grid, a table view, or a tree view that shows the interaction state a <see cref="StateMatrix" /> forces on the control.
+///     Determines the part of a data grid, a table view, a tree data grid, or a tree view that shows the interaction state a <see cref="StateMatrix" /> forces on the control.
 /// </summary>
 public enum TabularStatePart
 {

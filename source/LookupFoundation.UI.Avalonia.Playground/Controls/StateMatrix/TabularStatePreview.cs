@@ -1,25 +1,32 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using TreeDataGridCore.Selection;
+using IndexPath = TreeDataGridCore.IndexPath;
 
 namespace LookupFoundation.UI.Avalonia.Playground.Controls;
 
 /// <summary>
-///     Provides attached properties that show the interaction states of the rows and the column headers of a <see cref="DataGrid" /> or a <see cref="TableView" />, and of the items of a <see cref="TreeView" />, in a <see cref="StateMatrix" />.
+///     Declares the attached properties that show the interaction states of the rows and the column headers of a <see cref="DataGrid" />, a <see cref="TableView" />, or a <see cref="TreeDataGrid" />, and of the items of a <see cref="TreeView" />, in a <see cref="StateMatrix" />.
 /// </summary>
 /// <remarks>
 ///     <para>
 ///         A state matrix forces each state on the control of a cell.
-///         A data grid, a table view, or a tree view draws the states on its rows and cells, not on the control.
+///         A data grid, a table view, a tree data grid, or a tree view draws the states on its rows and cells, not on the control.
 ///         After the control lays out its rows, the preview passes the pseudo-classes of the forced state to the part that <see cref="GetPart" /> names.
 ///     </para>
 ///     <para>
 ///         A data grid draws the focus visual on its current cell.
 ///         The focused state of a row shows that visual on the first cell of the row.
+///     </para>
+///     <para>
+///         The adorner layer of the window draws the focus visual of a cell or a header of a tree data grid.
+///         The preview adds that visual to the first cell of the row or to the header, in place of the visual that the matrix draws around the control.
 ///     </para>
 ///     <para>
 ///         A tree view item draws its pointer-over and pressed states only while the border of its header is under the pointer.
@@ -58,7 +65,7 @@ public static partial class TabularStatePreview
     /// <summary>
     ///     Gets the part that shows the forced state of the control.
     /// </summary>
-    /// <param name="control">A <see cref="DataGrid" /> or a <see cref="TableView" />.</param>
+    /// <param name="control">A <see cref="DataGrid" />, a <see cref="TableView" />, a <see cref="TreeDataGrid" />, or a <see cref="TreeView" />.</param>
     /// <returns>The part (<see cref="TabularStatePart.None" /> by default).</returns>
     [GeneratedAttachedProperty]
     public static partial TabularStatePart GetPart(Control control);
@@ -77,6 +84,11 @@ public static partial class TabularStatePreview
         control.Loaded += OnControlLoaded;
         control.RemoveHandler(Control.RequestBringIntoViewEvent, OnControlRequestBringIntoView);
         control.AddHandler(Control.RequestBringIntoViewEvent, OnControlRequestBringIntoView);
+
+        if (control is TreeDataGrid)
+        {
+            control.FocusAdorner = null;
+        }
     }
 
     private static void OnControlLoaded(object? sender, RoutedEventArgs eventArgs)
@@ -134,6 +146,11 @@ public static partial class TabularStatePreview
             IPseudoClasses cellPseudoClasses = firstCell.Classes;
             cellPseudoClasses.Add(":focus");
         }
+
+        if (control.Classes.Contains(":focus-visible") && FindTreeDataGridFocusTarget(target) is { } focusTarget)
+        {
+            AdornerLayer.SetAdorner(focusTarget, focusTarget.FocusAdorner?.Build());
+        }
     }
 
     private static bool IsUnderThePointer(Control control)
@@ -151,6 +168,11 @@ public static partial class TabularStatePreview
         return target is DataGridRow row ? row.FindDescendantOfType<DataGridCell>() : null;
     }
 
+    private static Control? FindTreeDataGridFocusTarget(Control target)
+    {
+        return target is TreeDataGridRow row ? row.TryGetCell(columnIndex: 0) : target as TreeDataGridColumnHeader;
+    }
+
     /// <remarks>
     ///     A data grid ignores a selected index that markup assigns before the grid connects to its items.
     /// </remarks>
@@ -163,6 +185,9 @@ public static partial class TabularStatePreview
                 break;
             case TableView table:
                 table.SelectedIndex = 0;
+                break;
+            case TreeDataGrid { Model.Selection: ITreeDataGridRowSelectionModel selection }:
+                selection.Select(new IndexPath(0));
                 break;
             case TreeView { Items: [var firstItem, ..] } tree:
                 tree.SelectedItem = firstItem;
@@ -178,6 +203,8 @@ public static partial class TabularStatePreview
             (DataGrid grid, TabularStatePart.ColumnHeader) => grid.GetVisualDescendants().OfType<DataGridColumnHeader>().FirstOrDefault(header => header.OwningColumn?.DisplayIndex == 0),
             (TableView table, TabularStatePart.Row or TabularStatePart.SelectedRow) => table.ContainerFromIndex(0),
             (TableView table, TabularStatePart.ColumnHeader) => table.GetVisualDescendants().OfType<TableViewColumnHeader>().FirstOrDefault(),
+            (TreeDataGrid grid, TabularStatePart.Row or TabularStatePart.SelectedRow) => grid.TryGetRow(rowIndex: 0),
+            (TreeDataGrid grid, TabularStatePart.ColumnHeader) => grid.GetVisualDescendants().OfType<TreeDataGridColumnHeader>().FirstOrDefault(),
             (TreeView tree, TabularStatePart.Row or TabularStatePart.SelectedRow) => tree.ContainerFromIndex(0),
             _ => null
         };

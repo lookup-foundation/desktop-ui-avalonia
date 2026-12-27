@@ -50,6 +50,7 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<DataGridPage>();
             builder.Services.TryAddScoped<ListBoxPage>();
             builder.Services.TryAddScoped<TableViewPage>();
+            builder.Services.TryAddScoped<TreeDataGridPage>();
             builder.Services.TryAddScoped<TreeViewPage>();
             builder.Services.TryAddScoped<VirtualizingItemsControlPage>();
             builder.Services.TryAddScoped<DashboardPage>();

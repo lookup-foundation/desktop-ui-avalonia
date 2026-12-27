@@ -255,6 +255,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "TreeDataGrid",
+                        Description = "A tree with columns that scrolls smoothly through thousands of rows.",
+                        PageType = typeof(TreeDataGridPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "VirtualizingItemsControl",
                         Description = "A long list that creates only the items you can see.",
                         PageType = typeof(VirtualizingItemsControlPage)
