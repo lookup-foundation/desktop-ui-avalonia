@@ -284,6 +284,7 @@ Each concept has one term, in the code and in the documents.
   The headless animation clock reads the wall time.
   A test of an animation or a transition gives it the `ControlledEasing` of `tests/LookupFoundation.UI.Avalonia.Tests/Controls` and renders each frame at the progress the test sets.
   The test gives the animation or the transition the duration `ControlledEasing.Duration`: the clock ends an animation or a transition of a shorter duration during the test.
+  A test of a composition animation stops and moves the `CompositionClock` of the same folder.
 * A test project documents only its helpers.
 * A test window that wraps a control under test ends in `Window`, as `ControlWindow` does.
 * A test covers what a shipped package gives an application: the look, the layout, and the behavior of a control, a style, a service, or a converter.
