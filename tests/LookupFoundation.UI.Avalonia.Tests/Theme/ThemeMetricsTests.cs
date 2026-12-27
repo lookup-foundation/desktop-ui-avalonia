@@ -288,7 +288,7 @@ public sealed class ThemeMetricsTests
     [Test]
     [Arguments(DensityStyle.Normal)]
     [Arguments(DensityStyle.Compact)]
-    public async Task TextBoxBorder_Focused_DrawsTheBottomLineWithoutMovingTheText(DensityStyle density)
+    public async Task TextBoxBorder_Focused_IsOnePixelOnEachSideWithoutMovingTheText(DensityStyle density)
     {
         // Arrange
         var theme = ThemeLookup.FindTheme(Application.Current!);
@@ -320,8 +320,8 @@ public sealed class ThemeMetricsTests
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(border.BorderThickness).IsEqualTo(new Thickness(1, 1, 1, 2));
-            await Assert.That(FindTextLine(textBox).Top).IsEqualTo(restLineTop).Because("the thicker bottom line draws on the background border, outside the layout of the text");
+            await Assert.That(border.BorderThickness).IsEqualTo(new Thickness(1));
+            await Assert.That(FindTextLine(textBox).Top).IsEqualTo(restLineTop);
             await Assert.That(textBox.Bounds.Height).IsEqualTo(restHeight);
         }
 
