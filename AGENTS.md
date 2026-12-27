@@ -316,7 +316,7 @@ Each concept has one term, in the code and in the documents.
 * `source/LookupFoundation.UI.Avalonia` — The controls, their styles, the type ramp, the icons, the converters, the navigation, and the content dialog and notification services.
 * `source/LookupFoundation.UI.Avalonia.Theme` — The upstream Avalonia Fluent 2 theme of the referenced Avalonia release, with the marked Lookup Foundation fixes.
 * `source/LookupFoundation.UI.Avalonia.DataGrid` — The opt-in theme of the ProDataGrid `DataGrid`, whose package depends on the ProDataGrid package.
-* `source/LookupFoundation.UI.Avalonia.Playground` — The playground: the window, the navigation menu, the pages, their view models, and the sample data, published as a package for the gallery of a consumer.
+* `source/LookupFoundation.UI.Avalonia.Playground` — The playground: the window, the pages, their view models, and the sample data, published as a package for the gallery of a consumer.
 * `source/LookupFoundation.UI.Avalonia.Gallery` — The gallery executable of this repository.
 * `tests/LookupFoundation.UI.Avalonia.Tests` — The headless tests of the library, the theme, and the DataGrid theme.
 * `tests/LookupFoundation.UI.Avalonia.Playground.Tests` — The headless tests of what the gallery of a consumer uses: the host, the menu, and `ControlExample`.
