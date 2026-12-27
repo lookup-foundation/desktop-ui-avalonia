@@ -2,13 +2,13 @@
 
 - `EmptyState` shows why a page has no content and what to do next, with an icon, a header, a description, and an action in the center of the page.
   A screen reader announces the header and the description when the state appears and when they change.
-- `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
 - `NavigationMenu` of the gallery is a control of `LookupFoundation.UI.Avalonia` in the namespace `LookupFoundation.UI.Avalonia.Navigation`.
   It replaces `LookupFoundation.UI.Avalonia.Playground.Controls.NavigationMenu`, and its property `VisibleItems` is removed.
 - `FooterItemsSource` of a `NavigationMenu` lists the sections at the bottom of the menu, such as the settings.
   They stay in view while the other sections scroll.
 - The arrow keys move the focus in a `NavigationMenu`, and Enter or Space opens the focused section.
   An arrow key opened every section that it reached and closed a drawer over the content.
+- `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
 - With a light accent color, a link and an accent button of the dark theme have the hue of the accent color.
   They were white or almost white.
 - With a light accent color, a link of the light theme is darker and easier to read.
