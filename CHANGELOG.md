@@ -1,5 +1,6 @@
 # 0.1.1
 
+- `EmptyState` shows why a page has no content and what to do next, with an icon, a header, a description, and an action in the center of the page.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
 
 # 0.1.0

@@ -99,6 +99,7 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<TabStripPage>();
             builder.Services.TryAddScoped<TransitioningContentControlPage>();
             builder.Services.TryAddScoped<BadgePage>();
+            builder.Services.TryAddScoped<EmptyStatePage>();
             builder.Services.TryAddScoped<InfoBadgePage>();
             builder.Services.TryAddScoped<InfoBarPage>();
             builder.Services.TryAddScoped<ProgressBarPage>();

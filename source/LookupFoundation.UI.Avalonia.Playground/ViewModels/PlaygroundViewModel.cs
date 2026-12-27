@@ -703,6 +703,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "EmptyState",
+                        Description = "A message for a page without content, with a hint about the next step.",
+                        PageType = typeof(EmptyStatePage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "InfoBadge",
                         Description = "A small dot, icon, or number that draws attention to an item.",
                         PageType = typeof(InfoBadgePage)

@@ -9,6 +9,13 @@
 
         <ui:Badge HorizontalAlignment="Left" Content="Oak veneer" />
 
+        <ui:EmptyState Header="No open document" Description="Open a document to see its elements.">
+            <ui:EmptyState.Icon>
+                <ui:SymbolIcon Symbol="Document" />
+            </ui:EmptyState.Icon>
+            <Button Content="Open document" />
+        </ui:EmptyState>
+
         <ui:InfoBadge HorizontalAlignment="Left" Value="5" />
 
         <ui:InfoBar
