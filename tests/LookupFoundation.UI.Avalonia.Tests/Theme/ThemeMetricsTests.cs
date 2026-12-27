@@ -1,7 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
-using Avalonia.Controls.Primitives;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Theme;
@@ -24,17 +23,17 @@ public sealed class ThemeMetricsTests
 
     [Test]
     [Arguments(nameof(TextBox), DensityStyle.Normal, 32d)]
-    [Arguments(nameof(TextBox), DensityStyle.Compact, 24d)]
+    [Arguments(nameof(TextBox), DensityStyle.Compact, 28d)]
     [Arguments("FocusedTextBoxWithClearButton", DensityStyle.Normal, 32d)]
-    [Arguments("FocusedTextBoxWithClearButton", DensityStyle.Compact, 24d)]
+    [Arguments("FocusedTextBoxWithClearButton", DensityStyle.Compact, 28d)]
     [Arguments(nameof(ComboBox), DensityStyle.Normal, 32d)]
-    [Arguments(nameof(ComboBox), DensityStyle.Compact, 24d)]
+    [Arguments(nameof(ComboBox), DensityStyle.Compact, 28d)]
     [Arguments("EditableComboBox", DensityStyle.Normal, 32d)]
-    [Arguments("EditableComboBox", DensityStyle.Compact, 24d)]
+    [Arguments("EditableComboBox", DensityStyle.Compact, 28d)]
     [Arguments(nameof(NumericUpDown), DensityStyle.Normal, 32d)]
-    [Arguments(nameof(NumericUpDown), DensityStyle.Compact, 24d)]
+    [Arguments(nameof(NumericUpDown), DensityStyle.Compact, 28d)]
     [Arguments(nameof(CalendarDatePicker), DensityStyle.Normal, 32d)]
-    [Arguments(nameof(CalendarDatePicker), DensityStyle.Compact, 24d)]
+    [Arguments(nameof(CalendarDatePicker), DensityStyle.Compact, 28d)]
     [Arguments(nameof(DropDownButton), DensityStyle.Normal, 32d)]
     [Arguments(nameof(DropDownButton), DensityStyle.Compact, 28d)]
     [Arguments(nameof(SplitButton), DensityStyle.Normal, 32d)]

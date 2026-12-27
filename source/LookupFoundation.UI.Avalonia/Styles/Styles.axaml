@@ -2,6 +2,7 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls"
+    xmlns:density="using:LookupFoundation.UI.Avalonia.Density"
     xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons"
     xmlns:navigation="using:LookupFoundation.UI.Avalonia.Navigation">
 
@@ -26,6 +27,35 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="/Styles/Typography.axaml" />
                 <ResourceInclude Source="/Styles/Controls.axaml" />
+
+                <density:DensityResources>
+                    <density:DensityResources.Normal>
+                        <ResourceDictionary>
+                            <x:Double x:Key="ButtonMinHeight">32</x:Double>
+                            <x:Double x:Key="DatePickerThemeMinHeight">32</x:Double>
+                            <Thickness x:Key="DatePickerHostPadding">0,6,0,6</Thickness>
+                            <Thickness x:Key="DatePickerHostMonthPadding">9,6,0,6</Thickness>
+                            <x:Double x:Key="TimePickerThemeMinHeight">32</x:Double>
+                            <Thickness x:Key="TimePickerHostPadding">0,6,0,6</Thickness>
+                        </ResourceDictionary>
+                    </density:DensityResources.Normal>
+                    <density:DensityResources.Compact>
+                        <ResourceDictionary>
+                            <x:Double x:Key="ButtonMinHeight">28</x:Double>
+                            <x:Double x:Key="TextControlThemeMinHeight">28</x:Double>
+                            <Thickness x:Key="TextControlThemePadding">10,4,6,4</Thickness>
+                            <x:Double x:Key="ComboBoxMinHeight">28</x:Double>
+                            <Thickness x:Key="ComboBoxPadding">12,4,0,4</Thickness>
+                            <x:Double x:Key="CalendarDatePickerMinHeight">28</x:Double>
+                            <Thickness x:Key="CalendarDatePickerPadding">4,4,4,4</Thickness>
+                            <x:Double x:Key="DatePickerThemeMinHeight">28</x:Double>
+                            <Thickness x:Key="DatePickerHostPadding">0,4,0,4</Thickness>
+                            <Thickness x:Key="DatePickerHostMonthPadding">9,4,0,4</Thickness>
+                            <x:Double x:Key="TimePickerThemeMinHeight">28</x:Double>
+                            <Thickness x:Key="TimePickerHostPadding">0,4,0,4</Thickness>
+                        </ResourceDictionary>
+                    </density:DensityResources.Compact>
+                </density:DensityResources>
             </ResourceDictionary.MergedDictionaries>
 
             <ResourceDictionary.ThemeDictionaries>
@@ -113,6 +143,11 @@
                 x:Key="{x:Type Button}"
                 TargetType="Button"
                 BasedOn="{StaticResource DefaultButtonTheme}">
+                <!-- A minimum height outranks a lower height that an application sets on a button -->
+                <Style Selector="^[Height=NaN]">
+                    <Setter Property="MinHeight" Value="{DynamicResource ButtonMinHeight}" />
+                </Style>
+
                 <Style Selector="^.subtle">
                     <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
                         <Setter Property="Background" Value="{DynamicResource SubtleButtonBackground}" />
@@ -159,6 +194,52 @@
                         <Setter Property="Foreground" Value="{DynamicResource DangerButtonForegroundDisabled}" />
                     </Style>
                 </Style>
+            </ControlTheme>
+
+            <ControlTheme
+                x:Key="{x:Type ToggleButton}"
+                TargetType="ToggleButton"
+                BasedOn="{StaticResource DefaultToggleButtonTheme}">
+                <Style Selector="^[Height=NaN]">
+                    <Setter Property="MinHeight" Value="{DynamicResource ButtonMinHeight}" />
+                </Style>
+            </ControlTheme>
+
+            <ControlTheme
+                x:Key="{x:Type HyperlinkButton}"
+                TargetType="HyperlinkButton"
+                BasedOn="{StaticResource DefaultHyperlinkButtonTheme}">
+                <Style Selector="^[Height=NaN]">
+                    <Setter Property="MinHeight" Value="{DynamicResource ButtonMinHeight}" />
+                </Style>
+            </ControlTheme>
+
+            <ControlTheme
+                x:Key="{x:Type AutoCompleteBox}"
+                TargetType="AutoCompleteBox"
+                BasedOn="{StaticResource DefaultAutoCompleteBoxTheme}">
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </ControlTheme>
+
+            <ControlTheme
+                x:Key="{x:Type ComboBox}"
+                TargetType="ComboBox"
+                BasedOn="{StaticResource DefaultComboBoxTheme}">
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </ControlTheme>
+
+            <ControlTheme
+                x:Key="{x:Type DatePicker}"
+                TargetType="DatePicker"
+                BasedOn="{StaticResource DefaultDatePickerTheme}">
+                <Setter Property="MinHeight" Value="{DynamicResource DatePickerThemeMinHeight}" />
+            </ControlTheme>
+
+            <ControlTheme
+                x:Key="{x:Type TimePicker}"
+                TargetType="TimePicker"
+                BasedOn="{StaticResource DefaultTimePickerTheme}">
+                <Setter Property="MinHeight" Value="{DynamicResource TimePickerThemeMinHeight}" />
             </ControlTheme>
 
             <ControlTheme
