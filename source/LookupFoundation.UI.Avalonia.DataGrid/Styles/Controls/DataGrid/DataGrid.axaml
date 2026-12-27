@@ -135,6 +135,12 @@
             </ControlTemplate>
         </Setter>
 
+        <Style Selector="^.subtle">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
+
         <Style Selector="^:disabled">
             <Setter Property="Foreground" Value="{DynamicResource TabularSurfaceRowForegroundDisabled}" />
         </Style>
