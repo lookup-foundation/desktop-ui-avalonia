@@ -78,7 +78,6 @@
                                         FooterItemsSource="{Binding FooterSections}"
                                         SelectedItem="{Binding SelectedFooterExampleSection}" />
                                 </DrawerPage.Drawer>
-                                <!-- The drawer page sets the data context of its content page to the page itself -->
                                 <ContentPage
                                     x:DataType="navigation:NavigationMenuViewModel"
                                     Header="{Binding SelectedFooterExampleSection?.Header}"
@@ -101,7 +100,6 @@
                                 <DrawerPage.Drawer>
                                     <ui:NavigationMenu ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategoryExampleSection}" />
                                 </DrawerPage.Drawer>
-                                <!-- The drawer page sets the data context of its content page to the page itself -->
                                 <ContentPage
                                     x:DataType="navigation:NavigationMenuViewModel"
                                     Header="{Binding SelectedCategoryExampleSection?.Header}"
