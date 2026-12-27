@@ -13,15 +13,15 @@ public sealed class TextBoxInnerContentTests
 {
     [Test]
     [Arguments(nameof(TextBox), "Left", DensityStyle.Normal, 32d)]
-    [Arguments(nameof(TextBox), "Left", DensityStyle.Compact, 24d)]
+    [Arguments(nameof(TextBox), "Left", DensityStyle.Compact, 28d)]
     [Arguments(nameof(TextBox), "Right", DensityStyle.Normal, 32d)]
-    [Arguments(nameof(TextBox), "Right", DensityStyle.Compact, 24d)]
+    [Arguments(nameof(TextBox), "Right", DensityStyle.Compact, 28d)]
     [Arguments("FocusedTextBoxWithClearButton", "Left", DensityStyle.Normal, 32d)]
-    [Arguments("FocusedTextBoxWithClearButton", "Left", DensityStyle.Compact, 24d)]
+    [Arguments("FocusedTextBoxWithClearButton", "Left", DensityStyle.Compact, 28d)]
     [Arguments(nameof(AutoCompleteBox), "Right", DensityStyle.Normal, 32d)]
-    [Arguments(nameof(AutoCompleteBox), "Right", DensityStyle.Compact, 24d)]
+    [Arguments(nameof(AutoCompleteBox), "Right", DensityStyle.Compact, 28d)]
     [Arguments(nameof(NumericUpDown), "Left", DensityStyle.Normal, 32d)]
-    [Arguments(nameof(NumericUpDown), "Left", DensityStyle.Compact, 24d)]
+    [Arguments(nameof(NumericUpDown), "Left", DensityStyle.Compact, 28d)]
     public async Task InnerContent_IconInEachDensity_KeepsTheRowHeight(string controlName, string side, DensityStyle density, double expectedHeight)
     {
         // Arrange

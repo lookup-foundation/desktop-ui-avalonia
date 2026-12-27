@@ -83,6 +83,9 @@ The gallery is the executable that runs the playground.
   With the focus, its border is 1 pixel of `ControlStrongStrokeColorDefaultBrush` on each side.
   `Styles/Styles.axaml` overrides the keys of the theme for this border.
   `WindowNotificationManager` puts the newest notification at the edge of the window.
+* A control of a single line must be 32 pixels high in the normal density and 28 pixels high in the compact density.
+  Its text must be in the vertical center.
+  The rule doesn't apply to a button with an explicit `Height` or `Padding`, to the rows of a list, a tree, a menu, a table view, or a data grid, or to the editor of a data grid cell.
 * A control of the library takes its colors, corner radii, and font sizes from the resources of the theme.
 * A style class of a stock control adds a variant that the theme lacks, as `subtle` and `danger` of `Button` do.
   It never changes the default look of the control.

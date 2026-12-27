@@ -11,6 +11,15 @@
 - The auto-complete box, the numeric up-down, the button spinner, the calendar date picker, and the editable combo box draw their focus in the same way.
 - The text of a single-line text box and of an auto-complete box is in the vertical center when the box is taller than the line.
 - The text of an editable combo box is on the same line as the text of a combo box.
+- In the compact density, a text box, an auto-complete box, a combo box, a numeric up-down, and the date and time pickers are 28 pixels high, as a button is.
+  They were 24 pixels high.
+- In the normal density, a date picker and a time picker are 32 pixels high.
+  They were 30 pixels high.
+- A button with an icon has the height of a button with a text.
+  It was 2 pixels higher.
+- The controls of a row have equal heights at a display scaling of 125%, 150%, and 200%.
+- In a taller row, a combo box and an auto-complete box are in the vertical center.
+  They were at the top.
 - A focused numeric up-down with a validation error keeps the color of the error.
 - A menu item shows `Enter` for the Enter key, and no longer `Return`.
 - The `subtle` class removes the border, the rounded corners, and the background of a `DataGrid` inside a pane that has a frame.
