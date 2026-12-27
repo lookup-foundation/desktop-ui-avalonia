@@ -1,0 +1,187 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.Markup.Xaml.Styling;
+using Avalonia.Styling;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using LookupFoundation.UI.Avalonia.Tests.Theme;
+using LookupFoundation.UI.Avalonia.Theme;
+using TreeDataGridCore.Models;
+using GridLength = TreeDataGridCore.GridLength;
+
+namespace LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
+
+using TreeDataGrid = global::Avalonia.Controls.TreeDataGrid;
+
+/// <summary>
+///     Represents a window that includes the tree data grid theme and shows a tree data grid with a name and a check box column.
+/// </summary>
+internal sealed class TreeDataGridWindow : IDisposable
+{
+    /// <summary>
+    ///     The styles entry point of the tree data grid theme package.
+    /// </summary>
+    public static readonly Uri StylesSource = new("avares://LookupFoundation.UI.Avalonia.TreeDataGrid/Styles/Styles.axaml");
+
+    private readonly ControlWindow _window;
+
+    private TreeDataGridWindow(ControlWindow window, TreeDataGrid grid, TreeDataGridCore.HierarchicalTreeDataGridSource<TreeItem> source)
+    {
+        _window = window;
+        Grid = grid;
+        Source = source;
+    }
+
+    /// <summary>
+    ///     Gets the tree data grid.
+    /// </summary>
+    public TreeDataGrid Grid { get; }
+
+    /// <summary>
+    ///     Gets the source of the rows and the columns.
+    /// </summary>
+    public TreeDataGridCore.HierarchicalTreeDataGridSource<TreeItem> Source { get; }
+
+    /// <summary>
+    ///     Gets the header of the first column.
+    /// </summary>
+    public TreeDataGridColumnHeader Header => Grid.GetVisualDescendants().OfType<TreeDataGridColumnHeader>().Single(header => header.ColumnIndex == 0);
+
+    public void Dispose()
+    {
+        _window.Dispose();
+    }
+
+    /// <summary>
+    ///     Shows a tree data grid with the specified items.
+    /// </summary>
+    /// <param name="items">The items of the first level.</param>
+    /// <param name="density">The density of the application.</param>
+    /// <param name="variant">The theme variant of the window, or <see langword="null" /> for the variant of the application.</param>
+    /// <returns>The shown window.</returns>
+    public static TreeDataGridWindow Show(IEnumerable<TreeItem> items, DensityStyle density = DensityStyle.Normal, ThemeVariant? variant = null)
+    {
+        ThemeLookup.FindTheme(Application.Current!).DensityStyle = density;
+
+        var source = new TreeDataGridCore.HierarchicalTreeDataGridSource<TreeItem>(items)
+        {
+            Columns =
+            {
+                new HierarchicalExpanderColumn<TreeItem>(new TextColumn<TreeItem, string>("Name", item => item.Name, (item, name) => item.Name = name!, GridLength.Auto), item => item.Children),
+                new CheckBoxColumn<TreeItem>("Active", item => item.IsActive, (item, isActive) => item.IsActive = isActive, new GridLength(100))
+            }
+        };
+
+        var grid = new TreeDataGrid
+        {
+            Width = 400,
+            Height = 300,
+            Model = source,
+            Styles =
+            {
+                new StyleInclude(StylesSource)
+                {
+                    Source = StylesSource
+                }
+            }
+        };
+
+        var window = ControlWindow.Show(grid);
+        window.Window.RequestedThemeVariant = variant;
+        Dispatcher.UIThread.RunJobs();
+
+        return new TreeDataGridWindow(window, grid, source);
+    }
+
+    /// <summary>
+    ///     Finds the row at the specified index.
+    /// </summary>
+    /// <param name="index">The index among the shown rows.</param>
+    /// <returns>The row.</returns>
+    /// <exception cref="InvalidOperationException">The grid doesn't show the row.</exception>
+    public TreeDataGridRow FindRow(int index)
+    {
+        return Grid.TryGetRow(index) ?? throw new InvalidOperationException($"The tree data grid shows no row {index}.");
+    }
+
+    /// <summary>
+    ///     Finds the text of the first column in the row at the specified index.
+    /// </summary>
+    /// <param name="index">The index among the shown rows.</param>
+    /// <returns>The text block of the cell.</returns>
+    public TextBlock FindText(int index)
+    {
+        return FindRow(index).GetVisualDescendants().OfType<TextBlock>().First();
+    }
+
+    /// <summary>
+    ///     Finds the chevron of the row at the specified index.
+    /// </summary>
+    /// <param name="index">The index among the shown rows.</param>
+    /// <returns>The button that expands and collapses the row.</returns>
+    public ToggleButton FindChevron(int index)
+    {
+        return FindRow(index).GetVisualDescendants().OfType<TreeDataGridExpanderCell>().Single().GetVisualDescendants().OfType<ToggleButton>().First();
+    }
+
+    /// <summary>
+    ///     Clicks the center of the specified control with the left mouse button.
+    /// </summary>
+    /// <param name="target">A control of the window.</param>
+    public void Click(Visual target)
+    {
+        _window.Click(target);
+    }
+
+    /// <summary>
+    ///     Double-clicks the center of the specified control with the left mouse button.
+    /// </summary>
+    /// <param name="target">A control of the window.</param>
+    public void DoubleClick(Visual target)
+    {
+        var center = target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), _window.Window)!.Value;
+        _window.Click(center);
+        _window.Click(center);
+    }
+
+    /// <summary>
+    ///     Moves the pointer to the center of the specified control.
+    /// </summary>
+    /// <param name="target">A control of the window.</param>
+    public void Hover(Visual target)
+    {
+        _window.Window.MouseMove(target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), _window.Window)!.Value);
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    /// <summary>
+    ///     Presses and releases the specified key.
+    /// </summary>
+    /// <param name="key">The key to press.</param>
+    public void Press(Key key)
+    {
+        _window.Press(key);
+    }
+
+    /// <summary>
+    ///     Finds the control that has the keyboard focus.
+    /// </summary>
+    /// <returns>The focused control, or <see langword="null" /> if no control has the focus.</returns>
+    public Control? FindFocusedControl()
+    {
+        return _window.Window.FocusManager.GetFocusedElement() as Control;
+    }
+
+    /// <summary>
+    ///     Finds the horizontal position of a control in the window.
+    /// </summary>
+    /// <param name="control">A control of the window.</param>
+    /// <returns>The distance from the left edge of the window.</returns>
+    public double FindLeft(Visual control)
+    {
+        return control.TranslatePoint(default, _window.Window)!.Value.X;
+    }
+}
