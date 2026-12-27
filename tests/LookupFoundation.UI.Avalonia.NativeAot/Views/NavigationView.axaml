@@ -2,6 +2,7 @@
     x:Class="LookupFoundation.UI.Avalonia.NativeAot.Views.NavigationView"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:collections="using:Avalonia.Collections"
     xmlns:ui="https://github.com/lookup-foundation">
 
     <StackPanel Spacing="16">
@@ -62,7 +63,18 @@
             DrawerLength="160"
             IsOpen="True">
             <DrawerPage.Drawer>
-                <TextBlock Text="Drawer" />
+                <ui:NavigationMenu>
+                    <ui:NavigationMenu.ItemsSource>
+                        <collections:AvaloniaList x:TypeArguments="ui:NavigationItem">
+                            <ui:NavigationItem Header="Files" Icon="{x:Static ui:Symbol.Document}" />
+                        </collections:AvaloniaList>
+                    </ui:NavigationMenu.ItemsSource>
+                    <ui:NavigationMenu.FooterItemsSource>
+                        <collections:AvaloniaList x:TypeArguments="ui:NavigationItem">
+                            <ui:NavigationItem Header="Settings" Icon="{x:Static ui:Symbol.Settings}" />
+                        </collections:AvaloniaList>
+                    </ui:NavigationMenu.FooterItemsSource>
+                </ui:NavigationMenu>
             </DrawerPage.Drawer>
             <DrawerPage.Content>
                 <ContentPage Header="Files">
