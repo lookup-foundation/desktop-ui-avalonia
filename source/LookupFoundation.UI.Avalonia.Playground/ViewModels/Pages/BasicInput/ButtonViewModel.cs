@@ -208,13 +208,12 @@ public sealed partial class ButtonViewModel : ObservableObject
         {
             var icon = XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", "ArrowDownload")]);
             var label = XamlSnippet.WriteElement("TextBlock", [("Text", IconLabel)]);
-            var classes = IsIconSubtle ? "subtle" : null;
 
             if (IconPlacement == IconOnly)
             {
                 return XamlSnippet.WriteElement("Button",
                     [
-                        ("Classes", classes),
+                        ("Classes", IsIconSubtle ? "subtle icon" : "icon"),
                         ("ToolTip.Tip", IconLabel),
                         ("AutomationProperties.Name", IconLabel)
                     ],
@@ -224,7 +223,7 @@ public sealed partial class ButtonViewModel : ObservableObject
             var children = IconPlacement == IconAfterText ? $"{label}\n{icon}" : $"{icon}\n{label}";
             var panel = XamlSnippet.WriteElement("StackPanel", [("Orientation", "Horizontal"), ("Spacing", "8")], children);
 
-            return XamlSnippet.WriteElement("Button", [("Classes", classes)], panel);
+            return XamlSnippet.WriteElement("Button", [("Classes", IsIconSubtle ? "subtle" : null)], panel);
         }
     }
 

@@ -86,6 +86,6 @@ public sealed partial class SeparatorViewModel : ObservableObject
 
     private static string CommandButton(string symbol)
     {
-        return XamlSnippet.WriteElement("Button", [("Classes", "subtle"), ("ToolTip.Tip", symbol)], XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", symbol)]));
+        return XamlSnippet.WriteElement("Button", [("Classes", "subtle icon"), ("ToolTip.Tip", symbol)], XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", symbol)]));
     }
 }
