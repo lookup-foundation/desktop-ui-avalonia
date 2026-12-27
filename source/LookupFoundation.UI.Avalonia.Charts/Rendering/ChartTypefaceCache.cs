@@ -4,11 +4,11 @@ using SkiaSharp;
 namespace ProCharts.Avalonia;
 
 /// <summary>
-///     Provides the Skia typefaces of the Avalonia fonts.
+///     Creates the Skia typefaces of the Avalonia fonts and stores them.
 /// </summary>
 /// <remarks>
 ///     A typeface is a copy of the font data that Avalonia exposes.
-///     The cache holds one typeface for each font family until the application exits.
+///     The cache stores one typeface for each font family until the application exits.
 /// </remarks>
 internal static class ChartTypefaceCache
 {

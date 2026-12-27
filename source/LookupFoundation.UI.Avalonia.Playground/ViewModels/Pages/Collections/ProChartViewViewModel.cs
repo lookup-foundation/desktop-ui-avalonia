@@ -101,8 +101,7 @@ public sealed partial class ProChartViewViewModel : ObservableObject
     /// <summary>
     ///     Gets the chart of the bar example: the number of sample cities on each continent.
     /// </summary>
-    public ChartModel CitiesByContinent { get; } = CreateModel(ChartSeriesKind.Bar, areNamesVisible: true,
-        [.. SampleFaker.Create().Cities().CountBy(city => city.Continent).OrderByDescending(continent => continent.Value).Select(continent => (continent.Key, (double)continent.Value))]);
+    public ChartModel CitiesByContinent { get; } = CreateModel(ChartSeriesKind.Bar, areNamesVisible: true, [.. SampleFaker.Create().Cities().CountBy(city => city.Continent).OrderByDescending(continent => continent.Value).Select(continent => (continent.Key, (double)continent.Value))]);
 
     /// <summary>
     ///     Gets the chart of the clickable example: the number of orders on each day of a week.
@@ -192,8 +191,7 @@ public sealed partial class ProChartViewViewModel : ObservableObject
             counts[(int)(share * DeliveryRangeCount)]++;
         }
 
-        return CreateModel(ChartSeriesKind.Column, areNamesVisible: false,
-            [.. counts.Select((count, range) => ($"{range * DeliveryRangeMinutes} to {(range + 1) * DeliveryRangeMinutes} min", (double)count))]);
+        return CreateModel(ChartSeriesKind.Column, areNamesVisible: false, [.. counts.Select((count, range) => ($"{range * DeliveryRangeMinutes} to {(range + 1) * DeliveryRangeMinutes} min", (double)count))]);
     }
 
     private static ChartModel CreateOrderModel(Faker faker)

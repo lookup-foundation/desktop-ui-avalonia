@@ -46,7 +46,7 @@ public sealed partial class ProChartView
     public partial double BarHeight { get; set; }
 
     /// <summary>
-    ///     Gets or sets the text under the first column, such as the lower bound of a histogram.
+    ///     Gets or sets the text under the first column: the lower bound of a histogram, for example.
     /// </summary>
     /// <remarks>The text replaces the names of the columns.</remarks>
     /// <value>Defaults to <see langword="null" />.</value>
@@ -54,7 +54,7 @@ public sealed partial class ProChartView
     public partial string? StartText { get; set; }
 
     /// <summary>
-    ///     Gets or sets the text under the last column, such as the upper bound of a histogram.
+    ///     Gets or sets the text under the last column: the upper bound of a histogram, for example.
     /// </summary>
     /// <remarks>The text replaces the names of the columns.</remarks>
     /// <value>Defaults to <see langword="null" />.</value>

@@ -18,7 +18,7 @@ public sealed partial class ProChartView
     private const double ToolTipOffset = 4;
 
     /// <summary>
-    ///     The elements of the items, created when the keyboard or assistive technology reaches the chart.
+    ///     The elements of the items, created when the chart takes the focus or assistive technology requests them.
     /// </summary>
     private readonly List<ChartItem> _items = [];
 
@@ -277,7 +277,7 @@ public sealed partial class ProChartView
 
     private void OnItemsChanged(object? sender, ChartDataUpdateEventArgs eventArgs)
     {
-        // The focus stays on the element of its column
+        // The removal of an element removes its focus
         if (_items.Count > 0 && _items.Count == GetItemSeries()?.Values.Count)
         {
             return;

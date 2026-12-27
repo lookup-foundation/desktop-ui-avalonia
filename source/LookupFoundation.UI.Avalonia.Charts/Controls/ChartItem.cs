@@ -10,7 +10,7 @@ namespace ProCharts.Avalonia;
 ///     Represents a column or a bar of a <see cref="ProChartView" /> for the keyboard and for assistive technology.
 /// </summary>
 /// <remarks>
-///     The chart draws the column and handles the pointer.
+///     The chart draws the column and receives the pointer events.
 ///     The element takes the focus and opens a tooltip with the name and the number of the column.
 /// </remarks>
 internal sealed class ChartItem : Control
