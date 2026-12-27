@@ -42,7 +42,6 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///     <para>
 ///         The template draws the selected fill once, as the <c>PART_SelectionIndicator</c> part under the segments.
 ///         The fill slides to a newly selected segment and takes its size.
-///         When the bounds of the selected segment change without a new selection, the fill follows them without a slide.
 ///         Without the part, each segment draws the selected fill.
 ///     </para>
 /// </remarks>
