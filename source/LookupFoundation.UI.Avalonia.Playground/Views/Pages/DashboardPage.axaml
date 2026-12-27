@@ -69,7 +69,7 @@
                             Theme="{StaticResource BodyTextBlockStyle}"
                             HorizontalAlignment="Left"
                             TextWrapping="Wrap"
-                            Text="Explore the controls, styles, and icons of Lookup Foundation. Every example is live and shows its code." />
+                            Text="Explore the controls, styles, and icons of Lookup Foundation. Try every example and copy its code." />
                         <WrapPanel
                             Margin="0,4,0,0"
                             ItemSpacing="8"

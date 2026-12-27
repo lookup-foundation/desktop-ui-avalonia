@@ -44,7 +44,7 @@
 
                     <controls:ControlExample
                         Header="Hyperlink button with a command"
-                        Description="Without a web address, the link runs its command. A chevron after the text marks a link to another page in the app."
+                        Description="Set Command in place of NavigateUri to run a command when you click the link. A chevron after the text marks a link to another page in the app."
                         XamlCode="{Binding CommandXaml}"
                         Output="{Binding CommandOutput}">
                         <HyperlinkButton Command="{Binding ShowFilesCommand}">
@@ -66,7 +66,7 @@
                         Description="Put a hyperlink button in an InlineUIContainer to place it in a line of text, and set Padding to 0 to align it with the words around it."
                         XamlCode="{x:Static basicInput:HyperlinkButtonViewModel.InlineXaml}">
                         <TextBlock TextWrapping="Wrap">
-                            Deleted files stay in the trash for 30 days. <InlineUIContainer BaselineAlignment="TextBottom">
+                            The trash stores deleted files for 30 days. <InlineUIContainer BaselineAlignment="TextBottom">
                                 <HyperlinkButton
                                     Padding="0"
                                     Content="Learn how to restore them"

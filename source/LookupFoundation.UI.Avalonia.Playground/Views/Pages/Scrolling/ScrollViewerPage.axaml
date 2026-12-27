@@ -140,7 +140,7 @@
                             </ScrollViewer>
                         </DataTemplate>
                     </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Scroll bar that stays" StatePartName="PART_VerticalScrollBar">
+                    <controls:StateMatrixRow Header="Permanent scroll bar" StatePartName="PART_VerticalScrollBar">
                         <DataTemplate>
                             <ScrollViewer
                                 Width="120"

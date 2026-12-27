@@ -15,7 +15,7 @@ public sealed partial class TextBoxViewModel : ObservableObject, INotifyDataErro
     /// <summary>
     ///     The error that the email example shows for an address without an at sign.
     /// </summary>
-    public const string EmailError = "The address has no @ sign. Add an @ sign to the address.";
+    public const string EmailError = "The @ sign is missing. Add an @ sign to the address.";
 
     /// <summary>
     ///     Gets the XAML of the validation example.

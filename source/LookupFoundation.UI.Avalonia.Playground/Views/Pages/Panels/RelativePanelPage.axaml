@@ -82,7 +82,7 @@
 
             <controls:ControlExample
                 Header="File row"
-                Description="A relative panel lays out a row without nested panels. Each text block names its neighbor, and AlignRightWithPanel puts the button at the right edge."
+                Description="One relative panel lays out the whole row. Each text block names its neighbor, and AlignRightWithPanel puts the button at the right edge."
                 XamlCode="{Binding FileRowXaml}">
                 <RelativePanel>
                     <ui:SymbolIcon

@@ -216,7 +216,7 @@ public partial class PlaygroundViewModel : ObservableObject
                     new NavigationItem
                     {
                         Header = "ToggleButton",
-                        Description = "A button that stays pressed until you click it again.",
+                        Description = "A button that turns on with one click and off with the next.",
                         PageType = typeof(ToggleButtonPage)
                     },
                     new NavigationItem
@@ -400,7 +400,7 @@ public partial class PlaygroundViewModel : ObservableObject
                     new NavigationItem
                     {
                         Header = "AdaptiveGrid",
-                        Description = "Fits as many equal columns as the width allows.",
+                        Description = "Fills its width with as many equal columns as fit.",
                         PageType = typeof(AdaptiveGridPage)
                     },
                     new NavigationItem
@@ -626,7 +626,7 @@ public partial class PlaygroundViewModel : ObservableObject
                     new NavigationItem
                     {
                         Header = "TabStrip",
-                        Description = "A row of tabs without a content area.",
+                        Description = "A row of tabs for content anywhere on the page.",
                         PageType = typeof(TabStripPage)
                     },
                     new NavigationItem
@@ -740,7 +740,7 @@ public partial class PlaygroundViewModel : ObservableObject
                     new NavigationItem
                     {
                         Header = "EmptyState",
-                        Description = "A message for a page without content, with a hint about the next step.",
+                        Description = "A message for an empty page, with a hint about the next step.",
                         PageType = typeof(EmptyStatePage)
                     },
                     new NavigationItem

@@ -75,7 +75,7 @@ public sealed partial class ColorsViewModel : ObservableObject
             Resource("ControlOnImageFillColorTertiaryBrush"),
             Resource("ControlOnImageFillColorDisabledBrush")),
         Group("Subtle fills",
-            "Subtle buttons and list items have no fill at rest. These fills appear under the pointer and when pressed.",
+            "Subtle buttons and list items are transparent at rest. These fills appear under the pointer and when pressed.",
             Resource("SubtleFillColorTransparentBrush"),
             Resource("SubtleFillColorSecondaryBrush"),
             Resource("SubtleFillColorTertiaryBrush"),

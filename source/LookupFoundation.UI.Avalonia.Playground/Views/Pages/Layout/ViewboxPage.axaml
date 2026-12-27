@@ -73,7 +73,7 @@
 
             <controls:ControlExample
                 Header="Text that shrinks to fit"
-                Description="Set StretchDirection to DownOnly to shrink a title that is wider than its box without ever making a short title larger."
+                Description="Set StretchDirection to DownOnly to shrink a title that is wider than its box. A short title appears at its normal size."
                 XamlCode="{Binding FitTextXaml}">
                 <StackPanel Spacing="8">
                     <Border Classes="box">

@@ -22,7 +22,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Path icon"
-                Description="A path icon draws a shape from path data and scales it to its Width and Height. Draw the icons of Fluent System Icons with a symbol icon, and use a path icon for a custom mark that the icon set doesn't have, like a logo."
+                Description="A path icon draws a shape from path data and scales it to its Width and Height. Draw the icons of Fluent System Icons with a symbol icon, and use a path icon for a custom mark, like a logo."
                 XamlCode="{Binding MarkXaml}">
                 <PathIcon
                     Width="{Binding Size}"

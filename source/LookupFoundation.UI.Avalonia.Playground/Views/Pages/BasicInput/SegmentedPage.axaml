@@ -47,7 +47,7 @@
 
                     <controls:ControlExample
                         Header="Segments with icons"
-                        Description="Set Icon to show a symbol before the text, or above it in a vertical control. Hover over a segment without text to see its name."
+                        Description="Set Icon to show a symbol before the text, or above it in a vertical control. Hover over a segment with only an icon to see its name."
                         IsXamlExpanded="False"
                         XamlCode="{Binding IconXaml}">
                         <ui:Segmented Orientation="{Binding IconOrientation}">

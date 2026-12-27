@@ -46,7 +46,7 @@
 
                     <controls:ControlExample
                         Header="Icon and description"
-                        Description="The header takes any content, not only text. This one has an icon and a second line. Set HorizontalAlignment to Stretch to make the expander as wide as its panel."
+                        Description="The header takes any content. This one has an icon and a second line. Set HorizontalAlignment to Stretch to make the expander as wide as its panel."
                         XamlCode="{Binding RichHeaderXaml}">
                         <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                             <Expander.Header>

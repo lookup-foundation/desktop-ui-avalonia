@@ -16,7 +16,7 @@ public sealed partial class HyperlinkButtonViewModel : ObservableObject
     /// </summary>
     public const string InlineXaml = """
                                      <TextBlock TextWrapping="Wrap">
-                                         Deleted files stay in the trash for 30 days.
+                                         The trash stores deleted files for 30 days.
                                          <InlineUIContainer BaselineAlignment="TextBottom">
                                              <HyperlinkButton
                                                  Padding="0"

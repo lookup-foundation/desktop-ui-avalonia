@@ -103,7 +103,7 @@
                     </controls:StateMatrixRow>
                     <controls:StateMatrixRow Header="Long text">
                         <DataTemplate>
-                            <RadioButton MaxWidth="160" Content="Keep the files on this device and in the cloud" />
+                            <RadioButton MaxWidth="160" Content="Store the files on this device and in the cloud" />
                         </DataTemplate>
                     </controls:StateMatrixRow>
                 </controls:StateMatrix>

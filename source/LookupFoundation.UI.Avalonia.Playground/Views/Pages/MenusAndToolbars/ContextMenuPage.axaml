@@ -89,7 +89,7 @@
 
             <controls:ControlExample
                 Header="Opening event"
-                Description="The Opening event comes before the menu opens, and your code can cancel it. Here, a locked note doesn't open its menu. Lock the note and right-click it to try."
+                Description="The Opening event comes before the menu opens, and your code can cancel it. Here, the page cancels it while the note is locked. Lock the note and right-click it to try."
                 XamlCode="{x:Static menusAndToolbars:ContextMenuViewModel.NoteXaml}"
                 Output="{Binding NoteOutput}">
                 <Border

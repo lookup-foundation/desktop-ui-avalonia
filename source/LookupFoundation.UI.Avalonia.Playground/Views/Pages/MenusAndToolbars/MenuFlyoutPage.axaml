@@ -152,7 +152,7 @@
 
                     <controls:ControlExample
                         Header="Check and radio items"
-                        Description="Radio items pick one sort field, and a check item turns descending order on or off. Set StaysOpenOnClick to change both without opening the flyout again."
+                        Description="Radio items pick one sort field, and a check item turns descending order on or off. Set StaysOpenOnClick to change both while the flyout is open."
                         XamlCode="{Binding SortXaml}">
                         <Button>
                             <StackPanel Orientation="Horizontal" Spacing="8">

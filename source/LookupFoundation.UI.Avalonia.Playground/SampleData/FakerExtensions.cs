@@ -52,8 +52,8 @@ public static class FakerExtensions
         "Thanks, this reads much better now.",
         "Who takes the next step?",
         "The link in the summary is broken.",
-        "Let's keep the old layout for now.",
-        "I left a few notes in the draft."
+        "Let's use the old layout for now.",
+        "I added a few notes to the draft."
     ];
 
     /// <summary>

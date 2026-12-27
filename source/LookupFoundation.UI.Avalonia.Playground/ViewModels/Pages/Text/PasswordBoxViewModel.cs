@@ -16,7 +16,7 @@ public sealed partial class PasswordBoxViewModel : ObservableObject, INotifyData
     /// <summary>
     ///     The error that the confirmation box shows when it differs from the new password.
     /// </summary>
-    public const string MismatchError = "The passwords do not match. Type the same password in both boxes.";
+    public const string MismatchError = "The passwords are different. Type the same password in both boxes.";
 
     /// <summary>
     ///     Gets the XAML of the confirmation example.

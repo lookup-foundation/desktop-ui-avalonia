@@ -96,7 +96,7 @@
 
                     <controls:ControlExample
                         Header="Validation error"
-                        Description="When the bound property reports an error, the text box draws a red border and shows the message under it. Type an address without an @ sign to try it."
+                        Description="When the bound property reports an error, the text box draws a red border and shows the message under it. Type example.com to see the error."
                         XamlCode="{x:Static text:TextBoxViewModel.EmailXaml}">
                         <StackPanel Spacing="4">
                             <Label Content="_Email" Target="EmailBox" />

@@ -31,7 +31,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Notification"
-                        Description="Show a notification from a view model with INotificationService.Show. It appears in the top-right corner of the window, runs its OnClick action when you click it, and closes by itself after its Expiration. With an Expiration of zero, it stays on screen until you click its close button."
+                        Description="Show a notification from a view model with INotificationService.Show. It appears in the top-right corner of the window, runs its OnClick action when you click it, and closes by itself after its Expiration. With an Expiration of zero, it closes when you click its close button."
                         CSharpCode="{Binding NotificationCode}"
                         Output="{Binding ClickOutput}">
                         <Button Content="Show notification" Command="{Binding ShowNotificationCommand}" />

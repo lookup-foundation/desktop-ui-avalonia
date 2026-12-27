@@ -62,7 +62,7 @@
 
             <controls:ControlExample
                 Header="Image in a rounded frame"
-                Description="An image has no corner radius of its own. Put it in a border with a CornerRadius and set ClipToBounds to True to round the corners of the picture."
+                Description="To round the corners of a picture, put the image in a border with a CornerRadius and set ClipToBounds to True."
                 XamlCode="{Binding FrameXaml}">
                 <Border
                     Width="160"

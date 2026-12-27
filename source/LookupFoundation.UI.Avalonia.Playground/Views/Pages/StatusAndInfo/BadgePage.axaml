@@ -36,7 +36,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Badge"
-                        Description="A badge shows a short value, like a material or the answer to a yes-or-no question. Set Icon to put an icon before the text. Unlike a button, a badge doesn't react to the pointer or take the focus."
+                        Description="A badge shows a short value, like a material or the answer to a yes-or-no question. Set Icon to put an icon before the text. For an action, use a button."
                         XamlCode="{Binding BadgeXaml}">
                         <ui:Badge
                             Classes.checkmark="{Binding HasCheckmark}"

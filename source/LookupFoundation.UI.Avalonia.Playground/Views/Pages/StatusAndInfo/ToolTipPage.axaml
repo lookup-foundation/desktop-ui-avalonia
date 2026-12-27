@@ -55,7 +55,7 @@
 
                     <controls:ControlExample
                         Header="Tooltip with rich content"
-                        Description="A tooltip can show more than a line of text. Hover over the file name to see its name and details together. The tooltip closes when the pointer moves away. Don't put anything in it that a person needs to click."
+                        Description="A tooltip can show more than a line of text. Hover over the file name to see its name and details together. The tooltip closes when the pointer moves away. Put content that a person needs to click in a flyout."
                         XamlCode="{Binding RichXaml}">
                         <StackPanel
                             HorizontalAlignment="Left"
