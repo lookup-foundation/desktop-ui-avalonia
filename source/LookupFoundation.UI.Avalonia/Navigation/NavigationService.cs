@@ -356,8 +356,7 @@ public sealed class NavigationService(INavigationPageFactory pageFactory) : INav
                 return existingPage;
             }
 
-            throw new InvalidOperationException(
-                $"The page '{pageType.FullName}' is already in the navigation stack. Register the page as transient to open it twice in one stack.");
+            throw new InvalidOperationException($"The page '{pageType.FullName}' is already in the navigation stack. Register the page as transient to open it twice in one stack.");
         }
 
         if (content is not Page && content.Parent is ContentPage previousPage)

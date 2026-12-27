@@ -12,7 +12,6 @@ using TUnit.Core.Executors;
 
 namespace LookupFoundation.UI.Avalonia.Tests.DataGrid;
 
-// The namespace LookupFoundation.UI.Avalonia.DataGrid hides the control type of the same name.
 using DataGrid = global::Avalonia.Controls.DataGrid;
 
 [TestExecutor<HeadlessTestExecutor>]

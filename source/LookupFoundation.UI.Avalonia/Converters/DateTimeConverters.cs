@@ -15,12 +15,10 @@ public static class DateTimeConverters
     /// <remarks>
     ///     If the application references the Humanizer package of the current UI culture, such as <c>Humanizer.Core.de</c>, the text is in that language.
     /// </remarks>
-    public static readonly IValueConverter ToRelativeTime
-        = new FuncValueConverter<DateTime, string>(static date => date.Humanize(utcDate: false));
+    public static readonly IValueConverter ToRelativeTime = new FuncValueConverter<DateTime, string>(static date => date.Humanize(utcDate: false));
 
     /// <summary>
     ///     Converts a <see cref="DateTime" /> to the short date and the short time of the current culture, such as <c>4/14/2025 9:30 AM</c> in English (United States).
     /// </summary>
-    public static readonly IValueConverter ToDateTimeString
-        = new FuncValueConverter<DateTime, string>(static date => date.ToString("g", CultureInfo.CurrentCulture));
+    public static readonly IValueConverter ToDateTimeString = new FuncValueConverter<DateTime, string>(static date => date.ToString("g", CultureInfo.CurrentCulture));
 }

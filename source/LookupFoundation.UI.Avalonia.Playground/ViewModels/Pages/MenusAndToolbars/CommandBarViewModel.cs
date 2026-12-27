@@ -132,8 +132,7 @@ public sealed partial class CommandBarViewModel : ObservableObject
                     ("VerticalAlignment", "Center"),
                     ("Text", SelectionSummary)
                 ]))
-        }.Concat(FileCommands.Select((label, index) => WriteButton(label, label, "{Binding RunFileCommand}",
-            index == 0 && CopyOverflowOrder > 0 ? CopyOverflowOrder.ToString(CultureInfo.InvariantCulture) : null))));
+        }.Concat(FileCommands.Select((label, index) => WriteButton(label, label, "{Binding RunFileCommand}", index == 0 && CopyOverflowOrder > 0 ? CopyOverflowOrder.ToString(CultureInfo.InvariantCulture) : null))));
 
     [RelayCommand]
     private void Run(string command)
