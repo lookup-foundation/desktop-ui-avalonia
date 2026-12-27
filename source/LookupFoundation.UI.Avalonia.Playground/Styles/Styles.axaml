@@ -11,7 +11,6 @@
                 <MergeResourceInclude Source="/Styles/Controls/CopyButton.axaml" />
                 <MergeResourceInclude Source="/Styles/Controls/CodeBlock.axaml" />
                 <MergeResourceInclude Source="/Styles/Controls/ControlExample.axaml" />
-                <MergeResourceInclude Source="/Styles/Controls/NavigationMenu.axaml" />
                 <MergeResourceInclude Source="/Styles/Controls/BrushSwatch.axaml" />
                 <MergeResourceInclude Source="/Styles/Controls/StateMatrix.axaml" />
                 <MergeResourceInclude Source="/Styles/Controls/NumberedTile.axaml" />

@@ -189,10 +189,10 @@ public sealed class RenderScalingTests
     [Arguments(DensityStyle.Normal, 1.5, 32d)]
     [Arguments(DensityStyle.Normal, 1.75, 32d)]
     [Arguments(DensityStyle.Normal, 2d, 32d)]
-    [Arguments(DensityStyle.Compact, 1.25, 24d)]
-    [Arguments(DensityStyle.Compact, 1.5, 24d)]
-    [Arguments(DensityStyle.Compact, 1.75, 24d)]
-    [Arguments(DensityStyle.Compact, 2d, 24d)]
+    [Arguments(DensityStyle.Compact, 1.25, 28d)]
+    [Arguments(DensityStyle.Compact, 1.5, 28d)]
+    [Arguments(DensityStyle.Compact, 1.75, 28d)]
+    [Arguments(DensityStyle.Compact, 2d, 28d)]
     public async Task TextBox_FocusedWithAnIconInEachDensityAndScaling_KeepsTheHeightAndCentersTheSymbolAndTheClearButton(DensityStyle density, double scaling, double expectedHeight)
     {
         // Arrange

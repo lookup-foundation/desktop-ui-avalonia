@@ -22,6 +22,7 @@
                         Description="A toggle button stays checked until you click it again. Set IsThreeState to True to click through a third, indeterminate state."
                         XamlCode="{Binding StandardXaml}">
                         <ToggleButton
+                            Classes.subtle="{Binding IsStandardSubtle}"
                             Content="{Binding StandardContent}"
                             IsThreeState="{Binding IsStandardThreeState}"
                             IsEnabled="{Binding IsStandardEnabled}" />
@@ -31,6 +32,7 @@
                                     <Label Content="Content" Target="StandardContentBox" />
                                     <TextBox x:Name="StandardContentBox" Text="{Binding StandardContent}" />
                                 </StackPanel>
+                                <CheckBox Content="Subtle class" IsChecked="{Binding IsStandardSubtle}" />
                                 <CheckBox Content="IsThreeState" IsChecked="{Binding IsStandardThreeState}" />
                                 <CheckBox Content="IsEnabled" IsChecked="{Binding IsStandardEnabled}" />
                             </StackPanel>
@@ -39,24 +41,24 @@
 
                     <controls:ControlExample
                         Header="In a toolbar"
-                        Description="Each button turns one format on or off, independent of the others. Hover over a button to see the name of its format."
+                        Description="Click a button to turn its format on or off, or hover over it to see the name of the format. The subtle class removes the frame, and the icon class makes the button square."
                         XamlCode="{x:Static basicInput:ToggleButtonViewModel.ToolbarXaml}">
                         <StackPanel Orientation="Horizontal" Spacing="4">
                             <ToggleButton
-                                Padding="8"
+                                Classes="subtle icon"
                                 ToolTip.Tip="Bold"
                                 AutomationProperties.Name="Bold"
                                 IsChecked="True">
                                 <ui:SymbolIcon Symbol="TextBold" />
                             </ToggleButton>
                             <ToggleButton
-                                Padding="8"
+                                Classes="subtle icon"
                                 ToolTip.Tip="Italic"
                                 AutomationProperties.Name="Italic">
                                 <ui:SymbolIcon Symbol="TextItalic" />
                             </ToggleButton>
                             <ToggleButton
-                                Padding="8"
+                                Classes="subtle icon"
                                 ToolTip.Tip="Underline"
                                 AutomationProperties.Name="Underline">
                                 <ui:SymbolIcon Symbol="TextUnderline" />
@@ -85,6 +87,33 @@
                                 Content="Toggle"
                                 IsThreeState="True"
                                 IsChecked="{x:Null}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Unchecked, subtle">
+                        <DataTemplate>
+                            <ToggleButton Classes="subtle" Content="Toggle" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Checked, subtle">
+                        <DataTemplate>
+                            <ToggleButton
+                                Classes="subtle"
+                                Content="Toggle"
+                                IsChecked="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Unchecked, subtle icon">
+                        <DataTemplate>
+                            <ToggleButton Classes="subtle icon">
+                                <ui:SymbolIcon Symbol="Link" />
+                            </ToggleButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Checked, subtle icon">
+                        <DataTemplate>
+                            <ToggleButton Classes="subtle icon" IsChecked="True">
+                                <ui:SymbolIcon Symbol="Link" />
+                            </ToggleButton>
                         </DataTemplate>
                     </controls:StateMatrixRow>
                     <controls:StateMatrixRow Header="Long text">
