@@ -23,7 +23,7 @@ public sealed partial class ButtonSpinnerViewModel : ObservableObject
     /// <summary>
     ///     Gets the validation error that the error row of the state matrix shows.
     /// </summary>
-    public static IReadOnlyList<object> StateErrors { get; } = ["The size is sold out. Pick another size."];
+    public static IReadOnlyList<object> StateErrors { get; } = ["The size is unavailable. Pick another size."];
 
     /// <summary>
     ///     Gets the sizes of the size spinner, from the smallest to the largest.
