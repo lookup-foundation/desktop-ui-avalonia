@@ -3,6 +3,9 @@
 - `EmptyState` shows why a page has no content and what to do next, with an icon, a header, a description, and an action in the center of the page.
   A screen reader announces the header and the description when the state appears and when they change.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
+- With a light accent color, a link and an accent button of the dark theme have the hue of the accent color.
+  They were white or almost white.
+- With a light accent color, a link of the light theme is darker and easier to read.
 - A text box has the border of a combo box, without the dark line at the bottom.
 - A focused text box has an even neutral border of 1 pixel, without the line in the accent color.
 - The auto-complete box, the numeric up-down, the button spinner, the calendar date picker, and the editable combo box draw their focus in the same way.
