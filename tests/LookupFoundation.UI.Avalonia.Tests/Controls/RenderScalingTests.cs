@@ -4,6 +4,7 @@ using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -217,6 +218,107 @@ public sealed class RenderScalingTests
         }
     }
 
+    [Test]
+    [Arguments(1.5)]
+    [Arguments(2d)]
+    public async Task Segmented_EqualPanelOfFractionalWidth_GivesTheSegmentsEqualWidthsAndCoversTheSelectedSegment(double scaling)
+    {
+        // Arrange
+        var segmented = CreateSegmented();
+        segmented.Width = 301;
+        segmented.ItemsPanel = new FuncTemplate<Panel?>(() => new EqualPanel { Spacing = 2 });
+        segmented.SelectedIndex = 1;
+
+        // Act
+        using var window = ShowScaled(segmented, scaling);
+
+        // Assert
+        var devicePixel = 1 / scaling + ArithmeticTolerance;
+        var segments = segmented.GetRealizedContainers().ToList();
+        using (Assert.Multiple())
+        {
+            await Assert.That(segments.Max(segment => segment.Bounds.Width) - segments.Min(segment => segment.Bounds.Width)).IsLessThanOrEqualTo(devicePixel);
+            await AssertSelectedFillCovers(segmented, segmented.ContainerFromIndex(1)!);
+        }
+    }
+
+    [Test]
+    [Arguments(1.5)]
+    [Arguments(2d)]
+    public async Task Segmented_LongerContentOfTheSelectedSegment_CoversTheSegment(double scaling)
+    {
+        // Arrange
+        var segmented = CreateSegmented();
+        using var window = ShowScaled(segmented, scaling);
+        var segment = (SegmentedItem)segmented.ContainerFromIndex(0)!;
+        var previousWidth = segment.Bounds.Width;
+
+        // Act
+        segment.Content = "Every day of the week";
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(segment.Bounds.Width).IsGreaterThan(previousWidth);
+            await AssertSelectedFillCovers(segmented, segment);
+        }
+    }
+
+    [Test]
+    [Arguments(1.5)]
+    [Arguments(2d)]
+    public async Task Segmented_DensityChanges_KeepsTheHeightOfAButton(double scaling)
+    {
+        // Arrange
+        var theme = ThemeLookup.FindTheme(Application.Current!);
+        var segmented = CreateSegmented();
+        var button = new Button { Content = "Refresh" };
+        using var window = ShowScaled(new StackPanel { Orientation = Orientation.Horizontal, Children = { segmented, button } }, scaling);
+
+        // Act
+        var normalHeights = (Segmented: segmented.Bounds.Height, Button: button.Bounds.Height);
+        theme.DensityStyle = DensityStyle.Compact;
+        Dispatcher.UIThread.RunJobs();
+        var compactHeights = (Segmented: segmented.Bounds.Height, Button: button.Bounds.Height);
+
+        // Assert
+        var devicePixel = 1 / scaling + ArithmeticTolerance;
+        using (Assert.Multiple())
+        {
+            await Assert.That(normalHeights.Segmented).IsEqualTo(normalHeights.Button).Within(devicePixel);
+            await Assert.That(compactHeights.Segmented).IsEqualTo(compactHeights.Button).Within(devicePixel);
+            await Assert.That(compactHeights.Segmented).IsLessThan(normalHeights.Segmented);
+        }
+    }
+
+    [Test]
+    [Arguments(1.5)]
+    [Arguments(2d)]
+    public async Task Segmented_ArrowKeyThenClickOnADisabledSegment_SelectsOnlyTheEnabledSegment(double scaling)
+    {
+        // Arrange
+        var segmented = CreateSegmented();
+        var disabledSegment = (SegmentedItem)segmented.Items[2]!;
+        disabledSegment.IsEnabled = false;
+        using var window = ShowScaled(segmented, scaling);
+
+        // Act
+        var initialIndex = segmented.SelectedIndex;
+        segmented.ContainerFromIndex(0)!.Focus();
+        window.Press(Key.Right);
+        var indexAfterArrowKey = segmented.SelectedIndex;
+        window.Click(disabledSegment);
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(initialIndex).IsEqualTo(0);
+            await Assert.That(indexAfterArrowKey).IsEqualTo(1);
+            await Assert.That(segmented.SelectedIndex).IsEqualTo(1);
+        }
+    }
+
     private static ControlWindow ShowScaled(Control content, double scaling)
     {
         var window = ControlWindow.Show(content, width: 800);
@@ -224,6 +326,26 @@ public sealed class RenderScalingTests
         Dispatcher.UIThread.RunJobs();
 
         return window;
+    }
+
+    private static Segmented CreateSegmented()
+    {
+        return new Segmented
+        {
+            Items =
+            {
+                new SegmentedItem { Content = "Day" },
+                new SegmentedItem { Content = "Week" },
+                new SegmentedItem { Content = "Month" }
+            }
+        };
+    }
+
+    private static async Task AssertSelectedFillCovers(Segmented segmented, Control segment)
+    {
+        var indicator = segmented.GetVisualDescendants().OfType<Border>().Single(border => border.Name == "PART_SelectionIndicator");
+        await Assert.That(indicator.Bounds.Size).IsEqualTo(segment.Bounds.Size);
+        await Assert.That(indicator.TranslatePoint(point: default, segmented)).IsEqualTo(segment.TranslatePoint(point: default, segmented));
     }
 
     private static TextBox CreateTextBox(string classes, bool hasIcon)
