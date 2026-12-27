@@ -191,6 +191,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "Segmented",
+                        Description = "Adjoining segments for switching between a few options.",
+                        PageType = typeof(SegmentedPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "Slider",
                         Description = "Drag the thumb along the track to pick a value.",
                         PageType = typeof(SliderPage)
