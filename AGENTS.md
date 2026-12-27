@@ -19,11 +19,11 @@ The gallery is the executable that runs the playground.
 
 ## Layers
 
-* The projects reference each other in one direction: the theme, `LookupFoundation.UI.Avalonia`, the DataGrid theme, the playground, and the gallery.
+* The projects reference each other in one direction: the theme, `LookupFoundation.UI.Avalonia`, the DataGrid theme and the charts, the playground, and the gallery.
   The DataGrid theme references the [ProDataGrid](https://github.com/wieslawsoltes/ProDataGrid) package.
   An application receives ProDataGrid as a dependency of the DataGrid theme package.
   A lower layer never references a higher one.
-  `LookupFoundation.UI.Avalonia` doesn't reference the DataGrid theme.
+  `LookupFoundation.UI.Avalonia` doesn't reference the DataGrid theme or the charts.
 * `LookupFoundation.UI.Avalonia.Theme` is upstream code: the Avalonia Fluent 2 theme of the referenced Avalonia release, with the Lookup Foundation fixes marked in place.
   It isn't first-party code.
   The solution lists it in the `Upstream` folder.
@@ -36,17 +36,28 @@ The gallery is the executable that runs the playground.
 * The theme departs from upstream only for the text size of 13 and to fix an upstream bug, such as a missing compact value, a missing focus brush, or a text that is cut without an ellipsis.
   The paddings of a text control center a line of Segoe UI at 13 in the upstream height of the control.
   A color and a corner radius of a stock control stay at the upstream value.
-* An upstream synchronization and a fix of the theme are separate commits.
-* Never squash a pull request that contains the merge of `upstream/fluent2`: merge it with a merge commit.
-  The merge commit makes `upstream/fluent2` an ancestor of `main`.
+* `LookupFoundation.UI.Avalonia.Charts` is a fork of [ProCharts](https://github.com/wieslawsoltes/ProDataGrid).
+  Its `ProCharts`, `ProCharts.Skia`, and `ProCharts.Avalonia` folders are upstream code, and the `upstream/procharts` branch stores them as ProCharts publishes them.
+  [CONTRIBUTING.md](CONTRIBUTING.md#procharts-updates) describes the update.
+  `Controls/`, `Rendering/`, and `Styles/` are first-party code: parts of the partial upstream classes, and the control theme of `ProChartView`.
+* An application uses `ProChartView`, and the fork adds to that class in place of a control of its own.
+  Before an addition, look for a property, a formatter, or a data source of ProCharts that does the job.
+* A Lookup Foundation change in the upstream folders of the charts is one line that calls the code of the first-party folders.
+  The line ends with the comment `Lookup Foundation`, followed by a reason only when the line doesn't show it.
+* The control theme of the charts covers a chart with one series of columns or bars.
+  A chart of another kind takes only the font and the colors.
+* An upstream synchronization and a change of the upstream code are separate commits.
+* Never squash a pull request that contains the merge of `upstream/fluent2` or `upstream/procharts`: merge it with a merge commit.
+  The merge commit makes the upstream branch an ancestor of `main`.
   The next update merges only the changes of the new release.
-* The EditorConfig, the inspections, the warnings as errors, and the documentation requirement apply only to the first-party projects.
+* The EditorConfig, the inspections, the warnings as errors, and the documentation requirement apply only to the first-party projects and to the first-party folders of the charts.
   The test projects document only their helpers.
-  The theme has the formatting, the warnings, and the documentation of its upstream source.
+  The theme and ProCharts have the formatting, the warnings, and the documentation of their upstream source.
 * `LookupFoundation.UI.Avalonia` is the layer that an application binds against.
   Its `Styles/Styles.axaml` includes the theme.
   An application includes no other theme.
 * An application that shows a `DataGrid` references the DataGrid theme package and includes its `Styles/Styles.axaml`.
+  An application that shows a chart does the same with the charts package.
 
 ## Hosting and services
 
@@ -63,7 +74,7 @@ The gallery is the executable that runs the playground.
 
 ## Native AOT
 
-* `LookupFoundation.UI.Avalonia`, the theme, and the DataGrid theme are compatible with Native AOT and trimming.
+* `LookupFoundation.UI.Avalonia`, the theme, the DataGrid theme, and the charts are compatible with Native AOT and trimming.
   A trimming or AOT warning fails their build.
 * `tests/LookupFoundation.UI.Avalonia.NativeAot` is the Native AOT check of the shipped packages: one window with their controls and the themed stock controls.
   The application references the projects of the shipped packages and includes their styles.
@@ -309,16 +320,19 @@ Each concept has one term, in the code and in the documents.
   A playground control with several files has its own folder, as `Controls/StateMatrix/` and `Controls/BrushSwatch/` are.
   The control folders add no namespace.
   The styles of the playground controls are the files of `Styles/Controls/`.
-* A test of the theme or of the DataGrid theme in `LookupFoundation.UI.Avalonia.Tests` is in `Theme/` or `DataGrid/`.
+* `Controls/` of the charts contains the parts of `ProChartView`, and `Rendering/` contains the parts of the Skia renderer.
+  A type in them is in the upstream namespace, `ProCharts.Avalonia` or `ProCharts.Skia`.
+* A test of the theme, the DataGrid theme, or the charts in `LookupFoundation.UI.Avalonia.Tests` is in `Theme/`, `DataGrid/`, or `Charts/`.
 
 ## Repository map
 
 * `source/LookupFoundation.UI.Avalonia` — The controls, their styles, the type ramp, the icons, the converters, the navigation, and the content dialog and notification services.
 * `source/LookupFoundation.UI.Avalonia.Theme` — The upstream Avalonia Fluent 2 theme of the referenced Avalonia release, with the marked Lookup Foundation fixes.
+* `source/LookupFoundation.UI.Avalonia.Charts` — The fork of ProCharts: the upstream source with the marked Lookup Foundation changes, the parts of `ProChartView`, and its opt-in theme.
 * `source/LookupFoundation.UI.Avalonia.DataGrid` — The opt-in theme of the ProDataGrid `DataGrid`, whose package depends on the ProDataGrid package.
 * `source/LookupFoundation.UI.Avalonia.Playground` — The playground: the window, the navigation menu, the pages, their view models, and the sample data, published as a package for the gallery of a consumer.
 * `source/LookupFoundation.UI.Avalonia.Gallery` — The gallery executable of this repository.
-* `tests/LookupFoundation.UI.Avalonia.Tests` — The headless tests of the library, the theme, and the DataGrid theme.
+* `tests/LookupFoundation.UI.Avalonia.Tests` — The headless tests of the library, the theme, the DataGrid theme, and the charts.
 * `tests/LookupFoundation.UI.Avalonia.Playground.Tests` — The headless tests of what the gallery of a consumer uses: the host, the menu, and `ControlExample`.
 * `tests/LookupFoundation.UI.Avalonia.NativeAot` — The Native AOT check application of the shipped packages.
 * `build` — The ModularPipelines build: compilation, tests, packages, the Native AOT check, the icon update, and the release.

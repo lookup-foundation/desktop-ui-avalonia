@@ -35,13 +35,13 @@ dotnet tool restore
 
 ## Repository layout
 
-| Folder    | Contains                                                                           |
-|-----------|------------------------------------------------------------------------------------|
-| `source`  | The library, the theme, the DataGrid theme, the playground, and the gallery.       |
-| `tests`   | The tests of the library and the playground, and the Native AOT check application. |
-| `build`   | The build pipeline.                                                                |
-| `.github` | The workflows and the templates of the issues and the pull requests.               |
-| `output`  | The packages and the applications that the build pipeline writes. Git ignores it.  |
+| Folder    | Contains                                                                                 |
+|-----------|------------------------------------------------------------------------------------------|
+| `source`  | The library, the theme, the DataGrid theme, the charts, the playground, and the gallery. |
+| `tests`   | The tests of the library and the playground, and the Native AOT check application.       |
+| `build`   | The build pipeline.                                                                      |
+| `.github` | The workflows and the templates of the issues and the pull requests.                     |
+| `output`  | The packages and the applications that the build pipeline writes. Git ignores it.        |
 
 The [repository map](AGENTS.md#repository-map) describes each project.
 
@@ -207,6 +207,45 @@ Update the theme together with the Avalonia packages, in a Bash shell:
 
 5. Raise the Avalonia versions in [Directory.Packages.props](Directory.Packages.props) and merge `upstream/fluent2`.
    Resolve the conflicts in the lines with a `Lookup Foundation` comment.
+6. Merge the pull request with a merge commit, never with a squash.
+
+## ProCharts updates
+
+The `upstream/procharts` branch stores [ProCharts](https://github.com/wieslawsoltes/ProDataGrid) as its repository publishes it, with one commit per release.
+[AGENTS.md](AGENTS.md#layers) states how to mark a change of its source.
+
+Update ProCharts in a Bash shell:
+
+1. Clone the ProDataGrid release beside the repository:
+
+   ```shell
+   TAG=v12.2.0.1
+   git clone --depth 1 --branch "$TAG" --no-checkout https://github.com/wieslawsoltes/ProDataGrid.git ../prodatagrid
+   ```
+
+2. Replace the sources on the `upstream/procharts` branch:
+
+   ```shell
+   git worktree add ../procharts upstream/procharts
+   cd ../procharts
+   git rm -rq source/LookupFoundation.UI.Avalonia.Charts
+   mkdir -p source/LookupFoundation.UI.Avalonia.Charts
+   git -C ../prodatagrid archive "$TAG" src/ProCharts src/ProCharts.Skia src/ProCharts.Avalonia | tar -x --strip-components=1 -C source/LookupFoundation.UI.Avalonia.Charts
+   rm source/LookupFoundation.UI.Avalonia.Charts/ProCharts*/*.csproj
+   git add source && git commit -m "[Upstream] Import ProCharts ${TAG#v}"
+   git push
+   ```
+
+3. Return to the repository and remove the worktree:
+
+   ```shell
+   cd -
+   git worktree remove ../procharts
+   ```
+
+4. Merge `upstream/procharts` into your branch.
+   A conflict appears only in a line with the `Lookup Foundation` comment.
+5. Build the solution and run the tests.
 6. Merge the pull request with a merge commit, never with a squash.
 
 ## Releases

@@ -15,6 +15,7 @@ Controls, icons, and navigation for Avalonia desktop applications based on the F
 - Every icon of Fluent System Icons, drawn the same on every platform
 - Page navigation with a navigation service and a breadcrumb path
 - A sortable, groupable data grid built on ProDataGrid
+- Column and bar charts built on ProCharts, in the colors of the theme
 - Native AOT and trimming support for the packages an application ships
 
 ## Installation
@@ -45,6 +46,10 @@ The library draws its text in Segoe UI.
 On Linux and macOS, the text takes the default font of the system.
 
 If your application shows a data grid, add the `LookupFoundation.UI.Avalonia.DataGrid` package and include `avares://LookupFoundation.UI.Avalonia.DataGrid/Styles/Styles.axaml` next to the styles of the library.
+
+If your application shows a chart, add the `LookupFoundation.UI.Avalonia.Charts` package and include `avares://LookupFoundation.UI.Avalonia.Charts/Styles/Styles.axaml` in the same way.
+A chart with one series of columns or bars has the look of the library.
+The other kinds of ProCharts, such as lines and pies, take only the font and the colors.
 
 Declare the namespace of the library in each XAML file that uses its controls:
 
