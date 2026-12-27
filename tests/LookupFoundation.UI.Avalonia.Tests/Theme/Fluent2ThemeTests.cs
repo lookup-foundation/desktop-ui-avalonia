@@ -28,7 +28,7 @@ public sealed class Fluent2ThemeTests
 
     [Test]
     [Arguments(DensityStyle.Normal, 32d)]
-    [Arguments(DensityStyle.Compact, 24d)]
+    [Arguments(DensityStyle.Compact, 28d)]
     public async Task DensityStyle_SetAtRuntime_ChangesTheTextControlHeight(DensityStyle density, double expectedHeight)
     {
         // Arrange

@@ -88,6 +88,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<BreadcrumbBarViewModel>();
             builder.Services.TryAddScoped<MenuViewModel>();
             builder.Services.TryAddScoped<NavigationAnchorViewModel>();
+            builder.Services.TryAddScoped<NavigationMenuViewModel>();
             builder.Services.TryAddScoped<TabControlViewModel>();
             builder.Services.TryAddScoped<CarouselViewModel>();
             builder.Services.TryAddScoped<CarouselPageViewModel>();

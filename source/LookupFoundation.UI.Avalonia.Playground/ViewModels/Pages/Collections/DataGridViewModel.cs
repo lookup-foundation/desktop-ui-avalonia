@@ -68,7 +68,7 @@ public sealed partial class DataGridViewModel : ObservableObject
     public IReadOnlyList<City> Capitals { get; } = SampleFaker.Create().Cities().Where(city => city.IsCapital).ToList();
 
     /// <summary>
-    ///     Gets the cities that the header icons example lists, without grouping.
+    ///     Gets the cities that the header icons example and the pane example list, without grouping.
     /// </summary>
     public IReadOnlyList<City> ListedCities { get; } = SampleFaker.Create().Cities();
 
@@ -225,6 +225,30 @@ public sealed partial class DataGridViewModel : ObservableObject
             XamlSnippet.WriteElement("DataGridCheckBoxColumn", [("Width", "64"), ("Binding", "{Binding IsCapital}")],
                 XamlSnippet.WriteElement("DataGridCheckBoxColumn.Header", [],
                     XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", "Star"), ("ToolTip.Tip", "Capital"), ("AutomationProperties.Name", "Capital")])))));
+
+    /// <summary>
+    ///     Gets the XAML of the pane example.
+    /// </summary>
+    public string PaneXaml { get; } = XamlSnippet.WriteElement("Border",
+        [
+            ("Background", "{DynamicResource CardBackgroundFillColorDefaultBrush}"),
+            ("BorderBrush", "{DynamicResource CardStrokeColorDefaultBrush}"),
+            ("BorderThickness", "1"),
+            ("CornerRadius", "{DynamicResource OverlayCornerRadius}"),
+            ("ClipToBounds", "True")
+        ],
+        XamlSnippet.WriteElement("DockPanel", [],
+            XamlSnippet.WriteElement("TextBlock",
+            [
+                ("Theme", "{StaticResource BodyStrongTextBlockStyle}"),
+                ("DockPanel.Dock", "Top"),
+                ("Margin", "12"),
+                ("Text", "Cities")
+            ]),
+            XamlSnippet.WriteElement("DataGrid", [("Classes", "subtle"), ("ItemsSource", "{Binding Cities}"), ("IsReadOnly", "True")],
+                XamlSnippet.WriteElement("DataGrid.Columns", [],
+                    XamlSnippet.WriteElement("DataGridTextColumn", [("Width", "*"), ("Header", "City"), ("Binding", "{Binding Name}")]),
+                    XamlSnippet.WriteElement("DataGridTextColumn", [("Width", "*"), ("Header", "Country"), ("Binding", "{Binding Country}")])))));
 
     partial void OnIsGroupedChanged(bool value)
     {
