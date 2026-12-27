@@ -147,12 +147,6 @@
                 x:Key="{x:Type Button}"
                 TargetType="Button"
                 BasedOn="{StaticResource DefaultButtonTheme}">
-                <!-- A button with its own height or padding, such as a link inside a text, has no minimum height -->
-                <Style Selector="^[Height=NaN][Padding=11,4], ^[Height=NaN][Padding=9,3]">
-                    <Setter Property="MinHeight" Value="{DynamicResource ButtonMinHeight}" />
-                    <Setter Property="VerticalContentAlignment" Value="Center" />
-                </Style>
-
                 <Style Selector="^.subtle">
                     <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
                         <Setter Property="Background" Value="{DynamicResource SubtleButtonBackground}" />
@@ -202,36 +196,6 @@
             </ControlTheme>
 
             <ControlTheme
-                x:Key="{x:Type ToggleButton}"
-                TargetType="ToggleButton"
-                BasedOn="{StaticResource DefaultToggleButtonTheme}">
-                <Style Selector="^[Height=NaN][Padding=11,4], ^[Height=NaN][Padding=9,3]">
-                    <Setter Property="MinHeight" Value="{DynamicResource ButtonMinHeight}" />
-                    <Setter Property="VerticalContentAlignment" Value="Center" />
-                </Style>
-            </ControlTheme>
-
-            <ControlTheme
-                x:Key="{x:Type RepeatButton}"
-                TargetType="RepeatButton"
-                BasedOn="{StaticResource DefaultRepeatButtonTheme}">
-                <Style Selector="^[Height=NaN][Padding=11,4], ^[Height=NaN][Padding=9,3]">
-                    <Setter Property="MinHeight" Value="{DynamicResource ButtonMinHeight}" />
-                    <Setter Property="VerticalContentAlignment" Value="Center" />
-                </Style>
-            </ControlTheme>
-
-            <ControlTheme
-                x:Key="{x:Type HyperlinkButton}"
-                TargetType="HyperlinkButton"
-                BasedOn="{StaticResource DefaultHyperlinkButtonTheme}">
-                <Style Selector="^[Height=NaN][Padding=11,4], ^[Height=NaN][Padding=9,3]">
-                    <Setter Property="MinHeight" Value="{DynamicResource ButtonMinHeight}" />
-                    <Setter Property="VerticalContentAlignment" Value="Center" />
-                </Style>
-            </ControlTheme>
-
-            <ControlTheme
                 x:Key="{x:Type AutoCompleteBox}"
                 TargetType="AutoCompleteBox"
                 BasedOn="{StaticResource DefaultAutoCompleteBoxTheme}">
@@ -270,6 +234,16 @@
             </ControlTheme>
         </ResourceDictionary>
     </Styles.Resources>
+
+    <Style Selector=":is(Button)">
+        <Setter Property="density:ThemePadding.Value" Value="{DynamicResource ButtonPadding}" />
+    </Style>
+
+    <!-- A button with its own height or padding, such as a link inside a text, has no minimum height -->
+    <Style Selector=":is(Button)[Height=NaN][(density|ThemePadding.IsUsed)=True]">
+        <Setter Property="MinHeight" Value="{DynamicResource ButtonMinHeight}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
 
     <!-- The arrows that scroll a long menu are lower than a button -->
     <Style Selector="ScrollViewer /template/ RepeatButton">

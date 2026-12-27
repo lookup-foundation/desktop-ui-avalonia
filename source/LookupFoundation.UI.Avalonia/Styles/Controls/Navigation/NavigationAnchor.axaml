@@ -17,6 +17,7 @@
                 <!-- The anchor has the padding and the pointer-over fill of the Fluent 2 hyperlink button -->
                 <HyperlinkButton
                     Name="PART_HyperlinkButton"
+                    Theme="{StaticResource DefaultHyperlinkButtonTheme}"
                     Command="{TemplateBinding Command}"
                     CommandParameter="{TemplateBinding CommandParameter}"
                     AutomationProperties.Name="{TemplateBinding Label}">
