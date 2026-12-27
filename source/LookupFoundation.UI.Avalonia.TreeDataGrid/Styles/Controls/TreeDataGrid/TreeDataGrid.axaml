@@ -1,0 +1,63 @@
+<!--
+    Portions of this file derive from TreeDataGrid (https://github.com/wieslawsoltes/TreeDataGrid), copyright Wiesław Šoltés, copyright .NET Foundation and Contributors, licensed under the MIT license.
+    See THIRD-PARTY-NOTICES.md in the repository root.
+-->
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- No designer preview: the rows and the columns of a tree data grid come from a source that the code creates -->
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="/Styles/Controls/TreeDataGrid/TreeDataGridCell.axaml" />
+        <ResourceInclude Source="/Styles/Controls/TreeDataGrid/TreeDataGridColumnHeader.axaml" />
+        <ResourceInclude Source="/Styles/Controls/TreeDataGrid/TreeDataGridRow.axaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <ControlTheme x:Key="{x:Type TreeDataGrid}" TargetType="TreeDataGrid">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    ClipToBounds="True">
+                    <Grid RowDefinitions="Auto,*">
+                        <Panel Background="{DynamicResource TabularSurfaceHeaderBackground}" IsVisible="{TemplateBinding ShowColumnHeaders}">
+                            <ScrollViewer
+                                Name="PART_HeaderScrollViewer"
+                                HorizontalScrollBarVisibility="Hidden"
+                                VerticalScrollBarVisibility="Disabled"
+                                BringIntoViewOnFocusChange="{TemplateBinding (ScrollViewer.BringIntoViewOnFocusChange)}">
+                                <TreeDataGridColumnHeadersPresenter
+                                    Name="PART_ColumnHeadersPresenter"
+                                    ElementFactory="{TemplateBinding ElementFactory}"
+                                    Items="{TemplateBinding Columns}" />
+                            </ScrollViewer>
+                            <Rectangle
+                                Height="1"
+                                VerticalAlignment="Bottom"
+                                IsHitTestVisible="False"
+                                Fill="{DynamicResource TabularSurfaceGridLine}" />
+                        </Panel>
+                        <ScrollViewer
+                            Name="PART_ScrollViewer"
+                            Grid.Row="1"
+                            HorizontalScrollBarVisibility="Auto"
+                            BringIntoViewOnFocusChange="{TemplateBinding (ScrollViewer.BringIntoViewOnFocusChange)}">
+                            <TreeDataGridRowsPresenter
+                                Name="PART_RowsPresenter"
+                                Columns="{TemplateBinding Columns}"
+                                ElementFactory="{TemplateBinding ElementFactory}"
+                                Items="{TemplateBinding Rows}" />
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>
