@@ -108,11 +108,12 @@ public sealed class ColorPickerThemeTests
     }
 
     [Test]
-    public async Task Spectrum_Clicked_UpdatesTheCodeButNotTheHueAndTheOpacity()
+    public async Task Spectrum_Clicked_UpdatesTheCodeButNotTheHueAndTheOpacity(CancellationToken cancellationToken)
     {
         // Arrange
         var picker = new ColorPicker { Color = DodgerBlue };
         using var window = ColorPickerWindow.Open(picker);
+        await WaitForBitmapsAsync(window, cancellationToken);
 
         // Act
         window.Click(window.Spectrum, horizontal: 0.5, vertical: 0.5);
@@ -237,6 +238,7 @@ public sealed class ColorPickerThemeTests
     /// <summary>
     ///     Waits until the thread pool has computed the bitmaps of the spectrum and the bars.
     /// </summary>
+    /// <remarks>The spectrum ignores a click before its bitmap is ready.</remarks>
     private static async Task WaitForBitmapsAsync(ColorPickerWindow window, CancellationToken cancellationToken)
     {
         var rectangle = window.Spectrum.GetVisualDescendants().OfType<Rectangle>().Single(rectangle => rectangle.Name == "PART_SpectrumRectangle");
