@@ -1,0 +1,110 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.StatusAndInfo.EmptyStatePage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:statusAndInfo="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.StatusAndInfo"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="statusAndInfo:EmptyStateViewModel"
+    d:DesignHeight="800"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="ui|EmptyState.searchIcon">
+            <Setter Property="Icon">
+                <Template>
+                    <ui:SymbolIcon Symbol="Search" />
+                </Template>
+            </Setter>
+        </Style>
+    </UserControl.Styles>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Empty state"
+                        Description="An empty state tells people why a page has nothing to show, like after a search without results. Header names the reason, and Description suggests what to do next. Clear the description or the icon to see the other parts move together."
+                        XamlCode="{Binding Xaml}">
+                        <ui:EmptyState
+                            Classes.searchIcon="{Binding HasIcon}"
+                            Header="{Binding Header}"
+                            Description="{Binding Description}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Header" Target="HeaderBox" />
+                                    <TextBox
+                                        x:Name="HeaderBox"
+                                        Text="{Binding Header}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Description" Target="DescriptionBox" />
+                                    <TextBox
+                                        x:Name="DescriptionBox"
+                                        Text="{Binding Description}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                                <CheckBox Content="Icon" IsChecked="{Binding HasIcon}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Empty state with an action"
+                        Description="Put a button in Content to suggest the next step, like opening a document."
+                        XamlCode="{Binding ActionXaml}"
+                        Output="{Binding ActionOutput}">
+                        <ui:EmptyState Header="No open document" Description="Open a document to see its pages.">
+                            <ui:EmptyState.Icon>
+                                <ui:SymbolIcon Symbol="Document" />
+                            </ui:EmptyState.Icon>
+                            <Button Content="Open document" Command="{Binding OpenDocumentCommand}" />
+                        </ui:EmptyState>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix States="Rest">
+                    <controls:StateMatrixRow Header="Header">
+                        <DataTemplate>
+                            <ui:EmptyState Header="No comments yet" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Icon and description">
+                        <DataTemplate>
+                            <ui:EmptyState
+                                Classes="searchIcon"
+                                Header="No results found"
+                                Description="Check the spelling or try another search." />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Action">
+                        <DataTemplate>
+                            <ui:EmptyState Header="No open document" Description="Open a document to see its pages.">
+                                <Button Content="Open document" />
+                            </ui:EmptyState>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <ui:EmptyState
+                                Width="240"
+                                Header="No results in the selected folder"
+                                Description="Check the spelling, or clear the filter to search every folder." />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

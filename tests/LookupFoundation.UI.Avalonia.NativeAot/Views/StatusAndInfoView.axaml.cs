@@ -3,7 +3,7 @@ using Avalonia.Controls;
 namespace LookupFoundation.UI.Avalonia.NativeAot.Views;
 
 /// <summary>
-///     Represents the view that shows the badges, the progress controls, the info bar, and the tooltip.
+///     Represents the view that shows the badges, the empty state, the progress controls, the info bar, and the tooltip.
 /// </summary>
 public sealed partial class StatusAndInfoView : UserControl
 {
