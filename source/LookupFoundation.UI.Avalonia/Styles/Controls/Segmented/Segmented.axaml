@@ -162,7 +162,6 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Template">
             <ControlTemplate>
-                <!-- The pressed fill shrinks: the transparent panel takes the pointer over the whole segment -->
                 <Panel Background="Transparent">
                     <Border
                         Name="StateFill"
@@ -194,7 +193,6 @@
                             Width="{DynamicResource SegmentedItemIconSize}"
                             VerticalAlignment="Center">
                             <Viewbox.Resources>
-                                <!-- The box shows the 16-pixel design size of a symbol icon unscaled -->
                                 <x:Double x:Key="IconElementThemeHeight">16</x:Double>
                                 <x:Double x:Key="IconElementThemeWidth">16</x:Double>
                             </Viewbox.Resources>
@@ -260,7 +258,6 @@
             </Style>
         </Style>
 
-        <!-- The selection indicator of the control draws the selected fill of its segments -->
         <Style Selector="^:selected">
             <Setter Property="Foreground" Value="{DynamicResource SegmentedItemForegroundSelected}" />
             <Style Selector="^:not(:selection-indicator) /template/ Border#StateFill">
