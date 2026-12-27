@@ -21,10 +21,7 @@ public sealed class ToggleButtonClassTests
 
     [Test]
     [MatrixDataSource]
-    public async Task SubtleToggleButton_SwitchedOffAtRestOrDisabled_HasNoFillAndNoBorder(
-        [Matrix("Light", "Dark")] string variantName,
-        [Matrix("Rest", "Disabled")] string state,
-        [Matrix(false, null)] bool? isChecked)
+    public async Task SubtleToggleButton_SwitchedOffAtRestOrDisabled_HasNoFillAndNoBorder([Matrix("Light", "Dark")] string variantName, [Matrix("Rest", "Disabled")] string state, [Matrix(false, null)] bool? isChecked)
     {
         // Arrange
         using var colors = ThemeColors.Open(ParseVariant(variantName));
@@ -42,9 +39,7 @@ public sealed class ToggleButtonClassTests
 
     [Test]
     [MatrixDataSource]
-    public async Task SubtleToggleButton_SwitchedOn_HasTheFillOfASelectedItemWithoutABorder(
-        [Matrix("Light", "Dark")] string variantName,
-        [Matrix("Rest", "Disabled")] string state)
+    public async Task SubtleToggleButton_SwitchedOn_HasTheFillOfASelectedItemWithoutABorder([Matrix("Light", "Dark")] string variantName, [Matrix("Rest", "Disabled")] string state)
     {
         // Arrange
         using var colors = ThemeColors.Open(ParseVariant(variantName));
@@ -63,9 +58,7 @@ public sealed class ToggleButtonClassTests
 
     [Test]
     [MatrixDataSource]
-    public async Task SubtleToggleButton_PointerOverAndPressed_EachChangeTheFill(
-        [Matrix("Light", "Dark")] string variantName,
-        [Matrix(true, false)] bool isChecked)
+    public async Task SubtleToggleButton_PointerOverAndPressed_EachChangeTheFill([Matrix("Light", "Dark")] string variantName, [Matrix(true, false)] bool isChecked)
     {
         // Arrange
         using var colors = ThemeColors.Open(ParseVariant(variantName));
@@ -85,10 +78,7 @@ public sealed class ToggleButtonClassTests
 
     [Test]
     [MatrixDataSource]
-    public async Task SubtleToggleButton_EachInteractiveState_PaintsTextAboveTheTextContrast(
-        [Matrix("Light", "Dark")] string variantName,
-        [Matrix("Rest", "PointerOver", "Pressed")] string state,
-        [Matrix(true, false)] bool isChecked)
+    public async Task SubtleToggleButton_EachInteractiveState_PaintsTextAboveTheTextContrast([Matrix("Light", "Dark")] string variantName, [Matrix("Rest", "PointerOver", "Pressed")] string state, [Matrix(true, false)] bool isChecked)
     {
         // Arrange
         using var colors = ThemeColors.Open(ParseVariant(variantName));
@@ -105,9 +95,7 @@ public sealed class ToggleButtonClassTests
 
     [Test]
     [MatrixDataSource]
-    public async Task SubtleToggleButton_SwitchedOn_HasTheAccentTextColorOfItsState(
-        [Matrix("Light", "Dark")] string variantName,
-        [Matrix("Rest", "PointerOver", "Pressed", "Disabled")] string state)
+    public async Task SubtleToggleButton_SwitchedOn_HasTheAccentTextColorOfItsState([Matrix("Light", "Dark")] string variantName, [Matrix("Rest", "PointerOver", "Pressed", "Disabled")] string state)
     {
         // Arrange
         using var colors = ThemeColors.Open(ParseVariant(variantName));
@@ -127,9 +115,7 @@ public sealed class ToggleButtonClassTests
 
     [Test]
     [MatrixDataSource]
-    public async Task SubtleToggleButton_OffAndOnWithAndWithoutThePointer_DrawFourLooks(
-        [Matrix("Light", "Dark")] string variantName,
-        [Matrix(true, false)] bool hasIcon)
+    public async Task SubtleToggleButton_OffAndOnWithAndWithoutThePointer_DrawFourLooks([Matrix("Light", "Dark")] string variantName, [Matrix(true, false)] bool hasIcon)
     {
         // Act
         string[] looks =
@@ -187,7 +173,7 @@ public sealed class ToggleButtonClassTests
         colors.Show(button);
         var presenter = FindPresenter(button);
 
-        // The fill fades to the color of a state, and no time passes in the test
+        // No time passes in the test: the fade to the color of a state never ends
         presenter.Transitions = null;
 
         IPseudoClasses pseudoClasses = button.Classes;

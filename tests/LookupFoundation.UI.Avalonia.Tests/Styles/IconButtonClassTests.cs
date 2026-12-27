@@ -20,11 +20,7 @@ public sealed class IconButtonClassTests
 {
     [Test]
     [MatrixDataSource]
-    public async Task IconButton_BesideATextBox_IsASquareWithTheHeightOfTheTextBox(
-        [Matrix("Button", "ToggleButton")] string buttonType,
-        [Matrix("icon", "subtle icon")] string classes,
-        [Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density,
-        [Matrix(1d, 1.25, 1.5, 2d)] double scaling)
+    public async Task IconButton_BesideATextBox_IsASquareWithTheHeightOfTheTextBox([Matrix("Button", "ToggleButton")] string buttonType, [Matrix("icon", "subtle icon")] string classes, [Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density, [Matrix(1d, 1.25, 1.5, 2d)] double scaling)
     {
         // Arrange
         ThemeLookup.FindTheme(Application.Current!).DensityStyle = density;
@@ -45,10 +41,7 @@ public sealed class IconButtonClassTests
 
     [Test]
     [MatrixDataSource]
-    public async Task IconButton_Icon_IsInTheCenter(
-        [Matrix("Button", "ToggleButton")] string buttonType,
-        [Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density,
-        [Matrix(1d, 1.25, 1.5, 2d)] double scaling)
+    public async Task IconButton_Icon_IsInTheCenter([Matrix("Button", "ToggleButton")] string buttonType, [Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density, [Matrix(1d, 1.25, 1.5, 2d)] double scaling)
     {
         // Arrange
         ThemeLookup.FindTheme(Application.Current!).DensityStyle = density;
