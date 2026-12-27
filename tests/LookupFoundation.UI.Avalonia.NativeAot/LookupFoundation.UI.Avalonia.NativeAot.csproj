@@ -7,6 +7,14 @@
         <TrimmerSingleWarn>false</TrimmerSingleWarn>
     </PropertyGroup>
 
+    <!--
+        TreeDataGrid reads the interfaces of an ItemsSource collection with reflection.
+        The application sets the Model property, which doesn't run this code.
+    -->
+    <PropertyGroup>
+        <WarningsNotAsErrors>$(WarningsNotAsErrors);IL2075</WarningsNotAsErrors>
+    </PropertyGroup>
+
     <ItemGroup>
         <PackageReference Include="Avalonia.Desktop"/>
         <PackageReference Include="Microsoft.Extensions.DependencyInjection"/>
@@ -19,6 +27,7 @@
     <ItemGroup>
         <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia\LookupFoundation.UI.Avalonia.csproj"/>
         <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.DataGrid\LookupFoundation.UI.Avalonia.DataGrid.csproj"/>
+        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.TreeDataGrid\LookupFoundation.UI.Avalonia.TreeDataGrid.csproj"/>
     </ItemGroup>
 
 </Project>

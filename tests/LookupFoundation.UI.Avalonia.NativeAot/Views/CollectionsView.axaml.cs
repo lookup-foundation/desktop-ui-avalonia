@@ -1,10 +1,12 @@
 using Avalonia.Controls;
 using LookupFoundation.UI.Avalonia.NativeAot.SampleData;
+using TreeDataGridCore.Models;
+using GridLength = TreeDataGridCore.GridLength;
 
 namespace LookupFoundation.UI.Avalonia.NativeAot.Views;
 
 /// <summary>
-///     Represents the view that shows the lists, the tree, and the tables.
+///     Represents the view that shows the lists, the trees, and the tables.
 /// </summary>
 public sealed partial class CollectionsView : UserControl
 {
@@ -31,5 +33,21 @@ public sealed partial class CollectionsView : UserControl
 
         PlanetTable.ItemsSource = planets;
         PlanetGrid.ItemsSource = planets;
+
+        var planetTree = new TreeDataGridCore.HierarchicalTreeDataGridSource<PlanetGroup>(
+        [
+            new PlanetGroup("Planets with rings", [.. planets.Where(planet => planet.HasRings).Select(planet => new PlanetGroup(planet.Name, []))]),
+            new PlanetGroup("Planets without rings", [.. planets.Where(planet => !planet.HasRings).Select(planet => new PlanetGroup(planet.Name, []))])
+        ])
+        {
+            Columns =
+            {
+                new HierarchicalExpanderColumn<PlanetGroup>(new TextColumn<PlanetGroup, string>("Planet", group => group.Name, GridLength.Star), group => group.Planets),
+                new TextColumn<PlanetGroup, int>("Count", group => group.Planets.Count, new GridLength(100))
+            }
+        };
+
+        planetTree.ExpandAll();
+        PlanetTree.Model = planetTree;
     }
 }

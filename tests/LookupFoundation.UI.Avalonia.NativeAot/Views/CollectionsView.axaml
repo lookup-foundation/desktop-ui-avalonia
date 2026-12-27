@@ -69,6 +69,8 @@
                     Binding="{Binding HasRings, x:DataType=sampleData:Planet}" />
             </DataGrid.Columns>
         </DataGrid>
+
+        <TreeDataGrid x:Name="PlanetTree" Height="240" />
     </StackPanel>
 
 </UserControl>
