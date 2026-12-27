@@ -1,0 +1,192 @@
+<ResourceDictionary
+    x:Class="LookupFoundation.UI.Avalonia.Inspection.ValueViews"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection"
+    xmlns:ui="https://github.com/lookup-foundation">
+
+    <!-- The medium badge of Fluent UI: 20 pixels high, as a color swatch and a line of text -->
+    <Thickness x:Key="ChipPadding">6,2</Thickness>
+
+    <!-- An application translates the texts with resources of the same keys -->
+    <x:String x:Key="TextValueOneMoreLineFormat">+{0} line</x:String>
+    <x:String x:Key="TextValueMoreLinesFormat">+{0} lines</x:String>
+
+    <inspection:MoreLinesConverter
+        x:Key="MoreLinesConverter"
+        OneLineFormat="{StaticResource TextValueOneMoreLineFormat}"
+        LinesFormat="{StaticResource TextValueMoreLinesFormat}" />
+
+    <ControlTheme x:Key="LinkTheme" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource BadgeBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="Padding" Value="{StaticResource ChipPadding}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="FontSize" Value="{DynamicResource CaptionTextBlockFontSize}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter
+                    x:Name="PART_ContentPresenter"
+                    Padding="{TemplateBinding Padding}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Background="{TemplateBinding Background}"
+                    Content="{TemplateBinding Content}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                    LineHeight="{DynamicResource CaptionTextBlockLineHeight}"
+                    TextTrimming="CharacterEllipsis" />
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ControlAltFillColorQuarternaryBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Background" Value="{DynamicResource ControlAltFillColorDisabledBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <DataTemplate x:Key="Quantity" x:DataType="inspection:QuantityValue">
+        <StackPanel
+            VerticalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="4">
+            <TextBlock Text="{Binding Number}" />
+            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Unit}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Vector" x:DataType="inspection:VectorValue">
+        <StackPanel
+            VerticalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="4">
+            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="X" />
+            <TextBlock Margin="0,0,8,0" Text="{Binding X}" />
+            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Y" />
+            <TextBlock Margin="0,0,8,0" Text="{Binding Y}" />
+            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Z" />
+            <TextBlock Text="{Binding Z}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Null" x:DataType="inspection:NullValue">
+        <TextBlock
+            VerticalAlignment="Center"
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="{Binding Text}" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="NullObject" x:DataType="inspection:NullValue">
+        <ui:Badge Padding="{StaticResource ChipPadding}" Content="{Binding Text}" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="NullColor" x:DataType="inspection:NullValue">
+        <StackPanel
+            VerticalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="8">
+            <ui:ColorSwatch />
+            <TextBlock
+                VerticalAlignment="Center"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Text="{Binding Text}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Error" x:DataType="inspection:ErrorValue">
+        <ui:Badge
+            Padding="{StaticResource ChipPadding}"
+            Background="{DynamicResource SystemFillColorCriticalBackgroundBrush}"
+            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+            Content="{Binding Type}"
+            ToolTip.Tip="{Binding Message}">
+            <ui:Badge.Icon>
+                <ui:SymbolIcon Foreground="{DynamicResource SystemFillColorCriticalBrush}" Symbol="ErrorCircle" />
+            </ui:Badge.Icon>
+        </ui:Badge>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Link" x:DataType="inspection:LinkValue">
+        <DockPanel VerticalAlignment="Center" HorizontalSpacing="8">
+            <Button
+                Theme="{StaticResource LinkTheme}"
+                Content="{Binding Name}"
+                Command="{Binding Command}" />
+            <TextBlock
+                VerticalAlignment="Center"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Text="{Binding Detail}"
+                TextTrimming="CharacterEllipsis" />
+        </DockPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Text" x:DataType="inspection:TextValue">
+        <TextBlock
+            VerticalAlignment="Center"
+            Text="{Binding Preview}"
+            TextTrimming="CharacterEllipsis"
+            ToolTip.Tip="{Binding Text}" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="EmptyText" x:DataType="inspection:TextValue">
+        <TextBlock
+            VerticalAlignment="Center"
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="&quot;&quot;" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="Lines" x:DataType="inspection:TextValue">
+        <DockPanel
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            HorizontalSpacing="8"
+            ToolTip.Tip="{Binding Text}">
+            <TextBlock DockPanel.Dock="Right" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                <TextBlock.Text>
+                    <MultiBinding Converter="{StaticResource MoreLinesConverter}">
+                        <Binding Path="MoreLineCount" />
+                        <DynamicResource ResourceKey="TextValueOneMoreLineFormat" />
+                        <DynamicResource ResourceKey="TextValueMoreLinesFormat" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+            <TextBlock Text="{Binding Preview}" TextTrimming="CharacterEllipsis" />
+        </DockPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Path" x:DataType="inspection:PathValue">
+        <TextBlock
+            VerticalAlignment="Center"
+            TextTrimming="PrefixCharacterEllipsis"
+            ToolTip.Tip="{Binding Path}">
+            <Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Folder, Mode=OneWay}" /><Run Text="{Binding Name, Mode=OneWay}" />
+        </TextBlock>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Color" x:DataType="inspection:ColorValue">
+        <StackPanel
+            VerticalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="8">
+            <ui:ColorSwatch Color="{Binding Color}" />
+            <TextBlock VerticalAlignment="Center" Text="{Binding Text}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="State" x:DataType="inspection:StateValue">
+        <TextBlock
+            VerticalAlignment="Center"
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="{Binding State}"
+            TextTrimming="CharacterEllipsis"
+            ToolTip.Tip="{Binding Reason}" />
+    </DataTemplate>
+
+</ResourceDictionary>
