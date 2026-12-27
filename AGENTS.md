@@ -88,6 +88,7 @@ Upstream code is third-party source that the repository changes in place:
   With the focus, its border is 1 pixel of `ControlStrongStrokeColorDefaultBrush` on each side.
   `Styles/Styles.axaml` overrides the keys of the theme for this border.
   `WindowNotificationManager` puts the newest notification at the edge of the window.
+  The flyout of `ColorPicker` must show the spectrum, the bars, and the color code in one panel.
 * A control of a single line must be 32 pixels high in the normal density and 28 pixels high in the compact density.
   Its text must be in the vertical center.
   The rule doesn't apply to a button with an explicit `Height` or `Padding`, to the rows of a list, a tree, a menu, a table view, or a data grid, or to the editor of a data grid cell.
@@ -318,7 +319,7 @@ Each concept has one term, in the code and in the documents.
   A playground control with several files has its own folder, as `Controls/StateMatrix/` and `Controls/BrushSwatch/` are.
   The control folders add no namespace.
   The styles of the playground controls are the files of `Styles/Controls/`.
-* A test of the theme or of an opt-in package in `LookupFoundation.UI.Avalonia.Tests` is in the folder of its subject: `Theme/`, `DataGrid/`, or `Charts/`.
+* A test of the theme or of an opt-in package in `LookupFoundation.UI.Avalonia.Tests` is in the folder of its subject: `Theme/`, `DataGrid/`, `Charts/`, or `ColorPicker/`.
 
 ## Repository map
 
@@ -328,6 +329,7 @@ Put code into the project of its subject:
 * `source/LookupFoundation.UI.Avalonia.Theme` — A marked fix of the Fluent 2 theme.
 * `source/LookupFoundation.UI.Avalonia.DataGrid` — The theme of `DataGrid`.
 * `source/LookupFoundation.UI.Avalonia.Charts` — The theme of `ProChartView` and the additions to ProCharts.
+* `source/LookupFoundation.UI.Avalonia.ColorPicker` — The theme of `ColorPicker`.
 * `source/LookupFoundation.UI.Avalonia.Playground` — A page of a control, its view model, and the sample data.
 * `source/LookupFoundation.UI.Avalonia.Gallery` — The start of the gallery application.
 * `tests/LookupFoundation.UI.Avalonia.Tests` — A test of the library, the theme, or an opt-in package.

@@ -1,0 +1,136 @@
+<!--
+    Portions of this file derive from Avalonia (https://github.com/AvaloniaUI/Avalonia), copyright AvaloniaUI OÜ, licensed under the MIT license.
+    See THIRD-PARTY-NOTICES.md in the repository root.
+-->
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="using:Avalonia.Controls.Converters"
+    xmlns:density="using:LookupFoundation.UI.Avalonia.Density">
+
+    <Design.PreviewWith>
+        <StackPanel Margin="20" Spacing="12">
+            <ColorPicker Color="#1E90FF" />
+            <ColorPicker Color="#801E90FF" />
+            <ColorPicker Color="#1E90FF" IsEnabled="False" />
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.MergedDictionaries>
+        <density:DensityResources>
+            <density:DensityResources.Normal>
+                <ResourceDictionary>
+                    <x:Double x:Key="ColorPickerMinHeight">32</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Normal>
+            <density:DensityResources.Compact>
+                <ResourceDictionary>
+                    <x:Double x:Key="ColorPickerMinHeight">28</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Compact>
+        </density:DensityResources>
+    </ResourceDictionary.MergedDictionaries>
+
+    <PlacementMode x:Key="ColorPickerFlyoutPlacement">BottomEdgeAlignedLeft</PlacementMode>
+
+    <x:String x:Key="ColorPickerSpectrumName">Saturation and value</x:String>
+    <x:String x:Key="ColorPickerSpectrumSliderName">Hue</x:String>
+    <x:String x:Key="ColorPickerAlphaSliderName">Opacity</x:String>
+    <x:String x:Key="ColorPickerHexTextBoxName">Color code</x:String>
+
+    <converters:ToBrushConverter x:Key="ColorPickerBrushConverter" />
+    <converters:CornerRadiusFilterConverter x:Key="ColorPickerPreviewCornerRadiusConverter" Filter="TopLeft, BottomLeft" />
+
+    <ControlTheme x:Key="{x:Type ColorPicker}" TargetType="ColorPicker">
+        <Setter Property="MinWidth" Value="64" />
+        <Setter Property="MinHeight" Value="{DynamicResource ColorPickerMinHeight}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="ColorSpectrumComponents" Value="SaturationValue" />
+        <Setter Property="HexInputAlphaPosition" Value="Trailing" />
+        <Setter Property="Content">
+            <Template>
+                <Panel Margin="1,1,0,1">
+                    <Border Background="{DynamicResource ColorControlCheckeredBackground}" CornerRadius="{TemplateBinding CornerRadius, Converter={StaticResource ColorPickerPreviewCornerRadiusConverter}}" />
+                    <Border
+                        CornerRadius="{TemplateBinding CornerRadius, Converter={StaticResource ColorPickerPreviewCornerRadiusConverter}}"
+                        Background="{TemplateBinding HsvColor, Converter={StaticResource ColorPickerBrushConverter}}"
+                        BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
+                        BorderThickness="0,0,1,0" />
+                </Panel>
+            </Template>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DropDownButton
+                    x:Name="DropDownButton"
+                    MinHeight="{TemplateBinding MinHeight}"
+                    Padding="0,0,10,0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Content="{TemplateBinding Content}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                    AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}">
+                    <DropDownButton.Flyout>
+                        <Flyout Placement="{DynamicResource ColorPickerFlyoutPlacement}">
+                            <StackPanel Width="240" Spacing="12">
+                                <ColorSpectrum
+                                    x:Name="ColorSpectrum"
+                                    Height="240"
+                                    CornerRadius="{DynamicResource ControlCornerRadius}"
+                                    Components="{TemplateBinding ColorSpectrumComponents}"
+                                    Shape="{TemplateBinding ColorSpectrumShape}"
+                                    MinHue="{TemplateBinding MinHue}"
+                                    MaxHue="{TemplateBinding MaxHue}"
+                                    MinSaturation="{TemplateBinding MinSaturation}"
+                                    MaxSaturation="{TemplateBinding MaxSaturation}"
+                                    MinValue="{TemplateBinding MinValue}"
+                                    MaxValue="{TemplateBinding MaxValue}"
+                                    HsvColor="{Binding HsvColor, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                    IsVisible="{TemplateBinding IsColorSpectrumVisible}"
+                                    AutomationProperties.Name="{DynamicResource ColorPickerSpectrumName}" />
+                                <ColorSlider
+                                    x:Name="SpectrumSlider"
+                                    ColorModel="Hsva"
+                                    ColorComponent="{Binding ThirdComponent, ElementName=ColorSpectrum}"
+                                    HsvColor="{Binding HsvColor, ElementName=ColorSpectrum}"
+                                    IsAlphaVisible="False"
+                                    IsPerceptive="True"
+                                    IsVisible="{TemplateBinding IsColorSpectrumSliderVisible}"
+                                    AutomationProperties.Name="{DynamicResource ColorPickerSpectrumSliderName}" />
+                                <ColorSlider
+                                    x:Name="AlphaSlider"
+                                    ColorModel="Hsva"
+                                    ColorComponent="Alpha"
+                                    HsvColor="{Binding HsvColor, ElementName=ColorSpectrum}"
+                                    IsEnabled="{TemplateBinding IsAlphaEnabled}"
+                                    IsVisible="{TemplateBinding IsAlphaVisible}"
+                                    AutomationProperties.Name="{DynamicResource ColorPickerAlphaSliderName}" />
+                                <TextBox
+                                    x:Name="PART_HexTextBox"
+                                    MaxLength="9"
+                                    IsVisible="{TemplateBinding IsHexInputVisible}"
+                                    AutomationProperties.Name="{DynamicResource ColorPickerHexTextBoxName}">
+                                    <TextBox.InnerLeftContent>
+                                        <TextBlock
+                                            Margin="10,0,0,0"
+                                            VerticalAlignment="Center"
+                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                            Text="#" />
+                                    </TextBox.InnerLeftContent>
+                                </TextBox>
+                            </StackPanel>
+                        </Flyout>
+                    </DropDownButton.Flyout>
+                </DropDownButton>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>
