@@ -64,6 +64,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<SeparatorViewModel>();
             builder.Services.TryAddScoped<SettingsCardViewModel>();
             builder.Services.TryAddScoped<SettingsExpanderViewModel>();
+            builder.Services.TryAddScoped<SettingsGroupViewModel>();
             builder.Services.TryAddScoped<BorderViewModel>();
             builder.Services.TryAddScoped<ExpanderViewModel>();
             builder.Services.TryAddScoped<GridSplitterViewModel>();
