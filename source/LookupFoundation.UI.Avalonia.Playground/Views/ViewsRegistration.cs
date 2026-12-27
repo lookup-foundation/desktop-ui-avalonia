@@ -67,6 +67,7 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<SeparatorPage>();
             builder.Services.TryAddScoped<SettingsCardPage>();
             builder.Services.TryAddScoped<SettingsExpanderPage>();
+            builder.Services.TryAddScoped<SettingsGroupPage>();
             builder.Services.TryAddScoped<BorderPage>();
             builder.Services.TryAddScoped<ExpanderPage>();
             builder.Services.TryAddScoped<GridSplitterPage>();

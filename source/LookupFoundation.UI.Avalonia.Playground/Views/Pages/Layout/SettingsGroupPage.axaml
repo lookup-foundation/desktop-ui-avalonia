@@ -1,0 +1,169 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Layout.SettingsGroupPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:layout="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Layout"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="layout:SettingsGroupViewModel"
+    d:DesignHeight="1600"
+    d:DesignWidth="900"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Settings group"
+                        Description="A settings group shows related settings on one surface, with a thin line between them. Make the window narrow and watch the controls move under their names."
+                        XamlCode="{Binding Xaml}">
+                        <ui:SettingsGroup
+                            Header="{Binding Header}"
+                            Description="{Binding Description}"
+                            IsEnabled="{Binding IsEnabled}">
+                            <ui:SettingsCard Header="Always on top">
+                                <ToggleSwitch />
+                            </ui:SettingsCard>
+                            <ui:SettingsCard Header="Opening size" Description="The size of a window when it opens">
+                                <ComboBox SelectedIndex="0">
+                                    <ComboBoxItem Content="Last size" />
+                                    <ComboBoxItem Content="Full screen" />
+                                </ComboBox>
+                            </ui:SettingsCard>
+                            <ui:SettingsCard Header="Keyboard shortcuts" IsClickEnabled="True" />
+                        </ui:SettingsGroup>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <CheckBox Content="Header" IsChecked="{Binding HasHeader}" />
+                                <CheckBox Content="Description" IsChecked="{Binding HasDescription}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Settings group with an items source"
+                        Description="Set ItemTemplate to a settings card to show each item as a row."
+                        XamlCode="{Binding ItemsSourceXaml}">
+                        <ui:SettingsGroup Header="Messages" ItemsSource="{Binding Options}">
+                            <ui:SettingsGroup.ItemTemplate>
+                                <DataTemplate x:DataType="sampleData:SettingsOption">
+                                    <ui:SettingsCard Header="{Binding Header}" Description="{Binding Description}">
+                                        <ToggleSwitch IsChecked="True" />
+                                    </ui:SettingsCard>
+                                </DataTemplate>
+                            </ui:SettingsGroup.ItemTemplate>
+                        </ui:SettingsGroup>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Dependent setting"
+                        Description="Bind IsVisible of a row to another setting. Turn on the reminder to choose the time between breaks."
+                        XamlCode="{Binding DependentSettingXaml}">
+                        <ui:SettingsGroup Header="Breaks">
+                            <ui:SettingsCard Header="Remind me to take a break">
+                                <ToggleSwitch IsChecked="{Binding HasReminder}" />
+                            </ui:SettingsCard>
+                            <ui:SettingsCard Header="Time between breaks" IsVisible="{Binding HasReminder}">
+                                <ComboBox SelectedIndex="0">
+                                    <ComboBoxItem Content="30 minutes" />
+                                    <ComboBoxItem Content="1 hour" />
+                                </ComboBox>
+                            </ui:SettingsCard>
+                            <ui:SettingsCard Header="Show the length of my workday">
+                                <ToggleSwitch />
+                            </ui:SettingsCard>
+                        </ui:SettingsGroup>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Settings expander in a group"
+                        Description="A settings expander can be a row too. Click the chevron to show its nested cards inside the group."
+                        XamlCode="{Binding ExpanderXaml}">
+                        <ui:SettingsGroup Header="Files">
+                            <ui:SettingsCard Header="Save changes automatically">
+                                <ToggleSwitch IsChecked="True" />
+                            </ui:SettingsCard>
+                            <ui:SettingsExpander Header="Backups" Description="Copy your files to a second drive every day">
+                                <ToggleSwitch IsChecked="True" />
+                                <ui:SettingsExpander.Items>
+                                    <ui:SettingsCard Header="Include hidden files">
+                                        <CheckBox IsChecked="True" />
+                                    </ui:SettingsCard>
+                                    <ui:SettingsCard Header="Backup history" IsClickEnabled="True" />
+                                </ui:SettingsExpander.Items>
+                            </ui:SettingsExpander>
+                        </ui:SettingsGroup>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix States="Rest">
+                    <controls:StateMatrixRow Header="Rows">
+                        <DataTemplate>
+                            <ui:SettingsGroup Width="320">
+                                <ui:SettingsCard Header="First setting" />
+                                <ui:SettingsCard Header="Second setting" />
+                            </ui:SettingsGroup>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Header and description">
+                        <DataTemplate>
+                            <ui:SettingsGroup
+                                Width="320"
+                                Header="Header"
+                                Description="Description">
+                                <ui:SettingsCard Header="First setting" />
+                                <ui:SettingsCard Header="Second setting" />
+                            </ui:SettingsGroup>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Expanded row">
+                        <DataTemplate>
+                            <ui:SettingsGroup Width="320" Header="Header">
+                                <ui:SettingsExpander Header="First setting" IsExpanded="True">
+                                    <ui:SettingsExpander.Items>
+                                        <ui:SettingsCard Header="Nested setting" />
+                                    </ui:SettingsExpander.Items>
+                                </ui:SettingsExpander>
+                                <ui:SettingsCard Header="Second setting" />
+                            </ui:SettingsGroup>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Disabled">
+                        <DataTemplate>
+                            <ui:SettingsGroup
+                                Width="320"
+                                Header="Header"
+                                Description="Description"
+                                IsEnabled="False">
+                                <ui:SettingsCard Header="First setting" />
+                                <ui:SettingsCard Header="Second setting" />
+                            </ui:SettingsGroup>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <ui:SettingsGroup
+                                Width="320"
+                                Header="Files that sync on a metered connection"
+                                Description="Downloads can count against the data limit of your plan.">
+                                <ui:SettingsCard Header="Photos and videos from this device" Description="Large files can use up the data limit in a day.">
+                                    <ToggleSwitch />
+                                </ui:SettingsCard>
+                            </ui:SettingsGroup>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

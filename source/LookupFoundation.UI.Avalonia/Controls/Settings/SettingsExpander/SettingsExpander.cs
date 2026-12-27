@@ -4,6 +4,7 @@
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Presenters;
 using Avalonia.Data;
 using Avalonia.Metadata;
@@ -36,6 +37,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///         &lt;/controls:SettingsExpander&gt;
 ///     </code>
 /// </example>
+[PseudoClasses(SettingsGroup.GroupedPseudoClass)]
 [PublicAPI]
 public partial class SettingsExpander : ItemsControl
 {

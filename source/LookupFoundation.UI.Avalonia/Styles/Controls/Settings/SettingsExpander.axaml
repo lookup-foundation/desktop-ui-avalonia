@@ -6,6 +6,7 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls"
+    xmlns:converters="using:Avalonia.Controls.Converters"
     xmlns:density="using:LookupFoundation.UI.Avalonia.Density"
     xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons">
 
@@ -62,6 +63,13 @@
     <x:Double x:Key="SettingsExpanderChevronFontSize">16</x:Double>
 
     <x:String x:Key="SettingsExpanderChevronToolTip">Show all settings</x:String>
+
+    <converters:MarginMultiplierConverter
+        x:Key="SettingsExpanderContentBorderThicknessConverter"
+        Bottom="True"
+        Indent="1"
+        Left="True"
+        Right="True" />
 
     <!-- The text of a nested card lines up under the header text of the expander -->
     <ControlTheme
@@ -174,7 +182,7 @@
     <ControlTheme x:Key="SettingsExpanderExpanderTheme" TargetType="Expander">
         <Setter Property="Background" Value="{DynamicResource ExpanderContentBackground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource ExpanderContentBorderBrush}" />
-        <Setter Property="BorderThickness" Value="{DynamicResource ExpanderContentDownBorderThickness}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource ExpanderHeaderBorderThickness}" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Center" />
@@ -188,6 +196,7 @@
                         Theme="{StaticResource SettingsExpanderToggleButtonTheme}"
                         DockPanel.Dock="Top"
                         MinHeight="{TemplateBinding MinHeight}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}"
                         IsEnabled="{TemplateBinding IsEnabled}"
                         Content="{TemplateBinding Header}"
@@ -202,7 +211,7 @@
                         Background="{TemplateBinding Background}"
                         BackgroundSizing="InnerBorderEdge"
                         BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
+                        BorderThickness="{TemplateBinding BorderThickness, Converter={StaticResource SettingsExpanderContentBorderThicknessConverter}}"
                         ClipToBounds="True">
                         <ContentPresenter
                             Name="PART_ContentPresenter"
@@ -226,6 +235,7 @@
 
     <ControlTheme x:Key="{x:Type controls:SettingsExpander}" TargetType="controls:SettingsExpander">
         <Setter Property="Foreground" Value="{DynamicResource SettingsCardForeground}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource ExpanderHeaderBorderThickness}" />
         <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
         <Setter Property="MinHeight" Value="{DynamicResource SettingsCardMinHeight}" />
         <Setter Property="MinWidth" Value="{DynamicResource SettingsCardMinWidth}" />
@@ -248,6 +258,7 @@
                     Theme="{StaticResource SettingsExpanderExpanderTheme}"
                     MinWidth="{TemplateBinding MinWidth}"
                     MinHeight="{TemplateBinding MinHeight}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{TemplateBinding CornerRadius}"
                     IsExpanded="{TemplateBinding IsExpanded, Mode=TwoWay}">
                     <Expander.Header>
@@ -276,6 +287,11 @@
                 </Expander>
             </ControlTemplate>
         </Setter>
+
+        <Style Selector="^:grouped">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
     </ControlTheme>
 
 </ResourceDictionary>
