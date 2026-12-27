@@ -89,7 +89,6 @@ Upstream code is third-party source that the repository changes in place:
   `Styles/Styles.axaml` overrides the keys of the theme for this border.
   `WindowNotificationManager` puts the newest notification at the edge of the window.
   The flyout of `ColorPicker` must show the spectrum, the bars, and the color code in one panel.
-  `ColorPreviewer` must be one strip with lighter shades on the left and darker shades on the right.
 * A control of a single line must be 32 pixels high in the normal density and 28 pixels high in the compact density.
   Its text must be in the vertical center.
   The rule doesn't apply to a button with an explicit `Height` or `Padding`, to the rows of a list, a tree, a menu, a table view, or a data grid, or to the editor of a data grid cell.
