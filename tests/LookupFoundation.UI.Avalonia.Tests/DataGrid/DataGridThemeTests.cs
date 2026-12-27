@@ -251,6 +251,44 @@ public sealed class DataGridThemeTests
         }
     }
 
+    [Test]
+    [Arguments("Light")]
+    [Arguments("Dark")]
+    public async Task BeginEdit_TextCell_DrawsTheBorderOfAFocusedTextBox(string variantName)
+    {
+        // Arrange
+        var variant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        var dataGrid = DataGridFixtures.CreateDataGrid(DataGridFixtures.CreateItems());
+        var window = DataGridFixtures.Show(dataGrid, variant);
+        var expectedColor = ((ISolidColorBrush)window.FindResource(variant, "ControlStrongStrokeColorDefaultBrush")!).Color;
+        dataGrid.SelectedIndex = 0;
+        dataGrid.CurrentColumn = dataGrid.Columns[0];
+        dataGrid.Focus();
+
+        // Act
+        var isEditing = dataGrid.BeginEdit();
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        try
+        {
+            var textBox = DataGridFixtures.Find<TextBox>(dataGrid);
+            var border = DataGridFixtures.FindPart<Border>(textBox, "PART_BorderElement");
+
+            using (Assert.Multiple())
+            {
+                await Assert.That(isEditing).IsTrue();
+                await Assert.That(textBox.IsFocused).IsTrue();
+                await Assert.That(border.BorderThickness).IsEqualTo(new Thickness(1));
+                await Assert.That((border.BorderBrush as ISolidColorBrush)?.Color).IsEqualTo(expectedColor);
+            }
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
     /// <summary>
     ///     Reads the horizontal offset of the header of the first column from the left edge of the grid.
     /// </summary>
