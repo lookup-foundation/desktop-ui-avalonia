@@ -42,6 +42,7 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<DropDownButtonPage>();
             builder.Services.TryAddScoped<HyperlinkButtonPage>();
             builder.Services.TryAddScoped<RadioButtonPage>();
+            builder.Services.TryAddScoped<SegmentedPage>();
             builder.Services.TryAddScoped<SliderPage>();
             builder.Services.TryAddScoped<SplitButtonPage>();
             builder.Services.TryAddScoped<ToggleButtonPage>();

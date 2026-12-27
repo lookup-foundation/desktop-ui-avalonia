@@ -43,6 +43,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<DropDownButtonViewModel>();
             builder.Services.TryAddScoped<HyperlinkButtonViewModel>();
             builder.Services.TryAddScoped<RadioButtonViewModel>();
+            builder.Services.TryAddScoped<SegmentedViewModel>();
             builder.Services.TryAddScoped<SliderViewModel>();
             builder.Services.TryAddScoped<SplitButtonViewModel>();
             builder.Services.TryAddScoped<ToggleButtonViewModel>();
