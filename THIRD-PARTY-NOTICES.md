@@ -10,6 +10,7 @@ The copyright notice and the license of each project follow.
 | [Avalonia](https://github.com/AvaloniaUI/Avalonia)                                | Copyright (c) AvaloniaUI OÜ                                        | The templates of the color picker and the color previewer in `ColorPicker.axaml` and `ColorPreviewer.axaml` of `source/LookupFoundation.UI.Avalonia.ColorPicker/Styles/Controls`, packed in `LookupFoundation.UI.Avalonia.ColorPicker`.                                                                                                                                                                                                                                                  |
 | [Avalonia](https://github.com/AvaloniaUI/Avalonia)                                | Copyright (c) AvaloniaUI OÜ                                        | The Fluent 2 theme in `source/LookupFoundation.UI.Avalonia.Theme`, packed in `LookupFoundation.UI.Avalonia.Theme`. `MathUtilities` in `source/LookupFoundation.UI.Avalonia/Controls`, and the element realization and recycling of `VirtualizingWrapPanel` and `RealizedWrapElements` in `source/LookupFoundation.UI.Avalonia/Controls/Panels/VirtualizingWrapPanel`, packed in `LookupFoundation.UI.Avalonia`.                                                                          |
 | [ProDataGrid](https://github.com/wieslawsoltes/ProDataGrid)                       | Copyright (c) Wiesław Šoltés                                       | The control templates of the data grid in `source/LookupFoundation.UI.Avalonia.DataGrid/Styles/Controls/DataGrid` and the compact values in `source/LookupFoundation.UI.Avalonia.DataGrid/Styles/Styles.axaml`, packed in `LookupFoundation.UI.Avalonia.DataGrid`. ProCharts in the `ProCharts`, `ProCharts.Skia`, and `ProCharts.Avalonia` folders of `source/LookupFoundation.UI.Avalonia.Charts`, packed in `LookupFoundation.UI.Avalonia.Charts`.                                    |
+| [TreeDataGrid](https://github.com/wieslawsoltes/TreeDataGrid)                     | Copyright (c) Wiesław Šoltés, .NET Foundation and Contributors     | The control templates of the tree data grid in `source/LookupFoundation.UI.Avalonia.TreeDataGrid/Styles/Controls/TreeDataGrid`, packed in `LookupFoundation.UI.Avalonia.TreeDataGrid`.                                                                                                                                                                                                                                                                                                   |
 | [Windows Community Toolkit](https://github.com/CommunityToolkit/Windows)          | Copyright (c) .NET Foundation and Contributors                     | `EqualPanel`, `Segmented`, `SegmentedItem`, `SegmentedAutomationPeer`, `SettingsCard`, `SettingsCardAutomationPeer`, `SettingsCardContentAlignment`, `SettingsExpander`, and `SettingsExpanderAutomationPeer` in the `Panels`, `Segmented`, and `Settings` folders of `source/LookupFoundation.UI.Avalonia/Controls`, with the styles in the `Segmented` and `Settings` folders of `source/LookupFoundation.UI.Avalonia/Styles/Controls`, packed in `LookupFoundation.UI.Avalonia`.      |
 | [WinUI 3](https://github.com/microsoft/microsoft-ui-xaml)                         | Copyright (c) Microsoft Corporation                                | The sizes, brushes, animation values, and layout rules of the progress ring, the info bar, the info badge, the breadcrumb bar, the navigation menu, the type ramp, and the button styles in `source/LookupFoundation.UI.Avalonia`, packed in `LookupFoundation.UI.Avalonia`.                                                                                                                                                                                                             |
 | [WPF](https://github.com/dotnet/wpf)                                              | Copyright (c) .NET Foundation and Contributors                     | `FlowVector` in `source/LookupFoundation.UI.Avalonia/Controls/Panels/VirtualizingWrapPanel`, packed in `LookupFoundation.UI.Avalonia`.                                                                                                                                                                                                                                                                                                                                                   |
@@ -54,6 +55,36 @@ Source: https://github.com/wieslawsoltes/ProDataGrid
 MIT License
 
 Copyright (c) Wiesław Šoltés
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## TreeDataGrid
+
+Source: https://github.com/wieslawsoltes/TreeDataGrid
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2026 Wiesław Šoltés
+Copyright (c) .NET Foundation and Contributors
+All Rights Reserved
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

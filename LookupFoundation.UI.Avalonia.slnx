@@ -16,6 +16,7 @@
         <Project Path="source/LookupFoundation.UI.Avalonia/LookupFoundation.UI.Avalonia.csproj"/>
         <Project Path="source/LookupFoundation.UI.Avalonia.ColorPicker/LookupFoundation.UI.Avalonia.ColorPicker.csproj"/>
         <Project Path="source/LookupFoundation.UI.Avalonia.DataGrid/LookupFoundation.UI.Avalonia.DataGrid.csproj"/>
+        <Project Path="source/LookupFoundation.UI.Avalonia.TreeDataGrid/LookupFoundation.UI.Avalonia.TreeDataGrid.csproj"/>
     </Folder>
     <Folder Name="/Playground/">
         <Project Path="source/LookupFoundation.UI.Avalonia.Playground/LookupFoundation.UI.Avalonia.Playground.csproj"/>

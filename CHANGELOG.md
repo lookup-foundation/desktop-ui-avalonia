@@ -47,6 +47,8 @@
 - A menu item shows `Enter` for the Enter key.
   It showed `Return`.
 - The `subtle` class removes the border, the rounded corners, and the background of a `DataGrid` inside a pane that has a frame.
+- `LookupFoundation.UI.Avalonia.TreeDataGrid` is a Fluent 2 theme of `TreeDataGrid` 12.2.0, a tree with columns.
+  An application binds its rows to the `Model` property.
 
 # 0.1.0
 

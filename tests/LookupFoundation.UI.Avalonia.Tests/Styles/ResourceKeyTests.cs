@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Styling;
 using LookupFoundation.UI.Avalonia.Tests.ColorPicker;
+using LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
 using TUnit.Core.Executors;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
@@ -17,10 +18,13 @@ public sealed partial class ResourceKeyTests
     {
         // Arrange
         var application = Application.Current!;
-        application.Styles.Add(new StyleInclude(ColorPickerWindow.StylesSource)
+        foreach (var source in new[] { ColorPickerWindow.StylesSource, TreeDataGridWindow.StylesSource })
         {
-            Source = ColorPickerWindow.StylesSource
-        });
+            application.Styles.Add(new StyleInclude(source)
+            {
+                Source = source
+            });
+        }
 
         var variant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
         var markupFiles = FindFirstPartyMarkup();

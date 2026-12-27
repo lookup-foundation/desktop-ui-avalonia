@@ -1,0 +1,89 @@
+<!--
+    Portions of this file derive from TreeDataGrid (https://github.com/wieslawsoltes/TreeDataGrid), copyright Wiesław Šoltés, copyright .NET Foundation and Contributors, licensed under the MIT license.
+    See THIRD-PARTY-NOTICES.md in the repository root.
+-->
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- No designer preview: a row renders only in a tree data grid -->
+
+    <ControlTheme x:Key="{x:Type TreeDataGridRow}" TargetType="TreeDataGridRow">
+        <Setter Property="Background" Value="{DynamicResource TreeViewItemBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource TreeViewItemForeground}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="MinHeight" Value="{DynamicResource TableViewRowMinHeight}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <!--
+                    The fill has the margin of a tree view item, behind cells with the full width of the row.
+                    With a margin around the cells, the grid scrolls sideways when a cell takes the focus.
+                -->
+                <Panel Background="Transparent">
+                    <Border
+                        Margin="{DynamicResource TreeViewItemPresenterMargin}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                        <Rectangle
+                            Name="SelectionIndicator"
+                            Width="3"
+                            Height="16"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            RadiusX="1.5"
+                            RadiusY="1.5"
+                            RenderTransform="scaleY(0)"
+                            IsVisible="{TemplateBinding IsSelected}"
+                            Fill="{DynamicResource TreeViewItemSelectionIndicatorFill}">
+                            <Rectangle.Transitions>
+                                <Transitions>
+                                    <TransformOperationsTransition
+                                        Property="RenderTransform"
+                                        Duration="{StaticResource ControlFastAnimationDuration}"
+                                        Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                                </Transitions>
+                            </Rectangle.Transitions>
+                        </Rectangle>
+                    </Border>
+                    <TreeDataGridCellsPresenter
+                        Name="PART_CellsPresenter"
+                        ElementFactory="{TemplateBinding ElementFactory}"
+                        Items="{TemplateBinding Columns}"
+                        Rows="{TemplateBinding Rows}" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource TreeViewItemBackgroundPointerOver}" />
+            <Setter Property="Foreground" Value="{DynamicResource TreeViewItemForegroundPointerOver}" />
+        </Style>
+
+        <Style Selector="^:selected">
+            <Setter Property="Background" Value="{DynamicResource TreeViewItemBackgroundSelected}" />
+            <Setter Property="Foreground" Value="{DynamicResource TreeViewItemForegroundSelected}" />
+            <Style Selector="^ /template/ Rectangle#SelectionIndicator">
+                <Setter Property="RenderTransform" Value="scaleY(1)" />
+            </Style>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{DynamicResource TreeViewItemBackgroundSelectedPointerOver}" />
+                <Setter Property="Foreground" Value="{DynamicResource TreeViewItemForegroundSelectedPointerOver}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Background" Value="{DynamicResource TreeViewItemBackgroundDisabled}" />
+            <Setter Property="Foreground" Value="{DynamicResource TreeViewItemForegroundDisabled}" />
+            <Style Selector="^ /template/ Rectangle#SelectionIndicator">
+                <Setter Property="Fill" Value="{DynamicResource TabularSurfaceSelectionIndicatorFillDisabled}" />
+            </Style>
+            <Style Selector="^:selected">
+                <Setter Property="Background" Value="{DynamicResource TreeViewItemBackgroundSelectedDisabled}" />
+                <Setter Property="Foreground" Value="{DynamicResource TreeViewItemForegroundSelectedDisabled}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

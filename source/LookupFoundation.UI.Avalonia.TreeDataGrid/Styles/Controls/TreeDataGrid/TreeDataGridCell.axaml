@@ -1,0 +1,197 @@
+<!--
+    Portions of this file derive from TreeDataGrid (https://github.com/wieslawsoltes/TreeDataGrid), copyright Wiesław Šoltés, copyright .NET Foundation and Contributors, licensed under the MIT license.
+    See THIRD-PARTY-NOTICES.md in the repository root.
+-->
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="using:Avalonia.Controls.Converters">
+
+    <!-- No designer preview: a cell renders only in a row of a tree data grid -->
+
+    <!-- The focus visual of the theme surrounds a control, where the next row or the edge of the scrolled area covers it -->
+    <FocusAdornerTemplate x:Key="TreeDataGridFocusAdorner">
+        <Border
+            Margin="2,0"
+            BorderBrush="{DynamicResource FocusStrokeColorOuterBrush}"
+            BorderThickness="2"
+            CornerRadius="{DynamicResource ControlCornerRadius}"
+            AdornerLayer.IsClipEnabled="True">
+            <Border
+                BorderBrush="{DynamicResource FocusStrokeColorInnerBrush}"
+                BorderThickness="1"
+                CornerRadius="{DynamicResource ControlCornerRadius}" />
+        </Border>
+    </FocusAdornerTemplate>
+
+    <ControlTheme x:Key="TreeDataGridCellTheme" TargetType="TreeDataGridCell">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="{DynamicResource TableViewCellPadding}" />
+        <Setter Property="FocusAdorner" Value="{StaticResource TreeDataGridFocusAdorner}" />
+
+        <Style Selector="^:selected">
+            <Setter Property="Background" Value="{DynamicResource TreeViewItemBackgroundSelected}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="{x:Type TreeDataGridTextCell}"
+        TargetType="TreeDataGridTextCell"
+        BasedOn="{StaticResource TreeDataGridCellTheme}">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Text="{TemplateBinding Value}"
+                        TextAlignment="{TemplateBinding TextAlignment}"
+                        TextTrimming="{TemplateBinding TextTrimming}"
+                        TextWrapping="{TemplateBinding TextWrapping}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <!-- The border of the text box adds 1 pixel to the padding -->
+        <Style Selector="^:editing">
+            <Setter Property="Padding" Value="11,0" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <TextBox
+                        Name="PART_Edit"
+                        MinHeight="0"
+                        Padding="{TemplateBinding Padding}"
+                        VerticalContentAlignment="Center"
+                        Background="Transparent"
+                        Text="{TemplateBinding Value, Mode=TwoWay}"
+                        TextAlignment="{TemplateBinding TextAlignment}">
+                        <TextBox.Styles>
+                            <Style Selector="DataValidationErrors">
+                                <Setter Property="Theme" Value="{DynamicResource TooltipDataValidationErrors}" />
+                            </Style>
+                        </TextBox.Styles>
+                    </TextBox>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="{x:Type TreeDataGridCheckBoxCell}"
+        TargetType="TreeDataGridCheckBoxCell"
+        BasedOn="{StaticResource TreeDataGridCellTheme}">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <CheckBox
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        IsChecked="{TemplateBinding Value, Mode=TwoWay}"
+                        IsThreeState="{TemplateBinding IsThreeState}"
+                        IsEnabled="{Binding !IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="{x:Type TreeDataGridTemplateCell}"
+        TargetType="TreeDataGridTemplateCell"
+        BasedOn="{StaticResource TreeDataGridCellTheme}">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter
+                    Name="PART_ContentPresenter"
+                    Padding="{TemplateBinding Padding}"
+                    VerticalContentAlignment="Center"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Content="{TemplateBinding Content}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:editing">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter
+                        Name="PART_EditingContentPresenter"
+                        Padding="{TemplateBinding Padding}"
+                        VerticalContentAlignment="Center"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding EditingTemplate}" />
+                </ControlTemplate>
+            </Setter>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="TreeDataGridExpandCollapseChevron" TargetType="ToggleButton">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="Transparent">
+                    <Path
+                        Name="ChevronPath"
+                        MaxWidth="{DynamicResource TreeViewItemExpandCollapseChevronSize}"
+                        MaxHeight="{DynamicResource TreeViewItemExpandCollapseChevronSize}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Data="{DynamicResource TreeViewItemCollapsedChevronPathData}"
+                        Fill="{TemplateBinding Foreground}"
+                        Stretch="Uniform" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:checked /template/ Path#ChevronPath">
+            <Setter Property="Data" Value="{DynamicResource TreeViewItemExpandedChevronPathData}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="{x:Type TreeDataGridExpanderCell}"
+        TargetType="TreeDataGridExpanderCell"
+        BasedOn="{StaticResource TreeDataGridCellTheme}">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Grid.Margin>
+                            <MultiBinding Converter="{x:Static converters:TreeViewItemIndentConverter.Instance}">
+                                <Binding Path="Indent" RelativeSource="{RelativeSource TemplatedParent}" />
+                                <DynamicResource ResourceKey="TreeViewItemIndent" />
+                            </MultiBinding>
+                        </Grid.Margin>
+                        <Panel Width="24" Margin="8,0,0,0">
+                            <ToggleButton
+                                Theme="{StaticResource TreeDataGridExpandCollapseChevron}"
+                                Focusable="False"
+                                IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}"
+                                IsVisible="{TemplateBinding ShowExpander}" />
+                        </Panel>
+                        <Decorator Name="PART_Content" Grid.Column="1" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>
