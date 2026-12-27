@@ -25,13 +25,7 @@
 
         <DataTemplate x:Key="LoadingNameTemplate" x:DataType="sampleData:FileEntry">
             <Panel>
-                <Border
-                    Width="160"
-                    Height="12"
-                    HorizontalAlignment="Left"
-                    Background="{DynamicResource ControlAltFillColorQuarternaryBrush}"
-                    CornerRadius="{DynamicResource ControlCornerRadius}"
-                    IsVisible="{Binding Name, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+                <ui:Skeleton Width="160" IsVisible="{Binding Name, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
                 <TextBlock Text="{Binding Name}" />
             </Panel>
         </DataTemplate>

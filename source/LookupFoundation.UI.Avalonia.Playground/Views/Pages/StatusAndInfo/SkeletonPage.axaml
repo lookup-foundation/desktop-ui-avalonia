@@ -1,0 +1,82 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.StatusAndInfo.SkeletonPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:statusAndInfo="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.StatusAndInfo"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="statusAndInfo:SkeletonViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Skeleton"
+                Description="A skeleton is a gray bar that pulses in the place of a value while the value loads. It fills the available space until you set Width."
+                XamlCode="{Binding Xaml}">
+                <ui:Skeleton Width="{Binding Width}" Height="{Binding Height}" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Width" Target="WidthBox" />
+                            <ComboBox
+                                x:Name="WidthBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Widths}"
+                                SelectedItem="{Binding Width}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Height" Target="HeightBox" />
+                            <ComboBox
+                                x:Name="HeightBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Heights}"
+                                SelectedItem="{Binding Height}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Round skeleton"
+                Description="Set CornerRadius to half the height to show the place of a round picture."
+                XamlCode="{Binding RoundXaml}">
+                <ui:Skeleton
+                    Width="32"
+                    Height="32"
+                    CornerRadius="16" />
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Comment that loads"
+                Description="Click Load again to see two bars until the comment arrives. Turn on Fast load and try again: a value that arrives in less than 300 milliseconds shows no bar."
+                XamlCode="{Binding LoadingXaml}">
+                <Panel>
+                    <StackPanel Spacing="4" IsVisible="{Binding LoadCommand.IsRunning}">
+                        <ui:Skeleton Width="120" Margin="0,4" />
+                        <ui:Skeleton Margin="0,4" />
+                    </StackPanel>
+                    <StackPanel Spacing="4" IsVisible="{Binding !LoadCommand.IsRunning}">
+                        <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding Comment.Author}" />
+                        <TextBlock Text="{Binding Comment.Text}" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Panel>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <CheckBox Content="Fast load" IsChecked="{Binding IsFastLoad}" />
+                        <Button
+                            HorizontalAlignment="Stretch"
+                            Content="Load again"
+                            Command="{Binding LoadCommand}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

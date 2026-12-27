@@ -110,6 +110,7 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<InfoBarPage>();
             builder.Services.TryAddScoped<ProgressBarPage>();
             builder.Services.TryAddScoped<ProgressRingPage>();
+            builder.Services.TryAddScoped<SkeletonPage>();
             builder.Services.TryAddScoped<LabelPage>();
             builder.Services.TryAddScoped<NumericUpDownPage>();
             builder.Services.TryAddScoped<PasswordBoxPage>();
