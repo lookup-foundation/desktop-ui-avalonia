@@ -500,7 +500,7 @@ public partial class PlaygroundViewModel : ObservableObject
                         Header = "PathIcon",
                         Description = "Draws a custom mark from vector geometry.",
                         PageType = typeof(PathIconPage)
-                    },
+                    }
                 ]
             },
             new NavigationItem
@@ -528,7 +528,7 @@ public partial class PlaygroundViewModel : ObservableObject
                         Header = "Flyout",
                         Description = "A pop-up that closes when you click outside it.",
                         PageType = typeof(FlyoutPage)
-                    },
+                    }
                 ]
             },
             new NavigationItem
