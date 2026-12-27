@@ -69,6 +69,13 @@
                     Binding="{Binding HasRings, x:DataType=sampleData:Planet}" />
             </DataGrid.Columns>
         </DataGrid>
+
+        <ui:ProChartView
+            x:Name="PlanetColumns"
+            Height="160"
+            IsItemClickEnabled="True" />
+
+        <ui:ProChartView x:Name="PlanetBars" />
     </StackPanel>
 
 </UserControl>

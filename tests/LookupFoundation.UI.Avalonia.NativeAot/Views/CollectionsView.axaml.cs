@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using LookupFoundation.UI.Avalonia.NativeAot.SampleData;
+using ProCharts;
 
 namespace LookupFoundation.UI.Avalonia.NativeAot.Views;
 
@@ -31,5 +32,15 @@ public sealed partial class CollectionsView : UserControl
 
         PlanetTable.ItemsSource = planets;
         PlanetGrid.ItemsSource = planets;
+        PlanetColumns.ChartModel = CreateMoonChart(ChartSeriesKind.Column, planets);
+        PlanetBars.ChartModel = CreateMoonChart(ChartSeriesKind.Bar, planets);
+    }
+
+    private static ChartModel CreateMoonChart(ChartSeriesKind kind, Planet[] planets)
+    {
+        var dataSource = new StreamingChartDataSource(planets.Length, name: null, kind);
+        dataSource.AppendRange([.. planets.Select((planet, index) => new ChartSample(index, planet.MoonCount, planet.Name))]);
+
+        return new ChartModel { DataSource = dataSource };
     }
 }
