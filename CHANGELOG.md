@@ -8,6 +8,8 @@
 - `LookupFoundation.UI.Avalonia.Charts` draws the columns and the bars of ProCharts 12.2.0.1 in the colors, the font, and the density of the theme.
   A click on a column or a bar, or Enter on the focused one, raises `ItemClicked` of `ProChartView`.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
+- `Skeleton` is a gray bar that shows the place of a value while the value loads.
+  The bar appears after 300 milliseconds and pulses.
 - `SettingsGroup` shows related settings cards and settings expanders on one surface, under a header and a description.
   A line separates the visible rows.
 - The `subtle` class of a `ToggleButton` removes the fill and the border of a button that is switched off.

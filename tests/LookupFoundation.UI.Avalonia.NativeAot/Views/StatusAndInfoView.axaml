@@ -34,6 +34,8 @@
 
         <ui:ProgressRing HorizontalAlignment="Left" IsIndeterminate="True" />
 
+        <ui:Skeleton Width="160" />
+
         <Button
             x:Name="ToolTipTarget"
             Content="Tooltip target"

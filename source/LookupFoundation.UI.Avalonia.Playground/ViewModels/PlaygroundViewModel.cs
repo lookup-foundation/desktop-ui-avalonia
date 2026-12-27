@@ -769,6 +769,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "Skeleton",
+                        Description = "A gray bar that shows the place of a value while the value loads.",
+                        PageType = typeof(SkeletonPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "ToolTip",
                         Description = "A short text that appears when you point at a control.",
                         PageType = typeof(ToolTipPage)

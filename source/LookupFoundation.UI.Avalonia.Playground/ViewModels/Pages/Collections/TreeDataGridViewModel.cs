@@ -223,15 +223,7 @@ public sealed partial class TreeDataGridViewModel : ObservableObject
     public string LoadingFoldersXaml { get; } = string.Join(separator: '\n',
         XamlSnippet.WriteElement("DataTemplate", [("x:Key", "LoadingNameTemplate"), ("x:DataType", "models:FileEntry")],
             XamlSnippet.WriteElement("Panel", [],
-                XamlSnippet.WriteElement("Border",
-                [
-                    ("Width", "160"),
-                    ("Height", "12"),
-                    ("HorizontalAlignment", "Left"),
-                    ("Background", "{DynamicResource ControlAltFillColorQuarternaryBrush}"),
-                    ("CornerRadius", "{DynamicResource ControlCornerRadius}"),
-                    ("IsVisible", "{Binding Name, Converter={x:Static StringConverters.IsNullOrEmpty}}")
-                ]),
+                XamlSnippet.WriteElement("ui:Skeleton", [("Width", "160"), ("IsVisible", "{Binding Name, Converter={x:Static StringConverters.IsNullOrEmpty}}")]),
                 XamlSnippet.WriteElement("TextBlock", [("Text", "{Binding Name}")]))),
         string.Empty,
         XamlSnippet.WriteElement("TreeDataGrid", [("x:Name", "FolderTree"), ("Model", "{Binding Folders}"), ("ShowColumnHeaders", "False")]));
