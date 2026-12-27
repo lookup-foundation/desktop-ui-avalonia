@@ -18,9 +18,7 @@ public sealed class DataGridCellEditorTests
 
     [Test]
     [MatrixDataSource]
-    public async Task RowHeight_CellInEdit_GrowsOnlyByTheGridLine(
-        [Matrix("Text", "MaskedText", "AutoComplete", "ComboBox", "Hyperlink", "ToggleButton", "Numeric", "DatePicker", "TimePicker")] string columnName,
-        [Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density)
+    public async Task RowHeight_CellInEdit_GrowsOnlyByTheGridLine([Matrix("Text", "MaskedText", "AutoComplete", "ComboBox", "Hyperlink", "ToggleButton", "Numeric", "DatePicker", "TimePicker")] string columnName, [Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density)
     {
         // Arrange
         ThemeLookup.FindTheme(Application.Current!).DensityStyle = density;

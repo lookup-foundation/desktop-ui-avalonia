@@ -23,9 +23,7 @@ public sealed class ControlRowTests
 
     [Test]
     [MatrixDataSource]
-    public async Task Height_ControlsOfASingleLine_IsTheHeightOfTheDensity(
-        [Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density,
-        [Matrix(1d, 1.25, 1.5, 2d)] double scaling)
+    public async Task Height_ControlsOfASingleLine_IsTheHeightOfTheDensity([Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density, [Matrix(1d, 1.25, 1.5, 2d)] double scaling)
     {
         // Arrange
         ThemeLookup.FindTheme(Application.Current!).DensityStyle = density;
@@ -40,9 +38,7 @@ public sealed class ControlRowTests
 
     [Test]
     [MatrixDataSource]
-    public async Task Height_DensityChangesInAnOpenWindow_IsTheHeightOfTheOtherDensity(
-        [Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density,
-        [Matrix(1d, 1.25, 1.5, 2d)] double scaling)
+    public async Task Height_DensityChangesInAnOpenWindow_IsTheHeightOfTheOtherDensity([Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density, [Matrix(1d, 1.25, 1.5, 2d)] double scaling)
     {
         // Arrange
         var theme = ThemeLookup.FindTheme(Application.Current!);
@@ -60,9 +56,7 @@ public sealed class ControlRowTests
 
     [Test]
     [MatrixDataSource]
-    public async Task Text_ControlsOfASingleLine_IsOnOneLine(
-        [Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density,
-        [Matrix(1d, 1.25, 1.5, 2d)] double scaling)
+    public async Task Text_ControlsOfASingleLine_IsOnOneLine([Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density, [Matrix(1d, 1.25, 1.5, 2d)] double scaling)
     {
         // Arrange
         ThemeLookup.FindTheme(Application.Current!).DensityStyle = density;
@@ -85,9 +79,7 @@ public sealed class ControlRowTests
 
     [Test]
     [MatrixDataSource]
-    public async Task Position_RowTallerThanTheControl_IsTheVerticalCenter(
-        [Matrix("Button", "AutoCompleteBox", "ComboBox", "EditableComboBox")] string controlName,
-        [Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density)
+    public async Task Position_RowTallerThanTheControl_IsTheVerticalCenter([Matrix("Button", "AutoCompleteBox", "ComboBox", "EditableComboBox")] string controlName, [Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density)
     {
         // Arrange
         ThemeLookup.FindTheme(Application.Current!).DensityStyle = density;

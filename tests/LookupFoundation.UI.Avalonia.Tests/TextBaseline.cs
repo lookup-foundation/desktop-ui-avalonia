@@ -7,7 +7,7 @@ using Avalonia.VisualTree;
 namespace LookupFoundation.UI.Avalonia.Tests;
 
 /// <summary>
-///     Provides the position of the text that a control shows.
+///     Calculates the position of the text that a control shows.
 /// </summary>
 internal static class TextBaseline
 {

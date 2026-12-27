@@ -239,13 +239,13 @@
         <Setter Property="density:ThemePadding.Value" Value="{DynamicResource ButtonPadding}" />
     </Style>
 
-    <!-- A button with its own height or padding, such as a link inside a text, has no minimum height -->
+    <!-- A button with an explicit height or padding has no minimum height -->
     <Style Selector=":is(Button)[Height=NaN][(density|ThemePadding.IsUsed)=True]">
         <Setter Property="MinHeight" Value="{DynamicResource ButtonMinHeight}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
 
-    <!-- The arrows that scroll a long menu are lower than a button -->
+    <!-- The arrows that scroll a long menu are repeat buttons -->
     <Style Selector="ScrollViewer /template/ RepeatButton">
         <Setter Property="Padding" Value="{DynamicResource MenuScrollButtonPadding}" />
     </Style>

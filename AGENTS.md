@@ -83,13 +83,9 @@ The gallery is the executable that runs the playground.
   With the focus, its border is 1 pixel of `ControlStrongStrokeColorDefaultBrush` on each side.
   `Styles/Styles.axaml` overrides the keys of the theme for this border.
   `WindowNotificationManager` puts the newest notification at the edge of the window.
-* A control of a single line is 32 pixels high in the normal density and 28 pixels high in the compact density: a button of each kind, a text box, an auto-complete box, a combo box, a numeric up-down, a date or time picker, and a segmented control.
-  Its text is centered between its top and its bottom.
-  A button with a `Height` or a `Padding` of its own has the height that they give it.
-  In a taller row, a combo box and an auto-complete box are in the vertical center, as a button is.
-  `Styles/Styles.axaml` overrides the sizes of the theme for these heights.
-  The rows of a list, a tree, a menu, a table view, and a data grid have the heights of the theme.
-  The editor of a data grid cell has the height of its row.
+* A control of a single line must be 32 pixels high in the normal density and 28 pixels high in the compact density.
+  Its text must be in the vertical center.
+  The rule doesn't apply to a button with an explicit `Height` or `Padding`, to the rows of a list, a tree, a menu, a table view, or a data grid, or to the editor of a data grid cell.
 * A control of the library takes its colors, corner radii, and font sizes from the resources of the theme.
 * A style class of a stock control adds a variant that the theme lacks, as `subtle` and `danger` of `Button` do.
   It never changes the default look of the control.
