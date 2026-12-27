@@ -125,6 +125,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<ImageViewModel>();
             builder.Services.TryAddScoped<PathIconViewModel>();
             builder.Services.TryAddScoped<ToolTipViewModel>();
+            builder.Services.TryAddScoped<ValueTemplatesViewModel>();
             builder.Services.TryAddScoped<FontIconViewModel>();
             builder.Services.TryAddScoped<ImageIconViewModel>();
 
