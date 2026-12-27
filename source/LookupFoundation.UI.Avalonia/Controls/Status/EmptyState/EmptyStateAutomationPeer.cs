@@ -11,8 +11,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 /// </summary>
 /// <remarks>
 ///     The group is a live region with a polite announcement.
-///     The peer announces the name after the state appears and after its header or its description changes, once for the changes made together.
-///     A hidden state announces nothing.
+///     The peer announces the name after the state appears and after its header or its description changes.
 ///     A name set through <see cref="AutomationProperties.NameProperty" /> takes precedence over the header and the description.
 /// </remarks>
 [PublicAPI]

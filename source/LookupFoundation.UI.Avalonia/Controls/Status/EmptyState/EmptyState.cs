@@ -11,12 +11,9 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///     <para>
 ///         The state centers an icon, a header, and a description.
 ///         The content is an optional action under the description, such as a button that opens a document.
-///         A missing part takes no space.
 ///     </para>
 ///     <para>
-///         The state doesn't take the focus.
 ///         A screen reader announces the header and the description when the state appears and when one of them changes.
-///         It announces nothing while the state or a control that contains it is hidden.
 ///     </para>
 /// </remarks>
 [PublicAPI]
