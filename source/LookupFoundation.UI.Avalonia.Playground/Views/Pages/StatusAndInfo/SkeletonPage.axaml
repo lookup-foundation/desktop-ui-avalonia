@@ -54,7 +54,7 @@
 
             <controls:ControlExample
                 Header="Comment that loads"
-                Description="Click Load again to see two bars until the comment arrives. Turn on Fast load and try again: a value that arrives in less than 300 milliseconds shows no bar."
+                Description="Click Load again to see two bars until the comment arrives. With Fast load, the comment appears immediately."
                 XamlCode="{Binding LoadingXaml}">
                 <Panel>
                     <StackPanel Spacing="4" IsVisible="{Binding LoadCommand.IsRunning}">
