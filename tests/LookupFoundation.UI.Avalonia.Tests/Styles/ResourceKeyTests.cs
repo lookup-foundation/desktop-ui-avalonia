@@ -1,6 +1,8 @@
 using System.Text.RegularExpressions;
 using Avalonia;
+using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Styling;
+using LookupFoundation.UI.Avalonia.Tests.ColorPicker;
 using TUnit.Core.Executors;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
@@ -15,6 +17,11 @@ public sealed partial class ResourceKeyTests
     {
         // Arrange
         var application = Application.Current!;
+        application.Styles.Add(new StyleInclude(ColorPickerWindow.StylesSource)
+        {
+            Source = ColorPickerWindow.StylesSource
+        });
+
         var variant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
         var markupFiles = FindFirstPartyMarkup();
         var definedKeys = markupFiles

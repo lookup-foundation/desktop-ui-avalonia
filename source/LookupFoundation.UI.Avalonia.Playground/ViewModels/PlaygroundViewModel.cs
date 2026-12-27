@@ -167,6 +167,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "ColorPicker",
+                        Description = "A button that opens a spectrum for picking a color.",
+                        PageType = typeof(ColorPickerPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "ComboBox",
                         Description = "A drop-down list for picking one item.",
                         PageType = typeof(ComboBoxPage)

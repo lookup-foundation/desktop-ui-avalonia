@@ -14,6 +14,7 @@ Controls, icons, and navigation for Avalonia desktop applications based on the F
 - Additional controls: info bar, info badge, breadcrumb bar, settings card, content dialog, and more
 - Every icon of Fluent System Icons, drawn the same on every platform
 - Page navigation with a navigation service and a breadcrumb path
+- A color picker with a spectrum, bars for the hue and the opacity, and a field for the color code
 - A sortable, groupable data grid built on ProDataGrid
 - Column and bar charts built on ProCharts, in the colors of the theme
 - Native AOT and trimming support for the packages an application ships
@@ -79,4 +80,16 @@ dotnet add package LookupFoundation.UI.Avalonia.Charts
 
 ```xml
 <StyleInclude Source="avares://LookupFoundation.UI.Avalonia.Charts/Styles/Styles.axaml" />
+```
+
+### ColorPicker
+
+If your application shows a color picker, add its theme and include the styles next to the styles of the library:
+
+```shell
+dotnet add package LookupFoundation.UI.Avalonia.ColorPicker
+```
+
+```xml
+<StyleInclude Source="avares://LookupFoundation.UI.Avalonia.ColorPicker/Styles/Styles.axaml" />
 ```

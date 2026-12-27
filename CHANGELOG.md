@@ -10,6 +10,8 @@
 - The `icon` class of a `Button` and a `ToggleButton` makes the button a square of 32 pixels, or of 28 pixels in the compact density.
 - With a light accent color, a link and an accent button of the dark theme have the hue of the accent color.
   They were white or almost white.
+- `LookupFoundation.UI.Avalonia.ColorPicker` is a package with a theme of the Avalonia `ColorPicker`.
+  The picker opens a spectrum, a bar for the hue, a bar for the opacity, and a field for the color code.
 - With a light accent color, a link of the light theme is darker and easier to read.
 - `NavigationMenu` of the gallery is a control of `LookupFoundation.UI.Avalonia` in the namespace `LookupFoundation.UI.Avalonia.Navigation`.
   It replaces `LookupFoundation.UI.Avalonia.Playground.Controls.NavigationMenu`.

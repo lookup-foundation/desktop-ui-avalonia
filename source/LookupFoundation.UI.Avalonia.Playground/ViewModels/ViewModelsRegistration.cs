@@ -39,6 +39,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddTransient<CategoryViewModel>();
             builder.Services.TryAddScoped<ButtonViewModel>();
             builder.Services.TryAddScoped<CheckBoxViewModel>();
+            builder.Services.TryAddScoped<ColorPickerViewModel>();
             builder.Services.TryAddScoped<ComboBoxViewModel>();
             builder.Services.TryAddScoped<DropDownButtonViewModel>();
             builder.Services.TryAddScoped<HyperlinkButtonViewModel>();

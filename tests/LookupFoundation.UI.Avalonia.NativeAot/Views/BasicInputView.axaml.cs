@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.VisualTree;
 
 namespace LookupFoundation.UI.Avalonia.NativeAot.Views;
 
@@ -16,10 +17,13 @@ public sealed partial class BasicInputView : UserControl
     }
 
     /// <summary>
-    ///     Opens the drop-down list of the combo box.
+    ///     Opens the drop-down list of the combo box and the flyout of the color picker.
     /// </summary>
     public void OpenPopups()
     {
         Sizes.IsDropDownOpen = true;
+
+        var colorButton = PenColor.GetVisualDescendants().OfType<DropDownButton>().First();
+        colorButton.Flyout!.ShowAt(colorButton);
     }
 }
