@@ -1,0 +1,92 @@
+<!--
+    Portions of this file derive from TreeDataGrid (https://github.com/wieslawsoltes/TreeDataGrid), copyright Wiesław Šoltés, copyright .NET Foundation and Contributors, licensed under the MIT license.
+    See THIRD-PARTY-NOTICES.md in the repository root.
+-->
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons">
+
+    <!-- No designer preview: a column header renders only in a tree data grid -->
+
+    <ControlTheme x:Key="{x:Type TreeDataGridColumnHeader}" TargetType="TreeDataGridColumnHeader">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TabularSurfaceHeaderForeground}" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="FontWeight" Value="{DynamicResource TableViewHeaderFontWeight}" />
+        <Setter Property="MinHeight" Value="{DynamicResource TableViewRowMinHeight}" />
+        <Setter Property="Padding" Value="{DynamicResource TableViewHeaderCellPadding}" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FocusAdorner" Value="{StaticResource TreeDataGridFocusAdorner}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Panel>
+                        <Grid Margin="{TemplateBinding Padding}" ColumnDefinitions="*,Auto">
+                            <ContentPresenter
+                                Name="PART_ContentPresenter"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Content="{TemplateBinding Header}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                TextTrimming="CharacterEllipsis" />
+                            <!-- The transparent icon reserves its width: a column doesn't change its width when the grid sorts by it -->
+                            <icons:SymbolIcon
+                                Name="SortIcon"
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Symbol="ArrowUp"
+                                RenderTransformOrigin="50%,50%"
+                                RenderTransform="none"
+                                Opacity="0">
+                                <icons:SymbolIcon.Transitions>
+                                    <Transitions>
+                                        <TransformOperationsTransition Property="RenderTransform" Duration="{StaticResource ControlNormalAnimationDuration}" />
+                                    </Transitions>
+                                </icons:SymbolIcon.Transitions>
+                            </icons:SymbolIcon>
+                        </Grid>
+                        <Thumb
+                            Name="PART_Resizer"
+                            Theme="{StaticResource TableViewColumnHeaderResizerTemplate}"
+                            Width="{DynamicResource TableViewResizeGripperWidth}"
+                            HorizontalAlignment="Right"
+                            Cursor="SizeWestEast"
+                            IsVisible="{TemplateBinding CanUserResize}" />
+                    </Panel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource TabularSurfaceHeaderBackgroundPointerOver}" />
+            <Setter Property="Foreground" Value="{DynamicResource TabularSurfaceHeaderForegroundPointerOver}" />
+        </Style>
+
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="{DynamicResource TabularSurfaceHeaderBackgroundPressed}" />
+            <Setter Property="Foreground" Value="{DynamicResource TabularSurfaceHeaderForegroundPressed}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource TabularSurfaceRowForegroundDisabled}" />
+        </Style>
+
+        <Style Selector="^[SortDirection=Ascending] /template/ icons|SymbolIcon#SortIcon">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+
+        <Style Selector="^[SortDirection=Descending] /template/ icons|SymbolIcon#SortIcon">
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="RenderTransform" Value="rotate(180deg)" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

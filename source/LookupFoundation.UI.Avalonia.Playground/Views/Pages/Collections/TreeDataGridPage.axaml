@@ -1,0 +1,155 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Collections.TreeDataGridPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:collections="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Collections"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="collections:TreeDataGridViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="IconNameTemplate" x:DataType="sampleData:FileEntry">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <ui:SymbolIcon Symbol="Folder" IsVisible="{Binding IsFolder}" />
+                <ui:SymbolIcon Symbol="Document" IsVisible="{Binding !IsFolder}" />
+                <TextBlock Text="{Binding Name}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="LoadingNameTemplate" x:DataType="sampleData:FileEntry">
+            <Panel>
+                <Border
+                    Width="160"
+                    Height="12"
+                    HorizontalAlignment="Left"
+                    Background="{DynamicResource ControlAltFillColorQuarternaryBrush}"
+                    CornerRadius="{DynamicResource ControlCornerRadius}"
+                    IsVisible="{Binding Name, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+                <TextBlock Text="{Binding Name}" />
+            </Panel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Tree data grid"
+                        Description="A tree data grid shows a hierarchy with columns and scrolls smoothly through thousands of rows. Click a chevron or press the right arrow key to expand a folder, and click a column header to sort the entries."
+                        XamlCode="{Binding FoldersXaml}"
+                        CSharpCode="{Binding FoldersCode}"
+                        Output="{Binding FoldersOutput}">
+                        <TreeDataGrid
+                            Height="320"
+                            Model="{Binding Folders}"
+                            SelectionMode="{Binding SelectionMode}"
+                            ShowColumnHeaders="{Binding ShowColumnHeaders}"
+                            CanUserResizeColumns="{Binding CanUserResizeColumns}"
+                            CanUserSortColumns="{Binding CanUserSortColumns}"
+                            IsEnabled="{Binding IsGridEnabled}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="SelectionMode" Target="SelectionModeBox" />
+                                    <ComboBox
+                                        x:Name="SelectionModeBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding SelectionModes}"
+                                        SelectedItem="{Binding SelectionMode}" />
+                                </StackPanel>
+                                <CheckBox Content="ShowColumnHeaders" IsChecked="{Binding ShowColumnHeaders}" />
+                                <CheckBox Content="CanUserResizeColumns" IsChecked="{Binding CanUserResizeColumns}" />
+                                <CheckBox Content="CanUserSortColumns" IsChecked="{Binding CanUserSortColumns}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsGridEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Icons in the rows"
+                        Description="A template column draws its cells with a data template of the page. Set ShowColumnHeaders to False for a tree with one column."
+                        XamlCode="{Binding IconFoldersXaml}"
+                        CSharpCode="{Binding IconFoldersCode}">
+                        <TreeDataGrid
+                            x:Name="IconTree"
+                            Height="288"
+                            Model="{Binding IconFolders}"
+                            ShowColumnHeaders="False" />
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Files that load in the background"
+                        Description="Expand a folder to load its files: a gray bar shows until they arrive. You can select and expand other folders in the meantime."
+                        XamlCode="{Binding LoadingFoldersXaml}"
+                        CSharpCode="{Binding LoadingFoldersCode}">
+                        <TreeDataGrid
+                            x:Name="LoadingTree"
+                            Height="288"
+                            Model="{Binding LoadingFolders}"
+                            ShowColumnHeaders="False" />
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Column header">
+                        <DataTemplate>
+                            <TreeDataGrid
+                                Width="160"
+                                Height="72"
+                                controls:TabularStatePreview.Part="ColumnHeader"
+                                Model="{x:Static collections:TreeDataGridViewModel.StateFolders}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Header, ascending">
+                        <DataTemplate>
+                            <TreeDataGrid
+                                Width="160"
+                                Height="72"
+                                controls:TabularStatePreview.Part="ColumnHeader"
+                                Model="{x:Static collections:TreeDataGridViewModel.AscendingStateFolders}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Header, descending">
+                        <DataTemplate>
+                            <TreeDataGrid
+                                Width="160"
+                                Height="72"
+                                controls:TabularStatePreview.Part="ColumnHeader"
+                                Model="{x:Static collections:TreeDataGridViewModel.DescendingStateFolders}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Row">
+                        <DataTemplate>
+                            <TreeDataGrid
+                                Width="160"
+                                controls:TabularStatePreview.Part="Row"
+                                Model="{x:Static collections:TreeDataGridViewModel.StateFolders}"
+                                ShowColumnHeaders="False" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Row, selected">
+                        <DataTemplate>
+                            <TreeDataGrid
+                                Width="160"
+                                controls:TabularStatePreview.Part="SelectedRow"
+                                Model="{x:Static collections:TreeDataGridViewModel.StateFolders}"
+                                ShowColumnHeaders="False" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

@@ -15,7 +15,7 @@ namespace Build.Pipeline.Testing;
 /// <remarks>
 ///     The step publishes the Native AOT test application to the <c>aot</c> folder of the output directory.
 ///     The application includes the styles of the libraries and creates their controls.
-///     A trimming or AOT warning fails the step.
+///     A trimming or AOT warning fails the step, unless <c>WarningsNotAsErrors</c> of the application lists it.
 ///     The step then starts the published application <see cref="StartCount" /> times.
 ///     The application closes after its window renders the first frame.
 ///     A non-zero exit code or a run longer than <see cref="SmokeRunTimeout" /> fails the step.

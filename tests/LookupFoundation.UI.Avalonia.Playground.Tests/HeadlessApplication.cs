@@ -5,7 +5,7 @@ using Avalonia.Markup.Xaml.Styling;
 namespace LookupFoundation.UI.Avalonia.Playground.Tests;
 
 /// <summary>
-///     Represents the test application that runs the styles of the library, the data grid theme, the color picker theme, and the playground styles on the headless platform with Skia rendering, in the order in which the playground application includes them.
+///     Represents the test application that runs the styles of the library, the opt-in themes, and the playground styles on the headless platform with Skia rendering, in the order in which the playground application includes them.
 /// </summary>
 public sealed class HeadlessApplication : Application
 {
@@ -14,6 +14,7 @@ public sealed class HeadlessApplication : Application
         new("avares://LookupFoundation.UI.Avalonia/Styles/Styles.axaml"),
         new("avares://LookupFoundation.UI.Avalonia.DataGrid/Styles/Styles.axaml"),
         new("avares://LookupFoundation.UI.Avalonia.ColorPicker/Styles/Styles.axaml"),
+        new("avares://LookupFoundation.UI.Avalonia.TreeDataGrid/Styles/Styles.axaml"),
         new("avares://LookupFoundation.UI.Avalonia.Playground/Styles/Styles.axaml")
     ];
 

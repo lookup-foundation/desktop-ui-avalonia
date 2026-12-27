@@ -51,6 +51,8 @@
   In the hour after the clocks went back, a time of 40 minutes ago was `20 minutes from now`.
 - `DateTimeConverters.ToRelativeTime` reads a value of the kind `Utc` as a UTC time.
   It read the value as a local time.
+- `LookupFoundation.UI.Avalonia.TreeDataGrid` is a Fluent 2 theme of `TreeDataGrid` 12.2.0, a tree with columns.
+  An application binds its rows to the `Model` property.
 
 # 0.1.0
 

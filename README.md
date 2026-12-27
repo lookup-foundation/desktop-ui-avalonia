@@ -16,6 +16,7 @@ Controls, icons, and navigation for Avalonia desktop applications based on the F
 - Page navigation with a navigation service and a breadcrumb path
 - A color picker with a spectrum, bars for the hue and the opacity, and a field for the color code
 - A sortable, groupable data grid built on ProDataGrid
+- A tree with columns built on TreeDataGrid, for thousands of rows
 - Column and bar charts built on ProCharts, in the colors of the theme
 - Native AOT and trimming support for the packages an application ships
 
@@ -92,4 +93,16 @@ dotnet add package LookupFoundation.UI.Avalonia.ColorPicker
 
 ```xml
 <StyleInclude Source="avares://LookupFoundation.UI.Avalonia.ColorPicker/Styles/Styles.axaml" />
+```
+
+### TreeDataGrid
+
+If your application shows a tree with columns, add the theme of TreeDataGrid and include its styles next to the styles of the library:
+
+```shell
+dotnet add package LookupFoundation.UI.Avalonia.TreeDataGrid
+```
+
+```xml
+<StyleInclude Source="avares://LookupFoundation.UI.Avalonia.TreeDataGrid/Styles/Styles.axaml" />
 ```

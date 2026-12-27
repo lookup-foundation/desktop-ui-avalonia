@@ -1,0 +1,27 @@
+<Styles
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- No designer preview: the rows and the columns of a tree data grid come from a source that the code creates -->
+
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="/Styles/Controls/TreeDataGrid/TreeDataGrid.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <!--
+        The expander column shows a second cell inside the expander cell.
+        Its padding starts the text of a row where a tree view item starts its header.
+    -->
+    <Style Selector="TreeDataGridExpanderCell :is(TreeDataGridCell)">
+        <Setter Property="Padding" Value="4,0" />
+        <Setter Property="KeyboardNavigation.IsTabStop" Value="False" />
+    </Style>
+    <Style Selector="TreeDataGridExpanderCell TreeDataGridTextCell:editing">
+        <Setter Property="Padding" Value="3,0" />
+    </Style>
+
+</Styles>

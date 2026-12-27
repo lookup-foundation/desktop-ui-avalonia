@@ -53,6 +53,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<ListBoxViewModel>();
             builder.Services.TryAddScoped<ProChartViewViewModel>();
             builder.Services.TryAddScoped<TableViewViewModel>();
+            builder.Services.TryAddScoped<TreeDataGridViewModel>();
             builder.Services.TryAddScoped<TreeViewViewModel>();
             builder.Services.TryAddScoped<VirtualizingItemsControlViewModel>();
             builder.Services.TryAddScoped<ColorsViewModel>();
