@@ -6,6 +6,7 @@
 - A focused text box has an even neutral border of 1 pixel, without the line in the accent color.
 - The auto-complete box, the numeric up-down, the button spinner, the calendar date picker, and the editable combo box draw their focus in the same way.
 - A focused numeric up-down with a validation error keeps the color of the error.
+- A menu item shows `Enter` for the Enter key, and no longer `Return`.
 
 # 0.1.0
 
