@@ -89,6 +89,7 @@ Upstream code is third-party source that the repository changes in place:
   `Styles/Styles.axaml` overrides the keys of the theme for this border.
   `WindowNotificationManager` puts the newest notification at the edge of the window.
   The flyout of `ColorPicker` must show the spectrum, the bars, and the color code in one panel.
+  `ColorPreviewer` must be one strip with lighter shades on the left and darker shades on the right.
 * A control of a single line must be 32 pixels high in the normal density and 28 pixels high in the compact density.
   Its text must be in the vertical center.
   The rule doesn't apply to a button with an explicit `Height` or `Padding`, to the rows of a list, a tree, a menu, a table view, or a data grid, or to the editor of a data grid cell.
@@ -329,7 +330,7 @@ Put code into the project of its subject:
 * `source/LookupFoundation.UI.Avalonia.Theme` — A marked fix of the Fluent 2 theme.
 * `source/LookupFoundation.UI.Avalonia.DataGrid` — The theme of `DataGrid`.
 * `source/LookupFoundation.UI.Avalonia.Charts` — The theme of `ProChartView` and the additions to ProCharts.
-* `source/LookupFoundation.UI.Avalonia.ColorPicker` — The theme of `ColorPicker`.
+* `source/LookupFoundation.UI.Avalonia.ColorPicker` — The themes of `ColorPicker` and `ColorPreviewer`.
 * `source/LookupFoundation.UI.Avalonia.Playground` — A page of a control, its view model, and the sample data.
 * `source/LookupFoundation.UI.Avalonia.Gallery` — The start of the gallery application.
 * `tests/LookupFoundation.UI.Avalonia.Tests` — A test of the library, the theme, or an opt-in package.
