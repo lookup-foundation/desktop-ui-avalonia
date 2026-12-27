@@ -69,9 +69,9 @@ internal static class DataGridFixtures
     /// </summary>
     /// <param name="items">The items of the rows, or a collection view that groups them.</param>
     /// <returns>The data grid.</returns>
-    public static global::Avalonia.Controls.DataGrid CreateDataGrid(IEnumerable items)
+    public static DataGrid CreateDataGrid(IEnumerable items)
     {
-        return new global::Avalonia.Controls.DataGrid
+        return new DataGrid
         {
             ItemsSource = items,
             Columns =
