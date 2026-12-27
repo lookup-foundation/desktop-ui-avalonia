@@ -14,6 +14,7 @@ Controls, icons, and navigation for Avalonia desktop applications based on the F
 - Additional controls: info bar, info badge, breadcrumb bar, settings card, content dialog, and more
 - Every icon of Fluent System Icons, drawn the same on every platform
 - Page navigation with a navigation service and a breadcrumb path
+- A color picker with a spectrum, bars for the hue and the opacity, and a field for the color code
 - A sortable, groupable data grid built on ProDataGrid
 - Native AOT and trimming support for the packages an application ships
 
@@ -43,6 +44,8 @@ Include the styles of the library in your application:
 
 The library draws its text in Segoe UI.
 On Linux and macOS, the text takes the default font of the system.
+
+If your application shows a color picker, add the `LookupFoundation.UI.Avalonia.ColorPicker` package and include `avares://LookupFoundation.UI.Avalonia.ColorPicker/Styles/Styles.axaml` next to the styles of the library.
 
 If your application shows a data grid, add the `LookupFoundation.UI.Avalonia.DataGrid` package and include `avares://LookupFoundation.UI.Avalonia.DataGrid/Styles/Styles.axaml` next to the styles of the library.
 

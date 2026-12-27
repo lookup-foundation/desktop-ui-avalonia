@@ -38,6 +38,7 @@
     <ItemGroup>
         <ProjectReference Include="..\LookupFoundation.UI.Avalonia\LookupFoundation.UI.Avalonia.csproj"/>
         <ProjectReference Include="..\LookupFoundation.UI.Avalonia.DataGrid\LookupFoundation.UI.Avalonia.DataGrid.csproj"/>
+        <ProjectReference Include="..\LookupFoundation.UI.Avalonia.ColorPicker\LookupFoundation.UI.Avalonia.ColorPicker.csproj"/>
     </ItemGroup>
 
 </Project>

@@ -1,0 +1,30 @@
+<Styles
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <StackPanel Margin="20" Spacing="12">
+            <ColorPicker Color="#1E90FF" />
+            <ColorSpectrum
+                Width="240"
+                Height="240"
+                Color="#1E90FF" />
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="/Styles/Controls/ColorPicker.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent2.axaml" />
+
+    <!-- The theme of Avalonia draws the outline of the spectrum with a brush that the Fluent 2 theme doesn't define -->
+    <Style Selector="ColorSpectrum /template/ Rectangle#BorderRectangle, ColorSpectrum /template/ Ellipse#BorderEllipse">
+        <Setter Property="Stroke" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+    </Style>
+
+</Styles>

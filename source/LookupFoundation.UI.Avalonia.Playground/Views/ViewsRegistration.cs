@@ -38,6 +38,7 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<PageViewer>();
             builder.Services.TryAddScoped<ButtonPage>();
             builder.Services.TryAddScoped<CheckBoxPage>();
+            builder.Services.TryAddScoped<ColorPickerPage>();
             builder.Services.TryAddScoped<ComboBoxPage>();
             builder.Services.TryAddScoped<DropDownButtonPage>();
             builder.Services.TryAddScoped<HyperlinkButtonPage>();

@@ -37,7 +37,7 @@ dotnet tool restore
 
 | Folder    | Contains                                                                           |
 |-----------|------------------------------------------------------------------------------------|
-| `source`  | The library, the theme, the DataGrid theme, the playground, and the gallery.       |
+| `source`  | The library, the theme packages, the playground, and the gallery.                  |
 | `tests`   | The tests of the library and the playground, and the Native AOT check application. |
 | `build`   | The build pipeline.                                                                |
 | `.github` | The workflows and the templates of the issues and the pull requests.               |

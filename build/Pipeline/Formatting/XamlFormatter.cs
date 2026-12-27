@@ -99,6 +99,7 @@ public static partial class XamlFormatter
         [
             Projects.LookupFoundation_UI_Avalonia,
             Projects.LookupFoundation_UI_Avalonia_DataGrid,
+            Projects.LookupFoundation_UI_Avalonia_ColorPicker,
             Projects.LookupFoundation_UI_Avalonia_Playground,
             Projects.LookupFoundation_UI_Avalonia_Gallery,
             Projects.LookupFoundation_UI_Avalonia_NativeAot

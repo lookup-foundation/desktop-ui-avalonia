@@ -80,6 +80,8 @@
             Maximum="100"
             Value="40" />
 
+        <ColorPicker x:Name="FaceColor" Color="#1E90FF" />
+
         <ComboBox x:Name="Sizes" SelectedIndex="0">
             <ComboBoxItem Content="Small" />
             <ComboBoxItem Content="Medium" />
