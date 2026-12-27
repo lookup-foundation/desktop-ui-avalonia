@@ -171,7 +171,6 @@ public sealed partial class Segmented : SelectingItemsControl
 
         if (change.Property == SelectedIndexProperty)
         {
-            // The selection indicator takes the bounds of the selected segment in the next arrange pass
             InvalidateArrange();
         }
         else if (change.Property == OrientationProperty)
@@ -274,8 +273,6 @@ public sealed partial class Segmented : SelectingItemsControl
             return;
         }
 
-        // The fill slides only from one selected segment to another.
-        // A first selection or a resize places it at once.
         var isSliding = _indicatedIndex >= 0 && selectedIndex != _indicatedIndex;
         _selectionIndicator.Transitions = isSliding ? _selectionIndicatorTransitions : null;
 
