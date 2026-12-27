@@ -1,0 +1,282 @@
+<!--
+    Portions of this file derive from the Windows Community Toolkit (https://github.com/CommunityToolkit/Windows), copyright .NET Foundation and Contributors, licensed under the MIT license.
+    See THIRD-PARTY-NOTICES.md in the repository root.
+-->
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls"
+    xmlns:density="using:LookupFoundation.UI.Avalonia.Density"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons">
+
+    <Design.PreviewWith>
+        <StackPanel Margin="20" Spacing="8">
+            <controls:Segmented>
+                <controls:SegmentedItem Content="Day" />
+                <controls:SegmentedItem Content="Week" />
+                <controls:SegmentedItem Content="Month" IsEnabled="False" />
+            </controls:Segmented>
+            <controls:Segmented Orientation="Vertical">
+                <controls:SegmentedItem Content="List">
+                    <controls:SegmentedItem.Icon>
+                        <icons:SymbolIcon Symbol="List" />
+                    </controls:SegmentedItem.Icon>
+                </controls:SegmentedItem>
+                <controls:SegmentedItem Content="Table">
+                    <controls:SegmentedItem.Icon>
+                        <icons:SymbolIcon Symbol="Table" />
+                    </controls:SegmentedItem.Icon>
+                </controls:SegmentedItem>
+            </controls:Segmented>
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <!-- The padding of the control adds 4 pixels to the height of a segment -->
+    <ResourceDictionary.MergedDictionaries>
+        <density:DensityResources>
+            <density:DensityResources.Normal>
+                <ResourceDictionary>
+                    <x:Double x:Key="SegmentedItemMinHeight">28</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Normal>
+            <density:DensityResources.Compact>
+                <ResourceDictionary>
+                    <x:Double x:Key="SegmentedItemMinHeight">24</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Compact>
+        </density:DensityResources>
+    </ResourceDictionary.MergedDictionaries>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="SegmentedBackground" ResourceKey="ControlAltFillColorTertiaryBrush" />
+            <StaticResource x:Key="SegmentedItemBackground" ResourceKey="ControlFillColorTransparentBrush" />
+            <StaticResource x:Key="SegmentedItemBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="SegmentedItemBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="SegmentedItemBackgroundSelected" ResourceKey="ControlSolidFillColorDefaultBrush" />
+            <StaticResource x:Key="SegmentedItemBorderBrushSelected" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SegmentedItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SegmentedItemForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SegmentedItemForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="SegmentedItemForegroundSelected" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SegmentedItemForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="SegmentedBackground" ResourceKey="ControlAltFillColorTertiaryBrush" />
+            <!-- The transparent brush of the theme is white: a fade from white to the dark fill of a selected segment flashes -->
+            <SolidColorBrush x:Key="SegmentedItemBackground" Color="#00454545" />
+            <StaticResource x:Key="SegmentedItemBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="SegmentedItemBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="SegmentedItemBackgroundSelected" ResourceKey="ControlSolidFillColorDefaultBrush" />
+            <StaticResource x:Key="SegmentedItemBorderBrushSelected" ResourceKey="ControlStrokeColorDefaultBrush" />
+            <StaticResource x:Key="SegmentedItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SegmentedItemForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SegmentedItemForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="SegmentedItemForegroundSelected" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SegmentedItemForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Thickness x:Key="SegmentedPadding">2</Thickness>
+    <x:Double x:Key="SegmentedItemSpacing">2</x:Double>
+
+    <!-- A radius below 2 pixels puts the corner of a segment closer to the rounded edge of the control than the padding -->
+    <CornerRadius x:Key="SegmentedItemCornerRadius">3</CornerRadius>
+    <Thickness x:Key="SegmentedItemBorderThicknessSelected">1</Thickness>
+
+    <Thickness x:Key="SegmentedItemContentMargin">12,0,12,0</Thickness>
+    <x:Double x:Key="SegmentedItemIconSize">16</x:Double>
+    <x:Double x:Key="SegmentedItemIconSpacing">8</x:Double>
+
+    <Thickness x:Key="SegmentedItemIconTopContentMargin">7,11,7,5</Thickness>
+    <x:Double x:Key="SegmentedItemIconTopSize">20</x:Double>
+    <x:Double x:Key="SegmentedItemIconTopSpacing">1</x:Double>
+    <x:Double x:Key="SegmentedItemIconTopTextMaxWidth">48</x:Double>
+
+    <ControlTheme x:Key="{x:Type controls:Segmented}" TargetType="controls:Segmented">
+        <Setter Property="Background" Value="{DynamicResource SegmentedBackground}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="{DynamicResource SegmentedPadding}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <!-- The control has no scroll viewer: auto-scroll to the selected segment scrolls the page that hosts the control -->
+        <Setter Property="AutoScrollToSelectedItem" Value="False" />
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate>
+                <StackPanel Orientation="{Binding $parent[controls:Segmented].Orientation}" Spacing="{DynamicResource SegmentedItemSpacing}" />
+            </ItemsPanelTemplate>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Panel>
+                        <!-- The control gives the selected fill the bounds of the selected segment: a canvas keeps these bounds out of the size of the control -->
+                        <Canvas>
+                            <Border
+                                Name="PART_SelectionIndicator"
+                                Background="{DynamicResource SegmentedItemBackgroundSelected}"
+                                BorderBrush="{DynamicResource SegmentedItemBorderBrushSelected}"
+                                BorderThickness="{DynamicResource SegmentedItemBorderThicknessSelected}"
+                                CornerRadius="{DynamicResource SegmentedItemCornerRadius}"
+                                IsVisible="False">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <TransformOperationsTransition
+                                            Property="RenderTransform"
+                                            Duration="{DynamicResource ControlNormalAnimationDuration}"
+                                            Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                                        <DoubleTransition
+                                            Property="Width"
+                                            Duration="{DynamicResource ControlNormalAnimationDuration}"
+                                            Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                                        <DoubleTransition
+                                            Property="Height"
+                                            Duration="{DynamicResource ControlNormalAnimationDuration}"
+                                            Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                                    </Transitions>
+                                </Border.Transitions>
+                            </Border>
+                        </Canvas>
+                        <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                    </Panel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:SegmentedItem}" TargetType="controls:SegmentedItem">
+        <Setter Property="Background" Value="{DynamicResource SegmentedItemBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource SegmentedItemForeground}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource SegmentedItemCornerRadius}" />
+        <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="MinHeight" Value="{DynamicResource SegmentedItemMinHeight}" />
+        <Setter Property="Padding" Value="{DynamicResource SegmentedItemContentMargin}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <!-- The pressed fill shrinks: the transparent panel takes the pointer over the whole segment -->
+                <Panel Background="Transparent">
+                    <Border
+                        Name="StateFill"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        RenderTransform="scale(1)">
+                        <Border.Transitions>
+                            <Transitions>
+                                <BrushTransition Property="Background" Duration="{DynamicResource ControlFasterAnimationDuration}" />
+                                <TransformOperationsTransition
+                                    Property="RenderTransform"
+                                    Duration="{DynamicResource ControlFastAnimationDuration}"
+                                    Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                            </Transitions>
+                        </Border.Transitions>
+                    </Border>
+
+                    <DockPanel
+                        Name="ContentHolder"
+                        Margin="{TemplateBinding Padding}"
+                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                        HorizontalSpacing="{DynamicResource SegmentedItemIconSpacing}">
+                        <Viewbox
+                            Name="PART_IconBox"
+                            DockPanel.Dock="Left"
+                            Width="{DynamicResource SegmentedItemIconSize}"
+                            VerticalAlignment="Center">
+                            <Viewbox.Resources>
+                                <!-- The box shows the 16-pixel design size of a symbol icon unscaled -->
+                                <x:Double x:Key="IconElementThemeHeight">16</x:Double>
+                                <x:Double x:Key="IconElementThemeWidth">16</x:Double>
+                            </Viewbox.Resources>
+                            <ContentPresenter
+                                Name="PART_IconPresenter"
+                                Content="{TemplateBinding Icon}"
+                                Foreground="{TemplateBinding Foreground}" />
+                        </Viewbox>
+
+                        <ContentPresenter
+                            Name="PART_ContentPresenter"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}"
+                            TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:content-only /template/ Viewbox#PART_IconBox">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="^:icon-only">
+            <Style Selector="^ /template/ DockPanel#ContentHolder">
+                <Setter Property="HorizontalSpacing" Value="0" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:icon-top">
+            <Setter Property="Padding" Value="{DynamicResource SegmentedItemIconTopContentMargin}" />
+            <Style Selector="^ /template/ DockPanel#ContentHolder">
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="VerticalSpacing" Value="{DynamicResource SegmentedItemIconTopSpacing}" />
+            </Style>
+            <Style Selector="^ /template/ Viewbox#PART_IconBox">
+                <Setter Property="DockPanel.Dock" Value="Top" />
+                <Setter Property="Width" Value="{DynamicResource SegmentedItemIconTopSize}" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="MaxWidth" Value="{DynamicResource SegmentedItemIconTopTextMaxWidth}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:pointerover:not(:selected)">
+            <Setter Property="Foreground" Value="{DynamicResource SegmentedItemForegroundPointerOver}" />
+            <Style Selector="^ /template/ Border#StateFill">
+                <Setter Property="Background" Value="{DynamicResource SegmentedItemBackgroundPointerOver}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:pressed:not(:selected)">
+            <Setter Property="Foreground" Value="{DynamicResource SegmentedItemForegroundPressed}" />
+            <Style Selector="^ /template/ Border#StateFill">
+                <Setter Property="Background" Value="{DynamicResource SegmentedItemBackgroundPressed}" />
+                <Setter Property="RenderTransform" Value="scale(0.96)" />
+            </Style>
+        </Style>
+
+        <!-- The selection indicator of the control draws the selected fill of its segments -->
+        <Style Selector="^:selected">
+            <Setter Property="Foreground" Value="{DynamicResource SegmentedItemForegroundSelected}" />
+            <Style Selector="^:not(:selection-indicator) /template/ Border#StateFill">
+                <Setter Property="Background" Value="{DynamicResource SegmentedItemBackgroundSelected}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SegmentedItemBorderBrushSelected}" />
+                <Setter Property="BorderThickness" Value="{DynamicResource SegmentedItemBorderThicknessSelected}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:selected:pressed">
+            <Setter Property="Foreground" Value="{DynamicResource SegmentedItemForegroundPressed}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource SegmentedItemForegroundDisabled}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

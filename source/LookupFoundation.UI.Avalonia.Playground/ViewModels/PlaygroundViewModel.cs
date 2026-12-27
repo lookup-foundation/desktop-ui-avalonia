@@ -191,6 +191,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "Segmented",
+                        Description = "Adjoining segments for switching between a few options.",
+                        PageType = typeof(SegmentedPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "Slider",
                         Description = "Drag the thumb along the track to pick a value.",
                         PageType = typeof(SliderPage)
@@ -494,7 +500,7 @@ public partial class PlaygroundViewModel : ObservableObject
                         Header = "PathIcon",
                         Description = "Draws a custom mark from vector geometry.",
                         PageType = typeof(PathIconPage)
-                    },
+                    }
                 ]
             },
             new NavigationItem
@@ -522,7 +528,7 @@ public partial class PlaygroundViewModel : ObservableObject
                         Header = "Flyout",
                         Description = "A pop-up that closes when you click outside it.",
                         PageType = typeof(FlyoutPage)
-                    },
+                    }
                 ]
             },
             new NavigationItem

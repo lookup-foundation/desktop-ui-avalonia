@@ -1,0 +1,167 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.BasicInput.SegmentedPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:basicInput="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.BasicInput"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="basicInput:SegmentedViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Segmented control"
+                        Description="Click a segment to pick one option, or focus the control and press the arrow keys. Set WrapSelection to True to step from the last segment to the first."
+                        XamlCode="{Binding StandardXaml}">
+                        <ui:Segmented
+                            Orientation="{Binding StandardOrientation}"
+                            WrapSelection="{Binding IsStandardSelectionWrapped}"
+                            IsEnabled="{Binding IsStandardEnabled}">
+                            <ui:SegmentedItem Content="Day" />
+                            <ui:SegmentedItem Content="Week" />
+                            <ui:SegmentedItem Content="Month" />
+                        </ui:Segmented>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Orientation" Target="StandardOrientationBox" />
+                                    <ComboBox
+                                        x:Name="StandardOrientationBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Orientations}"
+                                        SelectedItem="{Binding StandardOrientation}" />
+                                </StackPanel>
+                                <CheckBox Content="WrapSelection" IsChecked="{Binding IsStandardSelectionWrapped}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsStandardEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Segments with icons"
+                        Description="Set Icon to show a symbol before the text, or above it in a vertical control. Hover over a segment without text to see its name."
+                        IsXamlExpanded="False"
+                        XamlCode="{Binding IconXaml}">
+                        <ui:Segmented Orientation="{Binding IconOrientation}">
+                            <ui:SegmentedItem
+                                ToolTip.Tip="{Binding ListToolTip}"
+                                AutomationProperties.Name="{Binding ListToolTip}"
+                                Content="{Binding ListContent}">
+                                <ui:SegmentedItem.Icon>
+                                    <ui:SymbolIcon Symbol="TextBulletListLtr" />
+                                </ui:SegmentedItem.Icon>
+                            </ui:SegmentedItem>
+                            <ui:SegmentedItem
+                                ToolTip.Tip="{Binding GridToolTip}"
+                                AutomationProperties.Name="{Binding GridToolTip}"
+                                Content="{Binding GridContent}">
+                                <ui:SegmentedItem.Icon>
+                                    <ui:SymbolIcon Symbol="Grid" />
+                                </ui:SegmentedItem.Icon>
+                            </ui:SegmentedItem>
+                            <ui:SegmentedItem
+                                ToolTip.Tip="{Binding BoardToolTip}"
+                                AutomationProperties.Name="{Binding BoardToolTip}"
+                                Content="{Binding BoardContent}">
+                                <ui:SegmentedItem.Icon>
+                                    <ui:SymbolIcon Symbol="Board" />
+                                </ui:SegmentedItem.Icon>
+                            </ui:SegmentedItem>
+                        </ui:Segmented>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Segment content" Target="IconContentBox" />
+                                    <ComboBox
+                                        x:Name="IconContentBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding IconContents}"
+                                        SelectedItem="{Binding IconContent}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Orientation" Target="IconOrientationBox" />
+                                    <ComboBox
+                                        x:Name="IconOrientationBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Orientations}"
+                                        SelectedItem="{Binding IconOrientation}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Segments of equal width"
+                        Description="Set ItemsPanel to an EqualPanel to give every segment the same width. Resize the window: the segments share the width of a stretched control."
+                        XamlCode="{x:Static basicInput:SegmentedViewModel.EqualWidthXaml}">
+                        <ui:Segmented HorizontalAlignment="Stretch">
+                            <ui:Segmented.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ui:EqualPanel Spacing="{DynamicResource SegmentedItemSpacing}" />
+                                </ItemsPanelTemplate>
+                            </ui:Segmented.ItemsPanel>
+                            <ui:SegmentedItem Content="Day" />
+                            <ui:SegmentedItem Content="Week" />
+                            <ui:SegmentedItem Content="Month" />
+                        </ui:Segmented>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Bound items"
+                        Description="Set ItemsSource to a list, and each of its items becomes a segment. Bind SelectedItem to read the choice or to change it from code."
+                        XamlCode="{x:Static basicInput:SegmentedViewModel.ItemsXaml}">
+                        <ui:Segmented ItemsSource="{Binding Filters}" SelectedItem="{Binding SelectedFilter}" />
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Segment">
+                        <DataTemplate>
+                            <ui:SegmentedItem Content="Week" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Selected segment">
+                        <DataTemplate>
+                            <ui:SegmentedItem Content="Week" IsSelected="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Icon and text">
+                        <DataTemplate>
+                            <ui:SegmentedItem Content="Grid">
+                                <ui:SegmentedItem.Icon>
+                                    <ui:SymbolIcon Symbol="Grid" />
+                                </ui:SegmentedItem.Icon>
+                            </ui:SegmentedItem>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Icon only">
+                        <DataTemplate>
+                            <ui:SegmentedItem AutomationProperties.Name="Grid">
+                                <ui:SegmentedItem.Icon>
+                                    <ui:SymbolIcon Symbol="Grid" />
+                                </ui:SegmentedItem.Icon>
+                            </ui:SegmentedItem>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <ui:SegmentedItem MaxWidth="100" Content="Last seven days" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>
