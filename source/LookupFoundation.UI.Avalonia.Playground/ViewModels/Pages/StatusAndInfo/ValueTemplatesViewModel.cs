@@ -62,7 +62,7 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
             new ValueExample("Missing object", new NullValue(), "new NullValue()"),
             new ValueExample("Missing text or number", new NullValue(NullValueKind.Text), "new NullValue(NullValueKind.Text)"),
             new ValueExample("Missing color", new NullValue(NullValueKind.Color), "new NullValue(NullValueKind.Color)"),
-            new ValueExample("Error", new ErrorValue("TimeoutException", "The price list answered after 30 seconds."), """new ErrorValue("TimeoutException", "The price list answered after 30 seconds.")"""),
+            new ValueExample("Error", new ErrorValue("TimeoutException", "The price service took more than 30 seconds to respond."), """new ErrorValue("TimeoutException", "The price service took more than 30 seconds to respond.")"""),
             new ValueExample("State", new StateValue("Calculated at checkout", "The date depends on the delivery address."), """new StateValue("Calculated at checkout", "The date depends on the delivery address.")""")
         ];
 
@@ -82,7 +82,7 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
             new InspectedProperty { Name = "Manufacturer", Value = new LinkValue(manufacturer, "Company", new RelayCommand(() => PropertiesOutput = $"Opened {manufacturer}")) },
             new InspectedProperty { Name = "Successor", Value = new NullValue() },
             new InspectedProperty { Name = "Weight", Value = new NullValue(NullValueKind.Text) },
-            new InspectedProperty { Name = "Price", Value = new ErrorValue("TimeoutException", "The price list answered after 30 seconds.") },
+            new InspectedProperty { Name = "Price", Value = new ErrorValue("TimeoutException", "The price service took more than 30 seconds to respond.") },
             new InspectedProperty { Name = "Delivery date", Value = new StateValue("Calculated at checkout", "The date depends on the delivery address.") }
         ];
 
@@ -168,7 +168,7 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
             1 => new QuantityValue($"{temperature:N1}", "°C"),
             2 => new ColorValue(StatusColors[number % StatusColors.Length]),
             3 => new VectorValue($"{temperature:N1}", $"{temperature / 2:N1}", "0"),
-            _ => new ErrorValue("TimeoutException", "The sensor answered after 5 seconds.")
+            _ => new ErrorValue("TimeoutException", "The sensor took more than 5 seconds to respond.")
         };
     }
 

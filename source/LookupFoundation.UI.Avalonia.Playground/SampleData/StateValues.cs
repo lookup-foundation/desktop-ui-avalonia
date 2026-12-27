@@ -92,7 +92,7 @@ public static class StateValues
     /// <summary>
     ///     Gets an exception.
     /// </summary>
-    public static FormattedValue Error { get; } = new ErrorValue("TimeoutException", "The price list answered after 30 seconds.");
+    public static FormattedValue Error { get; } = new ErrorValue("TimeoutException", "The price service took more than 30 seconds to respond.");
 
     /// <summary>
     ///     Gets the state of a member without a value.
