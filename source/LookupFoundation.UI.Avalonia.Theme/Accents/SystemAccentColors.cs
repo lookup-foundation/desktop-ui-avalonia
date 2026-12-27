@@ -143,16 +143,25 @@ internal sealed class SystemAccentColors : ResourceProvider
         
         var hslAccent = accentColor.ToHsl();
 
+        // Lookup Foundation: a fixed step turns a light accent color into white, and its dark shades are unreadable on a light page.
+        // An accent color lighter than the default one goes the same share of the way to white and to black as the default one.
+        // The shades that Windows gives its light accent colors are close to these.
+        var defaultLightness = s_defaultSystemAccentColor.ToHsl().L;
+        var darkScale = Math.Max(1, hslAccent.L / defaultLightness);
+        var lightScale = Math.Min(1, (1 - hslAccent.L) / (1 - defaultLightness));
+
         return (
             // Darker shades
-            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L - dark1step).ToRgb(),
-            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L - dark2step).ToRgb(),
-            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L - dark3step).ToRgb(),
+            // Lookup Foundation: scales the step
+            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L - dark1step * darkScale).ToRgb(),
+            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L - dark2step * darkScale).ToRgb(),
+            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L - dark3step * darkScale).ToRgb(),
 
             // Lighter shades
-            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L + light1step).ToRgb(),
-            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L + light2step).ToRgb(),
-            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L + light3step).ToRgb()
+            // Lookup Foundation: scales the step
+            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L + light1step * lightScale).ToRgb(),
+            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L + light2step * lightScale).ToRgb(),
+            new HslColor(hslAccent.A, hslAccent.H, hslAccent.S, hslAccent.L + light3step * lightScale).ToRgb()
         );
     }
     
