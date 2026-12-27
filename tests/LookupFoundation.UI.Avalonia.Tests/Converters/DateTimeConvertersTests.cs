@@ -7,7 +7,7 @@ public sealed class DateTimeConvertersTests
 {
     [Test]
     [Arguments(-2d, "2 hours ago")]
-    [Arguments(-25d, "yesterday")]
+    [Arguments(-24d, "yesterday")]
     [Arguments(-72d, "3 days ago")]
     public async Task ToRelativeTime_LocalTimeInThePast_StatesTheTimeSinceThen(double hoursFromNow, string expectedText)
     {
