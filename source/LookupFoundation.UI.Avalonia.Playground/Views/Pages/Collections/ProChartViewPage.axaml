@@ -1,0 +1,117 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Collections.ProChartViewPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:collections="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Collections"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="collections:ProChartViewViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Column chart"
+                        Description="A column chart shows how often each range of values occurs. Hover over a column to read its range and its count. Set StartText and EndText to name only the two ends of the chart."
+                        XamlCode="{Binding ColumnXaml}"
+                        CSharpCode="{Binding ColumnCode}">
+                        <ui:ProChartView
+                            Height="160"
+                            ChartModel="{Binding DeliveriesByTime}"
+                            StartText="{Binding StartText}"
+                            EndText="{Binding EndText}"
+                            IsEnabled="{Binding IsColumnChartEnabled}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="StartText" Target="StartTextBox" />
+                                    <TextBox x:Name="StartTextBox" Text="{Binding StartText}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="EndText" Target="EndTextBox" />
+                                    <TextBox x:Name="EndTextBox" Text="{Binding EndText}" />
+                                </StackPanel>
+                                <CheckBox Content="Value axis" IsChecked="{Binding IsValueAxisVisible}" />
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsColumnChartEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Bar chart"
+                        Description="Bars suit values with long names: each name has a full line above its bar. The chart grows with the number of bars."
+                        XamlCode="{x:Static collections:ProChartViewViewModel.BarXaml}"
+                        CSharpCode="{x:Static collections:ProChartViewViewModel.BarCode}">
+                        <ui:ProChartView MaxWidth="400" ChartModel="{Binding CitiesByContinent}" />
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Clickable columns"
+                        Description="Set IsItemClickEnabled to True to react to a click on a column. The space above a low column belongs to it too. From the keyboard, press Tab, move with the arrow keys, and press Enter."
+                        XamlCode="{x:Static collections:ProChartViewViewModel.ClickXaml}"
+                        CSharpCode="{x:Static collections:ProChartViewViewModel.ClickCode}"
+                        Output="{Binding ClickOutput}">
+                        <ui:ProChartView
+                            x:Name="WeekdayChart"
+                            Height="160"
+                            ChartModel="{Binding OrdersByWeekday}"
+                            IsItemClickEnabled="True" />
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix States="Rest,Disabled">
+                    <controls:StateMatrixRow Header="Columns">
+                        <DataTemplate>
+                            <ui:ProChartView
+                                Width="240"
+                                Height="100"
+                                ChartModel="{x:Static collections:ProChartViewViewModel.StateColumns}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Texts at the ends">
+                        <DataTemplate>
+                            <ui:ProChartView
+                                Width="240"
+                                Height="100"
+                                ChartModel="{x:Static collections:ProChartViewViewModel.StateColumns}"
+                                StartText="0 min"
+                                EndText="60 min" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Names of the columns">
+                        <DataTemplate>
+                            <ui:ProChartView
+                                Width="240"
+                                Height="100"
+                                ChartModel="{x:Static collections:ProChartViewViewModel.StateNamedColumns}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Numbers below zero">
+                        <DataTemplate>
+                            <ui:ProChartView
+                                Width="240"
+                                Height="100"
+                                ChartModel="{x:Static collections:ProChartViewViewModel.StateNegativeColumns}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Bars">
+                        <DataTemplate>
+                            <ui:ProChartView Width="240" ChartModel="{x:Static collections:ProChartViewViewModel.StateBars}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

@@ -49,6 +49,7 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<ToggleSwitchPage>();
             builder.Services.TryAddScoped<DataGridPage>();
             builder.Services.TryAddScoped<ListBoxPage>();
+            builder.Services.TryAddScoped<ProChartViewPage>();
             builder.Services.TryAddScoped<TableViewPage>();
             builder.Services.TryAddScoped<TreeViewPage>();
             builder.Services.TryAddScoped<VirtualizingItemsControlPage>();
