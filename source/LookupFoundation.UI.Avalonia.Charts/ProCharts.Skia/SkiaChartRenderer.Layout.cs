@@ -492,6 +492,7 @@ namespace ProCharts.Skia
             return new SKPaint
             {
                 Color = color,
+                Typeface = _textTypeface, // Lookup Foundation
                 TextSize = textSize,
                 IsAntialias = true,
                 SubpixelText = true,

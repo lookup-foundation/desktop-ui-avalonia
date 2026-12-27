@@ -284,6 +284,7 @@ namespace ProCharts.Skia
             SeriesStyles = source.SeriesStyles;
             CoreTheme = source.CoreTheme;
             CoreSeriesStyles = source.CoreSeriesStyles;
+            CopyItemStyle(source); // Lookup Foundation
         }
 
         public SKColor Background { get; set; } = SKColors.White;

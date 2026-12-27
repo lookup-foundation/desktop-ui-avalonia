@@ -25,7 +25,7 @@ using SkiaSharp;
 
 namespace ProCharts.Avalonia
 {
-    public sealed class ProChartView : Control
+    public sealed partial class ProChartView : Control // Lookup Foundation
     {
         private static readonly SkiaChartStyle DefaultStyle = new();
         private static readonly SkiaChartTheme DarkThemeDefaults = new()
@@ -118,6 +118,7 @@ namespace ProCharts.Avalonia
         static ProChartView()
         {
             AffectsRender<ProChartView>(ChartModelProperty, ChartStyleProperty, ShowCrosshairProperty);
+            RegisterItemHandlers(); // Lookup Foundation
         }
 
         public ProChartView()
@@ -295,6 +296,7 @@ namespace ProCharts.Avalonia
         public override void Render(DrawingContext context)
         {
             base.Render(context);
+            RenderItems(context); // Lookup Foundation: Skia draws a text without the fallback fonts
 
             EnsureBitmap();
             if (_bitmap == null)
@@ -696,6 +698,7 @@ namespace ProCharts.Avalonia
             style.CoreTheme = model.Theme;
             style.CoreSeriesStyles = model.SeriesStyles;
             ApplyThemeVariantDefaults(style, model);
+            ApplyControlTheme(style); // Lookup Foundation
 
             return style;
         }
@@ -803,6 +806,7 @@ namespace ProCharts.Avalonia
         /// <remarks>Uses the displayed snapshot and effective axes/theme; category labels are optional.</remarks>
         public SkiaChartHitTestResult? HitTest(Point point)
         {
+            if (GetItemSeries() is { } items) return HitTestItem(items, point); // Lookup Foundation: the space above a low column belongs to the column
             var snapshot = ChartModel?.Snapshot;
             if (snapshot == null || snapshot.Series.Count == 0 ||
                 !double.IsFinite(point.X) || !double.IsFinite(point.Y)) return null;
@@ -919,7 +923,7 @@ namespace ProCharts.Avalonia
 
             if (!string.IsNullOrWhiteSpace(hit.Category))
             {
-                return $"{seriesName} - {hit.Category}: {FormatAxisValue(valueAxis, hit.Value)}";
+                return FormatItem(seriesName, hit, valueAxis); // Lookup Foundation: a number without a format shows 17 digits
             }
 
             return $"{seriesName}: {FormatAxisValue(valueAxis, hit.Value)}";

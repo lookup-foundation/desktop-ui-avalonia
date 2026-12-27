@@ -1128,7 +1128,7 @@ namespace ProCharts.Skia
                 }
                 else
                 {
-                    canvas.DrawRect(rect, barPaint);
+                    DrawItem(canvas, rect, barPaint, style, i, value.Value - baseline, isHorizontal: false); // Lookup Foundation
                 }
 
                 if (strokePaint != null)
@@ -1224,7 +1224,7 @@ namespace ProCharts.Skia
                 }
                 else
                 {
-                    canvas.DrawRect(rect, barPaint);
+                    DrawItem(canvas, rect, barPaint, style, i, value.Value - baseline, isHorizontal: true); // Lookup Foundation
                 }
 
                 if (strokePaint != null)

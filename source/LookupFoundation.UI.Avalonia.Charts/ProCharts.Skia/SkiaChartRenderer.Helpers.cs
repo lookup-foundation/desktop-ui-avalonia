@@ -175,6 +175,7 @@ namespace ProCharts.Skia
                 hash = (hash * 31) + HashSeriesStyles(style.SeriesStyles);
                 hash = (hash * 31) + HashChartTheme(style.CoreTheme);
                 hash = (hash * 31) + HashChartSeriesStyles(style.CoreSeriesStyles);
+                hash = (hash * 31) + style.GetItemStyleHash(); // Lookup Foundation
 
                 return hash;
             }
@@ -385,6 +386,7 @@ namespace ProCharts.Skia
 
         private static SkiaChartStyle ResolveStyle(SkiaChartStyle style)
         {
+            _textTypeface = style.Typeface; // Lookup Foundation: the method that creates a text has no style
             var theme = style.Theme;
             var coreTheme = style.CoreTheme;
             if (theme == null && coreTheme == null)
