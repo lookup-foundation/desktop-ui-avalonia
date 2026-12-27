@@ -98,7 +98,9 @@ public static partial class XamlFormatter
         FileInfo[] projects =
         [
             Projects.LookupFoundation_UI_Avalonia,
+            Projects.LookupFoundation_UI_Avalonia_Charts,
             Projects.LookupFoundation_UI_Avalonia_DataGrid,
+            Projects.LookupFoundation_UI_Avalonia_ColorPicker,
             Projects.LookupFoundation_UI_Avalonia_TreeDataGrid,
             Projects.LookupFoundation_UI_Avalonia_Playground,
             Projects.LookupFoundation_UI_Avalonia_Gallery,

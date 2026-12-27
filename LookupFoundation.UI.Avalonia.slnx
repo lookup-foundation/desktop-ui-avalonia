@@ -14,6 +14,7 @@
     </Folder>
     <Folder Name="/UI/">
         <Project Path="source/LookupFoundation.UI.Avalonia/LookupFoundation.UI.Avalonia.csproj"/>
+        <Project Path="source/LookupFoundation.UI.Avalonia.ColorPicker/LookupFoundation.UI.Avalonia.ColorPicker.csproj"/>
         <Project Path="source/LookupFoundation.UI.Avalonia.DataGrid/LookupFoundation.UI.Avalonia.DataGrid.csproj"/>
         <Project Path="source/LookupFoundation.UI.Avalonia.TreeDataGrid/LookupFoundation.UI.Avalonia.TreeDataGrid.csproj"/>
     </Folder>
@@ -27,6 +28,7 @@
         <Project Path="tests/LookupFoundation.UI.Avalonia.NativeAot/LookupFoundation.UI.Avalonia.NativeAot.csproj"/>
     </Folder>
     <Folder Name="/Upstream/">
+        <Project Path="source/LookupFoundation.UI.Avalonia.Charts/LookupFoundation.UI.Avalonia.Charts.csproj"/>
         <Project Path="source/LookupFoundation.UI.Avalonia.Theme/LookupFoundation.UI.Avalonia.Theme.csproj"/>
     </Folder>
 </Solution>

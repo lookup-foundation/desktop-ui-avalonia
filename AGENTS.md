@@ -1,9 +1,6 @@
 # Lookup Foundation UI Avalonia
 
 Lookup Foundation UI Avalonia is the Avalonia component library from which every Lookup Foundation desktop application builds its interface.
-It contains the Fluent 2 theme of Avalonia, and the controls, styles, icons, converters, and navigation that the theme lacks.
-Its playground is a library of pages that shows each of them.
-The gallery is the executable that runs the playground.
 
 ## What belongs here
 
@@ -19,34 +16,42 @@ The gallery is the executable that runs the playground.
 
 ## Layers
 
-* The projects reference each other in one direction: the theme, `LookupFoundation.UI.Avalonia`, the DataGrid theme, the playground, and the gallery.
-  The DataGrid theme references the [ProDataGrid](https://github.com/wieslawsoltes/ProDataGrid) package.
-  An application receives ProDataGrid as a dependency of the DataGrid theme package.
+* The projects reference each other in one direction: the theme, `LookupFoundation.UI.Avalonia`, the opt-in packages, the playground, and the gallery.
   A lower layer never references a higher one.
-  `LookupFoundation.UI.Avalonia` doesn't reference the DataGrid theme.
-* `LookupFoundation.UI.Avalonia.Theme` is upstream code: the Avalonia Fluent 2 theme of the referenced Avalonia release, with the Lookup Foundation fixes marked in place.
-  It isn't first-party code.
-  The solution lists it in the `Upstream` folder.
-  The `upstream/fluent2` branch stores the theme as Avalonia publishes it.
-  [CONTRIBUTING.md](CONTRIBUTING.md#fluent-2-theme-updates) describes the update.
-  The theme has the upstream layout, formatting, and comments.
-  A diff against upstream shows only the Lookup Foundation fixes.
-* A Lookup Foundation fix of the theme replaces the upstream value in place, with a comment that starts with `Lookup Foundation` on the changed line or above a block of changed lines.
-  A merge of `upstream/fluent2` then conflicts only in the marked lines.
-* The theme departs from upstream only for the text size of 13 and to fix an upstream bug, such as a missing compact value, a missing focus brush, or a text that is cut without an ellipsis.
-  The paddings of a text control center a line of Segoe UI at 13 in the upstream height of the control.
-  A color and a corner radius of a stock control stay at the upstream value.
-* An upstream synchronization and a fix of the theme are separate commits.
-* Never squash a pull request that contains the merge of `upstream/fluent2`: merge it with a merge commit.
-  The merge commit makes `upstream/fluent2` an ancestor of `main`.
-  The next update merges only the changes of the new release.
-* The EditorConfig, the inspections, the warnings as errors, and the documentation requirement apply only to the first-party projects.
-  The test projects document only their helpers.
-  The theme has the formatting, the warnings, and the documentation of its upstream source.
+* A third-party control has a separate opt-in package.
+  Only this package references the third-party code.
 * `LookupFoundation.UI.Avalonia` is the layer that an application binds against.
   Its `Styles/Styles.axaml` includes the theme.
   An application includes no other theme.
-* An application that shows a `DataGrid` references the DataGrid theme package and includes its `Styles/Styles.axaml`.
+
+## Upstream code
+
+Upstream code is third-party source that the repository changes in place:
+
+| Project                               | Upstream folders                                    | Branch               |
+|---------------------------------------|-----------------------------------------------------|----------------------|
+| `LookupFoundation.UI.Avalonia.Theme`  | All                                                 | `upstream/fluent2`   |
+| `LookupFoundation.UI.Avalonia.Charts` | `ProCharts`, `ProCharts.Skia`, `ProCharts.Avalonia` | `upstream/procharts` |
+
+* The branch stores the source as its authors publish it, with one commit per release.
+  [CONTRIBUTING.md](CONTRIBUTING.md#upstream-code-updates) describes the update.
+* Upstream code has the layout, the formatting, the warnings, the comments, and the documentation of its source.
+  A diff against the branch shows only the Lookup Foundation changes.
+  The EditorConfig, the inspections, the warnings as errors, and the documentation requirement apply only to first-party code.
+* A Lookup Foundation change replaces the upstream value in place, with a comment that starts with `Lookup Foundation` on the changed line or above a block of changed lines.
+  A merge of the branch then conflicts only in the marked lines.
+* Before an addition to a control, look for a member of the upstream code that does the job.
+  Add a member to the upstream control in place of a new control.
+* The code of an addition is in a first-party folder of the project, in a part of the partial upstream class.
+  The marked upstream line only calls it.
+  A type of the first-party folders is in the upstream namespace.
+* The import of a release and a change of the upstream code are separate commits.
+* Never squash a pull request that contains the merge of an upstream branch: merge it with a merge commit.
+  The merge commit makes the upstream branch an ancestor of `main`.
+  The next update merges only the changes of the new release.
+* The theme departs from upstream only for the text size of 13 and to fix an upstream bug: a missing compact value, a missing focus brush, or a text that is cut without an ellipsis.
+  The paddings of a text control center a line of Segoe UI at 13 in the upstream height of the control.
+  A stock control has the upstream colors and the upstream corner radius.
 
 ## Hosting and services
 
@@ -63,7 +68,7 @@ The gallery is the executable that runs the playground.
 
 ## Native AOT
 
-* `LookupFoundation.UI.Avalonia`, the theme, and the DataGrid theme are compatible with Native AOT and trimming.
+* `LookupFoundation.UI.Avalonia`, the theme, and the opt-in packages are compatible with Native AOT and trimming.
   A trimming or AOT warning fails their build.
 * `tests/LookupFoundation.UI.Avalonia.NativeAot` is the Native AOT check of the shipped packages: one window with their controls and the themed stock controls.
   The application references the projects of the shipped packages and includes their styles.
@@ -83,6 +88,7 @@ The gallery is the executable that runs the playground.
   With the focus, its border is 1 pixel of `ControlStrongStrokeColorDefaultBrush` on each side.
   `Styles/Styles.axaml` overrides the keys of the theme for this border.
   `WindowNotificationManager` puts the newest notification at the edge of the window.
+  The flyout of `ColorPicker` must show the spectrum, the bars, and the color code in one panel.
 * A control of a single line must be 32 pixels high in the normal density and 28 pixels high in the compact density.
   Its text must be in the vertical center.
   The rule doesn't apply to a button with an explicit `Height` or `Padding`, to the rows of a list, a tree, a menu, a table view, or a data grid, or to the editor of a data grid cell.
@@ -278,6 +284,7 @@ Each concept has one term, in the code and in the documents.
   The headless animation clock reads the wall time.
   A test of an animation or a transition gives it the `ControlledEasing` of `tests/LookupFoundation.UI.Avalonia.Tests/Controls` and renders each frame at the progress the test sets.
   The test gives the animation or the transition the duration `ControlledEasing.Duration`: the clock ends an animation or a transition of a shorter duration during the test.
+* A test project documents only its helpers.
 * A test window that wraps a control under test ends in `Window`, as `ControlWindow` does.
 * A test covers what a shipped package gives an application: the look, the layout, and the behavior of a control, a style, a service, or a converter.
 * The playground has no tests of its pages, its sample data, its own controls, or a view model that a consumer doesn't derive.
@@ -312,20 +319,25 @@ Each concept has one term, in the code and in the documents.
   A playground control with several files has its own folder, as `Controls/StateMatrix/` and `Controls/BrushSwatch/` are.
   The control folders add no namespace.
   The styles of the playground controls are the files of `Styles/Controls/`.
-* A test of the theme or of the DataGrid theme in `LookupFoundation.UI.Avalonia.Tests` is in `Theme/` or `DataGrid/`.
+* A test of the theme or of an opt-in package in `LookupFoundation.UI.Avalonia.Tests` is in the folder of its subject: `Theme/`, `DataGrid/`, `Charts/`, `ColorPicker/`, or `TreeDataGrid/`.
 
 ## Repository map
 
-* `source/LookupFoundation.UI.Avalonia` — The controls, their styles, the type ramp, the icons, the converters, the navigation, and the content dialog and notification services.
-* `source/LookupFoundation.UI.Avalonia.Theme` — The upstream Avalonia Fluent 2 theme of the referenced Avalonia release, with the marked Lookup Foundation fixes.
-* `source/LookupFoundation.UI.Avalonia.DataGrid` — The opt-in theme of the ProDataGrid `DataGrid`, whose package depends on the ProDataGrid package.
-* `source/LookupFoundation.UI.Avalonia.Playground` — The playground: the window, the navigation menu, the pages, their view models, and the sample data, published as a package for the gallery of a consumer.
-* `source/LookupFoundation.UI.Avalonia.Gallery` — The gallery executable of this repository.
-* `tests/LookupFoundation.UI.Avalonia.Tests` — The headless tests of the library, the theme, and the DataGrid theme.
-* `tests/LookupFoundation.UI.Avalonia.Playground.Tests` — The headless tests of what the gallery of a consumer uses: the host, the menu, and `ControlExample`.
-* `tests/LookupFoundation.UI.Avalonia.NativeAot` — The Native AOT check application of the shipped packages.
-* `build` — The ModularPipelines build: compilation, tests, packages, the Native AOT check, the icon update, and the release.
+Put code into the project of its subject:
+
+* `source/LookupFoundation.UI.Avalonia` — A control, a style, an icon, a converter, or a service that needs no third-party control.
+* `source/LookupFoundation.UI.Avalonia.Theme` — A marked fix of the Fluent 2 theme.
+* `source/LookupFoundation.UI.Avalonia.DataGrid` — The theme of `DataGrid`.
+* `source/LookupFoundation.UI.Avalonia.Charts` — The theme of `ProChartView` and the additions to ProCharts.
+* `source/LookupFoundation.UI.Avalonia.ColorPicker` — The theme of `ColorPicker`.
+* `source/LookupFoundation.UI.Avalonia.TreeDataGrid` — The theme of `TreeDataGrid`.
+* `source/LookupFoundation.UI.Avalonia.Playground` — A page of a control, its view model, and the sample data.
+* `source/LookupFoundation.UI.Avalonia.Gallery` — The start of the gallery application.
+* `tests/LookupFoundation.UI.Avalonia.Tests` — A test of the library, the theme, or an opt-in package.
+* `tests/LookupFoundation.UI.Avalonia.Playground.Tests` — A test of the playground that the gallery of a consumer uses.
+* `tests/LookupFoundation.UI.Avalonia.NativeAot` — The use of a shipped control in the Native AOT check.
+* `build` — A step of the build, the packages, or the release.
 
 ## Build and verify
 
-[CONTRIBUTING.md](CONTRIBUTING.md) states the build, the gallery, the tests, the Native AOT check, the icon and theme updates, and the release.
+[CONTRIBUTING.md](CONTRIBUTING.md) states the build, the gallery, the tests, the Native AOT check, the updates of the icons and of the upstream code, and the release.

@@ -38,6 +38,7 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<PageViewer>();
             builder.Services.TryAddScoped<ButtonPage>();
             builder.Services.TryAddScoped<CheckBoxPage>();
+            builder.Services.TryAddScoped<ColorPickerPage>();
             builder.Services.TryAddScoped<ComboBoxPage>();
             builder.Services.TryAddScoped<DropDownButtonPage>();
             builder.Services.TryAddScoped<HyperlinkButtonPage>();
@@ -49,6 +50,7 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<ToggleSwitchPage>();
             builder.Services.TryAddScoped<DataGridPage>();
             builder.Services.TryAddScoped<ListBoxPage>();
+            builder.Services.TryAddScoped<ProChartViewPage>();
             builder.Services.TryAddScoped<TableViewPage>();
             builder.Services.TryAddScoped<TreeDataGridPage>();
             builder.Services.TryAddScoped<TreeViewPage>();

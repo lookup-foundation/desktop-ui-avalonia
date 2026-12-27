@@ -1,6 +1,6 @@
 root = true
 
-[{source/LookupFoundation.UI.Avalonia,source/LookupFoundation.UI.Avalonia.DataGrid,source/LookupFoundation.UI.Avalonia.TreeDataGrid,source/LookupFoundation.UI.Avalonia.Playground,source/LookupFoundation.UI.Avalonia.Gallery,build,tests}/**]
+[{source/LookupFoundation.UI.Avalonia,source/LookupFoundation.UI.Avalonia.Charts/Controls,source/LookupFoundation.UI.Avalonia.Charts/Rendering,source/LookupFoundation.UI.Avalonia.Charts/Styles,source/LookupFoundation.UI.Avalonia.ColorPicker,source/LookupFoundation.UI.Avalonia.DataGrid,source/LookupFoundation.UI.Avalonia.TreeDataGrid,source/LookupFoundation.UI.Avalonia.Playground,source/LookupFoundation.UI.Avalonia.Gallery,build,tests}/**]
 charset = utf-8
 end_of_line = lf
 trim_trailing_whitespace = true
@@ -1806,19 +1806,30 @@ resharper_xaml_xaml_xamarin_forms_data_type_and_binding_context_type_mismatched_
 resharper_xaml_x_key_attribute_disallowed_highlighting = error
 resharper_zero_index_from_end_highlighting = warning
 
-[{source/LookupFoundation.UI.Avalonia,source/LookupFoundation.UI.Avalonia.DataGrid,source/LookupFoundation.UI.Avalonia.TreeDataGrid,source/LookupFoundation.UI.Avalonia.Playground,source/LookupFoundation.UI.Avalonia.Gallery,build,tests}/**/{*.har,*.jsb2,*.jsb3,*.json,*.jsonc,*.postman_collection,*.postman_collection.json,*.postman_environment,*.postman_environment.json,*.slnx,*.yaml,*.yml,.babelrc,.eslintrc,.prettierrc,.stylelintrc,.ws-context,jest.config}]
+[{source/LookupFoundation.UI.Avalonia,source/LookupFoundation.UI.Avalonia.Charts/Controls,source/LookupFoundation.UI.Avalonia.Charts/Rendering,source/LookupFoundation.UI.Avalonia.Charts/Styles,source/LookupFoundation.UI.Avalonia.ColorPicker,source/LookupFoundation.UI.Avalonia.DataGrid,source/LookupFoundation.UI.Avalonia.TreeDataGrid,source/LookupFoundation.UI.Avalonia.Playground,source/LookupFoundation.UI.Avalonia.Gallery,build,tests}/**/{*.har,*.jsb2,*.jsb3,*.json,*.jsonc,*.postman_collection,*.postman_collection.json,*.postman_environment,*.postman_environment.json,*.slnx,*.yaml,*.yml,.babelrc,.eslintrc,.prettierrc,.stylelintrc,.ws-context,jest.config}]
 indent_style = space
 indent_size = 2
 
-[{source/LookupFoundation.UI.Avalonia,source/LookupFoundation.UI.Avalonia.DataGrid,source/LookupFoundation.UI.Avalonia.TreeDataGrid,source/LookupFoundation.UI.Avalonia.Playground,source/LookupFoundation.UI.Avalonia.Gallery,build,tests}/**/*.{appxmanifest,asax,ascx,aspx,axaml,blockshader,c,c++,c++m,cc,ccm,cginc,compute,cp,cpp,cppm,cs,cshtml,cu,cuh,cxx,cxxm,dtd,fs,fsi,fsscript,fsx,fx,fxh,h,h++,hh,hlsl,hlsli,hlslinc,hp,hpp,hxx,icc,inc,inl,ino,ipp,ispc,isph,ixx,master,ml,mli,mpp,mq4,mq5,mqh,mxx,nuspec,paml,pssl,pssli,razor,resw,resx,shader,shaderFoundry,skin,tcc,tpp,urtshader,usf,ush,uxml,vb,xaml,xamlx,xoml,xsd}]
+[{source/LookupFoundation.UI.Avalonia,source/LookupFoundation.UI.Avalonia.Charts/Controls,source/LookupFoundation.UI.Avalonia.Charts/Rendering,source/LookupFoundation.UI.Avalonia.Charts/Styles,source/LookupFoundation.UI.Avalonia.ColorPicker,source/LookupFoundation.UI.Avalonia.DataGrid,source/LookupFoundation.UI.Avalonia.TreeDataGrid,source/LookupFoundation.UI.Avalonia.Playground,source/LookupFoundation.UI.Avalonia.Gallery,build,tests}/**/*.{appxmanifest,asax,ascx,aspx,axaml,blockshader,c,c++,c++m,cc,ccm,cginc,compute,cp,cpp,cppm,cs,cshtml,cu,cuh,cxx,cxxm,dtd,fs,fsi,fsscript,fsx,fx,fxh,h,h++,hh,hlsl,hlsli,hlslinc,hp,hpp,hxx,icc,inc,inl,ino,ipp,ispc,isph,ixx,master,ml,mli,mpp,mq4,mq5,mqh,mxx,nuspec,paml,pssl,pssli,razor,resw,resx,shader,shaderFoundry,skin,tcc,tpp,urtshader,usf,ush,uxml,vb,xaml,xamlx,xoml,xsd}]
 indent_style = space
 indent_size = 4
 tab_width = 4
 
 # A style dictionary of a library takes the brushes and the metrics of the theme at run time, once the application includes the theme and the library styles.
 # Rider analyzes the dictionary without an application and resolves no resource of the theme.
-[{source/LookupFoundation.UI.Avalonia,source/LookupFoundation.UI.Avalonia.DataGrid,source/LookupFoundation.UI.Avalonia.TreeDataGrid,source/LookupFoundation.UI.Avalonia.Playground}/Styles/**.axaml]
+[{source/LookupFoundation.UI.Avalonia,source/LookupFoundation.UI.Avalonia.Charts,source/LookupFoundation.UI.Avalonia.ColorPicker,source/LookupFoundation.UI.Avalonia.DataGrid,source/LookupFoundation.UI.Avalonia.TreeDataGrid,source/LookupFoundation.UI.Avalonia.Playground}/Styles/**.axaml]
 resharper_xaml_static_resource_not_resolved_highlighting = none
+
+# ProCharts documents only some of its members and draws a text through obsolete members of SKPaint.
+[source/LookupFoundation.UI.Avalonia.Charts/{ProCharts,ProCharts.Skia,ProCharts.Avalonia}/**.cs]
+dotnet_diagnostic.CS0618.severity = none
+dotnet_diagnostic.CS1591.severity = none
+dotnet_diagnostic.CS8604.severity = none
+dotnet_diagnostic.CS8625.severity = none
+
+# The parts of the upstream classes have the namespaces of ProCharts.
+[source/LookupFoundation.UI.Avalonia.Charts/{Controls,Rendering}/**.cs]
+resharper_check_namespace_highlighting = none
 
 # A line break before an inline element of a text block adds a space to the text that the gallery shows.
 [source/LookupFoundation.UI.Avalonia.Playground/**.axaml]

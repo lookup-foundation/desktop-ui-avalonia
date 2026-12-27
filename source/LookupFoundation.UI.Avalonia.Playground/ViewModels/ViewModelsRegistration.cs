@@ -39,6 +39,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddTransient<CategoryViewModel>();
             builder.Services.TryAddScoped<ButtonViewModel>();
             builder.Services.TryAddScoped<CheckBoxViewModel>();
+            builder.Services.TryAddScoped<ColorPickerViewModel>();
             builder.Services.TryAddScoped<ComboBoxViewModel>();
             builder.Services.TryAddScoped<DropDownButtonViewModel>();
             builder.Services.TryAddScoped<HyperlinkButtonViewModel>();
@@ -50,6 +51,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<ToggleSwitchViewModel>();
             builder.Services.TryAddScoped<DataGridViewModel>();
             builder.Services.TryAddScoped<ListBoxViewModel>();
+            builder.Services.TryAddScoped<ProChartViewViewModel>();
             builder.Services.TryAddScoped<TableViewViewModel>();
             builder.Services.TryAddScoped<TreeDataGridViewModel>();
             builder.Services.TryAddScoped<TreeViewViewModel>();

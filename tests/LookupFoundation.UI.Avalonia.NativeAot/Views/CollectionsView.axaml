@@ -71,6 +71,13 @@
         </DataGrid>
 
         <TreeDataGrid x:Name="PlanetTree" Height="240" />
+
+        <ui:ProChartView
+            x:Name="PlanetColumns"
+            Height="160"
+            IsItemClickEnabled="True" />
+
+        <ui:ProChartView x:Name="PlanetBars" />
     </StackPanel>
 
 </UserControl>
