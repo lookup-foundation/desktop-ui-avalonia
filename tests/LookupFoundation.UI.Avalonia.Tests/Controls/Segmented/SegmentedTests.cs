@@ -738,27 +738,25 @@ public sealed class SegmentedTests
     }
 
     [Test]
-    public async Task SelectionIndicator_HiddenSelectedSegment_ShowsOnlyWithTheSegment()
+    public async Task SelectionIndicator_SelectedSegmentGivesItsPlaceToAnEqualSegment_HidesTheIndicator()
     {
         // Arrange
-        var segmented = CreateSegmented();
-        segmented.Width = 300;
+        var selected = new SegmentedItem { Content = "Day" };
+        var replacement = new SegmentedItem { Content = "Day", IsVisible = false };
+        var segmented = new Segmented { Items = { selected, replacement } };
         using var window = ControlWindow.Show(segmented);
-        var segment = segmented.ContainerFromIndex(0)!;
-        var indicator = FindSelectionIndicator(segmented);
+        var previousWidth = segmented.Bounds.Width;
 
         // Act
-        segment.IsVisible = false;
-        Dispatcher.UIThread.RunJobs();
-        var isVisibleWithoutTheSegment = indicator.IsVisible;
-        segment.IsVisible = true;
+        selected.IsVisible = false;
+        replacement.IsVisible = true;
         Dispatcher.UIThread.RunJobs();
 
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(isVisibleWithoutTheSegment).IsFalse();
-            await Assert.That(indicator.IsVisible).IsTrue();
+            await Assert.That(segmented.Bounds.Width).IsEqualTo(previousWidth).Because("the layout of the control doesn't change with the layout of its segments");
+            await Assert.That(FindSelectionIndicator(segmented).IsVisible).IsFalse().Because("the selected segment is hidden");
         }
     }
 
