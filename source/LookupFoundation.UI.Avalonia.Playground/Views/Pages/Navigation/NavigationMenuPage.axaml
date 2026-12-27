@@ -1,0 +1,185 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation.NavigationMenuPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:collections="using:Avalonia.Collections"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:navigation="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Navigation"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="navigation:NavigationMenuViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <!-- The frame shows the bounds of the drawer page inside the example -->
+        <Style Selector="Border.frame">
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+            <Setter Property="ClipToBounds" Value="True" />
+        </Style>
+    </UserControl.Styles>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Navigation menu"
+                        Description="A navigation menu shows the sections of an app in a drawer. Close the drawer and hover over an icon to see the name of its section. With the keyboard, choose a section with the arrow keys and press Enter to open it."
+                        XamlCode="{Binding MenuXaml}">
+                        <Border Classes="frame" Height="280">
+                            <DrawerPage
+                                DrawerLayoutBehavior="{Binding LayoutBehavior}"
+                                DrawerLength="200"
+                                IsOpen="{Binding IsOpen, Mode=TwoWay}">
+                                <DrawerPage.Drawer>
+                                    <ui:NavigationMenu ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection}" />
+                                </DrawerPage.Drawer>
+                                <!-- The drawer page sets the data context of its content page to the page itself -->
+                                <ContentPage
+                                    x:DataType="navigation:NavigationMenuViewModel"
+                                    Header="{Binding SelectedSection?.Header}"
+                                    DataContext="{Binding $parent[UserControl].DataContext}">
+                                    <TextBlock Margin="16" Text="{Binding SelectedSection?.Header}" />
+                                </ContentPage>
+                            </DrawerPage>
+                        </Border>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <CheckBox Content="IsOpen" IsChecked="{Binding IsOpen}" />
+                                <StackPanel Spacing="4">
+                                    <Label Content="DrawerLayoutBehavior" Target="LayoutBox" />
+                                    <ComboBox
+                                        x:Name="LayoutBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding LayoutBehaviors}"
+                                        SelectedItem="{Binding LayoutBehavior}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Sections at the bottom"
+                        Description="Add a section like the settings to FooterItemsSource. Scroll the menu: the section stays at the bottom."
+                        XamlCode="{x:Static navigation:NavigationMenuViewModel.FooterXaml}">
+                        <Border Classes="frame" Height="240">
+                            <DrawerPage
+                                DrawerLayoutBehavior="CompactInline"
+                                DrawerLength="200"
+                                IsOpen="True">
+                                <DrawerPage.Drawer>
+                                    <ui:NavigationMenu
+                                        ItemsSource="{Binding ScrolledSections}"
+                                        FooterItemsSource="{Binding FooterSections}"
+                                        SelectedItem="{Binding SelectedFooterExampleSection}" />
+                                </DrawerPage.Drawer>
+                                <!-- The drawer page sets the data context of its content page to the page itself -->
+                                <ContentPage
+                                    x:DataType="navigation:NavigationMenuViewModel"
+                                    Header="{Binding SelectedFooterExampleSection?.Header}"
+                                    DataContext="{Binding $parent[UserControl].DataContext}">
+                                    <TextBlock Margin="16" Text="{Binding SelectedFooterExampleSection?.Header}" />
+                                </ContentPage>
+                            </DrawerPage>
+                        </Border>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Expandable categories"
+                        Description="A section with Children is a category. Click it to show or hide its sections. When the drawer is closed, the click opens the drawer too."
+                        XamlCode="{x:Static navigation:NavigationMenuViewModel.CategoryXaml}">
+                        <Border Classes="frame" Height="320">
+                            <DrawerPage
+                                DrawerLayoutBehavior="CompactInline"
+                                DrawerLength="200"
+                                IsOpen="True">
+                                <DrawerPage.Drawer>
+                                    <ui:NavigationMenu ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategoryExampleSection}" />
+                                </DrawerPage.Drawer>
+                                <!-- The drawer page sets the data context of its content page to the page itself -->
+                                <ContentPage
+                                    x:DataType="navigation:NavigationMenuViewModel"
+                                    Header="{Binding SelectedCategoryExampleSection?.Header}"
+                                    DataContext="{Binding $parent[UserControl].DataContext}">
+                                    <TextBlock Margin="16" Text="{Binding SelectedCategoryExampleSection?.Header}" />
+                                </ContentPage>
+                            </DrawerPage>
+                        </Border>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Section">
+                        <DataTemplate>
+                            <ui:NavigationMenu Width="160" controls:TabularStatePreview.Part="Row">
+                                <ui:NavigationMenu.ItemsSource>
+                                    <collections:AvaloniaList x:TypeArguments="ui:NavigationItem">
+                                        <ui:NavigationItem
+                                            Header="Mail"
+                                            Icon="{x:Static ui:Symbol.Mail}"
+                                            PageType="{x:Type ContentPage}" />
+                                    </collections:AvaloniaList>
+                                </ui:NavigationMenu.ItemsSource>
+                            </ui:NavigationMenu>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Section, selected">
+                        <DataTemplate>
+                            <ui:NavigationMenu Width="160" controls:TabularStatePreview.Part="SelectedRow">
+                                <ui:NavigationMenu.ItemsSource>
+                                    <collections:AvaloniaList x:TypeArguments="ui:NavigationItem">
+                                        <ui:NavigationItem
+                                            Header="Mail"
+                                            Icon="{x:Static ui:Symbol.Mail}"
+                                            PageType="{x:Type ContentPage}" />
+                                    </collections:AvaloniaList>
+                                </ui:NavigationMenu.ItemsSource>
+                            </ui:NavigationMenu>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Category">
+                        <DataTemplate>
+                            <ui:NavigationMenu Width="160" controls:TabularStatePreview.Part="Row">
+                                <ui:NavigationMenu.ItemsSource>
+                                    <collections:AvaloniaList x:TypeArguments="ui:NavigationItem">
+                                        <ui:NavigationItem Header="Photos" Icon="{x:Static ui:Symbol.Image}">
+                                            <ui:NavigationItem.Children>
+                                                <collections:AvaloniaList x:TypeArguments="ui:NavigationItem">
+                                                    <ui:NavigationItem Header="Albums" />
+                                                </collections:AvaloniaList>
+                                            </ui:NavigationItem.Children>
+                                        </ui:NavigationItem>
+                                    </collections:AvaloniaList>
+                                </ui:NavigationMenu.ItemsSource>
+                            </ui:NavigationMenu>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long text">
+                        <DataTemplate>
+                            <ui:NavigationMenu Width="160" controls:TabularStatePreview.Part="Row">
+                                <ui:NavigationMenu.ItemsSource>
+                                    <collections:AvaloniaList x:TypeArguments="ui:NavigationItem">
+                                        <ui:NavigationItem
+                                            Header="Recently opened documents"
+                                            Icon="{x:Static ui:Symbol.Document}"
+                                            PageType="{x:Type ContentPage}" />
+                                    </collections:AvaloniaList>
+                                </ui:NavigationMenu.ItemsSource>
+                            </ui:NavigationMenu>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

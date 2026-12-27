@@ -280,7 +280,7 @@ Each concept has one term, in the code and in the documents.
 * The playground has no tests of its pages, its sample data, its own controls, or a view model that a consumer doesn't derive.
   A gallery page changes at any time.
   A person checks it by hand.
-* The playground tests cover only what the gallery of a consumer uses: the host and its registrations, the menu of a derived `PlaygroundViewModel`, the `NavigationMenu` that shows the menu, and `ControlExample`.
+* The playground tests cover only what the gallery of a consumer uses: the host and its registrations, the menu of a derived `PlaygroundViewModel`, and `ControlExample`.
 
 ## Project-specific layouts
 

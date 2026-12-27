@@ -4,7 +4,6 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
     xmlns:ui="https://github.com/lookup-foundation"
     xmlns:viewModels="using:LookupFoundation.UI.Avalonia.Playground.ViewModels"
     xmlns:views="using:LookupFoundation.UI.Avalonia.Playground.Views"
@@ -252,7 +251,7 @@
             DrawerBreakpointLength="641"
             IsOpen="True">
             <DrawerPage.Drawer>
-                <controls:NavigationMenu ItemsSource="{Binding MenuItems}" SelectedItem="{Binding SelectedMenuItem, Mode=TwoWay}" />
+                <ui:NavigationMenu ItemsSource="{Binding MenuItems}" SelectedItem="{Binding SelectedMenuItem, Mode=TwoWay}" />
             </DrawerPage.Drawer>
 
             <DrawerPage.Content>
