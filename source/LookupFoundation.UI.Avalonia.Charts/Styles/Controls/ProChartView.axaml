@@ -1,0 +1,79 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:density="using:LookupFoundation.UI.Avalonia.Density"
+    xmlns:procharts="using:ProCharts.Avalonia">
+
+    <!-- No designer preview: the application creates the model of a chart in code -->
+
+    <ResourceDictionary.MergedDictionaries>
+        <density:DensityResources>
+            <density:DensityResources.Normal>
+                <ResourceDictionary>
+                    <x:Double x:Key="ProChartViewBarHeight">32</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Normal>
+            <density:DensityResources.Compact>
+                <ResourceDictionary>
+                    <x:Double x:Key="ProChartViewBarHeight">28</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Compact>
+        </density:DensityResources>
+    </ResourceDictionary.MergedDictionaries>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="ProChartViewForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="ProChartViewForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="ProChartViewItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="ProChartViewGridlineBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+            <StaticResource x:Key="ProChartViewFill" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="ProChartViewFillPointerOver" ResourceKey="AccentFillColorSecondaryBrush" />
+            <StaticResource x:Key="ProChartViewFillPressed" ResourceKey="AccentFillColorTertiaryBrush" />
+            <StaticResource x:Key="ProChartViewFillDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+            <StaticResource x:Key="ProChartViewItemBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="ProChartViewForeground" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="ProChartViewForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="ProChartViewItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="ProChartViewGridlineBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
+            <StaticResource x:Key="ProChartViewFill" ResourceKey="AccentFillColorDefaultBrush" />
+            <StaticResource x:Key="ProChartViewFillPointerOver" ResourceKey="AccentFillColorSecondaryBrush" />
+            <StaticResource x:Key="ProChartViewFillPressed" ResourceKey="AccentFillColorTertiaryBrush" />
+            <StaticResource x:Key="ProChartViewFillDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+            <StaticResource x:Key="ProChartViewItemBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <ControlTheme x:Key="{x:Type procharts:ProChartView}" TargetType="procharts:ProChartView">
+        <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource CaptionTextBlockFontSize}" />
+        <Setter Property="Foreground" Value="{DynamicResource ProChartViewForeground}" />
+        <Setter Property="ItemForeground" Value="{DynamicResource ProChartViewItemForeground}" />
+        <Setter Property="GridlineBrush" Value="{DynamicResource ProChartViewGridlineBrush}" />
+        <Setter Property="Fill" Value="{DynamicResource ProChartViewFill}" />
+        <Setter Property="FillPointerOver" Value="{DynamicResource ProChartViewFillPointerOver}" />
+        <Setter Property="FillPressed" Value="{DynamicResource ProChartViewFillPressed}" />
+        <Setter Property="ItemBackgroundPointerOver" Value="{DynamicResource ProChartViewItemBackgroundPointerOver}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="BarHeight" Value="{DynamicResource ProChartViewBarHeight}" />
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="Once" />
+
+        <!-- The wheel over a chart scrolls the page -->
+        <Setter Property="ShowCrosshair" Value="False" />
+        <Setter Property="EnablePanZoom" Value="False" />
+        <Setter Property="EnableKeyboardNavigation" Value="False" />
+
+        <Style Selector="^:bar">
+            <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource ProChartViewForegroundDisabled}" />
+            <Setter Property="ItemForeground" Value="{DynamicResource ProChartViewForegroundDisabled}" />
+            <Setter Property="Fill" Value="{DynamicResource ProChartViewFillDisabled}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

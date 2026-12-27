@@ -5,6 +5,8 @@
   A missing color is a checkerboard with a diagonal line.
 - `EmptyState` shows why a page has no content and what to do next, with an icon, a header, a description, and an action in the center of the page.
   A screen reader announces the header and the description when the state appears and when they change.
+- `LookupFoundation.UI.Avalonia.Charts` draws the columns and the bars of ProCharts 12.2.0.1 in the colors, the font, and the density of the theme.
+  A click on a column or a bar, or Enter on the focused one, raises `ItemClicked` of `ProChartView`.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
 - The `subtle` class of a `ToggleButton` removes the fill and the border of a button that is switched off.
   A button that is switched on has the fill of a selected item in the navigation menu and draws its icon and its text in the accent text color.
