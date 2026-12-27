@@ -91,6 +91,10 @@
                     <StaticResource x:Key="SubtleToggleButtonBackgroundCheckedPointerOver" ResourceKey="SubtleFillColorTertiaryBrush" />
                     <StaticResource x:Key="SubtleToggleButtonBackgroundCheckedPressed" ResourceKey="SubtleFillColorSecondaryBrush" />
                     <StaticResource x:Key="SubtleToggleButtonBackgroundCheckedDisabled" ResourceKey="SubtleFillColorSecondaryBrush" />
+                    <StaticResource x:Key="SubtleToggleButtonForegroundChecked" ResourceKey="AccentTextFillColorPrimaryBrush" />
+                    <StaticResource x:Key="SubtleToggleButtonForegroundCheckedPointerOver" ResourceKey="AccentTextFillColorPrimaryBrush" />
+                    <StaticResource x:Key="SubtleToggleButtonForegroundCheckedPressed" ResourceKey="AccentTextFillColorTertiaryBrush" />
+                    <StaticResource x:Key="SubtleToggleButtonForegroundCheckedDisabled" ResourceKey="AccentTextFillColorDisabledBrush" />
 
                     <SolidColorBrush x:Key="DangerButtonBackground" Color="{DynamicResource SystemFillColorCritical}" />
                     <SolidColorBrush
@@ -134,6 +138,10 @@
                     <StaticResource x:Key="SubtleToggleButtonBackgroundCheckedPointerOver" ResourceKey="SubtleFillColorTertiaryBrush" />
                     <StaticResource x:Key="SubtleToggleButtonBackgroundCheckedPressed" ResourceKey="SubtleFillColorSecondaryBrush" />
                     <StaticResource x:Key="SubtleToggleButtonBackgroundCheckedDisabled" ResourceKey="SubtleFillColorSecondaryBrush" />
+                    <StaticResource x:Key="SubtleToggleButtonForegroundChecked" ResourceKey="AccentTextFillColorPrimaryBrush" />
+                    <StaticResource x:Key="SubtleToggleButtonForegroundCheckedPointerOver" ResourceKey="AccentTextFillColorPrimaryBrush" />
+                    <StaticResource x:Key="SubtleToggleButtonForegroundCheckedPressed" ResourceKey="AccentTextFillColorTertiaryBrush" />
+                    <StaticResource x:Key="SubtleToggleButtonForegroundCheckedDisabled" ResourceKey="AccentTextFillColorDisabledBrush" />
 
                     <SolidColorBrush x:Key="DangerButtonBackground" Color="{DynamicResource SystemFillColorCritical}" />
                     <SolidColorBrush
@@ -245,15 +253,19 @@
                             <Setter Property="Background" Value="{DynamicResource SubtleToggleButtonBackgroundChecked}" />
                             <Setter Property="BackgroundSizing" Value="OuterBorderEdge" />
                             <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource SubtleToggleButtonForegroundChecked}" />
                         </Style>
                         <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
                             <Setter Property="Background" Value="{DynamicResource SubtleToggleButtonBackgroundCheckedPointerOver}" />
+                            <Setter Property="Foreground" Value="{DynamicResource SubtleToggleButtonForegroundCheckedPointerOver}" />
                         </Style>
                         <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
                             <Setter Property="Background" Value="{DynamicResource SubtleToggleButtonBackgroundCheckedPressed}" />
+                            <Setter Property="Foreground" Value="{DynamicResource SubtleToggleButtonForegroundCheckedPressed}" />
                         </Style>
                         <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
                             <Setter Property="Background" Value="{DynamicResource SubtleToggleButtonBackgroundCheckedDisabled}" />
+                            <Setter Property="Foreground" Value="{DynamicResource SubtleToggleButtonForegroundCheckedDisabled}" />
                         </Style>
                     </Style>
                 </Style>

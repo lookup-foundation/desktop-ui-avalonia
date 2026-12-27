@@ -1,10 +1,14 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
+using Avalonia.Headless;
+using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using LookupFoundation.UI.Avalonia.Icons;
 using LookupFoundation.UI.Avalonia.Tests.Theme;
 using TUnit.Core.Executors;
 
@@ -99,6 +103,76 @@ public sealed class ToggleButtonClassTests
         await Assert.That(ThemeColors.ContrastRatio(foreground, background)).IsGreaterThanOrEqualTo(TextContrast);
     }
 
+    [Test]
+    [MatrixDataSource]
+    public async Task SubtleToggleButton_SwitchedOn_HasTheAccentTextColorOfItsState(
+        [Matrix("Light", "Dark")] string variantName,
+        [Matrix("Rest", "PointerOver", "Pressed", "Disabled")] string state)
+    {
+        // Arrange
+        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        var expectedKey = state switch
+        {
+            "Pressed" => "AccentTextFillColorTertiaryBrush",
+            "Disabled" => "AccentTextFillColorDisabledBrush",
+            _ => "AccentTextFillColorPrimaryBrush"
+        };
+
+        // Act
+        var presenter = ShowToggleButton(colors, isChecked: true, state);
+
+        // Assert
+        await Assert.That(SolidBrush(presenter.Foreground).Color).IsEqualTo(colors.Resolve(expectedKey).Color);
+    }
+
+    [Test]
+    [MatrixDataSource]
+    public async Task SubtleToggleButton_OffAndOnWithAndWithoutThePointer_DrawFourLooks(
+        [Matrix("Light", "Dark")] string variantName,
+        [Matrix(true, false)] bool hasIcon)
+    {
+        // Act
+        string[] looks =
+        [
+            CaptureToggleButton(variantName, hasIcon, isChecked: false, isPointerOver: false),
+            CaptureToggleButton(variantName, hasIcon, isChecked: false, isPointerOver: true),
+            CaptureToggleButton(variantName, hasIcon, isChecked: true, isPointerOver: false),
+            CaptureToggleButton(variantName, hasIcon, isChecked: true, isPointerOver: true)
+        ];
+
+        // Assert
+        await Assert.That(looks).HasDistinctItems();
+    }
+
+    private static string CaptureToggleButton(string variantName, bool hasIcon, bool isChecked, bool isPointerOver)
+    {
+        var button = new ToggleButton
+        {
+            Classes = { "subtle" },
+            Content = hasIcon ? new SymbolIcon { Symbol = Symbol.Link } : "Button",
+            IsChecked = isChecked
+        };
+
+        using var window = ControlWindow.Show(button);
+        window.Window.RequestedThemeVariant = ParseVariant(variantName);
+        window.Window[!TemplatedControl.BackgroundProperty] = new DynamicResourceExtension("SolidBackgroundFillColorBaseBrush");
+        FindPresenter(button).Transitions = null;
+        window.Window.MouseMove(isPointerOver ? button.Bounds.Center : new Point(300, 200));
+        Dispatcher.UIThread.RunJobs();
+
+        // The antialiased edge differs between two buttons that a person can't tell apart
+        var inside = PixelRect.FromRect(button.Bounds.Deflate(4), scale: 1);
+        var (pixels, stride) = window.Capture();
+        var rows = Enumerable.Range(inside.Y, inside.Height).Select(row => Convert.ToBase64String(pixels, row * stride + inside.X * 4, inside.Width * 4));
+
+        return string.Concat(rows);
+    }
+
+    private static ContentPresenter FindPresenter(ToggleButton button)
+    {
+        return button.GetVisualDescendants().OfType<ContentPresenter>().First(presenter => presenter.Name == "PART_ContentPresenter");
+    }
+
     private static ContentPresenter ShowToggleButton(ThemeColors colors, bool? isChecked, string state)
     {
         var button = new ToggleButton
@@ -111,7 +185,7 @@ public sealed class ToggleButtonClassTests
         };
 
         colors.Show(button);
-        var presenter = button.GetVisualDescendants().OfType<ContentPresenter>().First(presenter => presenter.Name == "PART_ContentPresenter");
+        var presenter = FindPresenter(button);
 
         // The fill fades to the color of a state, and no time passes in the test
         presenter.Transitions = null;

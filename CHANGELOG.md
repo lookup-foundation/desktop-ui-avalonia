@@ -4,7 +4,7 @@
   A screen reader announces the header and the description when the state appears and when they change.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
 - The `subtle` class of a `ToggleButton` removes the fill and the border of a button that is switched off.
-  A button that is switched on has the fill of a selected item in a navigation menu.
+  A button that is switched on has the fill of a selected item in the navigation menu and draws its icon and its text in the accent text color.
 - The `icon` class of a `Button` and a `ToggleButton` makes the button a square of 32 pixels, or of 28 pixels in the compact density.
 - With a light accent color, a link and an accent button of the dark theme have the hue of the accent color.
   They were white or almost white.
