@@ -1,0 +1,82 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons">
+
+    <Design.PreviewWith>
+        <Border Width="480" Padding="20">
+            <controls:EmptyState Header="No open document" Description="Open a document to see its elements.">
+                <controls:EmptyState.Icon>
+                    <icons:SymbolIcon Symbol="Document" />
+                </controls:EmptyState.Icon>
+                <Button Content="Open document" />
+            </controls:EmptyState>
+        </Border>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="EmptyStateForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="EmptyStateIconForeground" ResourceKey="TextFillColorTertiaryBrush" />
+            <StaticResource x:Key="EmptyStateDescriptionForeground" ResourceKey="TextFillColorSecondaryBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="EmptyStateForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="EmptyStateIconForeground" ResourceKey="TextFillColorTertiaryBrush" />
+            <StaticResource x:Key="EmptyStateDescriptionForeground" ResourceKey="TextFillColorSecondaryBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <x:Double x:Key="EmptyStateIconSize">32</x:Double>
+
+    <ControlTheme x:Key="{x:Type controls:EmptyState}" TargetType="controls:EmptyState">
+        <Setter Property="Foreground" Value="{DynamicResource EmptyStateForeground}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <StackPanel VerticalAlignment="Center">
+                        <ContentPresenter
+                            Name="IconPresenter"
+                            Margin="0,0,0,12"
+                            HorizontalAlignment="Center"
+                            Content="{TemplateBinding Icon}"
+                            Foreground="{DynamicResource EmptyStateIconForeground}"
+                            IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}">
+                            <ContentPresenter.Resources>
+                                <StaticResource x:Key="IconElementThemeHeight" ResourceKey="EmptyStateIconSize" />
+                                <StaticResource x:Key="IconElementThemeWidth" ResourceKey="EmptyStateIconSize" />
+                            </ContentPresenter.Resources>
+                        </ContentPresenter>
+                        <TextBlock
+                            Name="HeaderText"
+                            Theme="{StaticResource SubtitleTextBlockStyle}"
+                            Text="{TemplateBinding Header}"
+                            TextAlignment="Center" />
+                        <TextBlock
+                            Name="DescriptionText"
+                            Theme="{StaticResource BodyTextBlockStyle}"
+                            Margin="0,4,0,0"
+                            Foreground="{DynamicResource EmptyStateDescriptionForeground}"
+                            Text="{TemplateBinding Description}"
+                            TextAlignment="Center"
+                            IsVisible="{TemplateBinding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        <ContentPresenter
+                            Name="PART_ContentPresenter"
+                            Margin="0,16,0,0"
+                            HorizontalAlignment="Center"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

@@ -17,6 +17,7 @@
         <ResourceInclude Source="/Styles/Controls/Settings/SettingsCard.axaml" />
         <ResourceInclude Source="/Styles/Controls/Settings/SettingsExpander.axaml" />
         <ResourceInclude Source="/Styles/Controls/Status/Badge.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Status/EmptyState.axaml" />
         <ResourceInclude Source="/Styles/Controls/Status/InfoBadge.axaml" />
         <ResourceInclude Source="/Styles/Controls/Status/InfoBar.axaml" />
         <ResourceInclude Source="/Styles/Controls/Status/ProgressRing.axaml" />
