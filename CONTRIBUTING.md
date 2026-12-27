@@ -226,11 +226,12 @@ Run the commands in a Bash shell:
 
 GitVersion computes the version from the Git history and the tags:
 
-| Commit                           | Version                                      |
-|----------------------------------|----------------------------------------------|
-| On `main`, after the tag `0.1.0` | `0.1.1`, the next patch after the last tag.  |
-| On `main`, with the tag `0.2.0`  | `0.2.0`.                                     |
-| On `develop`                     | A `beta` prerelease, such as `0.1.1-beta.3`. |
+| Commit                                    | Version                                                    |
+|-------------------------------------------|------------------------------------------------------------|
+| On `main`, with the tag `0.2.0`           | `0.2.0`                                                    |
+| On `main`, with the tag `0.2.0-preview.1` | `0.2.0-preview.1`                                          |
+| On `main`, without a tag                  | A preview of the next patch, for example `0.1.1-preview.4` |
+| On `develop`                              | A beta of the next patch, for example `0.1.1-beta.3`       |
 
 ### Updating the changelog
 
@@ -238,13 +239,15 @@ Add a section with the version of the release to [CHANGELOG.md](CHANGELOG.md) an
 
 ### Setting the version
 
-Skip this step to release the next patch.
-To release another version, tag the commit on `main` and push the tag:
+Tag the commit on `main` and push the tag:
 
 ```shell
 git tag 0.2.0 origin/main
 git push origin 0.2.0
 ```
+
+To publish a preview, add the label and its number to the tag: `0.2.0-preview.1`.
+Without a tag, the workflow publishes a preview of the next patch.
 
 ### Publishing the release
 
