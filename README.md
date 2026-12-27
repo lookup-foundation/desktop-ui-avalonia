@@ -18,6 +18,7 @@ Controls, icons, and navigation for Avalonia desktop applications based on the F
 - A sortable, groupable data grid built on ProDataGrid
 - A tree with columns built on TreeDataGrid, for thousands of rows
 - Column and bar charts built on ProCharts, in the colors of the theme
+- One look for the numbers, colors, links, errors, and missing values of an inspected object
 - Native AOT and trimming support for the packages an application ships
 
 ## Installation
@@ -105,4 +106,28 @@ dotnet add package LookupFoundation.UI.Avalonia.TreeDataGrid
 
 ```xml
 <StyleInclude Source="avares://LookupFoundation.UI.Avalonia.TreeDataGrid/Styles/Styles.axaml" />
+```
+
+### Inspection
+
+If your application shows the values of an object, add the values and put their templates into the data templates of the application:
+
+```shell
+dotnet add package LookupFoundation.UI.Avalonia.Inspection
+```
+
+```xml
+<Application.DataTemplates>
+    <inspection:ValueTemplates xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection" />
+</Application.DataTemplates>
+```
+
+A view model creates a value, and a `ContentControl` shows it:
+
+```csharp
+Value = new QuantityValue("5000", "mm");
+```
+
+```xml
+<ContentControl Content="{Binding Value}" />
 ```

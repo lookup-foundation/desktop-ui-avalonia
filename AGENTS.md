@@ -195,8 +195,9 @@ Upstream code is third-party source that the repository changes in place:
   The text has no figurative "keep", "carry", "leave", "live", or "serve", and no abstract "handle", "ensure", "provide", or "enable".
 * A description gives an example through the example on the page, as in "Here, a second line explains each option", with "like", or with "for example".
   A page uses "such as" at most once.
-* An action verb takes its negation with "doesn't", as in "doesn't run a command", never "runs no command".
-  "Has no" and "there's no" are correct.
+* A text of the gallery describes what happens and avoids a negation: "The comment appears immediately", never "A fast value shows no bar".
+  If a fact has only a negative form, an action verb takes "doesn't", as in "doesn't run a command", never "runs no command".
+  In this case, "has no" and "there's no" are also correct.
 * The text has no "never", no "as soon as", and no ", so" clause.
   A consequence is a separate sentence or follows a colon.
   A moment is a "when" clause.
@@ -320,7 +321,7 @@ Each concept has one term, in the code and in the documents.
   A playground control with several files has its own folder, as `Controls/StateMatrix/` and `Controls/BrushSwatch/` are.
   The control folders add no namespace.
   The styles of the playground controls are the files of `Styles/Controls/`.
-* A test of the theme or of an opt-in package in `LookupFoundation.UI.Avalonia.Tests` is in the folder of its subject: `Theme/`, `DataGrid/`, `Charts/`, `ColorPicker/`, or `TreeDataGrid/`.
+* A test of the theme or of an opt-in package in `LookupFoundation.UI.Avalonia.Tests` is in the folder of its subject: `Theme/`, `DataGrid/`, `Charts/`, `ColorPicker/`, `TreeDataGrid/`, or `Inspection/`.
 
 ## Repository map
 
@@ -332,6 +333,7 @@ Put code into the project of its subject:
 * `source/LookupFoundation.UI.Avalonia.Charts` — The theme of `ProChartView` and the additions to ProCharts.
 * `source/LookupFoundation.UI.Avalonia.ColorPicker` — The themes of `ColorPicker` and `ColorPreviewer`.
 * `source/LookupFoundation.UI.Avalonia.TreeDataGrid` — The theme of `TreeDataGrid`.
+* `source/LookupFoundation.UI.Avalonia.Inspection` — A type of value that an inspector shows, and its view.
 * `source/LookupFoundation.UI.Avalonia.Playground` — A page of a control, its view model, and the sample data.
 * `source/LookupFoundation.UI.Avalonia.Gallery` — The start of the gallery application.
 * `tests/LookupFoundation.UI.Avalonia.Tests` — A test of the library, the theme, or an opt-in package.

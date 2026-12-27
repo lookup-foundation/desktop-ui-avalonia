@@ -7,6 +7,8 @@
   A screen reader announces the header and the description when the state appears and when they change.
 - `LookupFoundation.UI.Avalonia.Charts` draws the columns and the bars of ProCharts 12.2.0.1 in the colors, the font, and the density of the theme.
   A click on a column or a bar, or Enter on the focused one, raises `ItemClicked` of `ProChartView`.
+- `LookupFoundation.UI.Avalonia.Inspection` is a package with the values that an inspector shows, for example a number with a unit, a color, a link, an exception, or a missing value.
+  `ValueTemplates` draws each type of value in a separate look.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
 - `Skeleton` is a gray bar that shows the place of a value while the value loads.
   The bar appears after 300 milliseconds and pulses.
