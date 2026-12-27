@@ -439,19 +439,20 @@ internal sealed class ProChartViewTests
     }
 
     [Test]
-    [Arguments(DensityStyle.Normal, 64.0)]
-    [Arguments(DensityStyle.Compact, 56.0)]
-    public async Task Measure_BarChart_RequestsHeightOfButtonForEachBar(DensityStyle density, double expectedHeight)
+    public async Task Measure_DensityOfOpenBarChartChanged_RequestsHeightOfButtonForEachBar()
     {
         // Arrange
         var chart = ChartFixtures.CreateBarChart(new ChartRange("Interior", 100), new ChartRange("Exterior", 1));
-        ThemeLookup.FindTheme(Application.Current!).DensityStyle = density;
+        using var window = ControlWindow.Show(chart);
+        var normalHeight = chart.Bounds.Height;
 
         // Act
-        using var window = ControlWindow.Show(chart);
+        ThemeLookup.FindTheme(Application.Current!).DensityStyle = DensityStyle.Compact;
+        Dispatcher.UIThread.RunJobs();
 
         // Assert
-        await Assert.That(chart.Bounds.Height).IsEqualTo(expectedHeight);
+        await Assert.That(normalHeight).IsEqualTo(64);
+        await Assert.That(chart.Bounds.Height).IsEqualTo(56);
     }
 
     [Test]
