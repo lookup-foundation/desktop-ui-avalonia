@@ -47,6 +47,10 @@
 - A menu item shows `Enter` for the Enter key.
   It showed `Return`.
 - The `subtle` class removes the border, the rounded corners, and the background of a `DataGrid` inside a pane that has a frame.
+- `DateTimeConverters.ToRelativeTime` returns the elapsed time when the clocks changed between the two times.
+  In the hour after the clocks went back, a time of 40 minutes ago was `20 minutes from now`.
+- `DateTimeConverters.ToRelativeTime` reads a value of the kind `Utc` as a UTC time.
+  It read the value as a local time.
 
 # 0.1.0
 
