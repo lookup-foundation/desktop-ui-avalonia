@@ -231,6 +231,26 @@ public sealed class TreeDataGridThemeTests
     }
 
     [Test]
+    public async Task SelectedRow_BranchCollapsedAndExpanded_ShowsTheSelection()
+    {
+        // Arrange
+        using var window = TreeDataGridWindow.Show([new TreeItem("Ada", new TreeItem("Grace"), new TreeItem("Barbara"))]);
+        window.Click(window.FindChevron(0));
+        window.Click(window.FindText(2));
+
+        // Act
+        window.Click(window.FindChevron(0));
+        window.Click(window.FindChevron(0));
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(window.Source.RowSelection!.SelectedItem!.Name).IsEqualTo("Barbara");
+            await Assert.That(window.FindRow(2).IsSelected).IsTrue();
+        }
+    }
+
+    [Test]
     public async Task Children_ReplaceThePlaceholderOfAnExpandedRow_ShowInItsPlace()
     {
         // Arrange
