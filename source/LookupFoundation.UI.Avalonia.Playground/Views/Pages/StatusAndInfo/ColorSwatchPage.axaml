@@ -20,7 +20,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Color swatch"
-                        Description="A color swatch shows a sample of a color. Choose a translucent color to see the checkerboard under it, or None to see a diagonal line in place of a color."
+                        Description="A color swatch shows a sample of a color. Choose a translucent color to see the checkerboard under it, or None to see a diagonal line."
                         XamlCode="{Binding Xaml}">
                         <ui:ColorSwatch Color="{Binding SwatchColor}" />
                         <controls:ControlExample.Options>
