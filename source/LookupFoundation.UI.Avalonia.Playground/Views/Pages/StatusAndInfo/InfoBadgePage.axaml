@@ -72,7 +72,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Info badge"
-                        Description="An info badge shows its Value when the value is 0 or more. Without a value, it shows its Icon, or a dot when it has no icon. Each severity theme comes in a dot, a value, and an icon version, and the icon version draws an icon of its own."
+                        Description="An info badge is a dot by default. Set Icon to show an icon, or set Value to 0 or more to show a number in place of the icon. Each severity theme comes in a dot, a value, and an icon version, and the icon version draws its own icon."
                         XamlCode="{Binding BadgeXaml}">
                         <ui:InfoBadge
                             Classes.symbolIcon="{Binding HasSymbolIcon}"
@@ -130,7 +130,7 @@
 
                     <controls:ControlExample
                         Header="Info badge on a button"
-                        Description="A badge doesn't place itself: put it in the same grid cell as the button and align it to a corner. Click the button to read the messages and clear the count."
+                        Description="Put the badge in the same grid cell as the button and align it to a corner. Click the button to read the messages and clear the count."
                         XamlCode="{Binding InboxXaml}"
                         Output="{Binding InboxOutput}">
                         <Grid HorizontalAlignment="Left">

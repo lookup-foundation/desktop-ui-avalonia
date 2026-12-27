@@ -48,7 +48,7 @@ public sealed partial class AutoCompleteBoxViewModel : ObservableObject
     /// <summary>
     ///     Gets the validation error that the error row of the state matrix shows.
     /// </summary>
-    public static IReadOnlyList<object> StateErrors { get; } = ["The city is not in the list. Pick a city from the suggestions."];
+    public static IReadOnlyList<object> StateErrors { get; } = ["The city is unknown. Pick a city from the suggestions."];
 
     /// <summary>
     ///     Gets the city names the first example suggests, in alphabetical order.

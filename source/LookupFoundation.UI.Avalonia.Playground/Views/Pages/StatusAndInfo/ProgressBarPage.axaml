@@ -17,7 +17,7 @@
             <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
                 <controls:ControlExample
                     Header="Progress bar"
-                    Description="A progress bar fills as its Value moves from Minimum to Maximum, 0 to 100 by default. Turn on IsIndeterminate while you don't know how long a task takes, and turn it off once you do. A vertical bar fills from the bottom."
+                    Description="A progress bar fills as its Value moves from Minimum to Maximum, 0 to 100 by default. Turn on IsIndeterminate while the length of a task is unknown, and turn it off when the app can measure the progress. A vertical bar fills from the bottom."
                     XamlCode="{Binding Xaml}">
                     <ProgressBar
                         Orientation="{Binding Orientation}"

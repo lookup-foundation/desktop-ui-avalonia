@@ -208,7 +208,7 @@ public sealed partial class FlyoutViewModel : ObservableObject
             return;
         }
 
-        ConfirmationOutput = _isClosingAfterDelete ? "Emptied the trash" : "Closed without emptying the trash";
+        ConfirmationOutput = _isClosingAfterDelete ? "Emptied the trash" : "Canceled the deletion of the files";
         _isClosingAfterDelete = false;
     }
 
@@ -220,7 +220,7 @@ public sealed partial class FlyoutViewModel : ObservableObject
         }
         else if (!_isClosingAfterRename)
         {
-            RenameOutput = $"Closed without renaming {FolderName}";
+            RenameOutput = $"Canceled the renaming of {FolderName}";
         }
 
         _isClosingAfterRename = false;

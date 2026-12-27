@@ -159,7 +159,7 @@
 
                     <controls:ControlExample
                         Header="Check and radio items"
-                        Description="A check item turns a setting on or off, and radio items pick one setting from a group. Set StaysOpenOnClick to change several settings without opening the menu again."
+                        Description="A check item turns a setting on or off, and radio items pick one setting from a group. Set StaysOpenOnClick to change several settings while the menu is open."
                         XamlCode="{Binding ViewMenuXaml}">
                         <Menu>
                             <MenuItem Header="_View">

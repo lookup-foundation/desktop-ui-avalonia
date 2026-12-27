@@ -22,7 +22,7 @@ public sealed partial class BadgeViewModel : ObservableObject
     private static readonly ProductProperty SampleMaterial = SampleFaker.Create().MaterialProperty();
 
     /// <summary>
-    ///     The names of the properties that the list of properties answers with Yes and with No.
+    ///     The names of the properties with the values Yes and No in the list of properties.
     /// </summary>
     private static readonly List<string> SampleYesNoPropertyNames = SampleFaker.Create().YesNoPropertyNames(2);
 
@@ -61,12 +61,12 @@ public sealed partial class BadgeViewModel : ObservableObject
     public ProductProperty Material => SampleMaterial;
 
     /// <summary>
-    ///     Gets the name of the property that the list of properties answers with Yes.
+    ///     Gets the name of the property with the value Yes in the list of properties.
     /// </summary>
     public string YesPropertyName { get; } = SampleYesNoPropertyNames[0];
 
     /// <summary>
-    ///     Gets the name of the property that the list of properties answers with No.
+    ///     Gets the name of the property with the value No in the list of properties.
     /// </summary>
     public string NoPropertyName { get; } = SampleYesNoPropertyNames[1];
 

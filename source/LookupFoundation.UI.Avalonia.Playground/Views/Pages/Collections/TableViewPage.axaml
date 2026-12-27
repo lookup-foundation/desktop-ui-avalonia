@@ -29,7 +29,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Table view"
-                        Description="A table view lists items in rows under column headers: drag the edge of a header to resize its column. It doesn't sort or group the items. Your view model puts them in order."
+                        Description="A table view lists items in rows under column headers: drag the edge of a header to resize its column. Sort the items in your view model: the rows appear in the same order. For groups and headers that sort the rows, use a data grid."
                         XamlCode="{Binding TableXaml}"
                         Output="{Binding TableOutput}">
                         <TableView

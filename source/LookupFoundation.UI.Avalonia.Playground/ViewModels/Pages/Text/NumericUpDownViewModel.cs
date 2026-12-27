@@ -24,7 +24,7 @@ public sealed partial class NumericUpDownViewModel : ObservableObject
     /// <summary>
     ///     Gets the validation error that the error row of the state matrix shows.
     /// </summary>
-    public static IReadOnlyList<object> StateErrors { get; } = ["The value is not a whole number. Enter a whole number."];
+    public static IReadOnlyList<object> StateErrors { get; } = ["The value is a fraction. Enter a whole number."];
 
     /// <summary>
     ///     Gets the sides of the spin buttons that the first example offers.

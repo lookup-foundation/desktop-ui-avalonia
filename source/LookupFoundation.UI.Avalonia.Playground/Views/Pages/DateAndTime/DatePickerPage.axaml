@@ -18,7 +18,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Date picker"
-                        Description="Click the picker and scroll each list to the day, the month, and the year. Set DayVisible, MonthVisible, or YearVisible to False to hide a list you don't need, like the year of a birthday."
+                        Description="Click the picker and scroll each list to the day, the month, and the year. Set DayVisible, MonthVisible, or YearVisible to False to hide a list: a birthday needs only the day and the month."
                         XamlCode="{Binding HeaderXaml}">
                         <StackPanel Spacing="8">
                             <Label

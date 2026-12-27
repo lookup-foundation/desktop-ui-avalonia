@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Toggle button"
-                        Description="A toggle button stays checked until you click it again. Set IsThreeState to True to click through a third, indeterminate state."
+                        Description="Click a toggle button to check it, and click it again to uncheck it. Set IsThreeState to True to click through a third, indeterminate state."
                         XamlCode="{Binding StandardXaml}">
                         <ToggleButton
                             Classes.subtle="{Binding IsStandardSubtle}"

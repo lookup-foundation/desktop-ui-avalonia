@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Drop-down button"
-                        Description="Click a drop-down button to open its menu. The button itself doesn't run a command."
+                        Description="Click a drop-down button to open its menu, and pick an item to run its command."
                         XamlCode="{Binding StandardXaml}"
                         Output="{Binding StandardOutput}">
                         <DropDownButton Content="{Binding StandardContent}" IsEnabled="{Binding IsStandardEnabled}">
@@ -89,7 +89,7 @@
 
                     <controls:ControlExample
                         Header="Drop-down button with a flyout"
-                        Description="A flyout isn't limited to menu items. This one has check boxes that you change without closing it. Set Placement to open the flyout on another side of the button."
+                        Description="A flyout can show any content. Here, change several check boxes while the flyout is open. Set Placement to open the flyout on another side of the button."
                         XamlCode="{Binding FlyoutXaml}"
                         Output="{Binding FlyoutOutput}">
                         <DropDownButton Content="Columns">

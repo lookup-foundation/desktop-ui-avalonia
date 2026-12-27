@@ -37,7 +37,7 @@
 
                     <controls:ControlExample
                         Header="Color view"
-                        Description="A color view shows its parts on the page, without a button. Its tabs add a palette and a field for each component of the color."
+                        Description="A color view shows the parts of a color picker directly on the page. Its tabs add a palette and a field for each component of the color."
                         XamlCode="{x:Static basicInput:ColorPickerViewModel.ViewXaml}"
                         Output="{Binding ViewOutput}">
                         <ColorView HorizontalAlignment="Left" Color="{Binding ViewColor}" />

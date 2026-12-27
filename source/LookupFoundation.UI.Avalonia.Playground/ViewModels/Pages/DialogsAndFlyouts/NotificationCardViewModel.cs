@@ -20,8 +20,8 @@ public sealed partial class NotificationCardViewModel(INotificationService notif
     [
         (NotificationType.Information, "Update available", "A new version is ready to install. Restart to finish the update."),
         (NotificationType.Success, "Changes saved", "All your changes are saved."),
-        (NotificationType.Warning, "Upload is slow", "The upload takes longer than usual. Don't close the window until it finishes."),
-        (NotificationType.Error, "File not saved", "The file is open in another window. Close it there, and then try again."),
+        (NotificationType.Warning, "Upload is slow", "The upload takes longer than usual. You can close the window when it finishes."),
+        (NotificationType.Error, "Save failed", "The file is open in another window. Close it there, and then try again."),
         (NotificationType.Warning, "Session expired", "You were signed out after a period of inactivity. Sign in again to continue."),
         (NotificationType.Success, "Export finished", "The report is in your downloads.")
     ];
