@@ -187,6 +187,25 @@ public sealed class SegmentedTests
     }
 
     [Test]
+    [Arguments(2, 0, Key.Home)]
+    [Arguments(0, 2, Key.End)]
+    public async Task HomeOrEndKey_DisabledEdgeSegment_SelectsTheNearestEnabledSegment(int selectedIndex, int disabledIndex, Key key)
+    {
+        // Arrange
+        var segmented = CreateSegmented();
+        segmented.SelectedIndex = selectedIndex;
+        ((SegmentedItem)segmented.Items[disabledIndex]!).IsEnabled = false;
+        using var window = ControlWindow.Show(segmented);
+        segmented.ContainerFromIndex(selectedIndex)!.Focus(NavigationMethod.Tab);
+
+        // Act
+        window.Press(key);
+
+        // Assert
+        await Assert.That(segmented.SelectedIndex).IsEqualTo(1);
+    }
+
+    [Test]
     [Arguments(true, 1)]
     [Arguments(false, 0)]
     public async Task Click_Segment_SelectsItOnlyWhenItIsEnabled(bool isEnabled, int expectedIndex)

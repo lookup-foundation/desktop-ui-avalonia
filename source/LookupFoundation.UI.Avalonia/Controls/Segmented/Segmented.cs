@@ -25,7 +25,8 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///     <para>
 ///         The control is a single tab stop.
 ///         The arrow keys move the focus to the previous or the next segment and select it.
-///         With Ctrl or Cmd, they move only the focus.
+///         Home and End select the first and the last enabled segment.
+///         With Ctrl or Cmd, these keys move only the focus.
 ///         Space or Enter selects the focused segment.
 ///     </para>
 ///     <para>
@@ -216,9 +217,7 @@ public sealed partial class Segmented : SelectingItemsControl
     private bool MoveToSegment(object? source, NavigationDirection direction, KeyModifiers keyModifiers)
     {
         var isSelecting = (keyModifiers & (KeyModifiers.Control | KeyModifiers.Meta)) == 0;
-        if (Presenter?.Panel is not INavigableContainer panel
-            || GetContainerFromEventSource(source) is not { } container
-            || GetNextControl(panel, direction, container, isSelecting && WrapSelection) is not Control nextContainer)
+        if (GetContainerFromEventSource(source) is not { } container || FindSegment(container, direction, isSelecting && WrapSelection) is not { } nextContainer)
         {
             return false;
         }
@@ -230,6 +229,26 @@ public sealed partial class Segmented : SelectingItemsControl
 
         // MoveSelection of the base class focuses the segment without a navigation method, which hides the focus ring
         return nextContainer.Focus(NavigationMethod.Directional, keyModifiers);
+    }
+
+    /// <summary>
+    ///     Finds the enabled segment in the specified direction from another segment.
+    /// </summary>
+    /// <param name="container">The segment from which the search starts.</param>
+    /// <param name="direction">The direction between the segments.</param>
+    /// <param name="wrap"><see langword="true" /> to continue from the opposite edge segment; otherwise, <see langword="false" />.</param>
+    /// <returns>The found segment, or <see langword="null" /> when the direction has no enabled segment.</returns>
+    private Control? FindSegment(Control container, NavigationDirection direction, bool wrap)
+    {
+        // GetNextControl continues from a disabled edge segment down or up, where a horizontal panel has no segment
+        if (direction is NavigationDirection.First or NavigationDirection.Last)
+        {
+            var segments = GetRealizedContainers().Where(segment => segment is { Focusable: true, IsEffectivelyEnabled: true, IsEffectivelyVisible: true });
+
+            return direction == NavigationDirection.First ? segments.FirstOrDefault() : segments.LastOrDefault();
+        }
+
+        return Presenter?.Panel is INavigableContainer panel ? GetNextControl(panel, direction, container, wrap) as Control : null;
     }
 
     private void UpdateSelectionIndicator()
