@@ -1,3 +1,7 @@
+# 0.1.1
+
+- `EmptyState` shows why a page has no content and what to do next, with an icon, a header, a description, and an action in the center of the page.
+
 # 0.1.0
 
 The first release of the packages:
