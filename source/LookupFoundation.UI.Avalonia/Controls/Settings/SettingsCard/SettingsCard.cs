@@ -30,8 +30,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///         When the header is a string, the card names its content after the header for assistive technology, unless the content has a name or is a button or a text block.
 ///     </para>
 /// </remarks>
-[PseudoClasses(HeaderPseudoClass, DescriptionPseudoClass, IconPseudoClass, ImageIconPseudoClass, ActionIconPseudoClass, ContentPseudoClass, WrappedPseudoClass, WrappedNoIconPseudoClass,
-    ContentSpacingPseudoClass)]
+[PseudoClasses(HeaderPseudoClass, DescriptionPseudoClass, IconPseudoClass, ImageIconPseudoClass, ActionIconPseudoClass, ContentPseudoClass, WrappedPseudoClass, WrappedNoIconPseudoClass, ContentSpacingPseudoClass, SettingsGroup.GroupedPseudoClass)]
 [PublicAPI]
 public partial class SettingsCard : AvaloniaButton
 {

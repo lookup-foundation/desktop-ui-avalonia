@@ -3,6 +3,8 @@
 - `EmptyState` shows why a page has no content and what to do next, with an icon, a header, a description, and an action in the center of the page.
   A screen reader announces the header and the description when the state appears and when they change.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
+- `SettingsGroup` shows related settings cards and settings expanders on one surface, under a header and a description.
+  A line separates the visible rows.
 - With a light accent color, a link and an accent button of the dark theme have the hue of the accent color.
   They were white or almost white.
 - With a light accent color, a link of the light theme is darker and easier to read.

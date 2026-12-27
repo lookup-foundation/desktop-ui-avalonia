@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Headless;
@@ -315,6 +316,34 @@ public sealed class RenderScalingTests
             await Assert.That(initialIndex).IsEqualTo(0);
             await Assert.That(indexAfterArrowKey).IsEqualTo(1);
             await Assert.That(segmented.SelectedIndex).IsEqualTo(1);
+        }
+    }
+
+    [Test]
+    [Arguments(DensityStyle.Normal, 1.25)]
+    [Arguments(DensityStyle.Normal, 1.5)]
+    [Arguments(DensityStyle.Normal, 2d)]
+    [Arguments(DensityStyle.Compact, 1.25)]
+    [Arguments(DensityStyle.Compact, 1.5)]
+    [Arguments(DensityStyle.Compact, 2d)]
+    public async Task SettingsGroup_EachDensityAndScaling_DrawsALineOfWholeDevicePixelsBetweenAdjoiningRows(DensityStyle density, double scaling)
+    {
+        // Arrange
+        ThemeLookup.FindTheme(Application.Current!).DensityStyle = density;
+        var expander = new SettingsExpander { Header = "Backups", IsExpanded = true, Items = { new SettingsCard { Header = "Include hidden files" } } };
+        var group = new SettingsGroup { Width = 501, Items = { new SettingsCard { Header = "Always on top" }, expander, new SettingsCard { Header = "Remember the size" } } };
+
+        // Act
+        using var window = ShowScaled(group, scaling);
+
+        // Assert
+        var containers = group.GetRealizedContainers().ToList();
+        var lineHeights = containers.Skip(1).Select(container => ((ContentPresenter)container).Child!.Bounds.Y * scaling).ToList();
+        using (Assert.Multiple())
+        {
+            await Assert.That(containers.Zip(containers.Skip(1)).Select(pair => pair.Second.Bounds.Y - pair.First.Bounds.Bottom)).All().Satisfy(gap => gap.IsEqualTo(0d).Within(ArithmeticTolerance));
+            await Assert.That(lineHeights).All().Satisfy(height => height.IsGreaterThanOrEqualTo(1 - ArithmeticTolerance));
+            await Assert.That(lineHeights.Select(height => height - Math.Round(height))).All().Satisfy(fraction => fraction.IsEqualTo(0d).Within(ArithmeticTolerance));
         }
     }
 

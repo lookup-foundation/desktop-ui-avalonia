@@ -65,6 +65,13 @@
                 <ui:SettingsCard Header="Keep old copies" />
             </ui:SettingsExpander.Items>
         </ui:SettingsExpander>
+
+        <ui:SettingsGroup Header="Window" Description="Applies to every window of the app">
+            <ui:SettingsCard Header="Always on top">
+                <ToggleSwitch />
+            </ui:SettingsCard>
+            <ui:SettingsExpander Header="Opening size" />
+        </ui:SettingsGroup>
     </StackPanel>
 
 </UserControl>
