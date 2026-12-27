@@ -7,7 +7,7 @@ namespace LookupFoundation.UI.Avalonia.Density;
 /// <summary>
 ///     Compares the padding of a button with the padding that the theme gives a button in the current density.
 /// </summary>
-/// <remarks>A style selector compares a property only with a constant, and the padding of the theme is a resource.</remarks>
+/// <remarks>A style selector compares a property only with a constant. The padding of the theme is a resource.</remarks>
 internal static partial class ThemePadding
 {
     static ThemePadding()
