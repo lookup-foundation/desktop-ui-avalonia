@@ -45,8 +45,6 @@ Include the styles of the library in your application:
 The library draws its text in Segoe UI.
 On Linux and macOS, the text takes the default font of the system.
 
-If your application shows a color picker, add the `LookupFoundation.UI.Avalonia.ColorPicker` package and include `avares://LookupFoundation.UI.Avalonia.ColorPicker/Styles/Styles.axaml` next to the styles of the library.
-
 If your application shows a data grid, add the `LookupFoundation.UI.Avalonia.DataGrid` package and include `avares://LookupFoundation.UI.Avalonia.DataGrid/Styles/Styles.axaml` next to the styles of the library.
 
 Declare the namespace of the library in each XAML file that uses its controls:
@@ -59,4 +57,16 @@ Declare the namespace of the library in each XAML file that uses its controls:
     <ui:InfoBar IsOpen="True" Title="Saved" />
 
 </UserControl>
+```
+
+### ColorPicker
+
+If your application shows a color picker, add its theme and include the styles next to the styles of the library:
+
+```shell
+dotnet add package LookupFoundation.UI.Avalonia.ColorPicker
+```
+
+```xml
+<StyleInclude Source="avares://LookupFoundation.UI.Avalonia.ColorPicker/Styles/Styles.axaml" />
 ```

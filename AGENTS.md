@@ -19,12 +19,11 @@ The gallery is the executable that runs the playground.
 
 ## Layers
 
-* The projects reference each other in one direction: the theme, `LookupFoundation.UI.Avalonia`, the DataGrid theme and the color picker theme, the playground, and the gallery.
+* The projects reference each other in one direction: the theme, `LookupFoundation.UI.Avalonia`, the DataGrid theme, the playground, and the gallery.
   The DataGrid theme references the [ProDataGrid](https://github.com/wieslawsoltes/ProDataGrid) package.
   An application receives ProDataGrid as a dependency of the DataGrid theme package.
-  The color picker theme does the same with the `Avalonia.Controls.ColorPicker` package.
   A lower layer never references a higher one.
-  `LookupFoundation.UI.Avalonia` doesn't reference the DataGrid theme or the color picker theme.
+  `LookupFoundation.UI.Avalonia` doesn't reference the DataGrid theme.
 * `LookupFoundation.UI.Avalonia.Theme` is upstream code: the Avalonia Fluent 2 theme of the referenced Avalonia release, with the Lookup Foundation fixes marked in place.
   It isn't first-party code.
   The solution lists it in the `Upstream` folder.
@@ -48,7 +47,6 @@ The gallery is the executable that runs the playground.
   Its `Styles/Styles.axaml` includes the theme.
   An application includes no other theme.
 * An application that shows a `DataGrid` references the DataGrid theme package and includes its `Styles/Styles.axaml`.
-  An application that shows a `ColorPicker` does the same with the color picker theme package.
 
 ## Hosting and services
 
@@ -65,7 +63,7 @@ The gallery is the executable that runs the playground.
 
 ## Native AOT
 
-* `LookupFoundation.UI.Avalonia`, the theme, the DataGrid theme, and the color picker theme are compatible with Native AOT and trimming.
+* `LookupFoundation.UI.Avalonia`, the theme, and the DataGrid theme are compatible with Native AOT and trimming.
   A trimming or AOT warning fails their build.
 * `tests/LookupFoundation.UI.Avalonia.NativeAot` is the Native AOT check of the shipped packages: one window with their controls and the themed stock controls.
   The application references the projects of the shipped packages and includes their styles.
@@ -79,14 +77,13 @@ The gallery is the executable that runs the playground.
 
 * The Fluent 2 theme is the design of the library.
   A stock control without a style class looks as Avalonia draws it, with the text at 13.
-  `ColorPicker` is an exception: its flyout shows the spectrum, the bars, and the color code in one panel.
-  The tabs of Avalonia with the palette and the component fields are in `ColorView`.
   `TableView` is an exception: it shares the look of the DataGrid theme through the `TabularSurface` resources of `Styles/Controls/TableView`.
   A text control is an exception: it has no strong line at the bottom.
   At rest and under the pointer, it has the border of a combo box.
   With the focus, its border is 1 pixel of `ControlStrongStrokeColorDefaultBrush` on each side.
   `Styles/Styles.axaml` overrides the keys of the theme for this border.
   `WindowNotificationManager` puts the newest notification at the edge of the window.
+  The flyout of `ColorPicker` must show the spectrum, the bars, and the color code in one panel.
 * A control of the library takes its colors, corner radii, and font sizes from the resources of the theme.
 * A style class of a stock control adds a variant that the theme lacks, as `subtle` and `danger` of `Button` do.
   It never changes the default look of the control.
@@ -313,17 +310,16 @@ Each concept has one term, in the code and in the documents.
   A playground control with several files has its own folder, as `Controls/StateMatrix/` and `Controls/BrushSwatch/` are.
   The control folders add no namespace.
   The styles of the playground controls are the files of `Styles/Controls/`.
-* A test of the theme, the DataGrid theme, or the color picker theme in `LookupFoundation.UI.Avalonia.Tests` is in `Theme/`, `DataGrid/`, or `ColorPicker/`.
+* A test of the theme or of the DataGrid theme in `LookupFoundation.UI.Avalonia.Tests` is in `Theme/` or `DataGrid/`.
 
 ## Repository map
 
 * `source/LookupFoundation.UI.Avalonia` — The controls, their styles, the type ramp, the icons, the converters, the navigation, and the content dialog and notification services.
 * `source/LookupFoundation.UI.Avalonia.Theme` — The upstream Avalonia Fluent 2 theme of the referenced Avalonia release, with the marked Lookup Foundation fixes.
-* `source/LookupFoundation.UI.Avalonia.ColorPicker` — The opt-in theme of the Avalonia `ColorPicker`, whose package depends on the `Avalonia.Controls.ColorPicker` package.
 * `source/LookupFoundation.UI.Avalonia.DataGrid` — The opt-in theme of the ProDataGrid `DataGrid`, whose package depends on the ProDataGrid package.
 * `source/LookupFoundation.UI.Avalonia.Playground` — The playground: the window, the navigation menu, the pages, their view models, and the sample data, published as a package for the gallery of a consumer.
 * `source/LookupFoundation.UI.Avalonia.Gallery` — The gallery executable of this repository.
-* `tests/LookupFoundation.UI.Avalonia.Tests` — The headless tests of the library, the theme, the DataGrid theme, and the color picker theme.
+* `tests/LookupFoundation.UI.Avalonia.Tests` — The headless tests of the library, the theme, and the DataGrid theme.
 * `tests/LookupFoundation.UI.Avalonia.Playground.Tests` — The headless tests of what the gallery of a consumer uses: the host, the menu, and `ControlExample`.
 * `tests/LookupFoundation.UI.Avalonia.NativeAot` — The Native AOT check application of the shipped packages.
 * `build` — The ModularPipelines build: compilation, tests, packages, the Native AOT check, the icon update, and the release.

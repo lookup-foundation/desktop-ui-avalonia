@@ -23,7 +23,7 @@ public sealed partial class BasicInputView : UserControl
     {
         Sizes.IsDropDownOpen = true;
 
-        var colorButton = FaceColor.GetVisualDescendants().OfType<DropDownButton>().First();
+        var colorButton = PenColor.GetVisualDescendants().OfType<DropDownButton>().First();
         colorButton.Flyout!.ShowAt(colorButton);
     }
 }

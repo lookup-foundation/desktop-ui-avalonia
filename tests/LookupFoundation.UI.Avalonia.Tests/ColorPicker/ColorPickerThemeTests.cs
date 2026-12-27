@@ -108,7 +108,7 @@ public sealed class ColorPickerThemeTests
     }
 
     [Test]
-    public async Task Spectrum_Clicked_UpdatesTheCodeAndKeepsTheHueAndTheOpacity()
+    public async Task Spectrum_Clicked_UpdatesTheCodeButNotTheHueAndTheOpacity()
     {
         // Arrange
         var picker = new ColorPicker { Color = DodgerBlue };
@@ -204,13 +204,13 @@ public sealed class ColorPickerThemeTests
     {
         // Arrange
         var picker = new ColorPicker();
-        AutomationProperties.SetName(picker, "Face color");
+        AutomationProperties.SetName(picker, "Pen color");
 
         // Act
         using var window = ColorPickerWindow.Show(picker);
 
         // Assert
-        await Assert.That(AutomationProperties.GetName(picker.GetVisualDescendants().OfType<DropDownButton>().Single())).IsEqualTo("Face color");
+        await Assert.That(AutomationProperties.GetName(picker.GetVisualDescendants().OfType<DropDownButton>().Single())).IsEqualTo("Pen color");
     }
 
     [Test]

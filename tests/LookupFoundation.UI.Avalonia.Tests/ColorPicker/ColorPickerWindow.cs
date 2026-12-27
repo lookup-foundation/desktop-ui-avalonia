@@ -63,7 +63,6 @@ internal sealed class ColorPickerWindow : IDisposable
     /// <param name="content">The control to show.</param>
     /// <param name="variant">The theme variant of the window, or <see langword="null" /> for the variant of the application.</param>
     /// <returns>The shown window.</returns>
-    /// <remarks>The window includes the theme as an application does.</remarks>
     public static ControlWindow Show(Control content, ThemeVariant? variant = null)
     {
         content.Styles.Add(new StyleInclude(StylesSource)
@@ -108,7 +107,7 @@ internal sealed class ColorPickerWindow : IDisposable
     }
 
     /// <summary>
-    ///     Types a code in the field in place of its text.
+    ///     Replaces the text of the field with a code.
     /// </summary>
     /// <param name="code">The code to type.</param>
     public void TypeCode(string code)
