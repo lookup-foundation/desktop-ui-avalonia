@@ -36,6 +36,14 @@
 
         <ui:Skeleton Width="160" />
 
+        <ItemsControl x:Name="FormattedValues">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Spacing="8" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+        </ItemsControl>
+
         <Button
             x:Name="ToolTipTarget"
             Content="Tooltip target"
