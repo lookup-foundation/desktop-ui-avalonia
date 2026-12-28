@@ -24,6 +24,7 @@
         <Project Path="source/LookupFoundation.UI.Avalonia.Gallery/LookupFoundation.UI.Avalonia.Gallery.csproj"/>
     </Folder>
     <Folder Name="/Tests/">
+        <Project Path="tests/LookupFoundation.UI.Avalonia.Benchmarks/LookupFoundation.UI.Avalonia.Benchmarks.csproj"/>
         <Project Path="tests/LookupFoundation.UI.Avalonia.Playground.Tests/LookupFoundation.UI.Avalonia.Playground.Tests.csproj"/>
         <Project Path="tests/LookupFoundation.UI.Avalonia.Tests/LookupFoundation.UI.Avalonia.Tests.csproj"/>
         <Project Path="tests/LookupFoundation.UI.Avalonia.NativeAot/LookupFoundation.UI.Avalonia.NativeAot.csproj"/>
