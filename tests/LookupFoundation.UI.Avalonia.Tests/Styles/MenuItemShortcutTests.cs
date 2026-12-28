@@ -111,13 +111,12 @@ public sealed class MenuItemShortcutTests
     }
 
     [Test]
-    [Arguments(true)]
-    [Arguments(false)]
-    public async Task Shortcut_MenuWithASubmenu_EndsAtTheRightEdgeOfTheItem(bool hasSubmenu)
+    [MatrixDataSource]
+    public async Task Shortcut_MenuWithASubmenu_EndsAtTheRightEdgeOfTheItem([Matrix(true, false)] bool hasSubmenu, [Matrix("F5", "F12", "Enter", "Delete", "Ctrl+C", "Ctrl+F5", "Shift+F5", "Ctrl+Enter", "Shift+Enter", "Ctrl+Shift+C")] string longGesture)
     {
         // Arrange
         var shortItem = new MenuItem { Header = "Help", InputGesture = new KeyGesture(Key.F1) };
-        var longItem = new MenuItem { Header = "Open", InputGesture = new KeyGesture(Key.Enter, KeyModifiers.Shift) };
+        var longItem = new MenuItem { Header = "Open", InputGesture = KeyGesture.Parse(longGesture) };
         var parentItem = new MenuItem { Header = "Copy" };
         if (hasSubmenu)
         {
