@@ -209,6 +209,15 @@
       <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutSubItemChevronForegroundSubMenuOpened}" />
     </Style>
 
+    <!-- Lookup Foundation: without a submenu, the shortcut takes the column of the chevron and ends at the right edge, as in WinUI -->
+    <Style Selector="^:empty /template/ TextBlock#PART_InputGestureText">
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+
+    <Style Selector="^ /template/ PathIcon#PART_ChevronPath">
+      <Setter Property="HorizontalAlignment" Value="Right" />
+    </Style>
+
     <Style Selector="^:empty /template/ PathIcon#PART_ChevronPath">
       <Setter Property="IsVisible" Value="False" />
     </Style>

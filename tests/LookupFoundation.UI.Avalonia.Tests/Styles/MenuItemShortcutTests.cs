@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Threading;
@@ -107,6 +108,69 @@ public sealed class MenuItemShortcutTests
 
         // Assert
         await Assert.That(ReadShortcut(item)).IsEqualTo("Enter");
+    }
+
+    [Test]
+    [Arguments(true)]
+    [Arguments(false)]
+    public async Task Shortcut_MenuWithASubmenu_EndsAtTheRightEdgeOfTheItem(bool hasSubmenu)
+    {
+        // Arrange
+        var shortItem = new MenuItem { Header = "Help", InputGesture = new KeyGesture(Key.F1) };
+        var longItem = new MenuItem { Header = "Open", InputGesture = new KeyGesture(Key.Enter, KeyModifiers.Shift) };
+        var parentItem = new MenuItem { Header = "Copy" };
+        if (hasSubmenu)
+        {
+            parentItem.Items.Add(new MenuItem { Header = "Name" });
+        }
+
+        var owner = new Button { ContextMenu = new ContextMenu { Items = { shortItem, longItem, parentItem } } };
+        using var window = ControlWindow.Show(owner);
+
+        // Act
+        owner.ContextMenu.Open(owner);
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        var expectedDistance = FindPart<Border>(shortItem, "PART_LayoutRoot").Padding.Right;
+        using (Assert.Multiple())
+        {
+            await Assert.That(GetDistanceToTheRightEdge(FindPart<TextBlock>(shortItem, "PART_InputGestureText"))).IsEqualTo(expectedDistance).Within(1);
+            await Assert.That(GetDistanceToTheRightEdge(FindPart<TextBlock>(longItem, "PART_InputGestureText"))).IsEqualTo(expectedDistance).Within(1);
+            if (hasSubmenu)
+            {
+                await Assert.That(GetDistanceToTheRightEdge(FindPart<PathIcon>(parentItem, "PART_ChevronPath"))).IsEqualTo(expectedDistance).Within(1);
+            }
+        }
+    }
+
+    [Test]
+    public async Task Shortcut_ItemWithASubmenu_IsBeforeTheChevron()
+    {
+        // Arrange
+        var item = new MenuItem { Header = "Copy", InputGesture = new KeyGesture(Key.F2), Items = { new MenuItem { Header = "Name" } } };
+        var owner = new Button { ContextMenu = new ContextMenu { Items = { item } } };
+        using var window = ControlWindow.Show(owner);
+
+        // Act
+        owner.ContextMenu.Open(owner);
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        var chevron = FindPart<PathIcon>(item, "PART_ChevronPath");
+        await Assert.That(GetDistanceToTheRightEdge(FindPart<TextBlock>(item, "PART_InputGestureText"))).IsGreaterThan(GetDistanceToTheRightEdge(chevron) + chevron.Bounds.Width);
+    }
+
+    private static T FindPart<T>(MenuItem item, string name) where T : Control
+    {
+        return item.GetVisualDescendants().OfType<T>().First(part => part.Name == name);
+    }
+
+    private static double GetDistanceToTheRightEdge(Control part)
+    {
+        var root = part.GetVisualAncestors().OfType<Border>().First(static border => border.Name == "PART_LayoutRoot");
+
+        return root.Bounds.Width - part.TranslatePoint(new Point(part.Bounds.Width, y: 0), root)!.Value.X;
     }
 
     private static string? ReadShortcut(MenuItem item)

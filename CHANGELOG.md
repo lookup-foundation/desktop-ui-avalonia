@@ -52,6 +52,8 @@
 - A focused numeric up-down with a validation error has the border color of the error.
 - A child of an `EqualPanel` that needs more than the equal share takes the length that it needs if all children fit together.
   The panel cut the child, for example the longest text of a `Segmented`.
+- The shortcuts of a menu end at the right edge of the item.
+  A submenu in the same menu moved them 34 pixels to the left.
 - A resize moves the children of an `EqualPanel` only in the direction of the resize.
   The distance between two texts of a `Segmented` changed by a pixel back and forth.
 - A menu item shows `Enter` for the Enter key.
