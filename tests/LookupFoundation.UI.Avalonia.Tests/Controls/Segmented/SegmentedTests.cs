@@ -387,6 +387,57 @@ public sealed class SegmentedTests
     }
 
     [Test]
+    [Arguments(0d)]
+    [Arguments(5d)]
+    public async Task Arrange_EqualPanelInAPlaceThatFitsEveryText_ShowsEveryTextInFull(double unusedLength)
+    {
+        // Arrange
+        var segmented = CreateSegmentsOfDifferentLengths();
+        using var window = ControlWindow.Show(segmented);
+        var neededWidth = segmented.Bounds.Width;
+
+        // Act
+        segmented.ItemsPanel = new FuncTemplate<Panel?>(() => new EqualPanel { Spacing = 2 });
+        segmented.Width = neededWidth + unusedLength;
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        var segments = segmented.GetRealizedContainers().ToList();
+        var textLines = segments.SelectMany(segment => segment.GetVisualDescendants()).OfType<TextBlock>().SelectMany(text => text.TextLayout.TextLines);
+        using (Assert.Multiple())
+        {
+            await Assert.That(textLines).All(line => !line.HasCollapsed);
+            await Assert.That(segments[^1].Bounds.Width).IsGreaterThan(segments[0].Bounds.Width).Because("the equal share is too narrow for the last text");
+        }
+    }
+
+    [Test]
+    public async Task ArrowKey_EqualPanelWithSegmentsOfDifferentWidths_SelectsTheNeighbor()
+    {
+        // Arrange
+        var segmented = CreateSegmentsOfDifferentLengths();
+        segmented.ItemsPanel = new FuncTemplate<Panel?>(() => new EqualPanel { Spacing = 2 });
+        segmented.Width = 200;
+        segmented.SelectedIndex = 0;
+        using var window = ControlWindow.Show(segmented);
+        segmented.ContainerFromIndex(0)!.Focus(NavigationMethod.Tab);
+
+        // Act
+        window.Press(Key.Right);
+        var indexAfterRight = segmented.SelectedIndex;
+        window.Press(Key.Left);
+        var indexAfterLeft = segmented.SelectedIndex;
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(segmented.ContainerFromIndex(0)!.Bounds.Width).IsNotEqualTo(segmented.ContainerFromIndex(1)!.Bounds.Width);
+            await Assert.That(indexAfterRight).IsEqualTo(1);
+            await Assert.That(indexAfterLeft).IsEqualTo(0);
+        }
+    }
+
+    [Test]
     public async Task Measure_DensityChanges_KeepsTheHeightOfAButton()
     {
         // Arrange

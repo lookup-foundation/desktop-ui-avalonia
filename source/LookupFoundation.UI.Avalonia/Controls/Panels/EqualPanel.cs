@@ -9,12 +9,18 @@ using Avalonia.Layout;
 namespace LookupFoundation.UI.Avalonia.Controls;
 
 /// <summary>
-///     Represents a panel that arranges its visible children in one row or one column, each at the size of the largest child.
+///     Represents a panel that arranges its visible children in one row or one column of equal lengths.
 /// </summary>
 /// <remarks>
 ///     <para>
 ///         When the panel stretches along <see cref="Orientation" /> and the available length is finite, the children share that length equally.
-///         Otherwise each child takes the length of the largest child.
+///         Otherwise each child takes the length of the longest child.
+///     </para>
+///     <para>
+///         If a child needs more than the equal share, it takes the length that it needs.
+///         The other children share the rest equally.
+///         If the available length is too short for all children together, the longest children shrink to one common length.
+///         A child that needs less than the common length doesn't shrink.
 ///     </para>
 ///     <para>
 ///         The panel moves the focus between its children with the arrow keys in either orientation.
@@ -25,14 +31,19 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 public sealed partial class EqualPanel : Panel, INavigableContainer
 {
     /// <summary>
-    ///     The height of the tallest visible child, or the shared length of each child when a vertical panel stretches.
+    ///     The height of the tallest visible child in the last measure.
     /// </summary>
     private double _maxItemHeight;
 
     /// <summary>
-    ///     The width of the widest visible child, or the shared length of each child when a horizontal panel stretches.
+    ///     The width of the widest visible child in the last measure.
     /// </summary>
     private double _maxItemWidth;
+
+    /// <summary>
+    ///     The sum of the desired lengths of the visible children in the last measure, without the spacing.
+    /// </summary>
+    private double _totalItemsLength;
 
     /// <summary>
     ///     The number of visible children in the last measure.
@@ -93,8 +104,10 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
     {
         _maxItemWidth = 0;
         _maxItemHeight = 0;
+        _totalItemsLength = 0;
         _visibleItemsCount = 0;
 
+        var isHorizontal = Orientation == Orientation.Horizontal;
         foreach (var child in Children)
         {
             if (!child.IsVisible)
@@ -102,10 +115,12 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
                 continue;
             }
 
-            _visibleItemsCount++;
             child.Measure(availableSize);
+
+            _visibleItemsCount++;
             _maxItemWidth = Math.Max(_maxItemWidth, child.DesiredSize.Width);
             _maxItemHeight = Math.Max(_maxItemHeight, child.DesiredSize.Height);
+            _totalItemsLength += GetLength(child.DesiredSize, isHorizontal);
         }
 
         if (_visibleItemsCount == 0)
@@ -113,22 +128,13 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
             return default;
         }
 
-        var isHorizontal = Orientation == Orientation.Horizontal;
-        var availableLength = isHorizontal ? availableSize.Width : availableSize.Height;
+        var availableLength = GetLength(availableSize, isHorizontal);
         var isStretched = isHorizontal ? HorizontalAlignment == HorizontalAlignment.Stretch : VerticalAlignment == VerticalAlignment.Stretch;
-        var totalSpacing = Spacing * (_visibleItemsCount - 1);
 
         // The panel stretches only into a finite length, because an infinite length has no equal share
-        double desiredLength;
-        if (isStretched && !double.IsInfinity(availableLength))
-        {
-            desiredLength = availableLength;
-            SetItemLength(isHorizontal, Math.Max(availableLength - totalSpacing, val2: 0) / _visibleItemsCount);
-        }
-        else
-        {
-            desiredLength = GetItemLength(isHorizontal) * _visibleItemsCount + totalSpacing;
-        }
+        var desiredLength = isStretched && !double.IsInfinity(availableLength)
+            ? availableLength
+            : (isHorizontal ? _maxItemWidth : _maxItemHeight) * _visibleItemsCount + GetTotalSpacing();
 
         return isHorizontal ? new Size(desiredLength, _maxItemHeight) : new Size(_maxItemWidth, desiredLength);
     }
@@ -142,14 +148,9 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
         }
 
         var isHorizontal = Orientation == Orientation.Horizontal;
-        var finalLength = isHorizontal ? finalSize.Width : finalSize.Height;
-        var totalSpacing = Spacing * (_visibleItemsCount - 1);
-
-        var itemLength = GetItemLength(isHorizontal);
-        if (finalLength > _visibleItemsCount * itemLength + totalSpacing)
-        {
-            itemLength = (finalLength - totalSpacing) / _visibleItemsCount;
-        }
+        var availableLength = Math.Max(GetLength(finalSize, isHorizontal) - GetTotalSpacing(), val2: 0);
+        var isSpaceSufficient = _totalItemsLength <= availableLength;
+        var sharedLength = GetSharedLength(availableLength, isHorizontal, isSpaceSufficient);
 
         var offset = 0d;
         foreach (var child in Children)
@@ -158,6 +159,9 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
             {
                 continue;
             }
+
+            var desiredLength = GetLength(child.DesiredSize, isHorizontal);
+            var itemLength = isSpaceSufficient ? Math.Max(desiredLength, sharedLength) : Math.Min(desiredLength, sharedLength);
 
             child.Arrange(isHorizontal
                 ? new Rect(offset, y: 0, itemLength, _maxItemHeight)
@@ -169,20 +173,67 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
         return finalSize;
     }
 
-    private double GetItemLength(bool isHorizontal)
+    private static double GetLength(Size size, bool isHorizontal)
     {
-        return isHorizontal ? _maxItemWidth : _maxItemHeight;
+        return isHorizontal ? size.Width : size.Height;
     }
 
-    private void SetItemLength(bool isHorizontal, double length)
+    private double GetTotalSpacing()
     {
-        if (isHorizontal)
+        return Spacing * (_visibleItemsCount - 1);
+    }
+
+    /// <summary>
+    ///     Gets the length of each child that doesn't take its desired length.
+    /// </summary>
+    /// <param name="availableLength">The length of the panel without the spacing.</param>
+    /// <param name="isHorizontal"><see langword="true" /> to compare the widths of the children; otherwise, <see langword="false" /> to compare the heights.</param>
+    /// <param name="isSpaceSufficient"><see langword="true" /> if the sum of the desired lengths fits into <paramref name="availableLength" />; otherwise, <see langword="false" />.</param>
+    /// <returns>The shortest length of a child if the space is sufficient; otherwise, the longest length of a child.</returns>
+    /// <remarks>
+    ///     A child takes its desired length if the length is longer than the share of a sufficient space or shorter than the share of an insufficient space.
+    ///     Each such child changes the share of the others.
+    /// </remarks>
+    private double GetSharedLength(double availableLength, bool isHorizontal, bool isSpaceSufficient)
+    {
+        var sharingCount = _visibleItemsCount;
+        var sharedLength = availableLength / sharingCount;
+
+        if ((isHorizontal ? _maxItemWidth : _maxItemHeight) <= sharedLength)
         {
-            _maxItemWidth = length;
+            return sharedLength;
         }
-        else
+
+        while (true)
         {
-            _maxItemHeight = length;
+            var remainingLength = availableLength;
+            var remainingCount = 0;
+
+            foreach (var child in Children)
+            {
+                if (!child.IsVisible)
+                {
+                    continue;
+                }
+
+                var desiredLength = GetLength(child.DesiredSize, isHorizontal);
+                if (isSpaceSufficient ? desiredLength > sharedLength : desiredLength < sharedLength)
+                {
+                    remainingLength -= desiredLength;
+                }
+                else
+                {
+                    remainingCount++;
+                }
+            }
+
+            if (remainingCount == sharingCount || remainingCount == 0)
+            {
+                return sharedLength;
+            }
+
+            sharingCount = remainingCount;
+            sharedLength = remainingLength / remainingCount;
         }
     }
 }

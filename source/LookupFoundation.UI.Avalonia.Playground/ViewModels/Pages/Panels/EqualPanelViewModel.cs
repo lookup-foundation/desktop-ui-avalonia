@@ -14,7 +14,7 @@ public sealed partial class EqualPanelViewModel : ObservableObject
     /// <summary>
     ///     The smallest width of the second tile of the size example in pixels, wider than the other tiles.
     /// </summary>
-    public const double WideTileWidth = 120;
+    public const double WideTileWidth = 160;
 
     /// <summary>
     ///     The labels of the buttons of the dialog example, in their order.

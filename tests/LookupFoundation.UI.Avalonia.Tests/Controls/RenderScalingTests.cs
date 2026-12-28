@@ -99,6 +99,45 @@ public sealed class RenderScalingTests
     }
 
     [Test]
+    [Arguments(1.25)]
+    [Arguments(1.5)]
+    [Arguments(1.75)]
+    [Arguments(2d)]
+    public async Task EqualPanel_ChildLongerThanTheEqualShare_FitsTheChildrenWithinADevicePixel(double scaling)
+    {
+        // Arrange
+        const double width = 206;
+        const double spacing = 2;
+        const double longestWidth = 81;
+        var panel = new EqualPanel
+        {
+            Width = width,
+            Spacing = spacing,
+            Children =
+            {
+                new Border { Child = new Border { Width = longestWidth } },
+                new Border { Child = new Border { Width = 57 } },
+                new Border { Child = new Border { Width = 58 } }
+            }
+        };
+
+        // Act
+        using var window = ShowScaled(panel, scaling);
+
+        // Assert
+        var devicePixel = 1 / scaling + ArithmeticTolerance;
+        var children = panel.Children.ToList();
+        using (Assert.Multiple())
+        {
+            await Assert.That(children.Select(child => child.Bounds.Width - ((Border)child).Child!.Bounds.Width)).All().Satisfy(unusedWidth => unusedWidth.IsGreaterThanOrEqualTo(-ArithmeticTolerance)).Because("no child is narrower than its content");
+            await Assert.That(children[0].Bounds.Width).IsEqualTo(longestWidth).Within(devicePixel);
+            await Assert.That(children[1].Bounds.Width).IsEqualTo(children[2].Bounds.Width).Within(devicePixel);
+            await Assert.That(children.Zip(children.Skip(1)).Select(pair => pair.Second.Bounds.X - pair.First.Bounds.Right)).All().Satisfy(gap => gap.IsEqualTo(spacing).Within(devicePixel));
+            await Assert.That(children[^1].Bounds.Right).IsEqualTo(width).Within(devicePixel);
+        }
+    }
+
+    [Test]
     [Arguments(1.25, 168d, 168d / 10)]
     [Arguments(1.5, 200d, 40d)]
     [Arguments(1.5, 200d, 200d / 6)]

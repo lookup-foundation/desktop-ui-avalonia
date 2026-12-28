@@ -48,6 +48,8 @@
 - In a taller row, a combo box and an auto-complete box are in the vertical center.
   They were at the top.
 - A focused numeric up-down with a validation error has the border color of the error.
+- A child of an `EqualPanel` that needs more than the equal share takes the length that it needs if all children fit together.
+  The panel cut the child, for example the longest text of a `Segmented`.
 - A menu item shows `Enter` for the Enter key.
   It showed `Return`.
 - The `subtle` class removes the border, the rounded corners, and the background of a `DataGrid` inside a pane that has a frame.
