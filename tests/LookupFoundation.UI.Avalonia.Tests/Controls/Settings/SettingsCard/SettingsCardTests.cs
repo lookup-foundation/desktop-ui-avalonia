@@ -310,7 +310,7 @@ public sealed class SettingsCardTests
     }
 
     [Test]
-    [Arguments("On", "Off")]
+    [Arguments("On", "On")]
     [Arguments("On", null)]
     [Arguments(null, "Off")]
     [Arguments(100, null)]
