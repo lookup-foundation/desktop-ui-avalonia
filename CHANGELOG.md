@@ -45,6 +45,8 @@
 - A button with an icon has the height of a button with a text.
   It was 2 pixels higher.
 - The controls of a row have equal heights at a display scaling of 125%, 150%, and 200%.
+- In a narrow `SettingsCard`, the left edge of a `ToggleSwitch` without a text is below the left edge of the header.
+  It was 12 pixels to the right.
 - In a taller row, a combo box and an auto-complete box are in the vertical center.
   They were at the top.
 - A focused numeric up-down with a validation error has the border color of the error.

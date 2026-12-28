@@ -287,6 +287,55 @@ public sealed class SettingsCardTests
         }
     }
 
+    [Test]
+    [Arguments(null)]
+    [Arguments("")]
+    public async Task Content_ToggleSwitchWithoutATextInANarrowCard_AlignsTheSwitchWithTheHeader(string? text)
+    {
+        // Arrange
+        var toggle = new ToggleSwitch { OnContent = text, OffContent = text };
+        var card = new SettingsCard { Width = SettingsCard.WrapThreshold - 1, Header = "Backups", Content = toggle };
+
+        // Act
+        using var window = ControlWindow.Show(card, width: 600);
+
+        // Assert
+        var header = BoundsInCard(card, FindPart<ContentPresenter>(card, "PART_HeaderPresenter"));
+        var switchBounds = BoundsInCard(card, FindPart<Border>(toggle, "OuterBorder"));
+        using (Assert.Multiple())
+        {
+            await Assert.That(switchBounds.Top).IsGreaterThanOrEqualTo(header.Bottom);
+            await Assert.That(switchBounds.Left).IsEqualTo(header.Left);
+        }
+    }
+
+    [Test]
+    [Arguments("On", "Off")]
+    [Arguments("On", null)]
+    [Arguments(null, "Off")]
+    [Arguments(100, null)]
+    public async Task Content_ToggleSwitchWithAContentInANarrowCard_AlignsTheContentWithTheHeader(object? onContent, object? offContent)
+    {
+        // Arrange
+        var toggle = new ToggleSwitch { OnContent = onContent, OffContent = offContent, IsChecked = onContent is not null };
+        var card = new SettingsCard { Width = SettingsCard.WrapThreshold - 1, Header = "Backups", Content = toggle };
+
+        // Act
+        using var window = ControlWindow.Show(card, width: 600);
+
+        // Assert
+        var header = BoundsInCard(card, FindPart<ContentPresenter>(card, "PART_HeaderPresenter"));
+        var switchBounds = BoundsInCard(card, FindPart<Border>(toggle, "OuterBorder"));
+        var contentPresenter = FindPart<ContentPresenter>(toggle, onContent is null ? "PART_OffContentPresenter" : "PART_OnContentPresenter");
+        var contentBounds = BoundsInCard(card, contentPresenter.Child!);
+        using (Assert.Multiple())
+        {
+            await Assert.That(contentPresenter.IsEffectivelyVisible).IsTrue();
+            await Assert.That(contentBounds.Left).IsEqualTo(header.Left);
+            await Assert.That(switchBounds.Left - contentBounds.Right).IsEqualTo(12d);
+        }
+    }
+
     private static SettingsCard CreateCardWithIcon(object? content)
     {
         return new SettingsCard

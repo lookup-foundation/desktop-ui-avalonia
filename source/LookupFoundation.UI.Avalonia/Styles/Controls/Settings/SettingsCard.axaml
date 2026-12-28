@@ -124,13 +124,12 @@
                             VerticalAlignment="Top">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="12" MaxWidth="12" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
                             <Border
                                 Name="SwitchAreaBorder"
-                                Grid.ColumnSpan="3"
+                                Grid.ColumnSpan="2"
                                 Margin="0,5"
                                 Background="{DynamicResource ToggleSwitchContainerBackground}"
                                 CornerRadius="{TemplateBinding CornerRadius}"
@@ -139,24 +138,28 @@
                             <ContentPresenter
                                 Name="PART_OffContentPresenter"
                                 Grid.Column="0"
+                                Margin="0,0,12,0"
                                 Padding="{TemplateBinding Padding}"
                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                 Content="{TemplateBinding OffContent}"
-                                ContentTemplate="{TemplateBinding OffContentTemplate}" />
+                                ContentTemplate="{TemplateBinding OffContentTemplate}"
+                                IsVisible="{TemplateBinding OffContent, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
 
                             <ContentPresenter
                                 Name="PART_OnContentPresenter"
                                 Grid.Column="0"
+                                Margin="0,0,12,0"
                                 Padding="{TemplateBinding Padding}"
                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                 Content="{TemplateBinding OnContent}"
-                                ContentTemplate="{TemplateBinding OnContentTemplate}" />
+                                ContentTemplate="{TemplateBinding OnContentTemplate}"
+                                IsVisible="{TemplateBinding OnContent, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
 
                             <Border
                                 Name="OuterBorder"
-                                Grid.Column="2"
+                                Grid.Column="1"
                                 Width="40"
                                 Height="20"
                                 Background="{DynamicResource ToggleSwitchFillOff}"
@@ -166,7 +169,7 @@
 
                             <Border
                                 Name="SwitchKnobBounds"
-                                Grid.Column="2"
+                                Grid.Column="1"
                                 Width="40"
                                 Height="20"
                                 Background="{DynamicResource ToggleSwitchFillOn}"
@@ -176,7 +179,7 @@
 
                             <Canvas
                                 Name="PART_SwitchKnob"
-                                Grid.Column="2"
+                                Grid.Column="1"
                                 Width="20"
                                 Height="20"
                                 HorizontalAlignment="Left">
