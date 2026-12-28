@@ -12,6 +12,7 @@ using LookupFoundation.UI.Avalonia.Controls;
 using LookupFoundation.UI.Avalonia.Icons;
 using LookupFoundation.UI.Avalonia.Tests.Theme;
 using LookupFoundation.UI.Avalonia.Theme;
+using TUnit.Assertions.Enums;
 using TUnit.Core.Executors;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
@@ -135,6 +136,23 @@ public sealed class RenderScalingTests
             await Assert.That(children.Zip(children.Skip(1)).Select(pair => pair.Second.Bounds.X - pair.First.Bounds.Right)).All().Satisfy(gap => gap.IsEqualTo(spacing).Within(devicePixel));
             await Assert.That(children[^1].Bounds.Right).IsEqualTo(width).Within(devicePixel);
         }
+    }
+
+    [Test]
+    [Arguments(1.25, 128, new[] { 43, 42, 65 }, new[] { 43, 42, 43 })]
+    [Arguments(1.5, 202, new[] { 67, 40, 68 }, new[] { 67, 67, 68 })]
+    [Arguments(1.75, 210, new[] { 51, 65, 80 }, new[] { 65, 65, 80 })]
+    public async Task EqualPanel_ChildNeedsExactlyTheEqualShare_GivesTheOtherChildrenTheSameShare(double scaling, int panelWidth, int[] neededWidths, int[] expectedWidths)
+    {
+        // Arrange
+        var panel = new EqualPanel { Width = panelWidth / scaling };
+        panel.Children.AddRange(neededWidths.Select(width => new Border { Child = new Border { Width = width / scaling } }));
+
+        // Act
+        using var window = ShowScaled(panel, scaling);
+
+        // Assert
+        await Assert.That(panel.Children.Select(child => (int)Math.Round(child.Bounds.Width * scaling))).IsEquivalentTo(expectedWidths, CollectionOrdering.Matching);
     }
 
     [Test]

@@ -232,8 +232,10 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
                 return sharedLength;
             }
 
+            // A rounding error of the division must not select a child again: the loop would never end
+            var remainingShare = remainingLength / remainingCount;
+            sharedLength = isSpaceSufficient ? Math.Min(sharedLength, remainingShare) : Math.Max(sharedLength, remainingShare);
             sharingCount = remainingCount;
-            sharedLength = remainingLength / remainingCount;
         }
     }
 }
