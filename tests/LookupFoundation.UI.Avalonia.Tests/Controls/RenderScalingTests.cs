@@ -18,7 +18,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 /// <summary>
-///     Tests the layout of the controls at render scalings from 1.25 to 2, where the layout rounds each bound to a device pixel.
+///     Tests the layout of the controls at render scalings from 1 to 2, where the layout rounds each bound to a device pixel.
 /// </summary>
 /// <remarks>
 ///     A device pixel is four fifths of a layout pixel at a scaling of 1.25, two thirds at 1.5, four sevenths at 1.75, and half at 2.
@@ -153,6 +153,56 @@ public sealed class RenderScalingTests
 
         // Assert
         await Assert.That(panel.Children.Select(child => (int)Math.Round(child.Bounds.Width * scaling))).IsEquivalentTo(expectedWidths, CollectionOrdering.Matching);
+    }
+
+    [Test]
+    [MatrixDataSource]
+    public async Task EqualPanel_PanelGrowsByADevicePixel_LengthensOneChildByThePixel([Matrix(Orientation.Horizontal, Orientation.Vertical)] Orientation orientation, [Matrix(1d, 1.25, 1.5, 2d)] double scaling, [Matrix(2, 3, 4, 5, 6)] int childCount)
+    {
+        // Arrange
+        const double spacing = 2;
+        double[] neededLengths = [81, 57, 58, 92, 49, 64];
+        var isHorizontal = orientation == Orientation.Horizontal;
+        var panel = new EqualPanel { Orientation = orientation, Spacing = spacing };
+        panel.Children.AddRange(neededLengths.Take(childCount).Select(length => new Border { Child = new Border { Width = length, Height = length } }));
+
+        using var window = ShowScaled(panel, scaling);
+        var panelLengths = Enumerable.Range((int)(100 * scaling), (int)(500 * scaling)).ToArray();
+
+        // Act
+        var layouts = panelLengths.Select(ArrangeChildren).ToArray();
+        var layoutsOfTheShrinkingPanel = panelLengths.Reverse().Select(ArrangeChildren).Reverse().ToArray();
+
+        // Assert
+        var deviceSpacing = (int)Math.Round(spacing * scaling);
+        var neededDeviceLengths = panel.Children.Select(child => ToDevicePixels(isHorizontal ? child.DesiredSize.Width : child.DesiredSize.Height)).ToArray();
+        var sufficientLength = neededDeviceLengths.Sum() + deviceSpacing * (childCount - 1);
+        using (Assert.Multiple())
+        {
+            await Assert.That(panelLengths.Skip(1).Zip(layouts, layouts.Skip(1)).Where(step => !IsOneChildLonger(step.Second, step.Third)).Select(step => step.First)).IsEmpty().Because("at each length of the panel, one child has one device pixel more than at the length before");
+            await Assert.That(layouts.SelectMany(children => children.Zip(children.Skip(1), (child, next) => next.Start - child.Start - child.Length)).Distinct()).IsEquivalentTo([deviceSpacing]);
+            await Assert.That(layouts.Select(children => children[^1].Start + children[^1].Length)).IsEquivalentTo(panelLengths, CollectionOrdering.Matching).Because("the children fill the panel");
+            await Assert.That(panelLengths.Zip(layouts, layoutsOfTheShrinkingPanel).Where(step => !step.Second.SequenceEqual(step.Third)).Select(step => step.First)).IsEmpty().Because("a length of the panel has one layout");
+            await Assert.That(panelLengths.Zip(layouts).Where(step => step.First >= sufficientLength && step.Second.Zip(neededDeviceLengths).Any(pair => pair.First.Length < pair.Second)).Select(step => step.First)).IsEmpty().Because("each child has the length that it needs if all children fit");
+        }
+
+        (int Start, int Length)[] ArrangeChildren(int panelLength)
+        {
+            panel.SetValue(isHorizontal ? Layoutable.WidthProperty : Layoutable.HeightProperty, panelLength / scaling);
+            window.Window.UpdateLayout();
+            return panel.Children.Select(child => isHorizontal ? (ToDevicePixels(child.Bounds.X), ToDevicePixels(child.Bounds.Width)) : (ToDevicePixels(child.Bounds.Y), ToDevicePixels(child.Bounds.Height))).ToArray();
+        }
+
+        int ToDevicePixels(double length)
+        {
+            return (int)Math.Round(length * scaling);
+        }
+
+        static bool IsOneChildLonger((int Start, int Length)[] children, (int Start, int Length)[] longerChildren)
+        {
+            var growths = children.Zip(longerChildren, (child, longerChild) => longerChild.Length - child.Length).ToArray();
+            return growths.Min() == 0 && growths.Sum() == 1;
+        }
     }
 
     [Test]
@@ -296,6 +346,42 @@ public sealed class RenderScalingTests
         {
             await Assert.That(segments.Max(segment => segment.Bounds.Width) - segments.Min(segment => segment.Bounds.Width)).IsLessThanOrEqualTo(devicePixel);
             await AssertSelectedFillCovers(segmented, segmented.ContainerFromIndex(1)!);
+        }
+    }
+
+    [Test]
+    [MatrixDataSource]
+    public async Task Segmented_EqualPanelGrowsByADevicePixel_MovesTheTextsInOneDirection([Matrix(1d, 1.25, 1.5, 2d)] double scaling, [Matrix(false, true)] bool hasIcons, [Matrix(2, 3, 4, 5, 6)] int segmentCount)
+    {
+        // Arrange
+        string[] texts = ["Documents", "Music", "Videos", "Downloads", "Games", "Pictures"];
+        var segmented = new Segmented { HorizontalAlignment = HorizontalAlignment.Stretch, ItemsPanel = new FuncTemplate<Panel?>(() => new EqualPanel { Spacing = 2 }) };
+        foreach (var text in texts.Take(segmentCount))
+        {
+            segmented.Items.Add(new SegmentedItem { Content = text, Icon = hasIcons ? new SymbolIcon { Symbol = Symbol.Folder } : null });
+        }
+
+        using var window = ShowScaled(segmented, scaling);
+        var textBlocks = texts.Take(segmentCount).Select(text => segmented.GetVisualDescendants().OfType<TextBlock>().Single(textBlock => textBlock.Text == text)).ToArray();
+
+        var controlWidths = Enumerable.Range((int)(100 * scaling), (int)(600 * scaling)).ToArray();
+
+        // Act
+        var textOffsets = controlWidths.Select(MeasureTextOffsets).ToArray();
+
+        // Assert
+        var steps = controlWidths.Skip(1).Zip(textOffsets, textOffsets.Skip(1)).Select(step => (ControlWidth: step.First, Moves: step.Second.Zip(step.Third, (before, after) => after - before).ToArray())).ToArray();
+        using (Assert.Multiple())
+        {
+            await Assert.That(steps.Where(step => step.Moves.Any(move => move is < 0 or > 1)).Select(step => step.ControlWidth)).IsEmpty().Because("a text moves right at most by the device pixel that the control grows");
+            await Assert.That(steps.Where(step => step.Moves.Zip(step.Moves.Skip(1)).Any(pair => pair.Second < pair.First)).Select(step => step.ControlWidth)).IsEmpty().Because("two texts don't approach each other while the control grows");
+        }
+
+        int[] MeasureTextOffsets(int controlWidth)
+        {
+            segmented.Width = controlWidth / scaling;
+            window.Window.UpdateLayout();
+            return textBlocks.Select(textBlock => (int)Math.Round(textBlock.TranslatePoint(point: default, segmented)!.Value.X * scaling)).ToArray();
         }
     }
 
