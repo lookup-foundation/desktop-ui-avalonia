@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
+using Avalonia.Media;
 using LookupFoundation.UI.Avalonia.Controls;
 using TUnit.Assertions.Enums;
 using TUnit.Core.Executors;
@@ -68,6 +69,93 @@ public sealed class EqualPanelTests
     }
 
     [Test]
+    [Arguments(247d, new[] { 81d, 57d, 58d }, new[] { 81d, 81d, 81d })]
+    [Arguments(301d, new[] { 81d, 57d, 58d }, new[] { 99d, 99d, 99d })]
+    public async Task Arrange_EqualShareFitsTheLongestChild_SharesTheLengthEqually(double availableLength, double[] neededLengths, double[] expectedLengths)
+    {
+        await AssertChildLengths(availableLength, neededLengths, expectedLengths);
+    }
+
+    [Test]
+    [Arguments(246d, new[] { 81d, 57d, 58d }, new[] { 81d, 80.5d, 80.5d })]
+    [Arguments(204d, new[] { 81d, 57d, 58d }, new[] { 81d, 59.5d, 59.5d })]
+    [Arguments(200d, new[] { 81d, 57d, 58d }, new[] { 81d, 57d, 58d })]
+    [Arguments(226d, new[] { 100d, 70d, 20d, 10d }, new[] { 100d, 70d, 25d, 25d })]
+    [Arguments(206d, new[] { 100d, 60d, 30d, 10d }, new[] { 100d, 60d, 30d, 10d })]
+    public async Task Arrange_LongestChildNeedsMoreThanTheEqualShare_GivesEachChildTheLengthThatItNeeds(double availableLength, double[] neededLengths, double[] expectedLengths)
+    {
+        await AssertChildLengths(availableLength, neededLengths, expectedLengths);
+    }
+
+    [Test]
+    [Arguments(199d, new[] { 81d, 57d, 58d }, new[] { 80d, 57d, 58d })]
+    [Arguments(154d, new[] { 81d, 57d, 58d }, new[] { 50d, 50d, 50d })]
+    [Arguments(102d, new[] { 140d, 20d }, new[] { 80d, 20d })]
+    [Arguments(156d, new[] { 100d, 60d, 40d, 10d }, new[] { 50d, 50d, 40d, 10d })]
+    [Arguments(4d, new[] { 81d, 57d, 58d }, new[] { 0d, 0d, 0d })]
+    [Arguments(3d, new[] { 81d, 57d, 58d }, new[] { 0d, 0d, 0d })]
+    public async Task Arrange_ChildrenNeedMoreThanTheAvailableLength_ShrinksTheLongestChildrenToOneLength(double availableLength, double[] neededLengths, double[] expectedLengths)
+    {
+        await AssertChildLengths(availableLength, neededLengths, expectedLengths);
+    }
+
+    [Test]
+    public async Task Arrange_HiddenChildLongerThanTheEqualShare_SharesTheLengthAmongTheVisibleChildren()
+    {
+        // Arrange
+        var panel = new EqualPanel { Spacing = 2, Children = { CreateChild(81), CreateChild(200), CreateChild(57), CreateChild(58) } };
+        panel.Children[1].IsVisible = false;
+
+        // Act
+        Layout(panel, new Size(width: 205, height: 100));
+
+        // Assert
+        var visibleChildren = panel.Children.Where(child => child.IsVisible).ToList();
+        using (Assert.Multiple())
+        {
+            await Assert.That(visibleChildren.Select(child => child.Bounds.Width)).IsEquivalentTo([81d, 60d, 60d], CollectionOrdering.Matching);
+            await Assert.That(visibleChildren.Select(child => child.Bounds.X)).IsEquivalentTo([0d, 83d, 145d], CollectionOrdering.Matching);
+        }
+    }
+
+    [Test]
+    public async Task Arrange_AlignedToTheStartInANarrowPlace_FitsTheChildrenIntoThePlace()
+    {
+        // Arrange
+        var panel = new EqualPanel { HorizontalAlignment = HorizontalAlignment.Left, Spacing = 2, Children = { CreateChild(81), CreateChild(57), CreateChild(58) } };
+
+        // Act
+        Layout(panel, new Size(width: 205, height: 100));
+
+        // Assert
+        await Assert.That(panel.Children.Select(child => child.Bounds.Width)).IsEquivalentTo([81d, 60d, 60d], CollectionOrdering.Matching);
+    }
+
+    [Test]
+    public async Task Arrange_RightToLeft_StartsWithTheFirstChildAtTheRightEdge()
+    {
+        // Arrange
+        var panel = new EqualPanel
+        {
+            Width = 205,
+            FlowDirection = FlowDirection.RightToLeft,
+            Spacing = 2,
+            Children = { CreateChild(81), CreateChild(57), CreateChild(58) }
+        };
+
+        // Act
+        using var window = ControlWindow.Show(panel);
+
+        // Assert
+        var boundsInWindow = panel.Children.Select(child => new Rect(child.Bounds.Size).TransformToAABB(child.TransformToVisual(window.Window)!.Value)).ToList();
+        using (Assert.Multiple())
+        {
+            await Assert.That(boundsInWindow.Select(bounds => bounds.Right)).IsEquivalentTo([205d, 122d, 60d], CollectionOrdering.Matching);
+            await Assert.That(boundsInWindow.Select(bounds => bounds.Width)).IsEquivalentTo([81d, 60d, 60d], CollectionOrdering.Matching);
+        }
+    }
+
+    [Test]
     public async Task Measure_NoVisibleChildren_TakesNoSpace()
     {
         // Arrange
@@ -103,6 +191,34 @@ public sealed class EqualPanelTests
 
         // Assert
         await Assert.That(target).IsSameReferenceAs(expectedIndex < 0 ? null : panel.Children[expectedIndex]);
+    }
+
+    private static async Task AssertChildLengths(double availableLength, double[] neededLengths, double[] expectedLengths)
+    {
+        foreach (var orientation in Enum.GetValues<Orientation>())
+        {
+            // Arrange
+            const double spacing = 2;
+            var isHorizontal = orientation == Orientation.Horizontal;
+            var panel = new EqualPanel { Orientation = orientation, Spacing = spacing, UseLayoutRounding = false };
+            panel.Children.AddRange(neededLengths.Select(CreateChild));
+
+            // Act
+            Layout(panel, isHorizontal ? new Size(availableLength, height: 1000) : new Size(width: 1000, availableLength));
+
+            // Assert
+            var expectedOffsets = expectedLengths.Select((_, index) => expectedLengths.Take(index).Sum() + index * spacing);
+            using (Assert.Multiple())
+            {
+                await Assert.That(panel.Children.Select(child => isHorizontal ? child.Bounds.Width : child.Bounds.Height)).IsEquivalentTo(expectedLengths, CollectionOrdering.Matching).Because($"the panel is {orientation}");
+                await Assert.That(panel.Children.Select(child => isHorizontal ? child.Bounds.X : child.Bounds.Y)).IsEquivalentTo(expectedOffsets, CollectionOrdering.Matching).Because($"the panel is {orientation}");
+            }
+        }
+    }
+
+    private static Border CreateChild(double neededLength)
+    {
+        return new Border { UseLayoutRounding = false, Child = new Border { Width = neededLength, Height = neededLength, UseLayoutRounding = false } };
     }
 
     private static void Layout(EqualPanel panel, Size availableSize)

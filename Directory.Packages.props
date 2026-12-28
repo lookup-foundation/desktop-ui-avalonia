@@ -35,6 +35,7 @@
 
         <!-- Testing -->
         <PackageVersion Include="TUnit" Version="1.95.8"/>
+        <PackageVersion Include="BenchmarkDotNet" Version="0.16.0-preview.2"/>
         <PackageVersion Include="Microsoft.Extensions.Diagnostics.Testing" Version="11.1.0"/>
         <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0"/>
     </ItemGroup>

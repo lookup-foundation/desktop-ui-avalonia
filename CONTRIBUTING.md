@@ -38,7 +38,7 @@ dotnet tool restore
 | Folder    | Contains                                                                           |
 |-----------|------------------------------------------------------------------------------------|
 | `source`  | The library, the theme, the opt-in packages, the playground, and the gallery.      |
-| `tests`   | The tests of the library and the playground, and the Native AOT check application. |
+| `tests`   | The tests, the benchmarks, and the Native AOT check application.                   |
 | `build`   | The build pipeline.                                                                |
 | `.github` | The workflows and the templates of the issues and the pull requests.               |
 | `output`  | The packages and the applications that the build pipeline writes. Git ignores it.  |
@@ -131,6 +131,17 @@ dotnet run --project build -c Release -- pack aot
 
 A trimming warning, an AOT warning, or a failed start fails the check.
 The check opens a window and needs a desktop session.
+
+## Benchmarks
+
+To run every benchmark:
+
+```shell
+dotnet run --project tests/LookupFoundation.UI.Avalonia.Benchmarks -c Release
+```
+
+The comment above each benchmark class contains its last report.
+After a run, replace the comment with the new report from `BenchmarkDotNet.Artifacts/results`.
 
 ## XAML formatting
 

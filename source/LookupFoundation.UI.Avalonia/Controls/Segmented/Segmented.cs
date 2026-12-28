@@ -36,7 +36,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///     <para>
 ///         Each segment is as wide as its content.
 ///         The default <see cref="ItemsControl.ItemsPanel" /> is a <see cref="StackPanel" /> along <see cref="Orientation" />.
-///         To give every segment the same size, set <see cref="ItemsControl.ItemsPanel" /> to an <see cref="EqualPanel" />.
+///         To give every segment the same size in a sufficient space, set <see cref="ItemsControl.ItemsPanel" /> to an <see cref="EqualPanel" />.
 ///         The arrow keys work only with a panel that implements <see cref="INavigableContainer" />.
 ///     </para>
 ///     <para>

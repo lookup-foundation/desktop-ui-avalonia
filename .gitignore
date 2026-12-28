@@ -13,6 +13,7 @@ TestResults/
 /output/
 /artifacts/
 /.modularpipelines/
+BenchmarkDotNet.Artifacts/
 
 #User-specific files
 *.user
