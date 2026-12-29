@@ -13,6 +13,7 @@ namespace LookupFoundation.UI.Avalonia.Inspection;
 /// <remarks>
 ///     Dashed lines connect the point with its coordinates, and each axis has the text of its coordinate.
 ///     The origin of the axes is in the center of the control if the texts have their space beside it.
+///     In a narrower control, the axes are shorter in proportion to the width, and the origin moves by the rest of the missing space.
 ///     The axes have one scale: with a scale for each axis, the points (30, 12, 0.1) and (5, 5, 3) have the same picture.
 ///     A coordinate that is too short for the scale has a visible length, as a bar with <c>minBarLength</c> in Chart.js: https://github.com/chartjs/Chart.js/blob/66e2ac84bcaa228c17adf8f797021012e63faec6/src/controllers/controller.bar.ts#L750
 /// </remarks>
@@ -148,7 +149,10 @@ public sealed partial class PointView : Control
             valueWidth = freeWidth - VisibleAxisLength * horizontalShare * sideCount;
         }
 
-        var axisLength = Math.Min((freeWidth - valueWidth) / (horizontalShare * sideCount), axes.Scale);
+        // Without this scale, the origin of a narrower picture moves before the axes shorten
+        var requiredWidth = axes.Scale * horizontalShare + nameWidth + valueWidth;
+        var widthShare = Math.Clamp((size.Width / 2 - AxonometricAxes.Padding) / requiredWidth, 0, 1);
+        var axisLength = Math.Min((freeWidth - valueWidth) / (horizontalShare * sideCount), axes.Scale * widthShare);
         var leftWidth = axisLength * horizontalShare * (sideCount - 1);
         axes = MoveOrigin(axes with { Scale = axisLength }, size.Width, leftWidth, names, values, valueWidth);
 
