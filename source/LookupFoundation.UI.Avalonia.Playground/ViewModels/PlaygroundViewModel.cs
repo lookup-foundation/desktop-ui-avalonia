@@ -496,7 +496,7 @@ public partial class PlaygroundViewModel : ObservableObject
             new NavigationItem
             {
                 Header = "Media",
-                Description = "Show images, icons, and image previews.",
+                Description = "Show images, icons, and drawings of values and shapes.",
                 PageType = typeof(CategoryPage),
                 Icon = Symbol.Image,
                 Children =
@@ -524,6 +524,42 @@ public partial class PlaygroundViewModel : ObservableObject
                         Header = "PathIcon",
                         Description = "Draws a custom mark from vector geometry.",
                         PageType = typeof(PathIconPage)
+                    },
+                    new NavigationItem
+                    {
+                        Header = "DirectionView",
+                        Description = "Draws a direction as an arrow in a coordinate system.",
+                        PageType = typeof(DirectionViewPage)
+                    },
+                    new NavigationItem
+                    {
+                        Header = "GeometryView",
+                        Description = "Draws a box, a mesh, a solid, a curve, or a point from above.",
+                        PageType = typeof(GeometryViewPage)
+                    },
+                    new NavigationItem
+                    {
+                        Header = "MaterialLayersView",
+                        Description = "Draws a cross section through layers of materials.",
+                        PageType = typeof(MaterialLayersViewPage)
+                    },
+                    new NavigationItem
+                    {
+                        Header = "OutlineView",
+                        Description = "Draws flat contours, their openings, and the direction of their sides.",
+                        PageType = typeof(OutlineViewPage)
+                    },
+                    new NavigationItem
+                    {
+                        Header = "PointView",
+                        Description = "Draws a point with its coordinates in a coordinate system.",
+                        PageType = typeof(PointViewPage)
+                    },
+                    new NavigationItem
+                    {
+                        Header = "SheetView",
+                        Description = "Draws a sheet with the places of its viewports.",
+                        PageType = typeof(SheetViewPage)
                     }
                 ]
             },

@@ -128,6 +128,12 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<ValueTemplatesViewModel>();
             builder.Services.TryAddScoped<FontIconViewModel>();
             builder.Services.TryAddScoped<ImageIconViewModel>();
+            builder.Services.TryAddScoped<DirectionViewViewModel>();
+            builder.Services.TryAddScoped<GeometryViewViewModel>();
+            builder.Services.TryAddScoped<MaterialLayersViewViewModel>();
+            builder.Services.TryAddScoped<OutlineViewViewModel>();
+            builder.Services.TryAddScoped<PointViewViewModel>();
+            builder.Services.TryAddScoped<SheetViewViewModel>();
 
             return builder;
         }

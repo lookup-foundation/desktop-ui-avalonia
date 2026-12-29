@@ -1,0 +1,122 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Media.GeometryViewPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection"
+    xmlns:media="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="media:GeometryViewViewModel"
+    d:DesignHeight="800"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="inspection|GeometryView.withoutSurface">
+            <Setter Property="SurfaceColor" Value="{x:Null}" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Geometry view"
+                Description="The geometry view draws a box, a mesh, a solid, a curve, or a point from above. Set Frame to the largest size of the geometry: the scale of the picture is the same while you drag a slider. Hide the surface to see all edges."
+                XamlCode="{Binding Xaml}"
+                CSharpCode="{Binding Code}">
+                <inspection:GeometryView
+                    Classes.withoutSurface="{Binding !IsSurfaceVisible}"
+                    Height="{x:Static media:PictureOptions.ShapeHeight}"
+                    MaxWidth="{Binding Width}"
+                    Geometry="{Binding Geometry}"
+                    Frame="{Binding Frame}"
+                    SurfaceOpacity="{Binding SurfaceOpacity}"
+                    ArePlanesVisible="{Binding ArePlanesVisible}" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Geometry" Target="KindBox" />
+                            <ComboBox
+                                x:Name="KindBox"
+                                HorizontalAlignment="Stretch"
+                                DisplayMemberBinding="{Binding Name}"
+                                ItemsSource="{Binding Kinds}"
+                                SelectedItem="{Binding SelectedKind}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="{Binding SizeText}" Target="SizeSlider" />
+                            <Slider
+                                x:Name="SizeSlider"
+                                Minimum="0"
+                                Maximum="{x:Static media:GeometryViewViewModel.MaximumSize}"
+                                IsSnapToTickEnabled="True"
+                                TickFrequency="5"
+                                Value="{Binding Size}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="SurfaceOpacity" Target="OpacitySlider" />
+                            <Slider
+                                x:Name="OpacitySlider"
+                                Minimum="0"
+                                Maximum="100"
+                                IsSnapToTickEnabled="True"
+                                TickFrequency="10"
+                                Value="{Binding Opacity}" />
+                        </StackPanel>
+                        <CheckBox
+                            Content="Surface"
+                            IsEnabled="{Binding !IsPoint}"
+                            IsChecked="{Binding IsSurfaceVisible}" />
+                        <CheckBox
+                            Content="ArePlanesVisible"
+                            IsEnabled="{Binding IsPoint}"
+                            IsChecked="{Binding ArePlanesVisible}" />
+                        <StackPanel Spacing="4">
+                            <Label Content="Width" Target="WidthSlider" />
+                            <Slider
+                                x:Name="WidthSlider"
+                                Minimum="{x:Static media:PictureOptions.MinimumWidth}"
+                                Maximum="{x:Static media:PictureOptions.MaximumWidth}"
+                                IsSnapToTickEnabled="True"
+                                TickFrequency="1"
+                                Value="{Binding Width}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Kinds of geometry"
+                Description="An open mesh has an arrow with the direction of its surface. A curve has an arrow with its direction. The lines of a point show the three axes."
+                XamlCode="{Binding GeometriesXaml}">
+                <ItemsControl ItemsSource="{Binding Geometries}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ui:AdaptiveGrid
+                                MinItemWidth="{x:Static media:PictureOptions.MinimumWidth}"
+                                ColumnSpacing="16"
+                                RowSpacing="16" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sampleData:GeometryPicture">
+                            <StackPanel Spacing="8">
+                                <inspection:GeometryView Height="{x:Static media:PictureOptions.ShapeHeight}" Geometry="{Binding Geometry}" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Text="{Binding Name}"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

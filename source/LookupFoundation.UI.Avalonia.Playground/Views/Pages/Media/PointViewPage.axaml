@@ -1,0 +1,108 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Media.PointViewPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection"
+    xmlns:media="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="media:PointViewViewModel"
+    d:DesignHeight="800"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Point view"
+                Description="A dot shows the place of Point between the axes, and a dashed line follows each coordinate. Drag a slider below zero to see the negative side of an axis. Set XText, YText, and ZText to show a unit."
+                XamlCode="{Binding Xaml}">
+                <inspection:PointView
+                    Height="{x:Static media:PictureOptions.LowHeight}"
+                    MaxWidth="{Binding Width}"
+                    Point="{Binding Point}"
+                    XText="{Binding XText}"
+                    YText="{Binding YText}"
+                    ZText="{Binding ZText}" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="X" Target="XSlider" />
+                            <Slider
+                                x:Name="XSlider"
+                                Minimum="-30000"
+                                Maximum="{x:Static media:PointViewViewModel.MaximumCoordinate}"
+                                IsSnapToTickEnabled="True"
+                                TickFrequency="100"
+                                Value="{Binding X}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Y" Target="YSlider" />
+                            <Slider
+                                x:Name="YSlider"
+                                Minimum="-30000"
+                                Maximum="{x:Static media:PointViewViewModel.MaximumCoordinate}"
+                                IsSnapToTickEnabled="True"
+                                TickFrequency="100"
+                                Value="{Binding Y}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Z" Target="ZSlider" />
+                            <Slider
+                                x:Name="ZSlider"
+                                Minimum="-30000"
+                                Maximum="{x:Static media:PointViewViewModel.MaximumCoordinate}"
+                                IsSnapToTickEnabled="True"
+                                TickFrequency="100"
+                                Value="{Binding Z}" />
+                        </StackPanel>
+                        <CheckBox Content="Texts with a unit" IsChecked="{Binding HasTexts}" />
+                        <StackPanel Spacing="4">
+                            <Label Content="Width" Target="WidthSlider" />
+                            <Slider
+                                x:Name="WidthSlider"
+                                Minimum="{x:Static media:PictureOptions.MinimumWidth}"
+                                Maximum="{x:Static media:PictureOptions.MaximumWidth}"
+                                IsSnapToTickEnabled="True"
+                                TickFrequency="1"
+                                Value="{Binding Width}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Special points"
+                Description="A coordinate that is too short for the scale of the picture still has a visible line. Without a text, a label shows the number."
+                XamlCode="{Binding PointsXaml}">
+                <ItemsControl ItemsSource="{Binding Points}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ui:AdaptiveGrid
+                                MinItemWidth="{x:Static media:PictureOptions.MinimumWidth}"
+                                ColumnSpacing="16"
+                                RowSpacing="16" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sampleData:PointPicture">
+                            <StackPanel Spacing="8">
+                                <inspection:PointView Height="{x:Static media:PictureOptions.LowHeight}" Point="{Binding Point}" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Text="{Binding Name}"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>
