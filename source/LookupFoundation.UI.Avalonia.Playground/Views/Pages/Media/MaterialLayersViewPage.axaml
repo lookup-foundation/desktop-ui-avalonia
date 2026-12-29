@@ -1,0 +1,98 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Media.MaterialLayersViewPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection"
+    xmlns:media="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="media:MaterialLayersViewViewModel"
+    d:DesignHeight="800"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Material layers view"
+                Description="Each layer has the color and the thickness of its material. A layer that is too thin for the scale of the picture still has a visible width. Set StartText and EndText to name the two sides."
+                XamlCode="{Binding Xaml}"
+                CSharpCode="{Binding Code}">
+                <inspection:MaterialLayersView
+                    Height="{x:Static media:PictureOptions.LowHeight}"
+                    MaxWidth="{Binding Width}"
+                    Layers="{Binding Layers}"
+                    StartText="Outside"
+                    EndText="Inside"
+                    TotalText="{Binding TotalText}" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Layers" Target="LayerSlider" />
+                            <Slider
+                                x:Name="LayerSlider"
+                                Minimum="1"
+                                Maximum="{x:Static media:MaterialLayersViewViewModel.MaximumLayerCount}"
+                                IsSnapToTickEnabled="True"
+                                TickFrequency="1"
+                                Value="{Binding LayerCount}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Thickness of the first layer" Target="ThicknessSlider" />
+                            <Slider
+                                x:Name="ThicknessSlider"
+                                Minimum="0"
+                                Maximum="{x:Static media:MaterialLayersViewViewModel.MaximumThickness}"
+                                IsSnapToTickEnabled="True"
+                                TickFrequency="10"
+                                Value="{Binding Thickness}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Width" Target="WidthSlider" />
+                            <Slider
+                                x:Name="WidthSlider"
+                                Minimum="{x:Static media:PictureOptions.MinimumWidth}"
+                                Maximum="{x:Static media:PictureOptions.MaximumWidth}"
+                                IsSnapToTickEnabled="True"
+                                TickFrequency="1"
+                                Value="{Binding Width}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Thin and thick layers"
+                Description="One layer fills the picture, and many layers share it. Without TotalText, the label shows the sum of the thicknesses."
+                XamlCode="{Binding StructuresXaml}">
+                <ItemsControl ItemsSource="{Binding Structures}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ui:AdaptiveGrid
+                                MinItemWidth="{x:Static media:PictureOptions.MinimumWidth}"
+                                ColumnSpacing="16"
+                                RowSpacing="16" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sampleData:MaterialLayersPicture">
+                            <StackPanel Spacing="8">
+                                <inspection:MaterialLayersView Height="{x:Static media:PictureOptions.LowHeight}" Layers="{Binding Layers}" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Text="{Binding Name}"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

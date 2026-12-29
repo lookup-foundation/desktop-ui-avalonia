@@ -1,0 +1,89 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Media.SheetViewPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection"
+    xmlns:media="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="media:SheetViewViewModel"
+    d:DesignHeight="800"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Sheet view"
+                Description="The sheet view shows a sheet with the places of its viewports in the right proportions. Add viewports to fill the sheet."
+                XamlCode="{Binding Xaml}"
+                CSharpCode="{Binding Code}">
+                <inspection:SheetView
+                    Height="{x:Static media:PictureOptions.ShapeHeight}"
+                    MaxWidth="{Binding Width}"
+                    SheetSize="{Binding SheetSize}"
+                    Viewports="{Binding Viewports}" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Viewports" Target="ViewportSlider" />
+                            <Slider
+                                x:Name="ViewportSlider"
+                                Minimum="0"
+                                Maximum="{x:Static media:SheetViewViewModel.MaximumViewportCount}"
+                                IsSnapToTickEnabled="True"
+                                TickFrequency="1"
+                                Value="{Binding ViewportCount}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="Width" Target="WidthSlider" />
+                            <Slider
+                                x:Name="WidthSlider"
+                                Minimum="{x:Static media:PictureOptions.MinimumWidth}"
+                                Maximum="{x:Static media:PictureOptions.MaximumWidth}"
+                                IsSnapToTickEnabled="True"
+                                TickFrequency="1"
+                                Value="{Binding Width}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Sheet formats"
+                Description="The whole sheet fits the picture in every format. If a viewport crosses the border of the sheet, the picture shows the part inside the sheet."
+                XamlCode="{Binding Xaml}">
+                <ItemsControl ItemsSource="{Binding Sheets}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ui:AdaptiveGrid
+                                MinItemWidth="{x:Static media:PictureOptions.MinimumWidth}"
+                                ColumnSpacing="16"
+                                RowSpacing="16" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sampleData:SheetPicture">
+                            <StackPanel Spacing="8">
+                                <inspection:SheetView
+                                    Height="{x:Static media:PictureOptions.ShapeHeight}"
+                                    SheetSize="{Binding SheetSize}"
+                                    Viewports="{Binding Viewports}" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Text="{Binding Name}"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

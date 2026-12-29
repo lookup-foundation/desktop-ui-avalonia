@@ -131,3 +131,19 @@ Value = new QuantityValue("5000", "mm");
 ```xml
 <ContentControl Content="{Binding Value}" />
 ```
+
+The package also draws a point, a direction, a geometry, a contour, a sheet, and layers of materials.
+To use a drawing, include the styles of the package:
+
+```xml
+<StyleInclude Source="avares://LookupFoundation.UI.Avalonia.Inspection/Styles/Styles.axaml" />
+```
+
+A drawing fills the space that it receives:
+
+```xml
+<inspection:PointView Height="160" Point="12500, 7200, 3600" XText="12500 mm" YText="7200 mm" ZText="3600 mm" />
+```
+
+`XText`, `YText`, and `ZText` specify the texts beside the axes.
+Without them, the drawing shows the numbers.

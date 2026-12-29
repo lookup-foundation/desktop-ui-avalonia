@@ -130,6 +130,12 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<ValueTemplatesPage>();
             builder.Services.TryAddScoped<FontIconPage>();
             builder.Services.TryAddScoped<ImageIconPage>();
+            builder.Services.TryAddScoped<DirectionViewPage>();
+            builder.Services.TryAddScoped<GeometryViewPage>();
+            builder.Services.TryAddScoped<MaterialLayersViewPage>();
+            builder.Services.TryAddScoped<OutlineViewPage>();
+            builder.Services.TryAddScoped<PointViewPage>();
+            builder.Services.TryAddScoped<SheetViewPage>();
 
             return builder;
         }

@@ -1,0 +1,17 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection">
+
+    <Design.PreviewWith>
+        <Border Width="256" Height="208">
+            <inspection:SheetView SheetSize="841, 594" />
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="{x:Type inspection:SheetView}" TargetType="inspection:SheetView">
+        <Setter Property="AccentBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+        <Setter Property="LineBrush" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+    </ControlTheme>
+
+</ResourceDictionary>

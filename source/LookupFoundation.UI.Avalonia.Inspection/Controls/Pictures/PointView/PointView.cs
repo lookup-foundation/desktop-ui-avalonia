@@ -1,0 +1,220 @@
+using System.Globalization;
+using Avalonia;
+using Avalonia.Automation.Peers;
+using Avalonia.Controls;
+using Avalonia.Controls.Documents;
+using Avalonia.Media;
+
+namespace LookupFoundation.UI.Avalonia.Inspection;
+
+/// <summary>
+///     Represents a picture of a point between the axes X, Y, and Z.
+/// </summary>
+/// <remarks>
+///     Dashed lines connect the point with its coordinates, and each axis has the text of its coordinate.
+///     The axes have one scale: with a scale for each axis, the points (30, 12, 0.1) and (5, 5, 3) have the same picture.
+///     A coordinate that is too short for the scale has a visible length, as a bar with <c>minBarLength</c> in Chart.js: https://github.com/chartjs/Chart.js/blob/66e2ac84bcaa228c17adf8f797021012e63faec6/src/controllers/controller.bar.ts#L750
+/// </remarks>
+[PublicAPI]
+public sealed partial class PointView : Control
+{
+    /// <summary>
+    ///     The radius of the point.
+    /// </summary>
+    /// <remarks>A point of a 3D chart in Plotly has a diameter of 8: https://github.com/plotly/plotly.js/blob/c9f647821a5aa7669cd6f25dbdecf4dc4beaced1/src/traces/scatter3d/attributes.js#L134</remarks>
+    private const double PointRadius = 4;
+
+    /// <summary>
+    ///     The length of an axis for which a coordinate can have the length of a dash.
+    /// </summary>
+    private const double VisibleAxisLength = LineExtensions.DashLength * AxonometricAxes.AxisLength + PointRadius;
+
+    static PointView()
+    {
+        AffectsRender<PointView>(
+            PointProperty,
+            XTextProperty,
+            YTextProperty,
+            ZTextProperty,
+            AccentBrushProperty,
+            LabelBrushProperty,
+            TextElement.FontFamilyProperty,
+            TextElement.FontSizeProperty);
+    }
+
+    /// <summary>
+    ///     Gets or sets the coordinates of the point.
+    /// </summary>
+    /// <value>Defaults to <see langword="null" />: the control draws nothing.</value>
+    [GeneratedStyledProperty]
+    public partial Vector3D? Point { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the text of the coordinate on the X axis, for example the number with its unit.
+    /// </summary>
+    /// <value>Defaults to <see langword="null" />: the picture shows the number in the format of the current culture.</value>
+    [GeneratedStyledProperty]
+    public partial string? XText { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the text of the coordinate on the Y axis, for example the number with its unit.
+    /// </summary>
+    /// <value>Defaults to <see langword="null" />: the picture shows the number in the format of the current culture.</value>
+    [GeneratedStyledProperty]
+    public partial string? YText { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the text of the coordinate on the Z axis, for example the number with its unit.
+    /// </summary>
+    /// <value>Defaults to <see langword="null" />: the picture shows the number in the format of the current culture.</value>
+    [GeneratedStyledProperty]
+    public partial string? ZText { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the brush of the point and of its dashed lines.
+    /// </summary>
+    [GeneratedStyledProperty]
+    public partial IBrush? AccentBrush { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the brush of the axes and of the texts.
+    /// </summary>
+    [GeneratedStyledProperty]
+    public partial IBrush? LabelBrush { get; set; }
+
+    /// <inheritdoc />
+    public override void Render(DrawingContext context)
+    {
+        if (Point is not { } point)
+        {
+            return;
+        }
+
+        var layout = CreateLayout(point, Bounds.Size);
+        var origin = layout.Axes.Origin;
+
+        foreach (var ((_, direction), coordinate) in AxonometricAxes.All.Zip([point.X, point.Y, point.Z]))
+        {
+            if (coordinate < 0)
+            {
+                context.DrawLine(new Pen(LabelBrush, AxonometricAxes.AxisThickness), origin, layout.Axes.Project(-direction).ToPoint());
+            }
+
+            context.DrawArrow(LabelBrush, origin, layout.Axes.Project(direction).ToPoint(), AxonometricAxes.AxisThickness, isTowardViewer: false);
+        }
+
+        foreach (var label in layout.Labels)
+        {
+            context.DrawText(label.Text, label.Position);
+        }
+
+        AxonometricAxes.DrawDashes(context, AccentBrush, layout.FirstCoordinate, layout.Foot);
+        AxonometricAxes.DrawDashes(context, AccentBrush, layout.SecondCoordinate, layout.Foot);
+        AxonometricAxes.DrawDashes(context, AccentBrush, layout.Foot, layout.Place);
+        context.DrawEllipse(AccentBrush, pen: null, layout.Place, PointRadius, PointRadius);
+    }
+
+    /// <inheritdoc />
+    protected override AutomationPeer OnCreateAutomationPeer()
+    {
+        return new PictureAutomationPeer(this, GetValueText, PointProperty, XTextProperty, YTextProperty, ZTextProperty);
+    }
+
+    /// <summary>
+    ///     Calculates the places of the point, its coordinates, and the labels.
+    /// </summary>
+    /// <param name="point">The coordinates of the point.</param>
+    /// <param name="size">The size of the picture.</param>
+    /// <returns>The places. The point is nearer to the origin than the ends of the axes, and the labels are farther.</returns>
+    internal PointLayout CreateLayout(Vector3D point, Size size)
+    {
+        var names = AxonometricAxes.All.Select(axis => PictureLabel.CreateText(this, axis.Name, LabelBrush)).ToArray();
+        var values = GetTexts(point).Select(text => PictureLabel.CreateText(this, text, LabelBrush)).ToArray();
+        var labelHeight = PictureLabel.GetHeight(this);
+        var axes = AxonometricAxes.CreateProjection(size, labelHeight);
+
+        // The labels are on the right side, and only a negative coordinate requires the left side
+        var horizontalShare = AxonometricProjection.Unit.Project(AxonometricAxes.All[0].Direction).X;
+        var sideCount = point.X < 0 || point.Y < 0 ? 2 : 1;
+        var nameWidth = AxonometricAxes.LabelDistance * horizontalShare + names.Max(static name => name.Width) / 2 + PictureLabel.Spacing;
+        var freeWidth = size.Width - 2 * AxonometricAxes.Padding - nameWidth;
+        var valueWidth = values.Max(static value => value.Width);
+
+        // The labels of X and Y have different rows if the axes have at least this length
+        var minAxisLength = labelHeight - AxonometricAxes.LabelDistance;
+        if (valueWidth > freeWidth - minAxisLength * horizontalShare * sideCount)
+        {
+            valueWidth = freeWidth - VisibleAxisLength * horizontalShare * sideCount;
+        }
+
+        var axisLength = Math.Min((freeWidth - valueWidth) / (horizontalShare * sideCount), axes.Scale);
+        var contentWidth = axisLength * horizontalShare * sideCount + nameWidth + valueWidth;
+        var originX = (size.Width - contentWidth) / 2 + axisLength * horizontalShare * (sideCount - 1);
+        axes = new AxonometricProjection(axisLength, axes.Origin.WithX(originX));
+
+        var projection = axes with { Scale = Math.Max(axisLength - PointRadius, 0) / AxonometricAxes.AxisLength };
+        var vector = Fit(point, LineExtensions.DashLength / projection.Scale);
+
+        return new PointLayout
+        {
+            Axes = axes,
+            Place = projection.Project(vector).ToPoint(),
+            Foot = projection.Project(new Vector3D(vector.X, vector.Y, 0)).ToPoint(),
+            FirstCoordinate = projection.Project(new Vector3D(vector.X, 0, 0)).ToPoint(),
+            SecondCoordinate = projection.Project(new Vector3D(0, vector.Y, 0)).ToPoint(),
+            Labels = CreateLabels(axes, names, values, valueWidth, labelHeight)
+        };
+    }
+
+    private string? GetValueText()
+    {
+        return Point is { } point ? PictureAutomationPeer.JoinCoordinates(GetTexts(point)) : null;
+    }
+
+    private string[] GetTexts(Vector3D point)
+    {
+        return
+        [
+            XText ?? point.X.ToString(CultureInfo.CurrentCulture),
+            YText ?? point.Y.ToString(CultureInfo.CurrentCulture),
+            ZText ?? point.Z.ToString(CultureInfo.CurrentCulture)
+        ];
+    }
+
+    private static PictureLabel[] CreateLabels(AxonometricProjection axes, FormattedText[] names, FormattedText[] values, double valueWidth, double labelHeight)
+    {
+        var centers = AxonometricAxes.All.Select(axis => AxonometricAxes.GetLabelCenter(axes, axis.Direction)).ToArray();
+
+        // Short axes have less space between the labels of Y and Z than the height of a label
+        centers[2] = centers[2].WithY(Math.Min(centers[2].Y, centers[1].Y - labelHeight));
+
+        return [.. centers.SelectMany((center, index) => CreateRow(center, names[index], values[index]))];
+
+        IEnumerable<PictureLabel> CreateRow(Point center, FormattedText name, FormattedText value)
+        {
+            if (value.Width > valueWidth)
+            {
+                PictureLabel.Trim(value, valueWidth);
+            }
+
+            yield return new PictureLabel(name, center - new Point(name.Width / 2, name.Height / 2));
+            yield return new PictureLabel(value, center + new Point(name.Width / 2 + PictureLabel.Spacing, -value.Height / 2));
+        }
+    }
+
+    // The result has a length of up to 1. A coordinate that isn't zero is visible beside a much longer one.
+    private static Vector3D Fit(Vector3D vector, double minCoordinate)
+    {
+        if (vector.Length == 0)
+        {
+            return vector;
+        }
+
+        var direction = Vector3D.Normalize(vector);
+        var visibleVector = new Vector3D(Extend(direction.X), Extend(direction.Y), Extend(direction.Z));
+
+        return visibleVector * (1 / Math.Max(visibleVector.Length, 1));
+
+        double Extend(double coordinate) => coordinate == 0 ? 0 : Math.CopySign(Math.Max(Math.Abs(coordinate), Math.Min(minCoordinate, 1)), coordinate);
+    }
+}

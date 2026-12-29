@@ -1,0 +1,37 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection">
+
+    <Design.PreviewWith>
+        <Border Width="256" Height="208">
+            <inspection:GeometryView SurfaceOpacity="0.8">
+                <inspection:GeometryView.Geometry>
+                    <inspection:BoxGeometry3D>
+                        <x:Arguments>
+                            <Vector3D>0, 0, 0</Vector3D>
+                            <Vector3D>4000, 3000, 2000</Vector3D>
+                        </x:Arguments>
+                    </inspection:BoxGeometry3D>
+                </inspection:GeometryView.Geometry>
+            </inspection:GeometryView>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="{x:Type inspection:GeometryView}" TargetType="inspection:GeometryView">
+        <Setter Property="LineBrush" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+
+        <!-- The theme has no colors for the parts of a geometry. The surface, the lines, and the arrows have different colors in both themes. -->
+        <Setter Property="SurfaceColor" Value="#1E90FF" />
+        <Setter Property="EdgeColor" Value="#1E51FF" />
+        <Setter Property="MeshColor" Value="#1E51FF" />
+        <Setter Property="NormalColor" Value="#FF591E" />
+        <Setter Property="AxisColor" Value="#FF591E" />
+        <Setter Property="CurveColor" Value="#1E51FF" />
+        <Setter Property="DirectionColor" Value="#FF591E" />
+        <Setter Property="XAxisColor" Value="#1EE3FF" />
+        <Setter Property="YAxisColor" Value="#1E90FF" />
+        <Setter Property="ZAxisColor" Value="#1E51FF" />
+    </ControlTheme>
+
+</ResourceDictionary>
