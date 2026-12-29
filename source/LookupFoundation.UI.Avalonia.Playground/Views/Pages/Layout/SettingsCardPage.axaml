@@ -35,7 +35,7 @@
                         <!-- The card takes the chosen width up to the width of the example area -->
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition MaxWidth="{Binding Width}" />
+                                <ColumnDefinition MaxWidth="{Binding RoundedWidth}" />
                             </Grid.ColumnDefinitions>
                             <ui:SettingsCard
                                 Classes.withIcon="{Binding HasHeaderIcon}"
@@ -51,11 +51,13 @@
                         <controls:ControlExample.Options>
                             <StackPanel Spacing="12">
                                 <StackPanel Spacing="4">
-                                    <Label Content="Width" Target="WidthSlider" />
+                                    <Label Content="{Binding RoundedWidth, StringFormat='MaxWidth: {0}'}" Target="WidthSlider" />
                                     <Slider
                                         x:Name="WidthSlider"
                                         Minimum="200"
                                         Maximum="600"
+                                        TickFrequency="50"
+                                        TickPlacement="BottomRight"
                                         Value="{Binding Width}" />
                                 </StackPanel>
                                 <StackPanel Spacing="4">
@@ -151,14 +153,16 @@
                                 Theme="{StaticResource BodyStrongTextBlockStyle}"
                                 Margin="1,0,0,6"
                                 Text="Appearance" />
-                            <ui:SettingsCard Header="Font size" Description="Text size in the editor">
+                            <ui:SettingsCard Header="{Binding RoundedFontSize, StringFormat='Font size: {0}'}" Description="Text size in the editor">
                                 <ui:SettingsCard.HeaderIcon>
                                     <ui:SymbolIcon Symbol="TextFont" />
                                 </ui:SettingsCard.HeaderIcon>
                                 <Slider
                                     Minimum="10"
                                     Maximum="20"
-                                    Value="13" />
+                                    TickFrequency="1"
+                                    TickPlacement="BottomRight"
+                                    Value="{Binding FontSize}" />
                             </ui:SettingsCard>
                             <ui:SettingsCard Header="Compact mode" Description="Show more content on the screen">
                                 <ui:SettingsCard.HeaderIcon>

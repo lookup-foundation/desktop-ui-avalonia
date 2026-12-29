@@ -24,18 +24,20 @@
                         Output="{Binding TextBarOutput}">
                         <ui:BreadcrumbBar
                             x:Name="TextBar"
-                            MaxWidth="{Binding TextBarMaxWidth}"
+                            MaxWidth="{Binding RoundedTextBarMaxWidth}"
                             HorizontalAlignment="Left"
                             ItemsSource="{Binding Breadcrumbs}"
                             IsEnabled="{Binding IsTextBarEnabled}" />
                         <controls:ControlExample.Options>
                             <StackPanel Spacing="12">
                                 <StackPanel Spacing="4">
-                                    <Label Content="{Binding TextBarMaxWidth, StringFormat='MaxWidth: {0:0}'}" Target="MaxWidthSlider" />
+                                    <Label Content="{Binding RoundedTextBarMaxWidth, StringFormat='MaxWidth: {0}'}" Target="MaxWidthSlider" />
                                     <Slider
                                         x:Name="MaxWidthSlider"
-                                        Minimum="120"
-                                        Maximum="560"
+                                        Minimum="200"
+                                        Maximum="380"
+                                        TickFrequency="20"
+                                        TickPlacement="BottomRight"
                                         Value="{Binding TextBarMaxWidth}" />
                                 </StackPanel>
                                 <CheckBox Content="IsEnabled" IsChecked="{Binding IsTextBarEnabled}" />

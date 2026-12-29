@@ -34,16 +34,18 @@
                             HorizontalAlignment="Left"
                             IsIndeterminate="{Binding IsIndeterminate}"
                             IsActive="{Binding IsActive}"
-                            Value="{Binding Value}" />
+                            Value="{Binding RoundedValue}" />
                         <controls:ControlExample.Options>
                             <StackPanel Spacing="12">
                                 <CheckBox Content="IsIndeterminate" IsChecked="{Binding IsIndeterminate}" />
                                 <StackPanel Spacing="4" IsEnabled="{Binding !IsIndeterminate}">
-                                    <Label Content="Value" Target="ValueSlider" />
+                                    <Label Content="{Binding RoundedValue, StringFormat='Value: {0}'}" Target="ValueSlider" />
                                     <Slider
                                         x:Name="ValueSlider"
                                         Minimum="0"
                                         Maximum="100"
+                                        TickFrequency="10"
+                                        TickPlacement="BottomRight"
                                         Value="{Binding Value}" />
                                 </StackPanel>
                                 <CheckBox Content="IsActive" IsChecked="{Binding IsActive}" />

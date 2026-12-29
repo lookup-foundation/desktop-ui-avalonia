@@ -1,5 +1,4 @@
 using System.Collections.ObjectModel;
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LookupFoundation.UI.Avalonia.Playground.Markup;
@@ -50,11 +49,16 @@ public sealed partial class BreadcrumbBarViewModel : ObservableObject
     public ObservableCollection<BreadcrumbFolder> Folders { get; } = [];
 
     /// <summary>
-    ///     Gets or sets the maximum width of the text path.
+    ///     Gets or sets the position of the width slider of the text path.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(TextBarXaml))]
-    public partial double TextBarMaxWidth { get; set; } = 480;
+    [NotifyPropertyChangedFor(nameof(RoundedTextBarMaxWidth), nameof(TextBarXaml))]
+    public partial double TextBarMaxWidth { get; set; } = 380;
+
+    /// <summary>
+    ///     Gets the maximum width of the text path, in whole pixels.
+    /// </summary>
+    public double RoundedTextBarMaxWidth => Math.Round(TextBarMaxWidth);
 
     /// <summary>
     ///     Gets or sets a value indicating whether the text path is enabled.
@@ -82,7 +86,7 @@ public sealed partial class BreadcrumbBarViewModel : ObservableObject
     /// </summary>
     public string TextBarXaml => XamlSnippet.WriteElement("ui:BreadcrumbBar",
     [
-        ("MaxWidth", Math.Round(TextBarMaxWidth).ToString(CultureInfo.InvariantCulture)),
+        XamlSnippet.Attribute("MaxWidth", RoundedTextBarMaxWidth, double.NaN),
         ("HorizontalAlignment", "Left"),
         ("ItemsSource", "{Binding Breadcrumbs}"),
         XamlSnippet.Attribute("IsEnabled", IsTextBarEnabled, defaultValue: true),
