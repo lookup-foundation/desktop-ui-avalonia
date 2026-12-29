@@ -117,6 +117,7 @@ public sealed class OptionSliderTests
             Maximum = maximum,
             SmallChange = step
         };
+
         var window = Show(option);
         var slider = FindSlider(option);
         var start = slider.TranslatePoint(new Point(0, slider.Bounds.Height / 2), window)!.Value;
