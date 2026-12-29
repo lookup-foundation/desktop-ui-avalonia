@@ -22,7 +22,6 @@
                 Description="An arrow shows where the vector in Direction points. Dashed lines connect its end with the plane of X and Y. Drag a slider to turn the arrow."
                 XamlCode="{Binding Xaml}">
                 <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
-                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:DirectionView
                     Width="{Binding RoundedWidth}"
                     Height="{x:Static media:PictureOptions.LowHeight}"
