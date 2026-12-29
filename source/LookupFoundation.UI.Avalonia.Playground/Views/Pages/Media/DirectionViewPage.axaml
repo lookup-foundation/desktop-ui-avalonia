@@ -21,50 +21,52 @@
                 Header="Direction view"
                 Description="An arrow shows where the vector in Direction points. Dashed lines connect its end with the plane of X and Y. Drag a slider to turn the arrow."
                 XamlCode="{Binding Xaml}">
+                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:DirectionView
+                    Width="{Binding RoundedWidth}"
                     Height="{x:Static media:PictureOptions.LowHeight}"
-                    MaxWidth="{Binding Width}"
+                    UseLayoutRounding="False"
                     Direction="{Binding Direction}" />
                 <controls:ControlExample.Options>
                     <StackPanel Spacing="12">
                         <StackPanel Spacing="4">
-                            <Label Content="X" Target="XSlider" />
+                            <Label Content="{Binding Direction.X, StringFormat='X: {0}'}" Target="XSlider" />
                             <Slider
                                 x:Name="XSlider"
                                 Minimum="-1"
                                 Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="0.1"
+                                TickFrequency="0.2"
+                                TickPlacement="BottomRight"
                                 Value="{Binding X}" />
                         </StackPanel>
                         <StackPanel Spacing="4">
-                            <Label Content="Y" Target="YSlider" />
+                            <Label Content="{Binding Direction.Y, StringFormat='Y: {0}'}" Target="YSlider" />
                             <Slider
                                 x:Name="YSlider"
                                 Minimum="-1"
                                 Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="0.1"
+                                TickFrequency="0.2"
+                                TickPlacement="BottomRight"
                                 Value="{Binding Y}" />
                         </StackPanel>
                         <StackPanel Spacing="4">
-                            <Label Content="Z" Target="ZSlider" />
+                            <Label Content="{Binding Direction.Z, StringFormat='Z: {0}'}" Target="ZSlider" />
                             <Slider
                                 x:Name="ZSlider"
                                 Minimum="-1"
                                 Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="0.1"
+                                TickFrequency="0.2"
+                                TickPlacement="BottomRight"
                                 Value="{Binding Z}" />
                         </StackPanel>
                         <StackPanel Spacing="4">
-                            <Label Content="Width" Target="WidthSlider" />
+                            <Label Content="{Binding RoundedWidth, StringFormat='Width: {0}'}" Target="WidthSlider" />
                             <Slider
                                 x:Name="WidthSlider"
-                                Minimum="{x:Static media:PictureOptions.MinimumWidth}"
-                                Maximum="{x:Static media:PictureOptions.MaximumWidth}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="1"
+                                Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                                Maximum="{x:Static media:DirectionViewViewModel.MaximumWidth}"
+                                TickFrequency="10"
+                                TickPlacement="BottomRight"
                                 Value="{Binding Width}" />
                         </StackPanel>
                     </StackPanel>

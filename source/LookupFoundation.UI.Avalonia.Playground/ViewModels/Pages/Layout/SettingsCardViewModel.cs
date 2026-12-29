@@ -16,7 +16,6 @@ public sealed partial class SettingsCardViewModel : ObservableObject
     /// <summary>
     ///     The width of the example at start.
     /// </summary>
-    /// <remarks>The XAML omits this width.</remarks>
     private const int DefaultWidth = 520;
 
     /// <summary>
@@ -109,8 +108,25 @@ public sealed partial class SettingsCardViewModel : ObservableObject
     ///     The header icon hides below 286 pixels.
     /// </remarks>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Xaml))]
+    [NotifyPropertyChangedFor(nameof(RoundedWidth), nameof(Xaml))]
     public partial double Width { get; set; } = DefaultWidth;
+
+    /// <summary>
+    ///     Gets the largest width of the example, in whole pixels.
+    /// </summary>
+    public double RoundedWidth => Math.Round(Width);
+
+    /// <summary>
+    ///     Gets or sets the position of the font size slider in the settings page example.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(RoundedFontSize), nameof(PageXaml))]
+    public partial double FontSize { get; set; } = 13;
+
+    /// <summary>
+    ///     Gets the font size in the settings page example, in whole pixels.
+    /// </summary>
+    public double RoundedFontSize => Math.Round(FontSize);
 
     /// <summary>
     ///     Gets the report of the clicks on the example.
@@ -136,7 +152,7 @@ public sealed partial class SettingsCardViewModel : ObservableObject
     /// </summary>
     public string Xaml => XamlSnippet.WriteElement("ui:SettingsCard",
         [
-            XamlSnippet.Attribute("MaxWidth", RoundedWidth, DefaultWidth),
+            XamlSnippet.Attribute("MaxWidth", RoundedWidth, double.NaN),
             ("Header", "Theme"),
             ("Description", Description),
             XamlSnippet.Attribute("ContentAlignment", ContentAlignment, SettingsCardContentAlignment.Right),
@@ -204,9 +220,9 @@ public sealed partial class SettingsCardViewModel : ObservableObject
     /// </summary>
     public string PageXaml => XamlSnippet.WriteElement("StackPanel", [("Spacing", "4")],
         SectionXaml("Appearance", "1,0,0,6"),
-        XamlSnippet.WriteElement("ui:SettingsCard", [("Header", "Font size"), ("Description", "Text size in the editor")],
+        XamlSnippet.WriteElement("ui:SettingsCard", [("Header", $"Font size: {RoundedFontSize}"), ("Description", "Text size in the editor")],
             HeaderIconXaml("TextFont"),
-            XamlSnippet.WriteElement("Slider", [("Minimum", "10"), ("Maximum", "20"), ("Value", "13")])),
+            XamlSnippet.WriteElement("Slider", [("Minimum", "10"), ("Maximum", "20"), ("TickFrequency", "1"), ("TickPlacement", "BottomRight"), XamlSnippet.Attribute("Value", RoundedFontSize, double.NaN)])),
         XamlSnippet.WriteElement("ui:SettingsCard", [("Header", "Compact mode"), ("Description", "Show more content on the screen")],
             HeaderIconXaml("ArrowMinimize"),
             XamlSnippet.WriteElement("ToggleSwitch", [])),
@@ -214,11 +230,6 @@ public sealed partial class SettingsCardViewModel : ObservableObject
         XamlSnippet.WriteElement("ui:SettingsCard", [("Header", "Version"), ("Description", "Include the version in a support request")],
             HeaderIconXaml("Info"),
             XamlSnippet.WriteElement("TextBlock", [("Foreground", "{DynamicResource TextFillColorSecondaryBrush}"), ("Text", AppVersion)])));
-
-    /// <summary>
-    ///     Gets the largest width of the example rounded to whole pixels, the width the XAML shows.
-    /// </summary>
-    private int RoundedWidth => (int)Math.Round(Width);
 
     private static string HeaderIconXaml(string symbol)
     {

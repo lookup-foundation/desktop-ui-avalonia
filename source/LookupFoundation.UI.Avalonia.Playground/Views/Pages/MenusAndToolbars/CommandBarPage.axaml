@@ -107,7 +107,7 @@
                         <!-- The bar takes the chosen width up to the width of the example area -->
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition MaxWidth="{Binding BarWidth}" />
+                                <ColumnDefinition MaxWidth="{Binding RoundedBarWidth}" />
                             </Grid.ColumnDefinitions>
                             <CommandBar IsDynamicOverflowEnabled="{Binding IsDynamicOverflowEnabled}">
                                 <CommandBar.Content>
@@ -162,11 +162,13 @@
                         <controls:ControlExample.Options>
                             <StackPanel Spacing="12">
                                 <StackPanel Spacing="4">
-                                    <Label Content="Width" Target="BarWidthSlider" />
+                                    <Label Content="{Binding RoundedBarWidth, StringFormat='MaxWidth: {0}'}" Target="BarWidthSlider" />
                                     <Slider
                                         x:Name="BarWidthSlider"
                                         Minimum="240"
                                         Maximum="600"
+                                        TickFrequency="40"
+                                        TickPlacement="BottomRight"
                                         Value="{Binding BarWidth}" />
                                 </StackPanel>
                                 <CheckBox Content="IsDynamicOverflowEnabled" IsChecked="{Binding IsDynamicOverflowEnabled}" />

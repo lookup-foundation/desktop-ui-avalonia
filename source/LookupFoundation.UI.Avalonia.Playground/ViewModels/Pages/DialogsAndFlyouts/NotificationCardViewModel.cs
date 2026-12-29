@@ -1,3 +1,4 @@
+using System.Globalization;
 using Avalonia.Controls.Notifications;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -63,13 +64,18 @@ public sealed partial class NotificationCardViewModel(INotificationService notif
     public partial string Message { get; set; } = SeverityNotifications[0].Message;
 
     /// <summary>
-    ///     Gets or sets the number of seconds that the notification of the first example stays open.
+    ///     Gets or sets the position of the expiration slider in seconds.
     /// </summary>
     /// <value>Defaults to 5, the expiration of an Avalonia <see cref="Notification" />.</value>
-    /// <remarks>0 turns off the expiration.</remarks>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ExpirationLabel), nameof(NotificationCode))]
-    public partial int ExpirationSeconds { get; set; } = DefaultExpirationSeconds;
+    [NotifyPropertyChangedFor(nameof(RoundedExpirationSeconds), nameof(ExpirationLabel), nameof(NotificationCode))]
+    public partial double ExpirationSeconds { get; set; } = DefaultExpirationSeconds;
+
+    /// <summary>
+    ///     Gets the number of seconds that the notification of the first example is open, with one decimal.
+    /// </summary>
+    /// <remarks>0 turns off the expiration.</remarks>
+    public double RoundedExpirationSeconds => Math.Round(ExpirationSeconds, digits: 1);
 
     /// <summary>
     ///     Gets the report of the last click on a notification of the first example.
@@ -88,7 +94,7 @@ public sealed partial class NotificationCardViewModel(INotificationService notif
     /// <summary>
     ///     Gets the label of the expiration option with its current value, such as <c>Expiration: 5 seconds</c>.
     /// </summary>
-    public string ExpirationLabel => $"Expiration: {TimeSpan.FromSeconds(ExpirationSeconds).Humanize(minUnit: TimeUnit.Second)}";
+    public string ExpirationLabel => $"Expiration: {"second".ToQuantity(RoundedExpirationSeconds, "0.#")}";
 
     /// <summary>
     ///     Gets the C# that shows the notification of the first example with the current options.
@@ -108,7 +114,7 @@ public sealed partial class NotificationCardViewModel(INotificationService notif
     [RelayCommand]
     private void ShowNotification()
     {
-        var notification = new Notification(Title, Message, Type, TimeSpan.FromSeconds(ExpirationSeconds));
+        var notification = new Notification(Title, Message, Type, TimeSpan.FromSeconds(RoundedExpirationSeconds));
         notification.OnClick = () => ClickOutput = $"Clicked {notification.Title}";
 
         notificationService.Show(notification);
@@ -137,12 +143,9 @@ public sealed partial class NotificationCardViewModel(INotificationService notif
     private string FormatOptionalArguments()
     {
         var type = Type == NotificationType.Information ? string.Empty : $"\n    type: NotificationType.{Type},";
-        var expiration = ExpirationSeconds switch
-        {
-            DefaultExpirationSeconds => string.Empty,
-            0 => "\n    expiration: TimeSpan.Zero,",
-            _ => $"\n    expiration: TimeSpan.FromSeconds({ExpirationSeconds}),"
-        };
+        var expiration = RoundedExpirationSeconds > 0
+            ? string.Create(CultureInfo.InvariantCulture, $"\n    expiration: TimeSpan.FromSeconds({RoundedExpirationSeconds}),")
+            : "\n    expiration: TimeSpan.Zero,";
 
         return type + expiration;
     }

@@ -22,17 +22,19 @@
                     <ProgressBar
                         Orientation="{Binding Orientation}"
                         IsIndeterminate="{Binding IsIndeterminate}"
-                        Value="{Binding Value}"
+                        Value="{Binding RoundedValue}"
                         ShowProgressText="{Binding IsProgressTextVisible}"
                         ProgressTextFormat="{Binding TextFormat}" />
                     <controls:ControlExample.Options>
                         <StackPanel Spacing="12">
                             <StackPanel Spacing="4" IsEnabled="{Binding !IsIndeterminate}">
-                                <Label Content="Value" Target="ValueSlider" />
+                                <Label Content="{Binding RoundedValue, StringFormat='Value: {0}'}" Target="ValueSlider" />
                                 <Slider
                                     x:Name="ValueSlider"
                                     Minimum="0"
                                     Maximum="100"
+                                    TickFrequency="10"
+                                    TickPlacement="BottomRight"
                                     Value="{Binding Value}" />
                             </StackPanel>
                             <CheckBox Content="IsIndeterminate" IsChecked="{Binding IsIndeterminate}" />

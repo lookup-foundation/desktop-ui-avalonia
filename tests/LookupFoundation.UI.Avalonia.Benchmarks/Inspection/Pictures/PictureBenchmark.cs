@@ -11,8 +11,8 @@ namespace LookupFoundation.UI.Avalonia.Benchmarks.Inspection;
 // ```
 //
 // BenchmarkDotNet v0.16.0-preview.2, Linux CachyOS
-// AMD Ryzen 9 9950X3D 4.18GHz, 1 CPU, 32 logical and 16 physical cores
-// Memory: 91.95 GB Total, 51.62 GB Available
+// AMD Ryzen 9 9950X3D 5.26GHz, 1 CPU, 32 logical and 16 physical cores
+// Memory: 91.95 GB Total, 48.91 GB Available
 // .NET SDK 11.0.101
 //   [Host]     : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v4
 //   DefaultJob : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v4
@@ -21,15 +21,15 @@ namespace LookupFoundation.UI.Avalonia.Benchmarks.Inspection;
 //
 // | Method         |        Mean |     Error |    StdDev |    Gen0 |    Gen1 |    Gen2 | Allocated |
 // |----------------|------------:|----------:|----------:|--------:|--------:|--------:|----------:|
-// | Direction      |    73.51 μs |  1.377 μs |  1.352 μs |  0.7324 |  0.6104 |  0.2441 |  40.96 KB |
-// | Point          |   111.31 μs |  2.223 μs |  2.379 μs |  1.2207 |  1.0986 |  0.6104 |  64.06 KB |
-// | Outline        |   100.03 μs |  0.373 μs |  0.349 μs |  0.3662 |  0.2441 |       - |  21.62 KB |
-// | Sheet          |    23.71 μs |  0.079 μs |  0.070 μs |  0.1526 |       - |       - |   7.76 KB |
-// | MaterialLayers |    76.64 μs |  0.829 μs |  0.776 μs |  0.6104 |  0.4883 |  0.2441 |  30.71 KB |
-// | Box            | 3,342.52 μs | 45.431 μs | 42.496 μs | 39.0625 | 39.0625 | 39.0625 |  59.84 KB |
-// | Solid          | 3,034.09 μs | 39.586 μs | 37.029 μs | 42.9688 | 42.9688 | 42.9688 |  29.01 KB |
-// | Curve          | 2,750.55 μs | 27.314 μs | 24.213 μs | 42.9688 | 42.9688 | 42.9688 |  29.15 KB |
-// | PointGeometry  | 2,981.09 μs | 31.239 μs | 29.221 μs | 39.0625 | 39.0625 | 39.0625 |  56.01 KB |
+// | Direction      |    72.24 μs |  0.376 μs |  0.352 μs |  0.7324 |  0.6104 |  0.2441 |  41.35 KB |
+// | Point          |   112.87 μs |  0.837 μs |  0.742 μs |  1.2207 |  1.0986 |  0.6104 |  64.41 KB |
+// | Outline        |    98.54 μs |  0.605 μs |  0.566 μs |  0.3662 |  0.2441 |       - |  21.62 KB |
+// | Sheet          |    22.93 μs |  0.105 μs |  0.093 μs |  0.1526 |       - |       - |   7.76 KB |
+// | MaterialLayers |    73.93 μs |  0.555 μs |  0.519 μs |  0.6104 |  0.4883 |  0.1221 |  30.82 KB |
+// | Box            | 3,248.21 μs | 61.883 μs | 66.214 μs | 39.0625 | 39.0625 | 39.0625 |  59.83 KB |
+// | Solid          | 2,930.23 μs | 22.989 μs | 20.379 μs | 42.9688 | 42.9688 | 42.9688 |  28.97 KB |
+// | Curve          | 2,675.53 μs | 14.336 μs | 12.709 μs | 42.9688 | 42.9688 | 42.9688 |  29.15 KB |
+// | PointGeometry  | 2,888.51 μs | 31.659 μs | 29.614 μs | 39.0625 | 39.0625 | 39.0625 |   56.2 KB |
 
 /// <summary>
 ///     Measures the time from a new value to its picture, as it is during the movement of a slider.

@@ -19,43 +19,45 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Outline view"
-                Description="The outline view fills the area between a border and its openings. An arrow shows the direction of each side. Add an opening, or add corners until the sides are too short for an arrow."
+                Description="The outline view fills the area between a border and its openings. An arrow shows the direction of each side. Add an opening, or add corners until most sides are too short for an arrow."
                 XamlCode="{Binding Xaml}"
                 CSharpCode="{Binding Code}">
+                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:OutlineView
+                    Width="{Binding RoundedWidth}"
                     Height="{x:Static media:PictureOptions.ShapeHeight}"
-                    MaxWidth="{Binding Width}"
+                    UseLayoutRounding="False"
                     Loops="{Binding Loops}" />
                 <controls:ControlExample.Options>
                     <StackPanel Spacing="12">
                         <StackPanel Spacing="4">
-                            <Label Content="Corners" Target="CornerSlider" />
+                            <Label Content="{Binding RoundedCornerCount, StringFormat='Corners: {0}'}" Target="CornerSlider" />
                             <Slider
                                 x:Name="CornerSlider"
                                 Minimum="{x:Static media:OutlineViewViewModel.MinimumCornerCount}"
                                 Maximum="{x:Static media:OutlineViewViewModel.MaximumCornerCount}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="1"
+                                TickFrequency="4"
+                                TickPlacement="BottomRight"
                                 Value="{Binding CornerCount}" />
                         </StackPanel>
                         <StackPanel Spacing="4">
-                            <Label Content="Openings" Target="OpeningSlider" />
+                            <Label Content="{Binding RoundedOpeningCount, StringFormat='Openings: {0}'}" Target="OpeningSlider" />
                             <Slider
                                 x:Name="OpeningSlider"
                                 Minimum="0"
                                 Maximum="{x:Static media:OutlineViewViewModel.MaximumOpeningCount}"
-                                IsSnapToTickEnabled="True"
                                 TickFrequency="1"
+                                TickPlacement="BottomRight"
                                 Value="{Binding OpeningCount}" />
                         </StackPanel>
                         <StackPanel Spacing="4">
-                            <Label Content="Width" Target="WidthSlider" />
+                            <Label Content="{Binding RoundedWidth, StringFormat='Width: {0}'}" Target="WidthSlider" />
                             <Slider
                                 x:Name="WidthSlider"
-                                Minimum="{x:Static media:PictureOptions.MinimumWidth}"
-                                Maximum="{x:Static media:PictureOptions.MaximumWidth}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="1"
+                                Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                                Maximum="{x:Static media:OutlineViewViewModel.MaximumWidth}"
+                                TickFrequency="20"
+                                TickPlacement="BottomRight"
                                 Value="{Binding Width}" />
                         </StackPanel>
                     </StackPanel>
@@ -65,7 +67,7 @@
             <controls:ControlExample
                 Header="Openings and arcs"
                 Description="A contour can go clockwise or counterclockwise. An arc is one segment with many points and has one arrow."
-                XamlCode="{Binding Xaml}">
+                XamlCode="{Binding OutlinesXaml}">
                 <ItemsControl ItemsSource="{Binding Outlines}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>

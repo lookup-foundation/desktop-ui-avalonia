@@ -53,12 +53,12 @@ public sealed partial class DirectionView : Control
             return;
         }
 
-        var axes = AxonometricAxes.CreateProjection(Bounds.Size, PictureLabel.GetHeight(this));
+        var labels = AxonometricAxes.All.Select(axis => PictureLabel.CreateText(this, axis.Name, LabelBrush)).ToArray();
+        var axes = CreateProjection(Bounds.Size, labels.Max(static label => label.Width));
         var origin = axes.Origin;
 
-        foreach (var (name, axis) in AxonometricAxes.All)
+        foreach (var ((_, axis), label) in AxonometricAxes.All.Zip(labels))
         {
-            var label = PictureLabel.CreateText(this, name, LabelBrush);
             context.DrawArrow(LabelBrush, origin, axes.Project(axis).ToPoint(), AxonometricAxes.AxisThickness, isTowardViewer: false);
             context.DrawText(label, AxonometricAxes.GetLabelCenter(axes, axis) - new Point(label.Width / 2, label.Height / 2));
         }
@@ -86,6 +86,24 @@ public sealed partial class DirectionView : Control
     protected override AutomationPeer OnCreateAutomationPeer()
     {
         return new PictureAutomationPeer(this, GetValueText, DirectionProperty);
+    }
+
+    /// <summary>
+    ///     Creates the projection for which the axes, their names, and an arrow in any direction fit the picture.
+    /// </summary>
+    /// <param name="size">The size of the picture.</param>
+    /// <param name="labelWidth">The largest width of the name of an axis.</param>
+    /// <returns>The projection. Its origin is in the horizontal center.</returns>
+    internal AxonometricProjection CreateProjection(Size size, double labelWidth)
+    {
+        var axes = AxonometricAxes.CreateProjection(size, PictureLabel.GetHeight(this));
+        var sideWidth = size.Width / 2 - AxonometricAxes.Padding;
+        var axisLength = (sideWidth - labelWidth / 2) / AxonometricAxes.HorizontalShare - AxonometricAxes.LabelDistance;
+
+        // In a large picture, an arrow between the axes X and Y is wider than an axis with its name
+        var arrowLength = sideWidth / (AxonometricAxes.HorizontalShare * Math.Sqrt(2));
+
+        return axes with { Scale = Math.Max(Math.Min(axes.Scale, Math.Min(axisLength, arrowLength * AxonometricAxes.AxisLength)), 0) };
     }
 
     private string? GetValueText()

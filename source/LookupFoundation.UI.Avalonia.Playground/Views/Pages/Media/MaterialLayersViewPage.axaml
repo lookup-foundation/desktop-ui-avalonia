@@ -22,9 +22,11 @@
                 Description="Each layer has the color and the thickness of its material. A layer that is too thin for the scale of the picture still has a visible width. Set StartText and EndText to name the two sides."
                 XamlCode="{Binding Xaml}"
                 CSharpCode="{Binding Code}">
+                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:MaterialLayersView
+                    Width="{Binding RoundedWidth}"
                     Height="{x:Static media:PictureOptions.LowHeight}"
-                    MaxWidth="{Binding Width}"
+                    UseLayoutRounding="False"
                     Layers="{Binding Layers}"
                     StartText="Outside"
                     EndText="Inside"
@@ -32,33 +34,33 @@
                 <controls:ControlExample.Options>
                     <StackPanel Spacing="12">
                         <StackPanel Spacing="4">
-                            <Label Content="Layers" Target="LayerSlider" />
+                            <Label Content="{Binding RoundedLayerCount, StringFormat='Layers: {0}'}" Target="LayerSlider" />
                             <Slider
                                 x:Name="LayerSlider"
                                 Minimum="1"
                                 Maximum="{x:Static media:MaterialLayersViewViewModel.MaximumLayerCount}"
-                                IsSnapToTickEnabled="True"
                                 TickFrequency="1"
+                                TickPlacement="BottomRight"
                                 Value="{Binding LayerCount}" />
                         </StackPanel>
                         <StackPanel Spacing="4">
-                            <Label Content="Thickness of the first layer" Target="ThicknessSlider" />
+                            <Label Content="{Binding RoundedThickness, StringFormat='Thickness of the first layer: {0}'}" Target="ThicknessSlider" />
                             <Slider
                                 x:Name="ThicknessSlider"
                                 Minimum="0"
                                 Maximum="{x:Static media:MaterialLayersViewViewModel.MaximumThickness}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="10"
+                                TickFrequency="50"
+                                TickPlacement="BottomRight"
                                 Value="{Binding Thickness}" />
                         </StackPanel>
                         <StackPanel Spacing="4">
-                            <Label Content="Width" Target="WidthSlider" />
+                            <Label Content="{Binding RoundedWidth, StringFormat='Width: {0}'}" Target="WidthSlider" />
                             <Slider
                                 x:Name="WidthSlider"
-                                Minimum="{x:Static media:PictureOptions.MinimumWidth}"
-                                Maximum="{x:Static media:PictureOptions.MaximumWidth}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="1"
+                                Minimum="{x:Static media:MaterialLayersViewViewModel.MinimumWidth}"
+                                Maximum="{x:Static media:MaterialLayersViewViewModel.MaximumWidth}"
+                                TickFrequency="20"
+                                TickPlacement="BottomRight"
                                 Value="{Binding Width}" />
                         </StackPanel>
                     </StackPanel>
