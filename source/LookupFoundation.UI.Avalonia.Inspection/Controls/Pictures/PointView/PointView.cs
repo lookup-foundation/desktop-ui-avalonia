@@ -12,6 +12,7 @@ namespace LookupFoundation.UI.Avalonia.Inspection;
 /// </summary>
 /// <remarks>
 ///     Dashed lines connect the point with its coordinates, and each axis has the text of its coordinate.
+///     The origin of the axes is in the center of the control if the texts have their space beside it.
 ///     The axes have one scale: with a scale for each axis, the points (30, 12, 0.1) and (5, 5, 3) have the same picture.
 ///     A coordinate that is too short for the scale has a visible length, as a bar with <c>minBarLength</c> in Chart.js: https://github.com/chartjs/Chart.js/blob/66e2ac84bcaa228c17adf8f797021012e63faec6/src/controllers/controller.bar.ts#L750
 /// </remarks>
@@ -134,7 +135,7 @@ public sealed partial class PointView : Control
         var axes = AxonometricAxes.CreateProjection(size, labelHeight);
 
         // The labels are on the right side, and only a negative coordinate requires the left side
-        var horizontalShare = AxonometricProjection.Unit.Project(AxonometricAxes.All[0].Direction).X;
+        var horizontalShare = AxonometricAxes.HorizontalShare;
         var sideCount = point.X < 0 || point.Y < 0 ? 2 : 1;
         var nameWidth = AxonometricAxes.LabelDistance * horizontalShare + names.Max(static name => name.Width) / 2 + PictureLabel.Spacing;
         var freeWidth = size.Width - 2 * AxonometricAxes.Padding - nameWidth;
@@ -148,9 +149,8 @@ public sealed partial class PointView : Control
         }
 
         var axisLength = Math.Min((freeWidth - valueWidth) / (horizontalShare * sideCount), axes.Scale);
-        var contentWidth = axisLength * horizontalShare * sideCount + nameWidth + valueWidth;
-        var originX = (size.Width - contentWidth) / 2 + axisLength * horizontalShare * (sideCount - 1);
-        axes = new AxonometricProjection(axisLength, axes.Origin.WithX(originX));
+        var leftWidth = axisLength * horizontalShare * (sideCount - 1);
+        axes = MoveOrigin(axes with { Scale = axisLength }, size.Width, leftWidth, names, values, valueWidth);
 
         var projection = axes with { Scale = Math.Max(axisLength - PointRadius, 0) / AxonometricAxes.AxisLength };
         var vector = Fit(point, LineExtensions.DashLength / projection.Scale);
@@ -181,6 +181,15 @@ public sealed partial class PointView : Control
         ];
     }
 
+    // The origin moves from the center only by the distance that a text on the right or a negative axis on the left requires
+    private static AxonometricProjection MoveOrigin(AxonometricProjection axes, double width, double leftWidth, FormattedText[] names, FormattedText[] values, double valueWidth)
+    {
+        var rightWidth = AxonometricAxes.All.Zip(names, values).Max(label => GetValueLeft(AxonometricAxes.GetLabelCenter(axes, label.First.Direction), label.Second) + Math.Min(label.Third.Width, valueWidth)) - axes.Origin.X;
+        var originX = Math.Max(Math.Min(axes.Origin.X, width - AxonometricAxes.Padding - rightWidth), AxonometricAxes.Padding + leftWidth);
+
+        return axes with { Origin = axes.Origin.WithX(originX) };
+    }
+
     private static PictureLabel[] CreateLabels(AxonometricProjection axes, FormattedText[] names, FormattedText[] values, double valueWidth, double labelHeight)
     {
         var centers = AxonometricAxes.All.Select(axis => AxonometricAxes.GetLabelCenter(axes, axis.Direction)).ToArray();
@@ -198,8 +207,13 @@ public sealed partial class PointView : Control
             }
 
             yield return new PictureLabel(name, center - new Point(name.Width / 2, name.Height / 2));
-            yield return new PictureLabel(value, center + new Point(name.Width / 2 + PictureLabel.Spacing, -value.Height / 2));
+            yield return new PictureLabel(value, new Point(GetValueLeft(center, name), center.Y - value.Height / 2));
         }
+    }
+
+    private static double GetValueLeft(Point nameCenter, FormattedText name)
+    {
+        return nameCenter.X + name.Width / 2 + PictureLabel.Spacing;
     }
 
     // The result has a length of up to 1. A coordinate that isn't zero is visible beside a much longer one.

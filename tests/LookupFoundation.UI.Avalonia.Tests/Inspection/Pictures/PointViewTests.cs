@@ -20,6 +20,12 @@ public sealed class PointViewTests
     private const int NarrowWidth = 136;
 
     private const int DefaultWidth = 256;
+
+    /// <summary>
+    ///     A width of a picture for which the longest texts have their space beside the center.
+    /// </summary>
+    private const int WideWidth = 480;
+
     private const int Height = 160;
 
     private static readonly Vector3D PointWithAllDigits = new(-66.6160274779199, 95.1443569553806, -0.820209973753281);
@@ -95,6 +101,41 @@ public sealed class PointViewTests
                 await Assert.That(labels).All(label => !label.Intersects(place)).Because($"{point} is beside its labels at {width}");
                 await Assert.That(labels.Index().All(label => labels.Skip(label.Index + 1).All(next => !next.Intersects(label.Item)))).IsTrue().Because($"{point} has separate labels at {width}");
                 await Assert.That(frame.Contains(place.TopLeft) && frame.Contains(place.BottomRight)).IsTrue();
+            }
+        }
+    }
+
+    [Test]
+    public async Task CreateLayout_WidePicture_HasOriginInCenter()
+    {
+        foreach (var (format, point) in new[] { FormatMillimeters, FormatFeet, FormatAllDigits }.SelectMany(static format => CreatePoints().Select(point => (format, point))))
+        {
+            // Act
+            var axes = CreateLayout(point, format, WideWidth).Axes;
+
+            // Assert
+            await Assert.That(axes.Origin.X).IsEqualTo(WideWidth / 2d).Because($"{point} has no effect on the origin");
+        }
+    }
+
+    [Test]
+    [Arguments(NarrowWidth)]
+    [Arguments(DefaultWidth)]
+    public async Task CreateLayout_TextsBesideCenterDoNotFit_MovesOriginBySmallestDistance(int width)
+    {
+        foreach (var (format, point) in new[] { FormatMillimeters, FormatFeet }.SelectMany(static format => CreatePoints().Select(point => (format, point))))
+        {
+            // Act
+            var layout = CreateLayout(point, format, width);
+
+            // Assert
+            var left = point.X < 0 || point.Y < 0 ? layout.Axes.Project(new Vector3D(-1, 0, 0)).X : layout.Axes.Origin.X;
+            var right = layout.Labels.Max(static label => label.Bounds.Right);
+            var distance = layout.Axes.Origin.X - width / 2d;
+            using (Assert.Multiple())
+            {
+                await Assert.That(distance >= -Tolerance || right > width - AxonometricAxes.Padding - Tolerance).IsTrue().Because($"the texts of {point} require a move of {distance}");
+                await Assert.That(distance <= Tolerance || left < AxonometricAxes.Padding + Tolerance).IsTrue().Because($"the negative side of {point} requires a move of {distance}");
             }
         }
     }
