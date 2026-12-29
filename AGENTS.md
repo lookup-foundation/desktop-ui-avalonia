@@ -150,10 +150,7 @@ Upstream code is third-party source that the repository changes in place:
 * An example fits its example area at every window width.
   A width option of an example sets the `Width` of the control if its largest value fits the narrowest example area (442 pixels).
   A larger range sets the `MaxWidth` of the control or of a grid column.
-* The label of a slider shows the name and the current value of its option, for example `Extrusion: 500`.
-  The control, the label, and the XAML have the same rounded value.
-  The slider has tick marks below it (`TickPlacement="BottomRight"`) and moves smoothly between them, without `IsSnapToTickEnabled`.
-  Its range ends where the control stops changing.
+* A slider in the options of an example is an `OptionSlider` with a range that ends where the control stops changing.
 * A slider moves only the thing that it controls.
   A centered picture with a variable width sets `UseLayoutRounding` to `False`: layout rounding moves its center by half a pixel at an odd width.
 * A visual change is verified in the gallery.
@@ -299,7 +296,7 @@ Each concept has one term, in the code and in the documents.
 * The playground has no tests of its pages, its sample data, its own controls, or a view model that a consumer doesn't derive.
   A gallery page changes at any time.
   A person checks it by hand.
-* The playground tests cover only what the gallery of a consumer uses: the host and its registrations, the menu of a derived `PlaygroundViewModel`, and `ControlExample`.
+* The playground tests cover only what the gallery of a consumer uses: the host and its registrations, the menu of a derived `PlaygroundViewModel`, `ControlExample`, and `OptionSlider`.
 
 ## Project-specific layouts
 
