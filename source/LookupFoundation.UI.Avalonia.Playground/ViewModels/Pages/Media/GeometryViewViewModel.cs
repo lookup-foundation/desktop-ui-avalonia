@@ -122,8 +122,9 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     public Geometry3D Geometry => SelectedKind.Create(GetSize(Size));
 
     /// <summary>
-    ///     Gets a value indicating whether the geometry of the first example is a point, which has planes in place of a surface.
+    ///     Gets a value indicating whether the geometry of the first example is a point.
     /// </summary>
+    /// <remarks>A point has planes in place of a surface.</remarks>
     public bool IsPoint => Geometry is PointGeometry3D;
 
     /// <summary>
@@ -200,7 +201,7 @@ public sealed partial class GeometryViewViewModel : ObservableObject
         Vector3D[] back = [.. front.Select(static corner => corner with { Y = depth })];
         var corners = Enumerable.Range(start: 0, front.Length).ToArray();
 
-        // The first corner sees every other corner of its side
+        // A straight line from the first corner to any other corner is inside the side
         int[] frontIndices = [.. corners.Skip(1).SkipLast(1).SelectMany(static index => new[] { 0, index, index + 1 })];
         int[] sideIndices = [.. corners.SelectMany(index => CreateSide(index, (index + 1) % front.Length, front.Length))];
 

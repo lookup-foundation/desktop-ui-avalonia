@@ -16,7 +16,7 @@ public sealed partial class OutlineViewViewModel : ObservableObject
     /// <summary>
     ///     The smallest number of corners in the first example.
     /// </summary>
-    /// <remarks>A contour with less than three corners has no area.</remarks>
+    /// <remarks>A contour with fewer than three corners has no area.</remarks>
     public const double MinimumCornerCount = 3;
 
     /// <summary>
