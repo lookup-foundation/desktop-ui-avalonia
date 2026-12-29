@@ -51,28 +51,18 @@ public sealed partial class SheetViewViewModel : ObservableObject
     ];
 
     /// <summary>
-    ///     Gets or sets the position of the viewport slider in the first example.
+    ///     Gets or sets the number of viewports in the first example.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RoundedViewportCount), nameof(Viewports), nameof(Code))]
-    public partial double ViewportCount { get; set; } = 4;
+    [NotifyPropertyChangedFor(nameof(Viewports), nameof(Code))]
+    public partial int ViewportCount { get; set; } = 4;
 
     /// <summary>
-    ///     Gets the number of viewports in the first example.
-    /// </summary>
-    public int RoundedViewportCount => (int)Math.Round(ViewportCount);
-
-    /// <summary>
-    ///     Gets or sets the position of the width slider in the first example.
+    ///     Gets or sets the width of the first example in pixels.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RoundedWidth), nameof(Xaml))]
+    [NotifyPropertyChangedFor(nameof(Xaml))]
     public partial double Width { get; set; } = MaximumWidth;
-
-    /// <summary>
-    ///     Gets the width of the first example in whole pixels.
-    /// </summary>
-    public double RoundedWidth => Math.Round(Width);
 
     /// <summary>
     ///     Gets the size of the sheet in the first example in millimeters.
@@ -82,14 +72,14 @@ public sealed partial class SheetViewViewModel : ObservableObject
     /// <summary>
     ///     Gets the places of the viewports in the first example in millimeters.
     /// </summary>
-    public IReadOnlyList<Rect> Viewports => [.. Enumerable.Range(start: 0, RoundedViewportCount).Select(CreateViewport)];
+    public IReadOnlyList<Rect> Viewports => [.. Enumerable.Range(start: 0, ViewportCount).Select(CreateViewport)];
 
     /// <summary>
     ///     Gets the XAML of the first example with the current options.
     /// </summary>
     public string Xaml => XamlSnippet.WriteElement("inspection:SheetView",
     [
-        XamlSnippet.Attribute("Width", RoundedWidth, double.NaN),
+        XamlSnippet.Attribute("Width", Width, double.NaN),
         XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN),
         ("SheetSize", "{Binding SheetSize}"),
         ("Viewports", "{Binding Viewports}")

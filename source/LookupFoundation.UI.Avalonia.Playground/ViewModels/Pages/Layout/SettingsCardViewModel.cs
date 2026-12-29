@@ -101,20 +101,15 @@ public sealed partial class SettingsCardViewModel : ObservableObject
     public partial SettingsCardContentAlignment ContentAlignment { get; set; } = SettingsCardContentAlignment.Right;
 
     /// <summary>
-    ///     Gets or sets the largest width of the example.
+    ///     Gets or sets the largest width of the example in pixels.
     /// </summary>
     /// <remarks>
     ///     The content moves under the header below 476 pixels.
     ///     The header icon hides below 286 pixels.
     /// </remarks>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RoundedWidth), nameof(Xaml))]
+    [NotifyPropertyChangedFor(nameof(Xaml))]
     public partial double Width { get; set; } = DefaultWidth;
-
-    /// <summary>
-    ///     Gets the largest width of the example, in whole pixels.
-    /// </summary>
-    public double RoundedWidth => Math.Round(Width);
 
     /// <summary>
     ///     Gets or sets the position of the font size slider in the settings page example.
@@ -152,7 +147,7 @@ public sealed partial class SettingsCardViewModel : ObservableObject
     /// </summary>
     public string Xaml => XamlSnippet.WriteElement("ui:SettingsCard",
         [
-            XamlSnippet.Attribute("MaxWidth", RoundedWidth, double.NaN),
+            XamlSnippet.Attribute("MaxWidth", Width, double.NaN),
             ("Header", "Theme"),
             ("Description", Description),
             XamlSnippet.Attribute("ContentAlignment", ContentAlignment, SettingsCardContentAlignment.Right),

@@ -64,52 +64,37 @@ public sealed partial class OutlineViewViewModel : ObservableObject
     ];
 
     /// <summary>
-    ///     Gets or sets the position of the corner slider in the first example.
+    ///     Gets or sets the number of corners in the first example.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RoundedCornerCount), nameof(Loops), nameof(Code))]
-    public partial double CornerCount { get; set; } = 8;
+    [NotifyPropertyChangedFor(nameof(Loops), nameof(Code))]
+    public partial int CornerCount { get; set; } = 8;
 
     /// <summary>
-    ///     Gets the number of corners in the first example.
-    /// </summary>
-    public int RoundedCornerCount => (int)Math.Round(CornerCount);
-
-    /// <summary>
-    ///     Gets or sets the position of the opening slider in the first example.
+    ///     Gets or sets the number of openings in the first example.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RoundedOpeningCount), nameof(Loops), nameof(Code))]
-    public partial double OpeningCount { get; set; } = 1;
+    [NotifyPropertyChangedFor(nameof(Loops), nameof(Code))]
+    public partial int OpeningCount { get; set; } = 1;
 
     /// <summary>
-    ///     Gets the number of openings in the first example.
-    /// </summary>
-    public int RoundedOpeningCount => (int)Math.Round(OpeningCount);
-
-    /// <summary>
-    ///     Gets or sets the position of the width slider in the first example.
+    ///     Gets or sets the width of the first example in pixels.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RoundedWidth), nameof(Xaml))]
+    [NotifyPropertyChangedFor(nameof(Xaml))]
     public partial double Width { get; set; } = MaximumWidth;
-
-    /// <summary>
-    ///     Gets the width of the first example in whole pixels.
-    /// </summary>
-    public double RoundedWidth => Math.Round(Width);
 
     /// <summary>
     ///     Gets the contours of the first example: the border and its openings.
     /// </summary>
-    public IReadOnlyList<OutlineLoop> Loops => [CreatePolygon(RoundedCornerCount), .. Enumerable.Range(start: 0, RoundedOpeningCount).Select(CreateOpening)];
+    public IReadOnlyList<OutlineLoop> Loops => [CreatePolygon(CornerCount), .. Enumerable.Range(start: 0, OpeningCount).Select(CreateOpening)];
 
     /// <summary>
     ///     Gets the XAML of the first example with the current options.
     /// </summary>
     public string Xaml => XamlSnippet.WriteElement("inspection:OutlineView",
     [
-        XamlSnippet.Attribute("Width", RoundedWidth, double.NaN),
+        XamlSnippet.Attribute("Width", Width, double.NaN),
         XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN),
         ("Loops", "{Binding Loops}")
     ]);

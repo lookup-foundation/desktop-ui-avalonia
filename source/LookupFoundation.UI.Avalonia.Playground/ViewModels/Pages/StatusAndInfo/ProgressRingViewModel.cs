@@ -60,16 +60,11 @@ public sealed partial class ProgressRingViewModel : ObservableObject
     public partial bool IsActive { get; set; } = true;
 
     /// <summary>
-    ///     Gets or sets the position of the value slider, from 0 to 100.
+    ///     Gets or sets the value of the ring, from 0 to 100.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RoundedValue), nameof(Xaml))]
+    [NotifyPropertyChangedFor(nameof(Xaml))]
     public partial double Value { get; set; } = 40;
-
-    /// <summary>
-    ///     Gets the value of the ring with one decimal.
-    /// </summary>
-    public double RoundedValue => Math.Round(Value, digits: 1);
 
     /// <summary>
     ///     Gets or sets the width and height of the ring.
@@ -95,7 +90,7 @@ public sealed partial class ProgressRingViewModel : ObservableObject
         XamlSnippet.Attribute("Height", Size, DefaultSize),
         XamlSnippet.Attribute("IsIndeterminate", IsIndeterminate, defaultValue: true),
         XamlSnippet.Attribute("IsActive", IsActive, defaultValue: true),
-        ("Value", IsIndeterminate ? null : RoundedValue.ToString(CultureInfo.InvariantCulture)),
+        ("Value", IsIndeterminate ? null : Value.ToString(CultureInfo.InvariantCulture)),
         ("Background", HasTrack ? "{DynamicResource ControlStrongStrokeColorDisabledBrush}" : null)
     ]);
 

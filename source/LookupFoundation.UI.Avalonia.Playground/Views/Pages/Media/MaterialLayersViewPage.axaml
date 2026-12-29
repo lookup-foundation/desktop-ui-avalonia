@@ -24,7 +24,7 @@
                 CSharpCode="{Binding Code}">
                 <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:MaterialLayersView
-                    Width="{Binding RoundedWidth}"
+                    Width="{Binding Width}"
                     Height="{x:Static media:PictureOptions.LowHeight}"
                     UseLayoutRounding="False"
                     Layers="{Binding Layers}"
@@ -33,36 +33,24 @@
                     TotalText="{Binding TotalText}" />
                 <controls:ControlExample.Options>
                     <StackPanel Spacing="12">
-                        <StackPanel Spacing="4">
-                            <Label Content="{Binding RoundedLayerCount, StringFormat='Layers: {0}'}" Target="LayerSlider" />
-                            <Slider
-                                x:Name="LayerSlider"
-                                Minimum="1"
-                                Maximum="{x:Static media:MaterialLayersViewViewModel.MaximumLayerCount}"
-                                TickFrequency="1"
-                                TickPlacement="BottomRight"
-                                Value="{Binding LayerCount}" />
-                        </StackPanel>
-                        <StackPanel Spacing="4">
-                            <Label Content="{Binding RoundedThickness, StringFormat='Thickness of the first layer: {0}'}" Target="ThicknessSlider" />
-                            <Slider
-                                x:Name="ThicknessSlider"
-                                Minimum="0"
-                                Maximum="{x:Static media:MaterialLayersViewViewModel.MaximumThickness}"
-                                TickFrequency="50"
-                                TickPlacement="BottomRight"
-                                Value="{Binding Thickness}" />
-                        </StackPanel>
-                        <StackPanel Spacing="4">
-                            <Label Content="{Binding RoundedWidth, StringFormat='Width: {0}'}" Target="WidthSlider" />
-                            <Slider
-                                x:Name="WidthSlider"
-                                Minimum="{x:Static media:MaterialLayersViewViewModel.MinimumWidth}"
-                                Maximum="{x:Static media:MaterialLayersViewViewModel.MaximumWidth}"
-                                TickFrequency="20"
-                                TickPlacement="BottomRight"
-                                Value="{Binding Width}" />
-                        </StackPanel>
+                        <controls:OptionSlider
+                            Header="Layers"
+                            Minimum="1"
+                            Maximum="{x:Static media:MaterialLayersViewViewModel.MaximumLayerCount}"
+                            TickFrequency="1"
+                            Value="{Binding LayerCount}" />
+                        <controls:OptionSlider
+                            Header="Thickness of the first layer"
+                            Minimum="0"
+                            Maximum="{x:Static media:MaterialLayersViewViewModel.MaximumThickness}"
+                            TickFrequency="50"
+                            Value="{Binding Thickness}" />
+                        <controls:OptionSlider
+                            Header="Width"
+                            Minimum="{x:Static media:MaterialLayersViewViewModel.MinimumWidth}"
+                            Maximum="{x:Static media:MaterialLayersViewViewModel.MaximumWidth}"
+                            TickFrequency="20"
+                            Value="{Binding Width}" />
                     </StackPanel>
                 </controls:ControlExample.Options>
             </controls:ControlExample>

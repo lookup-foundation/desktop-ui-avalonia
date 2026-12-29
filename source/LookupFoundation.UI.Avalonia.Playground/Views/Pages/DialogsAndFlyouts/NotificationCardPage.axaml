@@ -56,16 +56,13 @@
                                         Text="{Binding Message}"
                                         TextWrapping="Wrap" />
                                 </StackPanel>
-                                <StackPanel Spacing="4">
-                                    <Label Content="{Binding ExpirationLabel}" Target="ExpirationSlider" />
-                                    <Slider
-                                        x:Name="ExpirationSlider"
-                                        Minimum="0"
-                                        Maximum="10"
-                                        TickFrequency="1"
-                                        TickPlacement="BottomRight"
-                                        Value="{Binding ExpirationSeconds}" />
-                                </StackPanel>
+                                <controls:OptionSlider
+                                    Header="Expiration in seconds"
+                                    Minimum="0"
+                                    Maximum="10"
+                                    SmallChange="0.1"
+                                    TickFrequency="1"
+                                    Value="{Binding ExpirationSeconds}" />
                             </StackPanel>
                         </controls:ControlExample.Options>
                     </controls:ControlExample>

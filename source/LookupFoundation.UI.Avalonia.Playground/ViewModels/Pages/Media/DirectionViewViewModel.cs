@@ -37,58 +37,47 @@ public sealed partial class DirectionViewViewModel : ObservableObject
     ];
 
     /// <summary>
-    ///     Gets or sets the position of the X slider in the first example.
+    ///     Gets or sets the X coordinate of the direction in the first example.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Direction), nameof(Xaml))]
     public partial double X { get; set; }
 
     /// <summary>
-    ///     Gets or sets the position of the Y slider in the first example.
+    ///     Gets or sets the Y coordinate of the direction in the first example.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Direction), nameof(Xaml))]
     public partial double Y { get; set; } = 0.6;
 
     /// <summary>
-    ///     Gets or sets the position of the Z slider in the first example.
+    ///     Gets or sets the Z coordinate of the direction in the first example.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Direction), nameof(Xaml))]
     public partial double Z { get; set; } = 0.8;
 
     /// <summary>
-    ///     Gets or sets the position of the width slider in the first example.
+    ///     Gets or sets the width of the first example in pixels.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RoundedWidth), nameof(Xaml))]
+    [NotifyPropertyChangedFor(nameof(Xaml))]
     public partial double Width { get; set; } = MaximumWidth;
 
     /// <summary>
-    ///     Gets the width of the first example in whole pixels.
+    ///     Gets the direction of the first example.
     /// </summary>
-    public double RoundedWidth => Math.Round(Width);
-
-    /// <summary>
-    ///     Gets the direction of the first example with two decimals.
-    /// </summary>
-    public Vector3D Direction => new(RoundCoordinate(X), RoundCoordinate(Y), RoundCoordinate(Z));
+    public Vector3D Direction => new(X, Y, Z);
 
     /// <summary>
     ///     Gets the XAML of the first example with the current options.
     /// </summary>
-    public string Xaml => WriteView(Direction, RoundedWidth);
+    public string Xaml => WriteView(Direction, Width);
 
     /// <summary>
     ///     Gets the XAML of the directions beside each other.
     /// </summary>
     public string DirectionsXaml => string.Join(separator: '\n', Directions.Select(static picture => WriteView(picture.Direction)));
-
-    private static double RoundCoordinate(double coordinate)
-    {
-        // The addition of zero turns a negative zero into zero
-        return Math.Round(coordinate, digits: 2) + 0;
-    }
 
     private static string WriteView(Vector3D direction, double width = double.NaN)
     {

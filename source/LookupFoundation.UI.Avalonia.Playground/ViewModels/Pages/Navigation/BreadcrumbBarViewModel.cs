@@ -49,16 +49,11 @@ public sealed partial class BreadcrumbBarViewModel : ObservableObject
     public ObservableCollection<BreadcrumbFolder> Folders { get; } = [];
 
     /// <summary>
-    ///     Gets or sets the position of the width slider of the text path.
+    ///     Gets or sets the largest width of the text path in pixels.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RoundedTextBarMaxWidth), nameof(TextBarXaml))]
+    [NotifyPropertyChangedFor(nameof(TextBarXaml))]
     public partial double TextBarMaxWidth { get; set; } = 380;
-
-    /// <summary>
-    ///     Gets the maximum width of the text path, in whole pixels.
-    /// </summary>
-    public double RoundedTextBarMaxWidth => Math.Round(TextBarMaxWidth);
 
     /// <summary>
     ///     Gets or sets a value indicating whether the text path is enabled.
@@ -86,7 +81,7 @@ public sealed partial class BreadcrumbBarViewModel : ObservableObject
     /// </summary>
     public string TextBarXaml => XamlSnippet.WriteElement("ui:BreadcrumbBar",
     [
-        XamlSnippet.Attribute("MaxWidth", RoundedTextBarMaxWidth, double.NaN),
+        XamlSnippet.Attribute("MaxWidth", TextBarMaxWidth, double.NaN),
         ("HorizontalAlignment", "Left"),
         ("ItemsSource", "{Binding Breadcrumbs}"),
         XamlSnippet.Attribute("IsEnabled", IsTextBarEnabled, defaultValue: true),

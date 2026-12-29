@@ -42,21 +42,21 @@ public sealed partial class PointViewViewModel : ObservableObject
     ];
 
     /// <summary>
-    ///     Gets or sets the position of the X slider in the first example.
+    ///     Gets or sets the X coordinate of the point in the first example in millimeters.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Point), nameof(XText), nameof(Xaml))]
     public partial double X { get; set; } = 12_500;
 
     /// <summary>
-    ///     Gets or sets the position of the Y slider in the first example.
+    ///     Gets or sets the Y coordinate of the point in the first example in millimeters.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Point), nameof(YText), nameof(Xaml))]
     public partial double Y { get; set; } = 7_200;
 
     /// <summary>
-    ///     Gets or sets the position of the Z slider in the first example.
+    ///     Gets or sets the Z coordinate of the point in the first example in millimeters.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Point), nameof(ZText), nameof(Xaml))]
@@ -70,41 +70,36 @@ public sealed partial class PointViewViewModel : ObservableObject
     public partial bool HasTexts { get; set; } = true;
 
     /// <summary>
-    ///     Gets or sets the position of the width slider in the first example.
+    ///     Gets or sets the width of the first example in pixels.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RoundedWidth), nameof(Xaml))]
+    [NotifyPropertyChangedFor(nameof(Xaml))]
     public partial double Width { get; set; } = MaximumWidth;
 
     /// <summary>
-    ///     Gets the width of the first example in whole pixels.
+    ///     Gets the point of the first example in millimeters.
     /// </summary>
-    public double RoundedWidth => Math.Round(Width);
-
-    /// <summary>
-    ///     Gets the point of the first example in whole millimeters.
-    /// </summary>
-    public Vector3D Point => new(RoundCoordinate(X), RoundCoordinate(Y), RoundCoordinate(Z));
+    public Vector3D Point => new(X, Y, Z);
 
     /// <summary>
     ///     Gets the text of the X coordinate in the first example.
     /// </summary>
-    public string? XText => FormatCoordinate(Point.X);
+    public string? XText => FormatCoordinate(X);
 
     /// <summary>
     ///     Gets the text of the Y coordinate in the first example.
     /// </summary>
-    public string? YText => FormatCoordinate(Point.Y);
+    public string? YText => FormatCoordinate(Y);
 
     /// <summary>
     ///     Gets the text of the Z coordinate in the first example.
     /// </summary>
-    public string? ZText => FormatCoordinate(Point.Z);
+    public string? ZText => FormatCoordinate(Z);
 
     /// <summary>
     ///     Gets the XAML of the first example with the current options.
     /// </summary>
-    public string Xaml => WriteView(Point, RoundedWidth, XText, YText, ZText);
+    public string Xaml => WriteView(Point, Width, XText, YText, ZText);
 
     /// <summary>
     ///     Gets the XAML of the points beside each other.
@@ -114,12 +109,6 @@ public sealed partial class PointViewViewModel : ObservableObject
     private string? FormatCoordinate(double coordinate)
     {
         return HasTexts ? string.Create(CultureInfo.InvariantCulture, $"{coordinate} mm") : null;
-    }
-
-    private static double RoundCoordinate(double coordinate)
-    {
-        // The addition of zero turns a negative zero into zero
-        return Math.Round(coordinate) + 0;
     }
 
     private static string WriteView(Vector3D point, double width = double.NaN, string? xText = null, string? yText = null, string? zText = null)

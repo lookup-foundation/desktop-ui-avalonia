@@ -24,42 +24,30 @@
                 CSharpCode="{Binding Code}">
                 <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:OutlineView
-                    Width="{Binding RoundedWidth}"
+                    Width="{Binding Width}"
                     Height="{x:Static media:PictureOptions.ShapeHeight}"
                     UseLayoutRounding="False"
                     Loops="{Binding Loops}" />
                 <controls:ControlExample.Options>
                     <StackPanel Spacing="12">
-                        <StackPanel Spacing="4">
-                            <Label Content="{Binding RoundedCornerCount, StringFormat='Corners: {0}'}" Target="CornerSlider" />
-                            <Slider
-                                x:Name="CornerSlider"
-                                Minimum="{x:Static media:OutlineViewViewModel.MinimumCornerCount}"
-                                Maximum="{x:Static media:OutlineViewViewModel.MaximumCornerCount}"
-                                TickFrequency="4"
-                                TickPlacement="BottomRight"
-                                Value="{Binding CornerCount}" />
-                        </StackPanel>
-                        <StackPanel Spacing="4">
-                            <Label Content="{Binding RoundedOpeningCount, StringFormat='Openings: {0}'}" Target="OpeningSlider" />
-                            <Slider
-                                x:Name="OpeningSlider"
-                                Minimum="0"
-                                Maximum="{x:Static media:OutlineViewViewModel.MaximumOpeningCount}"
-                                TickFrequency="1"
-                                TickPlacement="BottomRight"
-                                Value="{Binding OpeningCount}" />
-                        </StackPanel>
-                        <StackPanel Spacing="4">
-                            <Label Content="{Binding RoundedWidth, StringFormat='Width: {0}'}" Target="WidthSlider" />
-                            <Slider
-                                x:Name="WidthSlider"
-                                Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
-                                Maximum="{x:Static media:OutlineViewViewModel.MaximumWidth}"
-                                TickFrequency="20"
-                                TickPlacement="BottomRight"
-                                Value="{Binding Width}" />
-                        </StackPanel>
+                        <controls:OptionSlider
+                            Header="Corners"
+                            Minimum="{x:Static media:OutlineViewViewModel.MinimumCornerCount}"
+                            Maximum="{x:Static media:OutlineViewViewModel.MaximumCornerCount}"
+                            TickFrequency="4"
+                            Value="{Binding CornerCount}" />
+                        <controls:OptionSlider
+                            Header="Openings"
+                            Minimum="0"
+                            Maximum="{x:Static media:OutlineViewViewModel.MaximumOpeningCount}"
+                            TickFrequency="1"
+                            Value="{Binding OpeningCount}" />
+                        <controls:OptionSlider
+                            Header="Width"
+                            Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                            Maximum="{x:Static media:OutlineViewViewModel.MaximumWidth}"
+                            TickFrequency="20"
+                            Value="{Binding Width}" />
                     </StackPanel>
                 </controls:ControlExample.Options>
             </controls:ControlExample>

@@ -107,7 +107,7 @@
                         <!-- The bar takes the chosen width up to the width of the example area -->
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition MaxWidth="{Binding RoundedBarWidth}" />
+                                <ColumnDefinition MaxWidth="{Binding BarWidth}" />
                             </Grid.ColumnDefinitions>
                             <CommandBar IsDynamicOverflowEnabled="{Binding IsDynamicOverflowEnabled}">
                                 <CommandBar.Content>
@@ -161,16 +161,12 @@
                         </Grid>
                         <controls:ControlExample.Options>
                             <StackPanel Spacing="12">
-                                <StackPanel Spacing="4">
-                                    <Label Content="{Binding RoundedBarWidth, StringFormat='MaxWidth: {0}'}" Target="BarWidthSlider" />
-                                    <Slider
-                                        x:Name="BarWidthSlider"
-                                        Minimum="240"
-                                        Maximum="600"
-                                        TickFrequency="40"
-                                        TickPlacement="BottomRight"
-                                        Value="{Binding BarWidth}" />
-                                </StackPanel>
+                                <controls:OptionSlider
+                                    Header="MaxWidth"
+                                    Minimum="240"
+                                    Maximum="600"
+                                    TickFrequency="40"
+                                    Value="{Binding BarWidth}" />
                                 <CheckBox Content="IsDynamicOverflowEnabled" IsChecked="{Binding IsDynamicOverflowEnabled}" />
                                 <StackPanel Spacing="4">
                                     <Label Content="DynamicOverflowOrder of Copy" Target="OverflowOrderBox" />

@@ -23,52 +23,39 @@
                 XamlCode="{Binding Xaml}">
                 <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:DirectionView
-                    Width="{Binding RoundedWidth}"
+                    Width="{Binding Width}"
                     Height="{x:Static media:PictureOptions.LowHeight}"
                     UseLayoutRounding="False"
                     Direction="{Binding Direction}" />
                 <controls:ControlExample.Options>
                     <StackPanel Spacing="12">
-                        <StackPanel Spacing="4">
-                            <Label Content="{Binding Direction.X, StringFormat='X: {0}'}" Target="XSlider" />
-                            <Slider
-                                x:Name="XSlider"
-                                Minimum="-1"
-                                Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
-                                TickFrequency="0.2"
-                                TickPlacement="BottomRight"
-                                Value="{Binding X}" />
-                        </StackPanel>
-                        <StackPanel Spacing="4">
-                            <Label Content="{Binding Direction.Y, StringFormat='Y: {0}'}" Target="YSlider" />
-                            <Slider
-                                x:Name="YSlider"
-                                Minimum="-1"
-                                Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
-                                TickFrequency="0.2"
-                                TickPlacement="BottomRight"
-                                Value="{Binding Y}" />
-                        </StackPanel>
-                        <StackPanel Spacing="4">
-                            <Label Content="{Binding Direction.Z, StringFormat='Z: {0}'}" Target="ZSlider" />
-                            <Slider
-                                x:Name="ZSlider"
-                                Minimum="-1"
-                                Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
-                                TickFrequency="0.2"
-                                TickPlacement="BottomRight"
-                                Value="{Binding Z}" />
-                        </StackPanel>
-                        <StackPanel Spacing="4">
-                            <Label Content="{Binding RoundedWidth, StringFormat='Width: {0}'}" Target="WidthSlider" />
-                            <Slider
-                                x:Name="WidthSlider"
-                                Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
-                                Maximum="{x:Static media:DirectionViewViewModel.MaximumWidth}"
-                                TickFrequency="10"
-                                TickPlacement="BottomRight"
-                                Value="{Binding Width}" />
-                        </StackPanel>
+                        <controls:OptionSlider
+                            Header="X"
+                            Minimum="-1"
+                            Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
+                            SmallChange="0.01"
+                            TickFrequency="0.2"
+                            Value="{Binding X}" />
+                        <controls:OptionSlider
+                            Header="Y"
+                            Minimum="-1"
+                            Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
+                            SmallChange="0.01"
+                            TickFrequency="0.2"
+                            Value="{Binding Y}" />
+                        <controls:OptionSlider
+                            Header="Z"
+                            Minimum="-1"
+                            Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
+                            SmallChange="0.01"
+                            TickFrequency="0.2"
+                            Value="{Binding Z}" />
+                        <controls:OptionSlider
+                            Header="Width"
+                            Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                            Maximum="{x:Static media:DirectionViewViewModel.MaximumWidth}"
+                            TickFrequency="10"
+                            Value="{Binding Width}" />
                     </StackPanel>
                 </controls:ControlExample.Options>
             </controls:ControlExample>
