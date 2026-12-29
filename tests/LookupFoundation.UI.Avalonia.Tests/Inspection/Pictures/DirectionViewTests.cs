@@ -65,15 +65,72 @@ public sealed class DirectionViewTests
         await Assert.That(pixels).DoesNotContain(Colors.Red);
     }
 
+    [Test]
+    [MatrixDataSource]
+    public async Task Render_NarrowPicture_HasEmptyEdges([Matrix(48, 88, 136, 144)] int width, [Matrix(160, 400)] int height)
+    {
+        // The antialiasing of a text covers one more pixel
+        const int edgeWidth = (int)AxonometricAxes.Padding - 1;
+
+        foreach (var direction in new Vector3D[] { new(1, 0, 0), new(1, 1, 0), new(-1, -1, 0), new(0, 0, 1) })
+        {
+            // Act
+            var pixels = CreateView(direction).ReadPixels(new PixelSize(width, height));
+
+            // Assert
+            var columns = pixels.Index().Where(static pixel => pixel.Item.A > 0).Select(pixel => pixel.Index % width).ToArray();
+            await Assert.That(columns).IsNotEmpty();
+            await Assert.That(columns.Where(column => column < edgeWidth || column >= width - edgeWidth)).IsEmpty().Because($"{direction} fits a width of {width}");
+        }
+    }
+
+    [Test]
+    public async Task Render_WiderPicture_HasEqualPixelsAroundCenter()
+    {
+        // Arrange
+        const int height = 160;
+        const int width = 152;
+        const int margin = 100;
+        var direction = new Vector3D(0.48, 0.6, 0.64);
+
+        // Act
+        var pixels = CreateView(direction).ReadPixels(new PixelSize(width, height));
+        var widerPixels = CreateView(direction).ReadPixels(new PixelSize(width + 2 * margin, height));
+
+        // Assert
+        var center = widerPixels.Chunk(width + 2 * margin).SelectMany(static row => row.Skip(margin).Take(width));
+        await Assert.That(pixels.SequenceEqual(center)).IsTrue();
+    }
+
+    [Test]
+    public async Task CreateProjection_AnyWidth_HasOriginInOnePlace()
+    {
+        // Arrange
+        var view = CreateView(new Vector3D(0.6, 0, 0.8));
+        var expectedTop = view.CreateProjection(new Size(600, 160), labelWidth: 8).Origin.Y;
+
+        foreach (var width in new[] { 48, 88, 136, 256 })
+        {
+            // Act
+            var origin = view.CreateProjection(new Size(width, 160), labelWidth: 8).Origin;
+
+            // Assert
+            await Assert.That(origin).IsEqualTo(new Point(width / 2d, expectedTop));
+        }
+    }
+
     private static Color[] ReadPixels(Vector3D direction)
     {
-        var view = new DirectionView
+        return CreateView(direction).ReadPixels(Size);
+    }
+
+    private static DirectionView CreateView(Vector3D direction)
+    {
+        return new DirectionView
         {
             Direction = direction,
             AccentBrush = Brushes.Red,
             LabelBrush = Brushes.Blue
         };
-
-        return view.ReadPixels(Size);
     }
 }

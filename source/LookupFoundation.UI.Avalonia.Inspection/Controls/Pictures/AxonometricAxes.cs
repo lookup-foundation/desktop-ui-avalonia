@@ -40,6 +40,11 @@ internal static class AxonometricAxes
     ];
 
     /// <summary>
+    ///     Gets the horizontal length of the X axis and of the Y axis in relation to their length in the drawing.
+    /// </summary>
+    public static double HorizontalShare { get; } = AxonometricProjection.Unit.Project(new Vector3D(1, 0, 0)).X;
+
+    /// <summary>
     ///     Creates the projection whose vertical axis fills the height of the picture.
     /// </summary>
     /// <param name="size">The size of the picture.</param>
