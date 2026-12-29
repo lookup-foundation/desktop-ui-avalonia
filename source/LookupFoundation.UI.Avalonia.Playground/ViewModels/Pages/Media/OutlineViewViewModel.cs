@@ -16,20 +16,26 @@ public sealed partial class OutlineViewViewModel : ObservableObject
     /// <summary>
     ///     The smallest number of corners in the first example.
     /// </summary>
-    /// <remarks>A contour with fewer than three corners has no area.</remarks>
-    public const double MinimumCornerCount = 3;
+    /// <remarks>These corners specify the scale and the center of the picture.</remarks>
+    public const double MinimumCornerCount = 4;
 
     /// <summary>
     ///     The largest number of corners in the first example.
     /// </summary>
-    /// <remarks>In a picture with the largest width, the sides of a contour with this number of corners are too short for an arrow.</remarks>
-    public const double MaximumCornerCount = 36;
+    /// <remarks>In a picture with the largest width, most sides of a contour with this number of corners are too short for an arrow.</remarks>
+    public const double MaximumCornerCount = 32;
 
     /// <summary>
     ///     The largest number of openings in the first example.
     /// </summary>
-    /// <remarks>A contour with three corners has space for this number of openings beside each other.</remarks>
+    /// <remarks>A contour with four corners has space for this number of openings beside each other.</remarks>
     public const double MaximumOpeningCount = 3;
+
+    /// <summary>
+    ///     The largest width of the first example in pixels.
+    /// </summary>
+    /// <remarks>In a wider picture, the height limits the scale.</remarks>
+    public const double MaximumWidth = 330;
 
     /// <summary>
     ///     The distance from the center of a contour to its corners in millimeters.
@@ -58,51 +64,96 @@ public sealed partial class OutlineViewViewModel : ObservableObject
     ];
 
     /// <summary>
-    ///     Gets or sets the number of corners in the first example.
+    ///     Gets or sets the position of the corner slider in the first example.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Loops), nameof(Code))]
-    public partial double CornerCount { get; set; } = 5;
+    [NotifyPropertyChangedFor(nameof(RoundedCornerCount), nameof(Loops), nameof(Code))]
+    public partial double CornerCount { get; set; } = 8;
 
     /// <summary>
-    ///     Gets or sets the number of openings in the first example.
+    ///     Gets the number of corners in the first example.
+    /// </summary>
+    public int RoundedCornerCount => (int)Math.Round(CornerCount);
+
+    /// <summary>
+    ///     Gets or sets the position of the opening slider in the first example.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Loops), nameof(Code))]
+    [NotifyPropertyChangedFor(nameof(RoundedOpeningCount), nameof(Loops), nameof(Code))]
     public partial double OpeningCount { get; set; } = 1;
 
     /// <summary>
-    ///     Gets or sets the width of the first example in pixels.
+    ///     Gets the number of openings in the first example.
+    /// </summary>
+    public int RoundedOpeningCount => (int)Math.Round(OpeningCount);
+
+    /// <summary>
+    ///     Gets or sets the position of the width slider in the first example.
     /// </summary>
     [ObservableProperty]
-    public partial double Width { get; set; } = PictureOptions.MaximumWidth;
+    [NotifyPropertyChangedFor(nameof(RoundedWidth), nameof(Xaml))]
+    public partial double Width { get; set; } = MaximumWidth;
+
+    /// <summary>
+    ///     Gets the width of the first example in whole pixels.
+    /// </summary>
+    public double RoundedWidth => Math.Round(Width);
 
     /// <summary>
     ///     Gets the contours of the first example: the border and its openings.
     /// </summary>
-    public IReadOnlyList<OutlineLoop> Loops => [CreatePolygon((int)CornerCount), .. Enumerable.Range(start: 0, (int)OpeningCount).Select(CreateOpening)];
+    public IReadOnlyList<OutlineLoop> Loops => [CreatePolygon(RoundedCornerCount), .. Enumerable.Range(start: 0, RoundedOpeningCount).Select(CreateOpening)];
 
     /// <summary>
-    ///     Gets the XAML of an example.
+    ///     Gets the XAML of the first example with the current options.
     /// </summary>
-    public string Xaml { get; } = XamlSnippet.WriteElement("inspection:OutlineView", [XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN), ("Loops", "{Binding Loops}")]);
+    public string Xaml => XamlSnippet.WriteElement("inspection:OutlineView",
+    [
+        XamlSnippet.Attribute("Width", RoundedWidth, double.NaN),
+        XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN),
+        ("Loops", "{Binding Loops}")
+    ]);
 
     /// <summary>
     ///     Gets the C# that creates the contours of the first example.
     /// </summary>
     public string Code => $"Loops =\n[\n{string.Join(",\n", Loops.Select(WriteLoop))}\n];";
 
-    // The openings are beside each other in the center of the border
-    private OutlineLoop CreateOpening(int index)
-    {
-        var left = (index - OpeningCount / 2) * 2 * OpeningSize + OpeningSize / 2;
-
-        return CreateRectangle(left, -OpeningSize / 2, OpeningSize, OpeningSize);
-    }
+    /// <summary>
+    ///     Gets the XAML of the contours beside each other.
+    /// </summary>
+    public string OutlinesXaml { get; } = XamlSnippet.WriteElement("inspection:OutlineView", [XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN), ("Loops", "{Binding Loops}")]);
 
     private static OutlineLoop CreatePolygon(int cornerCount)
     {
-        return Connect([.. Enumerable.Range(start: 0, cornerCount).Select(index => CreateCorner(index * Math.Tau / cornerCount))]);
+        return Connect([.. Enumerable.Range(start: 0, cornerCount).Select(GetCornerAngle).Order().Select(CreateCorner)]);
+    }
+
+    // A new corner is in the middle between two other corners, and the other corners have constant places
+    private static double GetCornerAngle(int index)
+    {
+        var angle = Math.PI / 4;
+
+        for (var distance = Math.PI; index > 0; distance /= 2)
+        {
+            angle += index % 2 * distance;
+            index /= 2;
+        }
+
+        return angle;
+    }
+
+    // The first opening is in the center of the border, and the others are beside it
+    private static OutlineLoop CreateOpening(int index)
+    {
+        var center = index switch
+        {
+            0 => 0,
+            1 => -2 * OpeningSize,
+            _ => 2 * OpeningSize
+        };
+
+        return CreateRectangle(center - OpeningSize / 2, -OpeningSize / 2, OpeningSize, OpeningSize);
     }
 
     private static OutlineLoop CreateRectangle(double left, double bottom, double width, double height)

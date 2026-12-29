@@ -21,9 +21,11 @@
                 Header="Point view"
                 Description="A dot shows the place of Point between the axes, and a dashed line follows each coordinate. Drag a slider below zero to see the negative side of an axis. Set XText, YText, and ZText to show a unit."
                 XamlCode="{Binding Xaml}">
+                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:PointView
+                    Width="{Binding RoundedWidth}"
                     Height="{x:Static media:PictureOptions.LowHeight}"
-                    MaxWidth="{Binding Width}"
+                    UseLayoutRounding="False"
                     Point="{Binding Point}"
                     XText="{Binding XText}"
                     YText="{Binding YText}"
@@ -31,44 +33,44 @@
                 <controls:ControlExample.Options>
                     <StackPanel Spacing="12">
                         <StackPanel Spacing="4">
-                            <Label Content="X" Target="XSlider" />
+                            <Label Content="{Binding Point.X, StringFormat='X: {0}'}" Target="XSlider" />
                             <Slider
                                 x:Name="XSlider"
                                 Minimum="-30000"
                                 Maximum="{x:Static media:PointViewViewModel.MaximumCoordinate}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="100"
+                                TickFrequency="5000"
+                                TickPlacement="BottomRight"
                                 Value="{Binding X}" />
                         </StackPanel>
                         <StackPanel Spacing="4">
-                            <Label Content="Y" Target="YSlider" />
+                            <Label Content="{Binding Point.Y, StringFormat='Y: {0}'}" Target="YSlider" />
                             <Slider
                                 x:Name="YSlider"
                                 Minimum="-30000"
                                 Maximum="{x:Static media:PointViewViewModel.MaximumCoordinate}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="100"
+                                TickFrequency="5000"
+                                TickPlacement="BottomRight"
                                 Value="{Binding Y}" />
                         </StackPanel>
                         <StackPanel Spacing="4">
-                            <Label Content="Z" Target="ZSlider" />
+                            <Label Content="{Binding Point.Z, StringFormat='Z: {0}'}" Target="ZSlider" />
                             <Slider
                                 x:Name="ZSlider"
                                 Minimum="-30000"
                                 Maximum="{x:Static media:PointViewViewModel.MaximumCoordinate}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="100"
+                                TickFrequency="5000"
+                                TickPlacement="BottomRight"
                                 Value="{Binding Z}" />
                         </StackPanel>
                         <CheckBox Content="Texts with a unit" IsChecked="{Binding HasTexts}" />
                         <StackPanel Spacing="4">
-                            <Label Content="Width" Target="WidthSlider" />
+                            <Label Content="{Binding RoundedWidth, StringFormat='Width: {0}'}" Target="WidthSlider" />
                             <Slider
                                 x:Name="WidthSlider"
-                                Minimum="{x:Static media:PictureOptions.MinimumWidth}"
-                                Maximum="{x:Static media:PictureOptions.MaximumWidth}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="1"
+                                Minimum="{x:Static media:PointViewViewModel.MinimumWidth}"
+                                Maximum="{x:Static media:PointViewViewModel.MaximumWidth}"
+                                TickFrequency="20"
+                                TickPlacement="BottomRight"
                                 Value="{Binding Width}" />
                         </StackPanel>
                     </StackPanel>

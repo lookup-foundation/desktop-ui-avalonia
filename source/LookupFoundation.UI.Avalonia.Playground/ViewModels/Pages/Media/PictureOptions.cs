@@ -13,10 +13,10 @@ public static class PictureOptions
     public const double MinimumWidth = 136;
 
     /// <summary>
-    ///     The largest width of a picture in pixels.
+    ///     The smallest width of a picture with one arrow or one shape in pixels.
     /// </summary>
-    /// <remarks>In a window with the start size, an example has this width beside its options.</remarks>
-    public const double MaximumWidth = 600;
+    /// <remarks>In a narrower picture, the arrows cover the shape.</remarks>
+    public const double MinimumShapeWidth = 90;
 
     /// <summary>
     ///     The height of a picture with the axes of a coordinate system or with layers in pixels.

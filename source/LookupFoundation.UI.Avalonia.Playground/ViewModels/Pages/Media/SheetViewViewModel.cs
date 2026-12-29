@@ -19,6 +19,12 @@ public sealed partial class SheetViewViewModel : ObservableObject
     public const double MaximumViewportCount = 6;
 
     /// <summary>
+    ///     The largest width of the first example in pixels.
+    /// </summary>
+    /// <remarks>In a wider picture, the height limits the scale.</remarks>
+    public const double MaximumWidth = 270;
+
+    /// <summary>
     ///     The number of viewports beside each other in the first example.
     /// </summary>
     private const int ColumnCount = 3;
@@ -45,17 +51,28 @@ public sealed partial class SheetViewViewModel : ObservableObject
     ];
 
     /// <summary>
-    ///     Gets or sets the number of viewports in the first example.
+    ///     Gets or sets the position of the viewport slider in the first example.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Viewports), nameof(Code))]
+    [NotifyPropertyChangedFor(nameof(RoundedViewportCount), nameof(Viewports), nameof(Code))]
     public partial double ViewportCount { get; set; } = 4;
 
     /// <summary>
-    ///     Gets or sets the width of the first example in pixels.
+    ///     Gets the number of viewports in the first example.
+    /// </summary>
+    public int RoundedViewportCount => (int)Math.Round(ViewportCount);
+
+    /// <summary>
+    ///     Gets or sets the position of the width slider in the first example.
     /// </summary>
     [ObservableProperty]
-    public partial double Width { get; set; } = PictureOptions.MaximumWidth;
+    [NotifyPropertyChangedFor(nameof(RoundedWidth), nameof(Xaml))]
+    public partial double Width { get; set; } = MaximumWidth;
+
+    /// <summary>
+    ///     Gets the width of the first example in whole pixels.
+    /// </summary>
+    public double RoundedWidth => Math.Round(Width);
 
     /// <summary>
     ///     Gets the size of the sheet in the first example in millimeters.
@@ -65,13 +82,14 @@ public sealed partial class SheetViewViewModel : ObservableObject
     /// <summary>
     ///     Gets the places of the viewports in the first example in millimeters.
     /// </summary>
-    public IReadOnlyList<Rect> Viewports => [.. Enumerable.Range(start: 0, (int)ViewportCount).Select(CreateViewport)];
+    public IReadOnlyList<Rect> Viewports => [.. Enumerable.Range(start: 0, RoundedViewportCount).Select(CreateViewport)];
 
     /// <summary>
-    ///     Gets the XAML of an example.
+    ///     Gets the XAML of the first example with the current options.
     /// </summary>
-    public string Xaml { get; } = XamlSnippet.WriteElement("inspection:SheetView",
+    public string Xaml => XamlSnippet.WriteElement("inspection:SheetView",
     [
+        XamlSnippet.Attribute("Width", RoundedWidth, double.NaN),
         XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN),
         ("SheetSize", "{Binding SheetSize}"),
         ("Viewports", "{Binding Viewports}")
@@ -81,6 +99,16 @@ public sealed partial class SheetViewViewModel : ObservableObject
     ///     Gets the C# that creates the sheet of the first example.
     /// </summary>
     public string Code => string.Create(CultureInfo.InvariantCulture, $"SheetSize = new Size({SheetSize.Width}, {SheetSize.Height});\nViewports =\n[\n{string.Join(",\n", Viewports.Select(WriteViewport))}\n];");
+
+    /// <summary>
+    ///     Gets the XAML of the sheets beside each other.
+    /// </summary>
+    public string SheetsXaml { get; } = XamlSnippet.WriteElement("inspection:SheetView",
+    [
+        XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN),
+        ("SheetSize", "{Binding SheetSize}"),
+        ("Viewports", "{Binding Viewports}")
+    ]);
 
     private static Rect CreateViewport(int index)
     {

@@ -28,10 +28,12 @@
                 Description="The geometry view draws a box, a mesh, a solid, a curve, or a point from above. Set Frame to the largest size of the geometry: the scale of the picture is the same while you drag a slider. Hide the surface to see all edges."
                 XamlCode="{Binding Xaml}"
                 CSharpCode="{Binding Code}">
+                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:GeometryView
                     Classes.withoutSurface="{Binding !IsSurfaceVisible}"
+                    Width="{Binding RoundedWidth}"
                     Height="{x:Static media:PictureOptions.ShapeHeight}"
-                    MaxWidth="{Binding Width}"
+                    UseLayoutRounding="False"
                     Geometry="{Binding Geometry}"
                     Frame="{Binding Frame}"
                     SurfaceOpacity="{Binding SurfaceOpacity}"
@@ -53,18 +55,18 @@
                                 x:Name="SizeSlider"
                                 Minimum="0"
                                 Maximum="{x:Static media:GeometryViewViewModel.MaximumSize}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="5"
+                                TickFrequency="10"
+                                TickPlacement="BottomRight"
                                 Value="{Binding Size}" />
                         </StackPanel>
                         <StackPanel Spacing="4">
-                            <Label Content="SurfaceOpacity" Target="OpacitySlider" />
+                            <Label Content="{Binding SurfaceOpacity, StringFormat='SurfaceOpacity: {0}'}" Target="OpacitySlider" />
                             <Slider
                                 x:Name="OpacitySlider"
                                 Minimum="0"
                                 Maximum="100"
-                                IsSnapToTickEnabled="True"
                                 TickFrequency="10"
+                                TickPlacement="BottomRight"
                                 Value="{Binding Opacity}" />
                         </StackPanel>
                         <CheckBox
@@ -76,13 +78,13 @@
                             IsEnabled="{Binding IsPoint}"
                             IsChecked="{Binding ArePlanesVisible}" />
                         <StackPanel Spacing="4">
-                            <Label Content="Width" Target="WidthSlider" />
+                            <Label Content="{Binding RoundedWidth, StringFormat='Width: {0}'}" Target="WidthSlider" />
                             <Slider
                                 x:Name="WidthSlider"
-                                Minimum="{x:Static media:PictureOptions.MinimumWidth}"
-                                Maximum="{x:Static media:PictureOptions.MaximumWidth}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="1"
+                                Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                                Maximum="{Binding MaximumWidth}"
+                                TickFrequency="10"
+                                TickPlacement="BottomRight"
                                 Value="{Binding Width}" />
                         </StackPanel>
                     </StackPanel>

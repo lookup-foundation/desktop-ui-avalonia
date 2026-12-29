@@ -53,11 +53,11 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     /// </remarks>
     public IReadOnlyList<GeometryKind> Kinds { get; } =
     [
-        new("Box", "Height", 4_000, static size => CreateBox(size), static size => $"new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(4000, 3000, {size}))"),
-        new("Mesh", nameof(MeshGeometry3D.Extrusion), RoofHeight, static size => CreateRoof() with { Extrusion = size }, static size => $"new MeshGeometry3D(positions, triangleIndices) {{ Extrusion = {size} }}"),
-        new("Solid", nameof(SolidGeometry3D.Scale), 1, static size => CreateStep() with { Scale = size }, static size => $"new SolidGeometry3D(positions, triangleIndices, edges) {{ Scale = {size} }}"),
-        new("Curve", nameof(CurveGeometry3D.Diameter), 2 * BendRadius, static size => CreatePipe() with { Diameter = size }, static size => $"new CurveGeometry3D(lines) {{ Diameter = {size} }}"),
-        new("Point", nameof(PointGeometry3D.AxisLength), 1, static size => new PointGeometry3D { AxisLength = size }, static size => $"new PointGeometry3D {{ AxisLength = {size} }}")
+        new("Box", "Height", 4_000, 0, 170, static size => CreateBox(size), static size => $"new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(4000, 3000, {size}))"),
+        new("Mesh", nameof(MeshGeometry3D.Extrusion), RoofHeight, 0, 280, static size => CreateRoof() with { Extrusion = size }, static size => $"new MeshGeometry3D(positions, triangleIndices) {{ Extrusion = {size} }}"),
+        new("Solid", nameof(SolidGeometry3D.Scale), 1, 2, 200, static size => CreateStep() with { Scale = size }, static size => $"new SolidGeometry3D(positions, triangleIndices, edges) {{ Scale = {size} }}"),
+        new("Curve", nameof(CurveGeometry3D.Diameter), 2 * BendRadius, 0, 220, static size => CreatePipe() with { Diameter = size }, static size => $"new CurveGeometry3D(lines) {{ Diameter = {size} }}"),
+        new("Point", nameof(PointGeometry3D.AxisLength), 1, 2, 200, static size => new PointGeometry3D { AxisLength = size }, static size => $"new PointGeometry3D {{ AxisLength = {size} }}")
     ];
 
     /// <summary>
@@ -83,14 +83,14 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     public partial GeometryKind SelectedKind { get; set; }
 
     /// <summary>
-    ///     Gets or sets the size of the geometry in the first example as a percentage of its frame.
+    ///     Gets or sets the position of the size slider in the first example as a percentage of the frame.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Geometry), nameof(SizeText), nameof(Code))]
     public partial double Size { get; set; } = 50;
 
     /// <summary>
-    ///     Gets or sets the opacity of the surface in the first example as a percentage.
+    ///     Gets or sets the position of the opacity slider in the first example as a percentage.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(SurfaceOpacity), nameof(Xaml))]
@@ -111,10 +111,23 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     public partial bool ArePlanesVisible { get; set; } = true;
 
     /// <summary>
-    ///     Gets or sets the width of the first example in pixels.
+    ///     Gets the largest width of the first example in pixels.
+    /// </summary>
+    /// <remarks>In a wider picture, the height limits the scale of the selected kind.</remarks>
+    [ObservableProperty]
+    public partial double MaximumWidth { get; private set; }
+
+    /// <summary>
+    ///     Gets or sets the position of the width slider in the first example.
     /// </summary>
     [ObservableProperty]
-    public partial double Width { get; set; } = PictureOptions.MaximumWidth;
+    [NotifyPropertyChangedFor(nameof(RoundedWidth), nameof(Xaml))]
+    public partial double Width { get; set; }
+
+    /// <summary>
+    ///     Gets the width of the first example in whole pixels.
+    /// </summary>
+    public double RoundedWidth => Math.Round(Width);
 
     /// <summary>
     ///     Gets the geometry of the first example.
@@ -135,23 +148,24 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     /// <summary>
     ///     Gets the opacity of the surface in the first example.
     /// </summary>
-    public double SurfaceOpacity => Opacity / 100;
+    public double SurfaceOpacity => Math.Round(Opacity / 100, digits: 2);
 
     /// <summary>
     ///     Gets the name and the value of the size in the first example.
     /// </summary>
-    public string SizeText => string.Create(CultureInfo.InvariantCulture, $"{SelectedKind.SizeName}: {GetSize(Size)}");
+    public string SizeText => $"{SelectedKind.SizeName}: {GetSize(Size)}";
 
     /// <summary>
     ///     Gets the XAML of the first example with the current options.
     /// </summary>
     public string Xaml => XamlSnippet.WriteElement("inspection:GeometryView",
     [
+        XamlSnippet.Attribute("Width", RoundedWidth, double.NaN),
         XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN),
         ("Geometry", "{Binding Geometry}"),
         ("Frame", "{Binding Frame}"),
         ("SurfaceColor", IsSurfaceVisible || IsPoint ? null : "{x:Null}"),
-        XamlSnippet.Attribute("SurfaceOpacity", SurfaceOpacity, defaultValue: 1),
+        XamlSnippet.Attribute("SurfaceOpacity", SurfaceOpacity, double.NaN),
         XamlSnippet.Attribute("ArePlanesVisible", ArePlanesVisible || !IsPoint, defaultValue: true)
     ]);
 
@@ -165,9 +179,15 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     /// </summary>
     public string GeometriesXaml { get; } = XamlSnippet.WriteElement("inspection:GeometryView", [XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN), ("Geometry", "{Binding Geometry}")]);
 
+    partial void OnSelectedKindChanged(GeometryKind value)
+    {
+        MaximumWidth = value.LargestWidth;
+        Width = MaximumWidth;
+    }
+
     private double GetSize(double percentage)
     {
-        return SelectedKind.LargestSize * percentage / 100;
+        return Math.Round(SelectedKind.LargestSize * percentage / 100, SelectedKind.SizeDigits);
     }
 
     private string WriteGeometry(double percentage)
@@ -239,7 +259,9 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     /// <param name="Name">The name in the list of the kinds.</param>
     /// <param name="SizeName">The name of the size.</param>
     /// <param name="LargestSize">The size that fills the picture.</param>
+    /// <param name="SizeDigits">The number of decimals of the size.</param>
+    /// <param name="LargestWidth">The width in pixels from which the height of the picture limits the scale, as a multiple of 10.</param>
     /// <param name="Create">A function that creates the geometry with a size.</param>
     /// <param name="WriteCode">A function that writes the C# of the geometry with a size.</param>
-    public sealed record GeometryKind(string Name, string SizeName, double LargestSize, Func<double, Geometry3D> Create, Func<string, string> WriteCode);
+    public sealed record GeometryKind(string Name, string SizeName, double LargestSize, int SizeDigits, double LargestWidth, Func<double, Geometry3D> Create, Func<string, string> WriteCode);
 }

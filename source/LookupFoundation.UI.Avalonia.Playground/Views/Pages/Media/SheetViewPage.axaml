@@ -22,31 +22,33 @@
                 Description="The sheet view shows a sheet with the places of its viewports in the right proportions. Add viewports to fill the sheet."
                 XamlCode="{Binding Xaml}"
                 CSharpCode="{Binding Code}">
+                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:SheetView
+                    Width="{Binding RoundedWidth}"
                     Height="{x:Static media:PictureOptions.ShapeHeight}"
-                    MaxWidth="{Binding Width}"
+                    UseLayoutRounding="False"
                     SheetSize="{Binding SheetSize}"
                     Viewports="{Binding Viewports}" />
                 <controls:ControlExample.Options>
                     <StackPanel Spacing="12">
                         <StackPanel Spacing="4">
-                            <Label Content="Viewports" Target="ViewportSlider" />
+                            <Label Content="{Binding RoundedViewportCount, StringFormat='Viewports: {0}'}" Target="ViewportSlider" />
                             <Slider
                                 x:Name="ViewportSlider"
                                 Minimum="0"
                                 Maximum="{x:Static media:SheetViewViewModel.MaximumViewportCount}"
-                                IsSnapToTickEnabled="True"
                                 TickFrequency="1"
+                                TickPlacement="BottomRight"
                                 Value="{Binding ViewportCount}" />
                         </StackPanel>
                         <StackPanel Spacing="4">
-                            <Label Content="Width" Target="WidthSlider" />
+                            <Label Content="{Binding RoundedWidth, StringFormat='Width: {0}'}" Target="WidthSlider" />
                             <Slider
                                 x:Name="WidthSlider"
-                                Minimum="{x:Static media:PictureOptions.MinimumWidth}"
-                                Maximum="{x:Static media:PictureOptions.MaximumWidth}"
-                                IsSnapToTickEnabled="True"
-                                TickFrequency="1"
+                                Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                                Maximum="{x:Static media:SheetViewViewModel.MaximumWidth}"
+                                TickFrequency="20"
+                                TickPlacement="BottomRight"
                                 Value="{Binding Width}" />
                         </StackPanel>
                     </StackPanel>
@@ -56,7 +58,7 @@
             <controls:ControlExample
                 Header="Sheet formats"
                 Description="The whole sheet fits the picture in every format. If a viewport crosses the border of the sheet, the picture shows the part inside the sheet."
-                XamlCode="{Binding Xaml}">
+                XamlCode="{Binding SheetsXaml}">
                 <ItemsControl ItemsSource="{Binding Sheets}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
