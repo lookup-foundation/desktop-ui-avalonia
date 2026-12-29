@@ -165,6 +165,7 @@
                                     Header="MaxWidth"
                                     Minimum="240"
                                     Maximum="600"
+                                    SmallChange="2"
                                     TickFrequency="40"
                                     Value="{Binding BarWidth}" />
                                 <CheckBox Content="IsDynamicOverflowEnabled" IsChecked="{Binding IsDynamicOverflowEnabled}" />

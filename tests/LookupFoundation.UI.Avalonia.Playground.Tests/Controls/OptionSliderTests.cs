@@ -16,6 +16,11 @@ namespace LookupFoundation.UI.Avalonia.Playground.Tests.Controls;
 
 public sealed class OptionSliderTests
 {
+    /// <summary>
+    ///     The width of a slider in the options pane of a <see cref="ControlExample" />.
+    /// </summary>
+    private const int OptionsPaneWidth = 207;
+
     [Test]
     [Arguments(1d, 123.4, 123d)]
     [Arguments(1d, 123.5, 124d)]
@@ -83,6 +88,54 @@ public sealed class OptionSliderTests
 
             await Assert.That(viewModel.AssignedValues).IsEquivalentTo([2d, 1d]).Because("the binding receives only whole numbers");
         }
+
+        window.Close();
+    }
+
+    [Test]
+    [Arguments(-1d, 1d, 0.02)]
+    [Arguments(-30000d, 30000d, 500d)]
+    [Arguments(0d, 4000d, 50d)]
+    [Arguments(0d, 1000d, 10d)]
+    [Arguments(0d, 500d, 5d)]
+    [Arguments(0d, 100d, 1d)]
+    [Arguments(0d, 10d, 0.1)]
+    [Arguments(0d, 1d, 0.01)]
+    [Arguments(90d, 280d, 2d)]
+    [Arguments(90d, 330d, 2d)]
+    [Arguments(90d, 270d, 1d)]
+    [Arguments(140d, 440d, 2d)]
+    [Arguments(200d, 600d, 5d)]
+    [Arguments(240d, 600d, 2d)]
+    public async Task Drag_WidthOfTheOptionsPane_SelectsEachMultipleOfTheStep(double minimum, double maximum, double step)
+    {
+        // Arrange
+        var option = new OptionSlider
+        {
+            Width = OptionsPaneWidth,
+            Minimum = minimum,
+            Maximum = maximum,
+            SmallChange = step
+        };
+        var window = Show(option);
+        var slider = FindSlider(option);
+        var start = slider.TranslatePoint(new Point(0, slider.Bounds.Height / 2), window)!.Value;
+        var stepCount = (int)Math.Round((maximum - minimum) / step);
+        var values = new HashSet<double>();
+
+        // Act
+        window.MouseMove(start);
+        window.MouseDown(start, MouseButton.Left);
+        for (var distance = 0; distance <= OptionsPaneWidth; distance++)
+        {
+            window.MouseMove(start.WithX(start.X + distance));
+            Dispatcher.UIThread.RunJobs();
+            values.Add(option.Value);
+        }
+
+        // Assert
+        var expectedValues = Enumerable.Range(start: 0, stepCount + 1).Select(index => Math.Round(minimum + index * step, digits: 2));
+        await Assert.That(values).IsEquivalentTo(expectedValues, CollectionOrdering.Matching);
 
         window.Close();
     }

@@ -47,10 +47,10 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     /// </remarks>
     public IReadOnlyList<GeometryKind> Kinds { get; } =
     [
-        new("Box", "Height", 4_000, 1, 170, static size => CreateBox(size), static size => $"new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(4000, 3000, {size}))"),
-        new("Mesh", nameof(MeshGeometry3D.Extrusion), RoofHeight, 1, 280, static size => CreateRoof() with { Extrusion = size }, static size => $"new MeshGeometry3D(positions, triangleIndices) {{ Extrusion = {size} }}"),
+        new("Box", "Height", 4_000, 50, 170, static size => CreateBox(size), static size => $"new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(4000, 3000, {size}))"),
+        new("Mesh", nameof(MeshGeometry3D.Extrusion), RoofHeight, 10, 280, static size => CreateRoof() with { Extrusion = size }, static size => $"new MeshGeometry3D(positions, triangleIndices) {{ Extrusion = {size} }}"),
         new("Solid", nameof(SolidGeometry3D.Scale), 1, 0.01, 200, static size => CreateStep() with { Scale = size }, static size => $"new SolidGeometry3D(positions, triangleIndices, edges) {{ Scale = {size} }}"),
-        new("Curve", nameof(CurveGeometry3D.Diameter), 2 * BendRadius, 1, 220, static size => CreatePipe() with { Diameter = size }, static size => $"new CurveGeometry3D(lines) {{ Diameter = {size} }}"),
+        new("Curve", nameof(CurveGeometry3D.Diameter), 2 * BendRadius, 10, 220, static size => CreatePipe() with { Diameter = size }, static size => $"new CurveGeometry3D(lines) {{ Diameter = {size} }}"),
         new("Point", nameof(PointGeometry3D.AxisLength), 1, 0.01, 200, static size => new PointGeometry3D { AxisLength = size }, static size => $"new PointGeometry3D {{ AxisLength = {size} }}")
     ];
 

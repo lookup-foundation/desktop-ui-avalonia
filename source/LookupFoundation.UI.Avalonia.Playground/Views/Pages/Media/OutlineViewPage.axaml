@@ -46,6 +46,7 @@
                             Header="Width"
                             Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
                             Maximum="{x:Static media:OutlineViewViewModel.MaximumWidth}"
+                            SmallChange="2"
                             TickFrequency="20"
                             Value="{Binding Width}" />
                     </StackPanel>

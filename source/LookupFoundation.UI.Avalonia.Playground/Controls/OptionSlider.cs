@@ -20,6 +20,10 @@ namespace LookupFoundation.UI.Avalonia.Playground.Controls;
 ///         An arrow key moves the thumb by <see cref="RangeBase.SmallChange" />.
 ///         Page Up and Page Down move the thumb by <see cref="TickFrequency" />.
 ///     </para>
+///     <para>
+///         In the options pane of a <see cref="ControlExample" />, the thumb moves by up to 185 pixels.
+///         If <see cref="RangeBase.SmallChange" /> is smaller than the range divided by 185, a person can't select each value with the pointer, for example 0.
+///     </para>
 /// </remarks>
 /// <example>
 ///     The following option of a <see cref="ControlExample" /> has the label <c>SurfaceOpacity: 0.8</c> and two decimals:

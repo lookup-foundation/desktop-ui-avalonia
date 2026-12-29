@@ -53,14 +53,14 @@ public sealed partial class PointViewViewModel : ObservableObject
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Point), nameof(YText), nameof(Xaml))]
-    public partial double Y { get; set; } = 7_200;
+    public partial double Y { get; set; } = 7_000;
 
     /// <summary>
     ///     Gets or sets the Z coordinate of the point in the first example in millimeters.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Point), nameof(ZText), nameof(Xaml))]
-    public partial double Z { get; set; } = 3_600;
+    public partial double Z { get; set; } = 3_500;
 
     /// <summary>
     ///     Gets or sets a value indicating whether the first example has the texts of its coordinates.

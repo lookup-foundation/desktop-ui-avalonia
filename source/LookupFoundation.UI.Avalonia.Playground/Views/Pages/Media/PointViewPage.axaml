@@ -36,18 +36,21 @@
                             Header="X"
                             Minimum="-30000"
                             Maximum="{x:Static media:PointViewViewModel.MaximumCoordinate}"
+                            SmallChange="500"
                             TickFrequency="5000"
                             Value="{Binding X}" />
                         <controls:OptionSlider
                             Header="Y"
                             Minimum="-30000"
                             Maximum="{x:Static media:PointViewViewModel.MaximumCoordinate}"
+                            SmallChange="500"
                             TickFrequency="5000"
                             Value="{Binding Y}" />
                         <controls:OptionSlider
                             Header="Z"
                             Minimum="-30000"
                             Maximum="{x:Static media:PointViewViewModel.MaximumCoordinate}"
+                            SmallChange="500"
                             TickFrequency="5000"
                             Value="{Binding Z}" />
                         <CheckBox Content="Texts with a unit" IsChecked="{Binding HasTexts}" />

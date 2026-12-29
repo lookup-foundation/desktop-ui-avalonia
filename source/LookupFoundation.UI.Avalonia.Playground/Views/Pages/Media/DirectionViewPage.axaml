@@ -33,21 +33,21 @@
                             Header="X"
                             Minimum="-1"
                             Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
-                            SmallChange="0.01"
+                            SmallChange="0.02"
                             TickFrequency="0.2"
                             Value="{Binding X}" />
                         <controls:OptionSlider
                             Header="Y"
                             Minimum="-1"
                             Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
-                            SmallChange="0.01"
+                            SmallChange="0.02"
                             TickFrequency="0.2"
                             Value="{Binding Y}" />
                         <controls:OptionSlider
                             Header="Z"
                             Minimum="-1"
                             Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
-                            SmallChange="0.01"
+                            SmallChange="0.02"
                             TickFrequency="0.2"
                             Value="{Binding Z}" />
                         <controls:OptionSlider

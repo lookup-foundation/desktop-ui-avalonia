@@ -54,6 +54,7 @@
                                     Header="MaxWidth"
                                     Minimum="200"
                                     Maximum="600"
+                                    SmallChange="5"
                                     TickFrequency="50"
                                     Value="{Binding Width}" />
                                 <StackPanel Spacing="4">

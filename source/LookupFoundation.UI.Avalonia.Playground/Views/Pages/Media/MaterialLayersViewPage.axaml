@@ -43,12 +43,14 @@
                             Header="Thickness of the first layer"
                             Minimum="0"
                             Maximum="{x:Static media:MaterialLayersViewViewModel.MaximumThickness}"
+                            SmallChange="5"
                             TickFrequency="50"
                             Value="{Binding Thickness}" />
                         <controls:OptionSlider
                             Header="Width"
                             Minimum="{x:Static media:MaterialLayersViewViewModel.MinimumWidth}"
                             Maximum="{x:Static media:MaterialLayersViewViewModel.MaximumWidth}"
+                            SmallChange="2"
                             TickFrequency="20"
                             Value="{Binding Width}" />
                     </StackPanel>
