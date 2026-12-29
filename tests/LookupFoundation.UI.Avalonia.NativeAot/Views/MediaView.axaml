@@ -2,6 +2,7 @@
     x:Class="LookupFoundation.UI.Avalonia.NativeAot.Views.MediaView"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection"
     xmlns:ui="https://github.com/lookup-foundation">
 
     <StackPanel Spacing="16">
@@ -17,6 +18,37 @@
         <ui:ImageIcon HorizontalAlignment="Left" Source="/Assets/ProductIcon.png" />
 
         <PathIcon HorizontalAlignment="Left" Data="M4,4 H20 V20 H4 Z" />
+
+        <inspection:DirectionView Height="160" Direction="0.6, 0, 0.8" />
+
+        <inspection:PointView
+            Height="160"
+            Point="12500, -7200, 3600"
+            XText="12500 mm"
+            YText="-7200 mm"
+            ZText="3600 mm" />
+
+        <inspection:OutlineView x:Name="Outline" Height="208" />
+
+        <inspection:SheetView
+            x:Name="Sheet"
+            Height="208"
+            SheetSize="841, 594" />
+
+        <inspection:MaterialLayersView
+            x:Name="MaterialLayers"
+            Height="160"
+            StartText="Outside"
+            EndText="Inside"
+            TotalText="421 mm" />
+
+        <ItemsControl x:Name="Geometries">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="inspection:Geometry3D">
+                    <inspection:GeometryView Height="208" Geometry="{Binding}" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
     </StackPanel>
 
 </UserControl>
