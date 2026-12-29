@@ -42,6 +42,10 @@
             <TextBlock Text="Content" />
         </SplitView>
 
+        <ui:StickyDecorator Height="80" Padding="8">
+            <TextBlock Text="The heading of a section" />
+        </ui:StickyDecorator>
+
         <ThemeVariantScope RequestedThemeVariant="Dark">
             <TextBlock Text="Dark theme variant" />
         </ThemeVariantScope>
