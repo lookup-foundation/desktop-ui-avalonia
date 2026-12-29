@@ -86,16 +86,11 @@ public sealed partial class CommandBarViewModel : ObservableObject
     public partial int CopyOverflowOrder { get; set; }
 
     /// <summary>
-    ///     Gets or sets the position of the width slider of the overflow example.
+    ///     Gets or sets the largest width of the overflow example in pixels.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RoundedBarWidth), nameof(OverflowXaml))]
+    [NotifyPropertyChangedFor(nameof(OverflowXaml))]
     public partial double BarWidth { get; set; } = DefaultBarWidth;
-
-    /// <summary>
-    ///     Gets the largest width of the overflow example, in whole pixels.
-    /// </summary>
-    public double RoundedBarWidth => Math.Round(BarWidth);
 
     /// <summary>
     ///     Gets the line under the overflow example that names the command clicked last.
@@ -129,7 +124,7 @@ public sealed partial class CommandBarViewModel : ObservableObject
     /// </summary>
     public string OverflowXaml => XamlSnippet.WriteElement("CommandBar",
         [
-            XamlSnippet.Attribute("MaxWidth", RoundedBarWidth, double.NaN),
+            XamlSnippet.Attribute("MaxWidth", BarWidth, double.NaN),
             XamlSnippet.Attribute("IsDynamicOverflowEnabled", IsDynamicOverflowEnabled, defaultValue: false)
         ],
         new[]

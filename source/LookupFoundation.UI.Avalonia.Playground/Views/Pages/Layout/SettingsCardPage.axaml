@@ -35,7 +35,7 @@
                         <!-- The card takes the chosen width up to the width of the example area -->
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition MaxWidth="{Binding RoundedWidth}" />
+                                <ColumnDefinition MaxWidth="{Binding Width}" />
                             </Grid.ColumnDefinitions>
                             <ui:SettingsCard
                                 Classes.withIcon="{Binding HasHeaderIcon}"
@@ -50,16 +50,13 @@
                         </Grid>
                         <controls:ControlExample.Options>
                             <StackPanel Spacing="12">
-                                <StackPanel Spacing="4">
-                                    <Label Content="{Binding RoundedWidth, StringFormat='MaxWidth: {0}'}" Target="WidthSlider" />
-                                    <Slider
-                                        x:Name="WidthSlider"
-                                        Minimum="200"
-                                        Maximum="600"
-                                        TickFrequency="50"
-                                        TickPlacement="BottomRight"
-                                        Value="{Binding Width}" />
-                                </StackPanel>
+                                <controls:OptionSlider
+                                    Header="MaxWidth"
+                                    Minimum="200"
+                                    Maximum="600"
+                                    SmallChange="5"
+                                    TickFrequency="50"
+                                    Value="{Binding Width}" />
                                 <StackPanel Spacing="4">
                                     <Label Content="ContentAlignment" Target="AlignmentBox" />
                                     <ComboBox

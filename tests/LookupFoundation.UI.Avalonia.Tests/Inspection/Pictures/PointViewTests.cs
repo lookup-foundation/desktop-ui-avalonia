@@ -141,6 +141,31 @@ public sealed class PointViewTests
     }
 
     [Test]
+    [Arguments(12500, 7000, 3500)]
+    [Arguments(-30000, -30000, -30000)]
+    public async Task CreateLayout_NarrowerPicture_ShortensAxesBeforeOriginMoves(int x, int y, int z)
+    {
+        // Arrange
+        var point = new Vector3D(x, y, z);
+        var completeAxes = CreateLayout(point, FormatCoordinate, WideWidth).Axes;
+
+        // Act
+        var layouts = Enumerable.Range(NarrowWidth, WideWidth - NarrowWidth).Reverse().Select(width => (Width: width, CreateLayout(point, FormatCoordinate, width).Axes)).ToArray();
+
+        // Assert
+        var reducedLayouts = layouts.SkipWhile(layout => layout.Axes.Scale.Equals(completeAxes.Scale)).ToArray();
+        using (Assert.Multiple())
+        {
+            await Assert.That(reducedLayouts).IsNotEmpty();
+            await Assert.That(layouts.SkipLast(reducedLayouts.Length)).All(static layout => layout.Axes.Origin.X.Equals(layout.Width / 2d)).Because("complete axes have their origin in the center");
+            await Assert.That(reducedLayouts.Zip(reducedLayouts.Skip(1))).All(static pair => pair.First.Axes.Scale > pair.Second.Axes.Scale).Because("each reduction of the width makes the picture smaller");
+            await Assert.That(layouts.Zip(layouts.Skip(1))).All(static pair => pair.First.Axes.Scale - pair.Second.Axes.Scale < 1 && Math.Abs(pair.First.Axes.Origin.X - pair.Second.Axes.Origin.X) < 1).Because("the picture changes without a jump");
+        }
+
+        static string FormatCoordinate(double millimeters) => string.Create(CultureInfo.InvariantCulture, $"{millimeters} mm");
+    }
+
+    [Test]
     public async Task CreateLayout_NarrowPicture_HasCompleteValues()
     {
         // Arrange

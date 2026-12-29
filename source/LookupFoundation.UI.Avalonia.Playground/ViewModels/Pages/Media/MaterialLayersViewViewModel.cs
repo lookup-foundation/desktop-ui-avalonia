@@ -60,45 +60,30 @@ public sealed partial class MaterialLayersViewViewModel : ObservableObject
     ];
 
     /// <summary>
-    ///     Gets or sets the position of the layer slider in the first example.
+    ///     Gets or sets the number of layers in the first example.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RoundedLayerCount), nameof(Layers), nameof(TotalText), nameof(Xaml), nameof(Code))]
-    public partial double LayerCount { get; set; } = 4;
+    [NotifyPropertyChangedFor(nameof(Layers), nameof(TotalText), nameof(Xaml), nameof(Code))]
+    public partial int LayerCount { get; set; } = 4;
 
     /// <summary>
-    ///     Gets the number of layers in the first example.
-    /// </summary>
-    public int RoundedLayerCount => (int)Math.Round(LayerCount);
-
-    /// <summary>
-    ///     Gets or sets the position of the thickness slider in the first example.
+    ///     Gets or sets the thickness of the first layer in the first example in millimeters.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RoundedThickness), nameof(Layers), nameof(TotalText), nameof(Xaml), nameof(Code))]
+    [NotifyPropertyChangedFor(nameof(Layers), nameof(TotalText), nameof(Xaml), nameof(Code))]
     public partial double Thickness { get; set; } = 100;
 
     /// <summary>
-    ///     Gets the thickness of the first layer in the first example in whole millimeters.
-    /// </summary>
-    public double RoundedThickness => Math.Round(Thickness);
-
-    /// <summary>
-    ///     Gets or sets the position of the width slider in the first example.
+    ///     Gets or sets the width of the first example in pixels.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RoundedWidth), nameof(Xaml))]
+    [NotifyPropertyChangedFor(nameof(Xaml))]
     public partial double Width { get; set; } = MaximumWidth;
-
-    /// <summary>
-    ///     Gets the width of the first example in whole pixels.
-    /// </summary>
-    public double RoundedWidth => Math.Round(Width);
 
     /// <summary>
     ///     Gets the layers of the first example.
     /// </summary>
-    public IReadOnlyList<MaterialLayer> Layers => [Materials[0] with { Thickness = RoundedThickness }, .. CreateLayers(RoundedLayerCount).Skip(1)];
+    public IReadOnlyList<MaterialLayer> Layers => [Materials[0] with { Thickness = Thickness }, .. CreateLayers(LayerCount).Skip(1)];
 
     /// <summary>
     ///     Gets the text of the thickness of all layers in the first example.
@@ -110,7 +95,7 @@ public sealed partial class MaterialLayersViewViewModel : ObservableObject
     /// </summary>
     public string Xaml => XamlSnippet.WriteElement("inspection:MaterialLayersView",
     [
-        XamlSnippet.Attribute("Width", RoundedWidth, double.NaN),
+        XamlSnippet.Attribute("Width", Width, double.NaN),
         XamlSnippet.Attribute("Height", PictureOptions.LowHeight, double.NaN),
         ("Layers", "{Binding Layers}"),
         ("StartText", "Outside"),

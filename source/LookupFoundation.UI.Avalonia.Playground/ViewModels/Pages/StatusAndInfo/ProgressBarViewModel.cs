@@ -28,16 +28,11 @@ public sealed partial class ProgressBarViewModel : ObservableObject
     public IReadOnlyList<Orientation> Orientations { get; } = [Orientation.Horizontal, Orientation.Vertical];
 
     /// <summary>
-    ///     Gets or sets the position of the value slider, from 0 to 100.
+    ///     Gets or sets the value of the bar, from 0 to 100.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RoundedValue), nameof(Xaml))]
+    [NotifyPropertyChangedFor(nameof(Xaml))]
     public partial double Value { get; set; } = 40;
-
-    /// <summary>
-    ///     Gets the value of the bar with one decimal.
-    /// </summary>
-    public double RoundedValue => Math.Round(Value, digits: 1);
 
     /// <summary>
     ///     Gets or sets a value indicating whether the bar runs without a value.
@@ -79,7 +74,7 @@ public sealed partial class ProgressBarViewModel : ObservableObject
     [
         XamlSnippet.Attribute("Orientation", Orientation, Orientation.Horizontal),
         XamlSnippet.Attribute("IsIndeterminate", IsIndeterminate, defaultValue: false),
-        ("Value", IsIndeterminate ? null : RoundedValue.ToString(CultureInfo.InvariantCulture)),
+        ("Value", IsIndeterminate ? null : Value.ToString(CultureInfo.InvariantCulture)),
         XamlSnippet.Attribute("ShowProgressText", IsProgressTextVisible, defaultValue: false),
         ("ProgressTextFormat", IsProgressTextVisible && TextFormat != DefaultTextFormat ? $"{{}}{TextFormat}" : null)
     ]);

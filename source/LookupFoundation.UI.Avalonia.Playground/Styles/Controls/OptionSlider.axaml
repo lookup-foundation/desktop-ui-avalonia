@@ -1,0 +1,59 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:globalization="using:System.Globalization">
+
+    <Design.PreviewWith>
+        <StackPanel
+            Width="240"
+            Margin="20"
+            Spacing="12">
+            <controls:OptionSlider
+                Header="Width"
+                Minimum="90"
+                Maximum="150"
+                TickFrequency="10"
+                Value="120" />
+            <controls:OptionSlider
+                Header="SurfaceOpacity"
+                Maximum="1"
+                SmallChange="0.01"
+                TickFrequency="0.1"
+                Value="0.8" />
+            <controls:OptionSlider
+                Header="Disabled"
+                IsEnabled="False"
+                TickFrequency="10"
+                Value="40" />
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="{x:Type controls:OptionSlider}" TargetType="controls:OptionSlider">
+        <Setter Property="LargeChange" Value="{Binding $self.TickFrequency}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <StackPanel Spacing="4">
+                    <Label Target="{Binding #PART_Slider}">
+                        <Label.Content>
+                            <MultiBinding StringFormat="{}{0}: {1}" ConverterCulture="{x:Static globalization:CultureInfo.InvariantCulture}">
+                                <TemplateBinding Property="Header" />
+                                <TemplateBinding Property="Value" />
+                            </MultiBinding>
+                        </Label.Content>
+                    </Label>
+                    <Slider
+                        Name="PART_Slider"
+                        Minimum="{TemplateBinding Minimum}"
+                        Maximum="{TemplateBinding Maximum}"
+                        SmallChange="{TemplateBinding SmallChange}"
+                        LargeChange="{TemplateBinding LargeChange}"
+                        TickFrequency="{TemplateBinding TickFrequency}"
+                        TickPlacement="BottomRight"
+                        AutomationProperties.Name="{TemplateBinding Header}" />
+                </StackPanel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

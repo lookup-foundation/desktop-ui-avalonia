@@ -31,7 +31,7 @@
                 <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:GeometryView
                     Classes.withoutSurface="{Binding !IsSurfaceVisible}"
-                    Width="{Binding RoundedWidth}"
+                    Width="{Binding Width}"
                     Height="{x:Static media:PictureOptions.ShapeHeight}"
                     UseLayoutRounding="False"
                     Geometry="{Binding Geometry}"
@@ -49,26 +49,20 @@
                                 ItemsSource="{Binding Kinds}"
                                 SelectedItem="{Binding SelectedKind}" />
                         </StackPanel>
-                        <StackPanel Spacing="4">
-                            <Label Content="{Binding SizeText}" Target="SizeSlider" />
-                            <Slider
-                                x:Name="SizeSlider"
-                                Minimum="0"
-                                Maximum="{x:Static media:GeometryViewViewModel.MaximumSize}"
-                                TickFrequency="10"
-                                TickPlacement="BottomRight"
-                                Value="{Binding Size}" />
-                        </StackPanel>
-                        <StackPanel Spacing="4">
-                            <Label Content="{Binding SurfaceOpacity, StringFormat='SurfaceOpacity: {0}'}" Target="OpacitySlider" />
-                            <Slider
-                                x:Name="OpacitySlider"
-                                Minimum="0"
-                                Maximum="100"
-                                TickFrequency="10"
-                                TickPlacement="BottomRight"
-                                Value="{Binding Opacity}" />
-                        </StackPanel>
+                        <controls:OptionSlider
+                            Header="{Binding SelectedKind.SizeName}"
+                            Minimum="0"
+                            Maximum="{Binding MaximumSize}"
+                            SmallChange="{Binding SizeStep}"
+                            TickFrequency="{Binding SelectedKind.TickFrequency}"
+                            Value="{Binding Size}" />
+                        <controls:OptionSlider
+                            Header="SurfaceOpacity"
+                            Minimum="0"
+                            Maximum="1"
+                            SmallChange="0.01"
+                            TickFrequency="0.1"
+                            Value="{Binding SurfaceOpacity}" />
                         <CheckBox
                             Content="Surface"
                             IsEnabled="{Binding !IsPoint}"
@@ -77,16 +71,13 @@
                             Content="ArePlanesVisible"
                             IsEnabled="{Binding IsPoint}"
                             IsChecked="{Binding ArePlanesVisible}" />
-                        <StackPanel Spacing="4">
-                            <Label Content="{Binding RoundedWidth, StringFormat='Width: {0}'}" Target="WidthSlider" />
-                            <Slider
-                                x:Name="WidthSlider"
-                                Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
-                                Maximum="{Binding MaximumWidth}"
-                                TickFrequency="10"
-                                TickPlacement="BottomRight"
-                                Value="{Binding Width}" />
-                        </StackPanel>
+                        <controls:OptionSlider
+                            Header="Width"
+                            Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                            Maximum="{Binding MaximumWidth}"
+                            SmallChange="2"
+                            TickFrequency="10"
+                            Value="{Binding Width}" />
                     </StackPanel>
                 </controls:ControlExample.Options>
             </controls:ControlExample>
