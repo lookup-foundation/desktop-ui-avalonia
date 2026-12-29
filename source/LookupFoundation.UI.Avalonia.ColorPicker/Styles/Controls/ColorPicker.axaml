@@ -5,6 +5,7 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:colorPicker="using:LookupFoundation.UI.Avalonia.ColorPicker"
     xmlns:converters="using:Avalonia.Controls.Converters"
     xmlns:density="using:LookupFoundation.UI.Avalonia.Density">
 
@@ -13,6 +14,10 @@
             <ColorPicker Color="#1E90FF" />
             <ColorPicker Color="#801E90FF" />
             <ColorPicker Color="#1E90FF" IsEnabled="False" />
+            <ColorPicker
+                Classes="shades"
+                Width="240"
+                Color="#1E90FF" />
         </StackPanel>
     </Design.PreviewWith>
 
@@ -40,6 +45,20 @@
 
     <converters:ToBrushConverter x:Key="ColorPickerBrushConverter" />
     <converters:CornerRadiusFilterConverter x:Key="ColorPickerPreviewCornerRadiusConverter" Filter="TopLeft, BottomLeft" />
+
+    <ControlTheme x:Key="{x:Type colorPicker:ColorShadeButton}" TargetType="colorPicker:ColorShadeButton">
+        <Setter Property="Width" Value="{DynamicResource ColorPreviewerShadeWidth}" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" />
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover">
+            <Setter Property="Opacity" Value="{DynamicResource ColorPreviewerShadeOpacityPointerOver}" />
+        </Style>
+    </ControlTheme>
 
     <ControlTheme x:Key="{x:Type ColorPicker}" TargetType="ColorPicker">
         <Setter Property="MinWidth" Value="64" />
@@ -131,6 +150,77 @@
                 </DropDownButton>
             </ControlTemplate>
         </Setter>
+
+        <Style Selector="^.shades">
+            <Setter Property="Content">
+                <Template>
+                    <colorPicker:ColorShades ColumnDefinitions="Auto,Auto,*,Auto,Auto">
+                        <Border
+                            Grid.ColumnSpan="5"
+                            Background="{DynamicResource ColorControlCheckeredBackground}"
+                            IsVisible="{TemplateBinding Color, Converter={x:Static colorPicker:ColorShades.IsTranslucent}}" />
+                        <colorPicker:ColorShadeButton Color="{TemplateBinding Color, Mode=TwoWay}" Steps="2" />
+                        <colorPicker:ColorShadeButton
+                            Grid.Column="1"
+                            Color="{TemplateBinding Color, Mode=TwoWay}"
+                            Steps="1" />
+                        <Border
+                            x:Name="ColorBorder"
+                            Grid.Column="2"
+                            Background="{TemplateBinding HsvColor, Converter={StaticResource ColorPickerBrushConverter}}">
+                            <TextBlock
+                                Margin="8,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Text="{TemplateBinding Color, Converter={x:Static colorPicker:ColorShades.ToCode}}">
+                                <TextBlock.Foreground>
+                                    <MultiBinding Converter="{x:Static colorPicker:ColorShades.ToTextBrush}">
+                                        <Binding Path="$parent[ColorPicker].Color" />
+                                        <Binding Path="$parent[DropDownButton].Foreground" />
+                                    </MultiBinding>
+                                </TextBlock.Foreground>
+                            </TextBlock>
+                        </Border>
+                        <colorPicker:ColorShadeButton
+                            Grid.Column="3"
+                            Color="{TemplateBinding Color, Mode=TwoWay}"
+                            Steps="-1" />
+                        <colorPicker:ColorShadeButton
+                            Grid.Column="4"
+                            Color="{TemplateBinding Color, Mode=TwoWay}"
+                            Steps="-2" />
+                    </colorPicker:ColorShades>
+                </Template>
+            </Setter>
+
+            <Style Selector="^ /template/ DropDownButton">
+                <Setter Property="Theme">
+                    <ControlTheme TargetType="DropDownButton">
+                        <Setter Property="Foreground" Value="{DynamicResource ButtonForeground}" />
+                        <Setter Property="Template">
+                            <ControlTemplate>
+                                <Border
+                                    x:Name="ShadesBorder"
+                                    ClipToBounds="True"
+                                    CornerRadius="{TemplateBinding CornerRadius}">
+                                    <ContentPresenter
+                                        Name="PART_ContentPresenter"
+                                        Content="{TemplateBinding Content}"
+                                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter>
+
+                        <Style Selector="^:disabled /template/ Border#ShadesBorder">
+                            <Setter Property="Opacity" Value="0.4" />
+                        </Style>
+                    </ControlTheme>
+                </Setter>
+            </Style>
+            <Style Selector="^ /template/ Border#ColorBorder:pointerover">
+                <Setter Property="Opacity" Value="{DynamicResource ColorPreviewerShadeOpacityPointerOver}" />
+            </Style>
+        </Style>
     </ControlTheme>
 
 </ResourceDictionary>
