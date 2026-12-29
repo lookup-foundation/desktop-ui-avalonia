@@ -1,0 +1,160 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.MenusAndToolbars.SearchToolbarPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:menusAndToolbars="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.MenusAndToolbars"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="menusAndToolbars:SearchToolbarViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Search toolbar"
+                        Description="Move the slider: a narrow toolbar shows a button in place of the text box, and an even narrower one hides its header. Click the button to search over the complete width. Escape closes the search and preserves the text."
+                        XamlCode="{Binding ToolbarXaml}"
+                        Output="{Binding FileOutput}">
+                        <ui:SearchToolbar
+                            Width="{Binding ToolbarWidth}"
+                            HorizontalAlignment="Left"
+                            Header="Files"
+                            SearchTip="Search files">
+                            <ui:SearchToolbar.SearchBox>
+                                <TextBox PlaceholderText="Search files" Text="{Binding FileSearchText}" />
+                            </ui:SearchToolbar.SearchBox>
+                            <ui:SearchToolbar.EndTools>
+                                <Button
+                                    Classes="subtle icon"
+                                    AutomationProperties.Name="Sort"
+                                    ToolTip.Tip="Sort">
+                                    <ui:SymbolIcon Symbol="ArrowSort" />
+                                </Button>
+                            </ui:SearchToolbar.EndTools>
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <Button
+                                    Classes="subtle icon"
+                                    AutomationProperties.Name="New"
+                                    ToolTip.Tip="New">
+                                    <ui:SymbolIcon Symbol="Add" />
+                                </Button>
+                                <Button
+                                    Classes="subtle icon"
+                                    AutomationProperties.Name="Share"
+                                    ToolTip.Tip="Share">
+                                    <ui:SymbolIcon Symbol="Share" />
+                                </Button>
+                            </StackPanel>
+                        </ui:SearchToolbar>
+                        <controls:ControlExample.Options>
+                            <controls:OptionSlider
+                                Header="Width"
+                                Minimum="160"
+                                Maximum="440"
+                                SmallChange="2"
+                                TickFrequency="20"
+                                Value="{Binding ToolbarWidth}" />
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Search above a list"
+                        Description="Click the search button and type to filter the list. With IsSearchOpenWithText, the search is open while it filters the list, also after a click on a city."
+                        XamlCode="{Binding ListXaml}">
+                        <DockPanel
+                            Width="280"
+                            Height="240"
+                            HorizontalAlignment="Left"
+                            VerticalSpacing="8">
+                            <ui:SearchToolbar
+                                DockPanel.Dock="Top"
+                                HorizontalContentAlignment="Right"
+                                Header="Cities"
+                                SearchTip="Search cities"
+                                IsSearchAlwaysCollapsed="{Binding IsSearchAlwaysCollapsed}"
+                                IsSearchOpenWithText="{Binding IsSearchOpenWithText}">
+                                <ui:SearchToolbar.SearchBox>
+                                    <TextBox PlaceholderText="Search cities" Text="{Binding CitySearchText}" />
+                                </ui:SearchToolbar.SearchBox>
+                                <Button
+                                    Classes="subtle icon"
+                                    AutomationProperties.Name="Add"
+                                    ToolTip.Tip="Add">
+                                    <ui:SymbolIcon Symbol="Add" />
+                                </Button>
+                            </ui:SearchToolbar>
+                            <ListBox ItemsSource="{Binding FoundCities}">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="sampleData:City">
+                                        <TextBlock Text="{Binding Name}" />
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <CheckBox Content="IsSearchAlwaysCollapsed" IsChecked="{Binding IsSearchAlwaysCollapsed}" />
+                                <CheckBox Content="IsSearchOpenWithText" IsChecked="{Binding IsSearchOpenWithText}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix States="Rest,Disabled">
+                    <controls:StateMatrixRow Header="Text box">
+                        <DataTemplate>
+                            <ui:SearchToolbar Width="210" Header="Files">
+                                <ui:SearchToolbar.SearchBox>
+                                    <TextBox PlaceholderText="Search files" />
+                                </ui:SearchToolbar.SearchBox>
+                            </ui:SearchToolbar>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Button">
+                        <DataTemplate>
+                            <ui:SearchToolbar Width="140" Header="Files">
+                                <ui:SearchToolbar.SearchBox>
+                                    <TextBox PlaceholderText="Search files" />
+                                </ui:SearchToolbar.SearchBox>
+                            </ui:SearchToolbar>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Button with a text">
+                        <DataTemplate>
+                            <ui:SearchToolbar Width="140" Header="Files">
+                                <ui:SearchToolbar.SearchBox>
+                                    <TextBox PlaceholderText="Search files" Text="Report" />
+                                </ui:SearchToolbar.SearchBox>
+                            </ui:SearchToolbar>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Open search">
+                        <DataTemplate>
+                            <ui:SearchToolbar
+                                Width="140"
+                                Header="Files"
+                                IsSearchOpen="True">
+                                <ui:SearchToolbar.SearchBox>
+                                    <TextBox PlaceholderText="Search files" />
+                                </ui:SearchToolbar.SearchBox>
+                            </ui:SearchToolbar>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

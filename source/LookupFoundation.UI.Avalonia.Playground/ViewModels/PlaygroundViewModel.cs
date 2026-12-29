@@ -704,6 +704,12 @@ public partial class PlaygroundViewModel : ObservableObject
                         Header = "MenuFlyout",
                         Description = "A pop-up menu of commands next to the control that opens it.",
                         PageType = typeof(MenuFlyoutPage)
+                    },
+                    new NavigationItem
+                    {
+                        Header = "SearchToolbar",
+                        Description = "A toolbar with a search that becomes a button when space is tight.",
+                        PageType = typeof(SearchToolbarPage)
                     }
                 ]
             },
