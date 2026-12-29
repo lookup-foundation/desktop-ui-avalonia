@@ -1,0 +1,107 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons">
+
+    <Design.PreviewWith>
+        <StackPanel Margin="20" Spacing="16">
+            <controls:SearchToolbar
+                Width="480"
+                Header="Documents"
+                EndTools="End">
+                <controls:SearchToolbar.SearchBox>
+                    <TextBox PlaceholderText="Search" />
+                </controls:SearchToolbar.SearchBox>
+                <TextBlock VerticalAlignment="Center" Text="Tools" />
+            </controls:SearchToolbar>
+            <controls:SearchToolbar
+                Width="160"
+                Header="Documents"
+                EndTools="End">
+                <controls:SearchToolbar.SearchBox>
+                    <TextBox PlaceholderText="Search" />
+                </controls:SearchToolbar.SearchBox>
+                <TextBlock VerticalAlignment="Center" Text="Tools" />
+            </controls:SearchToolbar>
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <x:Double x:Key="SearchToolbarSearchBoxMinWidth">160</x:Double>
+    <x:Double x:Key="SearchToolbarSearchBoxMaxWidth">240</x:Double>
+
+    <x:String x:Key="SearchToolbarSearchButtonName">Search</x:String>
+    <x:String x:Key="SearchToolbarSearchButtonToolTip">Search</x:String>
+
+    <ControlTheme x:Key="{x:Type controls:SearchToolbar}" TargetType="controls:SearchToolbar">
+        <Setter Property="SearchTip" Value="{DynamicResource SearchToolbarSearchButtonToolTip}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <controls:SearchToolbarPanel
+                    Name="PART_Panel"
+                    MinSearchWidth="{DynamicResource SearchToolbarSearchBoxMinWidth}"
+                    MaxSearchWidth="{DynamicResource SearchToolbarSearchBoxMaxWidth}">
+                    <ContentPresenter
+                        Name="PART_HeaderPresenter"
+                        VerticalContentAlignment="Center"
+                        ClipToBounds="True"
+                        Content="{TemplateBinding Header}"
+                        ContentTemplate="{TemplateBinding HeaderTemplate}"
+                        FontWeight="SemiBold" />
+                    <ContentPresenter
+                        Name="PART_ContentPresenter"
+                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    <Button
+                        Name="PART_SearchButton"
+                        Classes="subtle icon"
+                        VerticalAlignment="Center"
+                        AutomationProperties.Name="{DynamicResource SearchToolbarSearchButtonName}"
+                        WindowDecorationProperties.ElementRole="User"
+                        IsEnabled="{Binding SearchBox?.IsEnabled, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue=False}"
+                        IsVisible="False">
+                        <icons:SymbolIcon Symbol="Search" />
+                    </Button>
+                    <Decorator
+                        Name="SearchBoxHost"
+                        WindowDecorationProperties.ElementRole="User"
+                        Child="{TemplateBinding SearchBox}" />
+                    <ContentPresenter Name="EndToolsPresenter" Content="{TemplateBinding EndTools}" />
+                </controls:SearchToolbarPanel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:search-collapsed">
+            <Style Selector="^ /template/ Button#PART_SearchButton">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^ /template/ Decorator#SearchBoxHost">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:search-open">
+            <Style Selector="^ /template/ Decorator#SearchBoxHost">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^ /template/ Button#PART_SearchButton, ^ /template/ ContentPresenter">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:has-search-text /template/ Button#PART_SearchButton icons|SymbolIcon">
+            <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="^ /template/ Button#PART_SearchButton:disabled icons|SymbolIcon">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ ContentPresenter#PART_HeaderPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

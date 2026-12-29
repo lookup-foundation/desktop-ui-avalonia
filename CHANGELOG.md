@@ -16,6 +16,9 @@
 - `OutlineView` of `LookupFoundation.UI.Avalonia.Inspection` draws flat contours with their openings and the direction of their sides.
 - `SheetView` of `LookupFoundation.UI.Avalonia.Inspection` draws a sheet with the places of its viewports.
 - `MaterialLayersView` of `LookupFoundation.UI.Avalonia.Inspection` draws a cross section through layers of materials.
+- `SearchToolbar` is a toolbar with a header, tools, and a search.
+  A narrow toolbar shows a button in place of the text box.
+  The button opens the search over the complete width of the toolbar.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
 - `Skeleton` is a gray bar that shows the place of a value while the value loads.
   The bar appears after 300 milliseconds and pulses.
