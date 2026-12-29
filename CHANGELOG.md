@@ -5,6 +5,7 @@
   A missing color is a checkerboard with a diagonal line.
 - `EmptyState` shows why a page has no content and what to do next, with an icon, a header, a description, and an action in the center of the page.
   A screen reader announces the header and the description when the state appears and when they change.
+- `IncrementalLoading` loads the next items with a command while a list or a scroll viewer scrolls to its end.
 - `LookupFoundation.UI.Avalonia.Charts` draws the columns and the bars of ProCharts 12.2.0.1 in the colors, the font, and the density of the theme.
   A click on a column or a bar, or Enter on the focused one, raises `ItemClicked` of `ProChartView`.
 - `LookupFoundation.UI.Avalonia.Inspection` is a package with the values that an inspector shows, for example a number with a unit, a color, a link, an exception, or a missing value.

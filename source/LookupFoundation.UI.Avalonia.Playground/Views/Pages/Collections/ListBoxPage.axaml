@@ -71,6 +71,17 @@
                             </ListBox.ItemTemplate>
                         </ListBox>
                     </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Incremental loading"
+                        Description="Set IncrementalLoading.Command to load more items as you scroll. The command adds the next items before you reach the end of the list. After the last item, CanExecute returns false and the loading stops."
+                        XamlCode="{Binding IncrementalLoadingXaml}"
+                        Output="{Binding IncrementalLoadingOutput}">
+                        <ListBox
+                            MaxHeight="240"
+                            ItemsSource="{Binding LoadedFiles}"
+                            ui:IncrementalLoading.Command="{Binding LoadMoreFilesCommand}" />
+                    </controls:ControlExample>
                 </StackPanel>
             </ScrollViewer>
         </TabItem>
