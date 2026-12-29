@@ -333,7 +333,7 @@ Put code into the project of its subject:
 * `source/LookupFoundation.UI.Avalonia.Charts` — The theme of `ProChartView` and the additions to ProCharts.
 * `source/LookupFoundation.UI.Avalonia.ColorPicker` — The themes of `ColorPicker` and `ColorPreviewer`.
 * `source/LookupFoundation.UI.Avalonia.TreeDataGrid` — The theme of `TreeDataGrid`.
-* `source/LookupFoundation.UI.Avalonia.Inspection` — A type of value that an inspector shows, and its view.
+* `source/LookupFoundation.UI.Avalonia.Inspection` — A type of value that an inspector shows, its view, and the drawing of a geometry, a point, a direction, a sheet, or layers.
 * `source/LookupFoundation.UI.Avalonia.Playground` — A page of a control, its view model, and the sample data.
 * `source/LookupFoundation.UI.Avalonia.Gallery` — The start of the gallery application.
 * `tests/LookupFoundation.UI.Avalonia.Tests` — A test of the library, the theme, or an opt-in package.

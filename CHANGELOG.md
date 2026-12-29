@@ -10,6 +10,12 @@
   A click on a column or a bar, or Enter on the focused one, raises `ItemClicked` of `ProChartView`.
 - `LookupFoundation.UI.Avalonia.Inspection` is a package with the values that an inspector shows, for example a number with a unit, a color, a link, an exception, or a missing value.
   `ValueTemplates` draws each type of value in a separate look.
+- `DirectionView` and `PointView` of `LookupFoundation.UI.Avalonia.Inspection` draw a direction and a point in a coordinate system.
+- `GeometryView` of `LookupFoundation.UI.Avalonia.Inspection` draws a box, a mesh, a solid, a curve, or a point from above.
+  Its properties change the colors, the opacity of the surface, and the visible parts.
+- `OutlineView` of `LookupFoundation.UI.Avalonia.Inspection` draws flat contours with their openings and the direction of their sides.
+- `SheetView` of `LookupFoundation.UI.Avalonia.Inspection` draws a sheet with the places of its viewports.
+- `MaterialLayersView` of `LookupFoundation.UI.Avalonia.Inspection` draws a cross section through layers of materials.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
 - `Skeleton` is a gray bar that shows the place of a value while the value loads.
   The bar appears after 300 milliseconds and pulses.
