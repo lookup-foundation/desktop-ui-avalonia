@@ -21,7 +21,7 @@ namespace LookupFoundation.UI.Avalonia.Playground.Controls;
 ///         Page Up and Page Down move the thumb by <see cref="TickFrequency" />.
 ///     </para>
 ///     <para>
-///         In the options pane of a <see cref="ControlExample" />, the thumb moves by up to 185 pixels.
+///         In the options pane of a <see cref="ControlExample" />, the thumb moves by at least 185 pixels.
 ///         If <see cref="RangeBase.SmallChange" /> is smaller than the range divided by 185, a person can't select each value with the pointer, for example 0.
 ///     </para>
 /// </remarks>

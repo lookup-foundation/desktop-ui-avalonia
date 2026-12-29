@@ -17,7 +17,7 @@ namespace LookupFoundation.UI.Avalonia.Playground.Tests.Controls;
 public sealed class OptionSliderTests
 {
     /// <summary>
-    ///     The width of a slider in the options pane of a <see cref="ControlExample" />.
+    ///     The smallest width of a slider in the options pane of a <see cref="ControlExample" />.
     /// </summary>
     private const int OptionsPaneWidth = 207;
 
