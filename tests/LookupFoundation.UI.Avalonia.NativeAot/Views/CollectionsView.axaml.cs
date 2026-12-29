@@ -1,4 +1,7 @@
+using Avalonia.Collections;
 using Avalonia.Controls;
+using CommunityToolkit.Mvvm.Input;
+using LookupFoundation.UI.Avalonia.Controls;
 using LookupFoundation.UI.Avalonia.NativeAot.SampleData;
 using ProCharts;
 using TreeDataGridCore.Models;
@@ -18,7 +21,9 @@ public sealed partial class CollectionsView : UserControl
     {
         InitializeComponent();
 
-        Tiles.ItemsSource = Enumerable.Range(start: 1, count: 200).ToList();
+        var tiles = new AvaloniaList<int>();
+        Tiles.ItemsSource = tiles;
+        IncrementalLoading.SetCommand(Tiles, new RelayCommand(() => tiles.AddRange(Enumerable.Range(tiles.Count + 1, count: 50)), () => tiles.Count < 200));
 
         var planets = new Planet[]
         {

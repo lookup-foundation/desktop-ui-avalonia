@@ -1,6 +1,9 @@
+using System.Collections.ObjectModel;
 using Avalonia.Controls;
 using Avalonia.Controls.Selection;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Humanizer;
 using LookupFoundation.UI.Avalonia.Playground.Markup;
 using LookupFoundation.UI.Avalonia.Playground.SampleData;
 
@@ -13,11 +16,27 @@ namespace LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Collections;
 public sealed partial class ListBoxViewModel : ObservableObject
 {
     /// <summary>
+    ///     The number of files that one load adds to the incremental loading example.
+    /// </summary>
+    private const int FilePageSize = 20;
+
+    /// <summary>
+    ///     The number of files that the incremental loading example can load.
+    /// </summary>
+    private const int PagedFileCount = 100;
+
+    /// <summary>
+    ///     The names of the files that the incremental loading example loads page by page.
+    /// </summary>
+    private readonly IReadOnlyList<string> _pagedFileNames = SampleFaker.Create().Files(PagedFileCount).Select(file => file.Name).ToList();
+
+    /// <summary>
     ///     Initializes a new instance of the <see cref="ListBoxViewModel" /> class.
     /// </summary>
     public ListBoxViewModel()
     {
         CitySelection.SelectionChanged += (_, _) => OnPropertyChanged(nameof(SelectionOutput));
+        LoadedFiles = [.. _pagedFileNames.Take(FilePageSize)];
     }
 
     /// <summary>
@@ -34,6 +53,11 @@ public sealed partial class ListBoxViewModel : ObservableObject
     ///     Gets the files the data template example lists.
     /// </summary>
     public IReadOnlyList<FileEntry> Files { get; } = SampleFaker.Create().Files();
+
+    /// <summary>
+    ///     Gets the names of the files the incremental loading example has loaded.
+    /// </summary>
+    public ObservableCollection<string> LoadedFiles { get; }
 
     /// <summary>
     ///     Gets or sets a value indicating whether the selection example selects several items.
@@ -69,6 +93,13 @@ public sealed partial class ListBoxViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(FileOutput))]
     public partial FileEntry? SelectedFile { get; set; }
+
+    /// <summary>
+    ///     Gets the line under the incremental loading example that reports the number of loaded files.
+    /// </summary>
+    /// <value>An empty string until the first load.</value>
+    [ObservableProperty]
+    public partial string IncrementalLoadingOutput { get; private set; } = string.Empty;
 
     /// <summary>
     ///     Gets the selection mode of the selection example, combined from its options.
@@ -121,4 +152,28 @@ public sealed partial class ListBoxViewModel : ObservableObject
                         ("Foreground", "{DynamicResource TextFillColorSecondaryBrush}"),
                         ("Text", "{Binding Details}")
                     ])))));
+
+    /// <summary>
+    ///     Gets the XAML of the incremental loading example.
+    /// </summary>
+    public string IncrementalLoadingXaml { get; } = XamlSnippet.WriteElement("ListBox", [("ItemsSource", "{Binding LoadedFiles}"), ("ui:IncrementalLoading.Command", "{Binding LoadMoreFilesCommand}")]);
+
+    /// <summary>
+    ///     Adds the next page of files to the incremental loading example.
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanLoadMoreFiles))]
+    private void LoadMoreFiles()
+    {
+        foreach (var name in _pagedFileNames.Skip(LoadedFiles.Count).Take(FilePageSize))
+        {
+            LoadedFiles.Add(name);
+        }
+
+        IncrementalLoadingOutput = $"Loaded {"file".ToQuantity(LoadedFiles.Count)}";
+    }
+
+    private bool CanLoadMoreFiles()
+    {
+        return LoadedFiles.Count < _pagedFileNames.Count;
+    }
 }
