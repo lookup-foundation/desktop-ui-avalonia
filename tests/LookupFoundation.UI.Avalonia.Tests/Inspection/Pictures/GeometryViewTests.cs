@@ -1,0 +1,333 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Media;
+using LookupFoundation.UI.Avalonia.Inspection;
+using TUnit.Core.Executors;
+
+namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
+
+[TestExecutor<HeadlessTestExecutor>]
+public sealed class GeometryViewTests
+{
+    private const int Width = 256;
+    private const int Height = 192;
+
+    [Test]
+    [MethodDataSource(nameof(GetParts))]
+    public async Task Render_Part_HasItsColorWhileVisible(Geometry3D geometry, AvaloniaProperty<Color?> property)
+    {
+        // Act
+        var visibleCount = CountRedPixels(CreateView(geometry, property, Colors.Red));
+        var hiddenCount = CountRedPixels(CreateView(geometry, property, color: null));
+
+        // Assert
+        await Assert.That(visibleCount).IsGreaterThan(0);
+        await Assert.That(hiddenCount).IsEqualTo(0);
+    }
+
+    [Test]
+    public async Task Render_OpacityOfZero_ShowsOnlyLines()
+    {
+        // Arrange
+        var view = CreateView(GeometrySamples.Box, GeometryView.SurfaceColorProperty, Colors.Red);
+        view.SurfaceOpacity = 0;
+
+        // Act
+        var pixels = view.ReadPixels(new PixelSize(Width, Height));
+
+        // Assert
+        await Assert.That(pixels).DoesNotContain(Colors.Red);
+        await Assert.That(pixels).Contains(Colors.Black);
+    }
+
+    [Test]
+    [MethodDataSource(nameof(GetGeometriesWithHiddenEdges))]
+    public async Task Render_OpaqueSurface_CoversHiddenEdges(Geometry3D geometry)
+    {
+        // Arrange
+        var opaqueView = CreateView(geometry, GeometryView.EdgeColorProperty, Colors.Red);
+        var transparentView = CreateView(geometry, GeometryView.EdgeColorProperty, Colors.Red);
+        transparentView.SurfaceOpacity = 0;
+
+        // Act
+        var opaqueCount = CountRedPixels(opaqueView);
+        var transparentCount = CountRedPixels(transparentView);
+
+        // Assert
+        await Assert.That(opaqueCount).IsLessThan(transparentCount);
+    }
+
+    [Test]
+    public async Task Render_HiddenSurfaceOfMesh_ShowsOnlyItsLines()
+    {
+        // Arrange
+        var view = new GeometryView { Geometry = GeometrySamples.Rectangle, MeshColor = Colors.Red };
+        var center = FindPixel(Width / 2, Height * 3 / 8);
+
+        // Act
+        var hidden = view.ReadPixels(new PixelSize(Width, Height));
+        view.SurfaceColor = Colors.Blue;
+        var visible = view.ReadPixels(new PixelSize(Width, Height));
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(hidden).Contains(Colors.Red);
+            await Assert.That(hidden[center].A).IsEqualTo((byte)0);
+            await Assert.That(visible[center]).IsEqualTo(Colors.Blue);
+        }
+    }
+
+    [Test]
+    public async Task Render_HiddenAxis_HidesItsPlane()
+    {
+        // Arrange
+        var axes = new GeometryView { Geometry = GeometrySamples.Point, XAxisColor = Colors.Red, ArePlanesVisible = false };
+        var axesWithPlane = new GeometryView { Geometry = GeometrySamples.Point, XAxisColor = Colors.Red };
+        var hidden = new GeometryView { Geometry = GeometrySamples.Point };
+
+        // Act
+        var axesCount = CountPixels(axes);
+        var axesWithPlaneCount = CountPixels(axesWithPlane);
+        var hiddenCount = CountPixels(hidden);
+
+        // Assert
+        await Assert.That(axesCount).IsGreaterThan(0);
+        await Assert.That(axesWithPlaneCount).IsGreaterThan(axesCount);
+        await Assert.That(hiddenCount).IsEqualTo(0);
+
+        static int CountPixels(GeometryView view) => view.ReadPixels(new PixelSize(Width, Height)).Count(static pixel => pixel.A > 0);
+    }
+
+    [Test]
+    public async Task Render_SideOfTriangleInsideMesh_IsPalerThanEdge()
+    {
+        // Arrange
+        var view = CreateView(GeometrySamples.Rectangle, GeometryView.MeshColorProperty, Colors.Red);
+        view.NormalColor = null;
+
+        // Act
+        var pixels = view.ReadPixels(new PixelSize(Width, Height));
+        var center = pixels.Index().Where(static pixel => IsInCenter(pixel.Index % Width, pixel.Index / Width)).Select(static pixel => pixel.Item).ToArray();
+
+        // Assert
+        await Assert.That(pixels).Contains(Colors.Red);
+        await Assert.That(center).DoesNotContain(Colors.Red);
+        await Assert.That(center.Distinct().Count()).IsGreaterThan(1);
+
+        // The diagonal of the rectangle goes through the center of the picture
+        static bool IsInCenter(int column, int row) => Math.Abs(column - Width / 2) < 10 && Math.Abs(row - Height / 2) < 10;
+    }
+
+    [Test]
+    [Arguments(1)]
+    [Arguments(1.25)]
+    [Arguments(1.5)]
+    [Arguments(2)]
+    public async Task Render_ScaledScreen_DrawsSurfaceBetweenEdges(double renderScaling)
+    {
+        // Arrange
+        var window = new Window
+        {
+            Width = Width,
+            Height = Width,
+            Content = new GeometryView
+            {
+                Geometry = GeometrySamples.Step,
+                SurfaceColor = Colors.Red,
+                EdgeColor = Colors.Blue
+            }
+        };
+
+        // Act
+        window.Show();
+        window.SetRenderScaling(renderScaling);
+        using var frame = window.CaptureRenderedFrame()!;
+        window.Close();
+
+        // Assert
+        var pixels = frame.ReadPixels();
+        var surface = FindBounds(static color => color is { R: > 100, G: 0, B: 0 });
+        var edges = FindBounds(static color => color == Colors.Blue);
+
+        // The outline has a width of 2 units, and its smooth border covers one more
+        var tolerance = (int)Math.Ceiling(3 * renderScaling);
+
+        using (Assert.Multiple())
+        {
+            await Assert.That(frame.PixelSize.Width).IsEqualTo((int)(Width * renderScaling));
+            await Assert.That(surface.Left).IsEqualTo(edges.Left).Within(tolerance);
+            await Assert.That(surface.Top).IsEqualTo(edges.Top).Within(tolerance);
+            await Assert.That(surface.Right).IsEqualTo(edges.Right).Within(tolerance);
+            await Assert.That(surface.Bottom).IsEqualTo(edges.Bottom).Within(tolerance);
+        }
+
+        (int Left, int Top, int Right, int Bottom) FindBounds(Func<Color, bool> isMatch)
+        {
+            var places = pixels.Index().Where(pixel => isMatch(pixel.Item)).Select(pixel => (Column: pixel.Index % frame.PixelSize.Width, Row: pixel.Index / frame.PixelSize.Width)).ToArray();
+
+            return (places.Min(static place => place.Column), places.Min(static place => place.Row), places.Max(static place => place.Column), places.Max(static place => place.Row));
+        }
+    }
+
+    [Test]
+    [MethodDataSource(nameof(GetCurves))]
+    public async Task Render_TubeWithoutDiameter_HasCompletePixelsOnBothSidesOfCurve(CurveGeometry3D curve)
+    {
+        // Arrange
+        var view = CreateView(curve, GeometryView.SurfaceColorProperty, Colors.Red);
+        view.DirectionColor = null;
+
+        // Act
+        var pixels = view.ReadPixels(new PixelSize(Width, Height));
+        var columns = pixels.Index().GroupBy(static pixel => pixel.Index % Width, static pixel => pixel.Item).Where(static column => column.Any(static pixel => pixel.A > 0)).ToArray();
+        var completeColumns = columns.Where(static column => column.Count(static pixel => pixel == Colors.Red) >= 2).ToArray();
+
+        // Assert
+        // The ends and the corners of the curve have less than two complete pixels in at most 5 % of the columns
+        await Assert.That(completeColumns.Length).IsGreaterThan(columns.Length * 9 / 10);
+    }
+
+    [Test]
+    [Arguments(1)]
+    [Arguments(1000)]
+    public async Task Render_TubeWithoutDiameter_HasSameThicknessInEachScale(double factor)
+    {
+        // Arrange
+        var curve = GeometrySamples.Loop with { Diameter = null };
+        var scaledCurve = curve with { Lines = curve.Lines.Select(line => line.Select(point => point * factor).ToArray()).ToArray() };
+        var view = CreateView(scaledCurve, GeometryView.SurfaceColorProperty, Colors.Red);
+
+        // Act
+        var pixels = view.ReadPixels(new PixelSize(Width, Height));
+
+        // Assert
+        await Assert.That(pixels.SequenceEqual(CreateView(curve, GeometryView.SurfaceColorProperty, Colors.Red).ReadPixels(new PixelSize(Width, Height)))).IsTrue();
+        await Assert.That(pixels).Contains(Colors.Red);
+    }
+
+    [Test]
+    [MethodDataSource(nameof(GetSizes))]
+    public async Task Render_ChangedSize_ChangesPictureOnlyInFrame(Geometry3D smallGeometry, Geometry3D largeGeometry)
+    {
+        // Arrange
+        var view = CreateView(smallGeometry, GeometryView.EdgeColorProperty, Colors.Red);
+        view.Frame = largeGeometry;
+        var size = new PixelSize(Width, Height);
+
+        // Act
+        var small = view.ReadPixels(size);
+        view.Geometry = largeGeometry;
+        var large = view.ReadPixels(size);
+        view.Frame = null;
+        var largeWithoutFrame = view.ReadPixels(size);
+
+        // Assert
+        await Assert.That(small.SequenceEqual(large)).IsFalse();
+        await Assert.That(largeWithoutFrame.SequenceEqual(large)).IsTrue();
+    }
+
+    [Test]
+    [MethodDataSource(nameof(GetSizes))]
+    public async Task Render_LargestSize_HasSpaceToBorder(Geometry3D smallGeometry, Geometry3D largeGeometry)
+    {
+        // Arrange
+        const int space = 8;
+        var view = CreateView(largeGeometry, GeometryView.EdgeColorProperty, Colors.Red);
+        view.Frame = largeGeometry;
+
+        // Act
+        var pixels = view.ReadPixels(new PixelSize(Width, Height));
+
+        // Assert
+        var borderPixels = pixels.Index().Where(static pixel => pixel.Index % Width is var column && pixel.Index / Width is var row && (column < space || column >= Width - space || row < space || row >= Height - space));
+
+        await Assert.That(borderPixels.Select(static pixel => pixel.Item)).All(static color => color.A == 0);
+    }
+
+    [Test]
+    [Timeout(10_000)]
+    public async Task Render_GeometryFarLargerThanFrame_FinishesDrawing(CancellationToken cancellationToken)
+    {
+        // Arrange
+        var frame = new BoxGeometry3D(default, new Vector3D(1, 1, 1));
+        var view = CreateView(new BoxGeometry3D(new Vector3D(-1e12, -1e12, -1e12), new Vector3D(1e12, 1e12, 1e12)), GeometryView.SurfaceColorProperty, Colors.Red);
+        view.Frame = frame;
+
+        // Act
+        var pixels = view.ReadPixels(new PixelSize(Width, Height));
+
+        // Assert
+        await Assert.That(pixels).Contains(Colors.Red);
+    }
+
+    public static IEnumerable<Func<(Geometry3D Geometry, AvaloniaProperty<Color?> Property)>> GetParts()
+    {
+        yield return static () => (GeometrySamples.Box, GeometryView.SurfaceColorProperty);
+        yield return static () => (GeometrySamples.Box, GeometryView.EdgeColorProperty);
+        yield return static () => (GeometrySamples.Box, GeometryView.AxisColorProperty);
+        yield return static () => (GeometrySamples.Rectangle, GeometryView.SurfaceColorProperty);
+        yield return static () => (GeometrySamples.Rectangle, GeometryView.MeshColorProperty);
+        yield return static () => (GeometrySamples.Rectangle, GeometryView.NormalColorProperty);
+        yield return static () => (GeometrySamples.Step, GeometryView.SurfaceColorProperty);
+        yield return static () => (GeometrySamples.Step, GeometryView.EdgeColorProperty);
+        yield return static () => (GeometrySamples.Curve, GeometryView.SurfaceColorProperty);
+        yield return static () => (GeometrySamples.Curve, GeometryView.CurveColorProperty);
+        yield return static () => (GeometrySamples.Curve, GeometryView.DirectionColorProperty);
+        yield return static () => (GeometrySamples.Point, GeometryView.XAxisColorProperty);
+        yield return static () => (GeometrySamples.Point, GeometryView.YAxisColorProperty);
+        yield return static () => (GeometrySamples.Point, GeometryView.ZAxisColorProperty);
+    }
+
+    public static IEnumerable<Func<Geometry3D>> GetGeometriesWithHiddenEdges()
+    {
+        yield return static () => GeometrySamples.Box;
+        yield return static () => GeometrySamples.Step;
+    }
+
+    public static IEnumerable<Func<CurveGeometry3D>> GetCurves()
+    {
+        yield return static () => GeometrySamples.Curve with { Diameter = null };
+        yield return static () => GeometrySamples.Loop with { Diameter = null };
+    }
+
+    public static IEnumerable<Func<(Geometry3D SmallGeometry, Geometry3D LargeGeometry)>> GetSizes()
+    {
+        yield return static () => (GeometrySamples.Rectangle, GeometrySamples.Rectangle with { Extrusion = 600 });
+        yield return static () => (GeometrySamples.Step, GeometrySamples.Step with { Scale = 4 });
+        yield return static () => (GeometrySamples.Curve, GeometrySamples.Curve with { Diameter = 150 });
+        yield return static () => (GeometrySamples.Point, GeometrySamples.Point with { AxisLength = 600 });
+    }
+
+    private static int FindPixel(int column, int row)
+    {
+        return row * Width + column;
+    }
+
+    private static int CountRedPixels(GeometryView view)
+    {
+        return view.ReadPixels(new PixelSize(Width, Height)).Count(static pixel => pixel == Colors.Red);
+    }
+
+    private static GeometryView CreateView(Geometry3D geometry, AvaloniaProperty<Color?> property, Color? color)
+    {
+        var view = new GeometryView
+        {
+            Geometry = geometry,
+            SurfaceColor = Colors.White,
+            EdgeColor = Colors.Black,
+            MeshColor = Colors.Black,
+            NormalColor = Colors.Black,
+            AxisColor = Colors.Black,
+            CurveColor = Colors.Black,
+            DirectionColor = Colors.Black,
+            XAxisColor = Colors.Black,
+            YAxisColor = Colors.Black,
+            ZAxisColor = Colors.Black
+        };
+        view.SetValue(property, color);
+
+        return view;
+    }
+}

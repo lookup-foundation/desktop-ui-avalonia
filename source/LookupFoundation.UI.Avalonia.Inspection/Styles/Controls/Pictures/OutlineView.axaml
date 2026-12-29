@@ -1,0 +1,19 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection">
+
+    <Design.PreviewWith>
+        <Border Width="256" Height="208">
+            <inspection:OutlineView />
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="{x:Type inspection:OutlineView}" TargetType="inspection:OutlineView">
+        <Setter Property="AccentBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+
+        <!-- The theme has no color for an arrow on an accent surface -->
+        <Setter Property="DirectionBrush" Value="#FF591E" />
+    </ControlTheme>
+
+</ResourceDictionary>

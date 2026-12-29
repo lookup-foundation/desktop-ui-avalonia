@@ -2,8 +2,9 @@ using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Running;
 using LookupFoundation.UI.Avalonia.Benchmarks.Controls;
+using LookupFoundation.UI.Avalonia.Benchmarks.Inspection;
 
 var configuration = ManualConfig.Create(DefaultConfig.Instance)
     .AddDiagnoser(MemoryDiagnoser.Default);
 
-BenchmarkRunner.Run<EqualPanelBenchmark>(configuration, args);
+BenchmarkRunner.Run([typeof(EqualPanelBenchmark), typeof(MeshPictureBenchmark), typeof(PictureBenchmark)], configuration, args);

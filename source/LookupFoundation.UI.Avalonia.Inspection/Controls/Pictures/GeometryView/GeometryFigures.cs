@@ -1,0 +1,216 @@
+using Avalonia;
+
+namespace LookupFoundation.UI.Avalonia.Inspection;
+
+/// <summary>
+///     Creates the figures of a geometry.
+/// </summary>
+internal static class GeometryFigures
+{
+    /// <summary>
+    ///     The half side of a plane through a point in relation to the length of an axis.
+    /// </summary>
+    /// <remarks>With this relation, the head of an axis is outside the planes.</remarks>
+    private const double PlaneShare = 1 / 1.8;
+
+    /// <summary>
+    ///     Creates the figures with the sizes of a geometry.
+    /// </summary>
+    /// <param name="geometry">The geometry.</param>
+    /// <returns>The figures, or an empty list if the geometry contains nothing to draw.</returns>
+    public static IReadOnlyList<GeometryFigure> Create(Geometry3D? geometry)
+    {
+        return geometry switch
+        {
+            BoxGeometry3D box => CreateBox(box.Minimum, box.Maximum),
+            MeshGeometry3D mesh => [.. CreateMesh(SelectCorners(mesh.Positions, mesh.TriangleIndices), mesh.Extrusion)],
+            SolidGeometry3D solid => CreateSolid(SelectCorners(solid.Positions, solid.TriangleIndices), SelectLines(solid.Edges), solid.Scale),
+            CurveGeometry3D curve => CreateCurve(SelectLines(curve.Lines), curve.Diameter),
+            PointGeometry3D point => CreatePoint(point.AxisLength),
+            null => []
+        };
+    }
+
+    private static Vector3D[] SelectCorners(IReadOnlyList<Vector3D> positions, IReadOnlyList<int> triangleIndices)
+    {
+        return [.. triangleIndices.Chunk(3).Where(triangle => triangle.Length == 3 && triangle.All(index => index >= 0 && index < positions.Count)).SelectMany(static triangle => triangle).Select(index => positions[index])];
+    }
+
+    // One point has no direction and no length
+    private static Vector3D[][] SelectLines(IReadOnlyList<IReadOnlyList<Vector3D>> lines)
+    {
+        return [.. lines.Where(static line => line.Count > 1).Select(static line => line.ToArray())];
+    }
+
+    private static GeometryFigure[] CreateBox(Vector3D minimum, Vector3D maximum)
+    {
+        Vector3D[] corners =
+        [
+            new(minimum.X, minimum.Y, minimum.Z),
+            new(maximum.X, minimum.Y, minimum.Z),
+            new(maximum.X, maximum.Y, minimum.Z),
+            new(minimum.X, maximum.Y, minimum.Z),
+            new(minimum.X, minimum.Y, maximum.Z),
+            new(maximum.X, minimum.Y, maximum.Z),
+            new(maximum.X, maximum.Y, maximum.Z),
+            new(minimum.X, maximum.Y, maximum.Z)
+        ];
+        int[] triangles =
+        [
+            0, 3, 2, 0, 2, 1,
+            4, 5, 6, 4, 6, 7,
+            0, 1, 5, 0, 5, 4,
+            1, 2, 6, 1, 6, 5,
+            2, 3, 7, 2, 7, 6,
+            3, 0, 4, 3, 4, 7
+        ];
+        int[][] edges =
+        [
+            [0, 1, 2, 3, 0],
+            [4, 5, 6, 7, 4],
+            [0, 4],
+            [1, 5],
+            [2, 6],
+            [3, 7]
+        ];
+
+        return
+        [
+            new SurfaceFigure(GeometryPart.Surface, Select(triangles)),
+            new EdgesFigure(GeometryPart.Edges, Array.ConvertAll(edges, Select)),
+            new CornerAxesFigure(minimum, Sign: 1),
+            new CornerAxesFigure(maximum, Sign: -1)
+        ];
+
+        Vector3D[] Select(int[] indices) => Array.ConvertAll(indices, index => corners[index]);
+    }
+
+    private static IEnumerable<GeometryFigure> CreateMesh(Vector3D[] corners, double extrusion)
+    {
+        if (corners.Length == 0)
+        {
+            yield break;
+        }
+
+        var normals = extrusion == 0 ? null : GetNormals(corners);
+        var movedCorners = Array.ConvertAll(corners, Move);
+
+        yield return new SurfaceFigure(GeometryPart.Surface, movedCorners);
+        yield return new TrianglesFigure(movedCorners);
+
+        if (FindCommonNormal(corners) is { } normal)
+        {
+            yield return normal with { Origin = normal.Origin + normal.Direction * extrusion };
+        }
+
+        if (normals is not null)
+        {
+            // Lines connect the border of the moved surface with the border of the mesh
+            var border = GetBorder(corners);
+
+            yield return new EdgesFigure(GeometryPart.Mesh, [.. border, .. border.Select(side => new[] { side[0], Move(side[0]) })]);
+        }
+
+        Vector3D Move(Vector3D corner) => normals is null ? corner : corner + normals[corner] * extrusion;
+    }
+
+    // The length of the cross product is proportional to the area of its triangle. A closed mesh has no common normal.
+    private static NormalFigure? FindCommonNormal(Vector3D[] corners)
+    {
+        var normal = default(Vector3D);
+        var center = default(Vector3D);
+        var area = 0d;
+
+        for (var index = 0; index < corners.Length; index += 3)
+        {
+            var (first, second, third) = (corners[index], corners[index + 1], corners[index + 2]);
+            var product = (second - first).Cross(third - first);
+            var length = product.Length;
+
+            normal += product;
+            center += (first + second + third) * (length / 3);
+            area += length;
+        }
+
+        return normal.Length > area / 2 ? new NormalFigure(center * (1 / area), Vector3D.Normalize(normal)) : null;
+    }
+
+    private static Dictionary<Vector3D, Vector3D> GetNormals(Vector3D[] corners)
+    {
+        var normals = new Dictionary<Vector3D, Vector3D>();
+
+        for (var index = 0; index < corners.Length; index += 3)
+        {
+            var normal = (corners[index + 1] - corners[index]).Cross(corners[index + 2] - corners[index]);
+
+            foreach (var corner in corners.AsSpan(index, 3))
+            {
+                normals[corner] = normals.GetValueOrDefault(corner) + normal;
+            }
+        }
+
+        return normals.ToDictionary(static pair => pair.Key, static pair => Vector3D.Normalize(pair.Value));
+    }
+
+    // Two triangles have a common side in opposite directions, and a side of the border belongs to one triangle
+    private static Vector3D[][] GetBorder(Vector3D[] corners)
+    {
+        var sides = new HashSet<(Vector3D Start, Vector3D End)>();
+
+        for (var index = 0; index < corners.Length; index++)
+        {
+            sides.Add((corners[index], corners[index % 3 == 2 ? index - 2 : index + 1]));
+        }
+
+        return [.. sides.Where(side => !sides.Contains((side.End, side.Start))).Select(static side => new[] { side.Start, side.End })];
+    }
+
+    private static GeometryFigure[] CreateSolid(Vector3D[] corners, Vector3D[][] edges, double scale)
+    {
+        // A solid can have only edges
+        var points = corners.Length > 0 ? corners : [.. edges.SelectMany(static edge => edge)];
+        if (points.Length == 0)
+        {
+            return [];
+        }
+
+        var minimum = points.Aggregate(static (first, second) => new Vector3D(Math.Min(first.X, second.X), Math.Min(first.Y, second.Y), Math.Min(first.Z, second.Z)));
+        var maximum = points.Aggregate(static (first, second) => new Vector3D(Math.Max(first.X, second.X), Math.Max(first.Y, second.Y), Math.Max(first.Z, second.Z)));
+        var center = (minimum + maximum) * 0.5;
+
+        return
+        [
+            new SurfaceFigure(GeometryPart.Surface, Array.ConvertAll(corners, Move)),
+            new EdgesFigure(GeometryPart.Edges, Array.ConvertAll(edges, edge => Array.ConvertAll(edge, Move)))
+        ];
+
+        Vector3D Move(Vector3D corner) => center + (corner - center) * scale;
+    }
+
+    private static GeometryFigure[] CreateCurve(Vector3D[][] lines, double? diameter)
+    {
+        return lines.Length == 0 ? [] : [new TubeFigure(lines, diameter), new CurvesFigure(lines), new DirectionsFigure(lines)];
+    }
+
+    private static GeometryFigure[] CreatePoint(double axisLength)
+    {
+        var (x, y, z) = (new Vector3D(axisLength, 0, 0), new Vector3D(0, axisLength, 0), new Vector3D(0, 0, axisLength));
+
+        return
+        [
+            CreatePlane(GeometryPart.XAxis, x * PlaneShare, y * PlaneShare),
+            CreatePlane(GeometryPart.YAxis, y * PlaneShare, z * PlaneShare),
+            CreatePlane(GeometryPart.ZAxis, z * PlaneShare, x * PlaneShare),
+            new AxisFigure(GeometryPart.XAxis, x),
+            new AxisFigure(GeometryPart.YAxis, y),
+            new AxisFigure(GeometryPart.ZAxis, z)
+        ];
+
+        static SurfaceFigure CreatePlane(GeometryPart axis, Vector3D direction, Vector3D side)
+        {
+            var (first, second, third, fourth) = (direction + side, side - direction, -direction - side, direction - side);
+
+            return new SurfaceFigure(axis, [first, second, third, first, third, fourth], IsPlane: true);
+        }
+    }
+}

@@ -1,0 +1,38 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection">
+
+    <Design.PreviewWith>
+        <Border Width="256" Height="160">
+            <inspection:MaterialLayersView
+                StartText="Outside"
+                EndText="Inside"
+                TotalText="250 mm">
+                <inspection:MaterialLayersView.Layers>
+                    <x:Array Type="inspection:MaterialLayer">
+                        <inspection:MaterialLayer>
+                            <x:Arguments>
+                                <x:Double>100</x:Double>
+                                <Color>IndianRed</Color>
+                            </x:Arguments>
+                        </inspection:MaterialLayer>
+                        <inspection:MaterialLayer>
+                            <x:Arguments>
+                                <x:Double>150</x:Double>
+                                <Color>Gainsboro</Color>
+                            </x:Arguments>
+                        </inspection:MaterialLayer>
+                    </x:Array>
+                </inspection:MaterialLayersView.Layers>
+            </inspection:MaterialLayersView>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="{x:Type inspection:MaterialLayersView}" TargetType="inspection:MaterialLayersView">
+        <Setter Property="LineBrush" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="LabelBrush" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        <Setter Property="TextElement.FontSize" Value="{DynamicResource CaptionTextBlockFontSize}" />
+    </ControlTheme>
+
+</ResourceDictionary>

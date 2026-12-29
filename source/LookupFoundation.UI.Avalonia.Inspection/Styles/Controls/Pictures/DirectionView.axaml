@@ -1,0 +1,18 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection">
+
+    <Design.PreviewWith>
+        <Border Width="256" Height="160">
+            <inspection:DirectionView Direction="0.6, 0, 0.8" />
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="{x:Type inspection:DirectionView}" TargetType="inspection:DirectionView">
+        <Setter Property="AccentBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+        <Setter Property="LabelBrush" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        <Setter Property="TextElement.FontSize" Value="{DynamicResource CaptionTextBlockFontSize}" />
+    </ControlTheme>
+
+</ResourceDictionary>
