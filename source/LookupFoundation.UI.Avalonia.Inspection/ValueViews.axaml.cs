@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
+using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 
 namespace LookupFoundation.UI.Avalonia.Inspection;
@@ -65,7 +66,19 @@ internal sealed class ValueViews : ResourceDictionary
     public Control CreateView(string key)
     {
         var template = (IDataTemplate)this[key]!;
+        var view = template.Build(param: null)!;
 
-        return template.Build(param: null)!;
+        if (key is QuantityKey or VectorKey)
+        {
+            view.AddHandler(ToolTip.ToolTipOpeningEvent, OnToolTipOpening);
+        }
+
+        return view;
+    }
+
+    private static void OnToolTipOpening(object? sender, CancelRoutedEventArgs eventArgs)
+    {
+        // The tooltip of a complete number would repeat the visible text
+        eventArgs.Cancel = !((TextBlock)sender!).TextLayout.TextLines.Any(static line => line.HasCollapsed);
     }
 }

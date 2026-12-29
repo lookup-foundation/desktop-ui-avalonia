@@ -53,27 +53,21 @@
     </ControlTheme>
 
     <DataTemplate x:Key="Quantity" x:DataType="inspection:QuantityValue">
-        <StackPanel
+        <TextBlock
             VerticalAlignment="Center"
-            Orientation="Horizontal"
-            Spacing="4">
-            <TextBlock Text="{Binding Number}" />
-            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Unit}" />
-        </StackPanel>
+            TextTrimming="CharacterEllipsis"
+            ToolTip.Tip="{Binding Text}">
+            <Run Text="{Binding Number, Mode=OneWay}" /><Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Unit, StringFormat=' {0}', Mode=OneWay}" />
+        </TextBlock>
     </DataTemplate>
 
     <DataTemplate x:Key="Vector" x:DataType="inspection:VectorValue">
-        <StackPanel
+        <TextBlock
             VerticalAlignment="Center"
-            Orientation="Horizontal"
-            Spacing="4">
-            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="X" />
-            <TextBlock Margin="0,0,8,0" Text="{Binding X}" />
-            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Y" />
-            <TextBlock Margin="0,0,8,0" Text="{Binding Y}" />
-            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Z" />
-            <TextBlock Text="{Binding Z}" />
-        </StackPanel>
+            TextTrimming="CharacterEllipsis"
+            ToolTip.Tip="{Binding Text}">
+            <Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="X " /><Run Text="{Binding X, Mode=OneWay}" /><Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="   Y " /><Run Text="{Binding Y, Mode=OneWay}" /><Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="   Z " /><Run Text="{Binding Z, Mode=OneWay}" />
+        </TextBlock>
     </DataTemplate>
 
     <DataTemplate x:Key="Null" x:DataType="inspection:NullValue">

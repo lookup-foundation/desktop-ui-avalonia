@@ -117,12 +117,53 @@ public sealed class ValueTemplatesTests
         SetVariant(window, variantName);
 
         // Assert
-        var texts = FindAll<TextBlock>(control);
+        var runs = FindAll<TextBlock>(control).Single().Inlines!.OfType<Run>().ToList();
         using (Assert.Multiple())
         {
-            await Assert.That(texts[0].Foreground).IsEqualTo(window.Window.Foreground);
-            await Assert.That(texts[1].Foreground).IsEqualTo(FindBrush(control, "TextFillColorSecondaryBrush"));
+            await Assert.That(runs[0].Foreground).IsEqualTo(window.Window.Foreground);
+            await Assert.That(runs[1].Foreground).IsEqualTo(FindBrush(control, "TextFillColorSecondaryBrush"));
         }
+    }
+
+    [Test]
+    [MethodDataSource(nameof(GetNumbers))]
+    public async Task Content_NumbersInANarrowCell_EndsWithAnEllipsisAndATooltip(FormattedValue value)
+    {
+        // Arrange
+        var control = CreateControl(value);
+        using var window = ControlWindow.Show(control);
+        var textBlock = FindAll<TextBlock>(control).Single();
+        var completeWidth = textBlock.Bounds.Width;
+
+        // Act
+        control.Width = completeWidth - 1;
+        Dispatcher.UIThread.RunJobs();
+        ToolTip.SetIsOpen(textBlock, value: true);
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(textBlock.TextLayout.TextLines.Single().HasCollapsed).IsTrue();
+            await Assert.That(textBlock.TextLayout.Width).IsLessThan(completeWidth);
+            await Assert.That(ToolTip.GetIsOpen(textBlock)).IsTrue();
+            await Assert.That(ToolTip.GetTip(textBlock)).IsEqualTo(value.Text);
+        }
+    }
+
+    [Test]
+    [MethodDataSource(nameof(GetNumbers))]
+    public async Task Content_CompleteNumbers_OpenNoTooltip(FormattedValue value)
+    {
+        // Arrange
+        var control = CreateControl(value);
+        using var window = ControlWindow.Show(control);
+        var textBlock = FindAll<TextBlock>(control).Single();
+
+        // Act
+        ToolTip.SetIsOpen(textBlock, value: true);
+
+        // Assert
+        await Assert.That(ToolTip.GetIsOpen(textBlock)).IsFalse();
     }
 
     [Test]
@@ -285,10 +326,16 @@ public sealed class ValueTemplatesTests
         }
     }
 
+    public static IEnumerable<Func<FormattedValue>> GetNumbers()
+    {
+        yield return () => new QuantityValue("5000.25", "mm");
+        yield return () => new VectorValue("0.3420201433", "-0.9396926208", "0");
+    }
+
     public static IEnumerable<Func<(FormattedValue, string)>> GetVisibleTexts()
     {
         yield return () => (new QuantityValue("5000", "mm"), "5000 mm");
-        yield return () => (new VectorValue("0", "-1", "0"), "X 0 Y -1 Z 0");
+        yield return () => (new VectorValue("0", "-1", "0"), "X 0   Y -1   Z 0");
         yield return () => (new NullValue(), "null");
         yield return () => (new NullValue(NullValueKind.Text), "null");
         yield return () => (new NullValue(NullValueKind.Color), "null");
