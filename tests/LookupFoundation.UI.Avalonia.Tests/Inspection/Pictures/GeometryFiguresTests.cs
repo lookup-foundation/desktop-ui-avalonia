@@ -1,5 +1,6 @@
 using Avalonia;
 using LookupFoundation.UI.Avalonia.Inspection;
+using TUnit.Assertions.Enums;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 
@@ -106,6 +107,67 @@ public sealed class GeometryFiguresTests
         await Assert.That(figures.OfType<AxisFigure>().First().End).IsEqualTo(new Vector3D(180, 0, 0));
         await Assert.That(plane.X).IsEqualTo(100).Within(Tolerance);
         await Assert.That(plane.Y).IsEqualTo(100).Within(Tolerance);
+    }
+
+    [Test]
+    public async Task Create_OpenChain_HasOneTubeAndEachDirection()
+    {
+        // Arrange
+        var chain = new CurveGeometry3D([[new(0, 0, 0), new(900, 0, 0)], [new(900, 0, 0), new(900, 600, 0)], [new(900, 600, 0), new(0, 600, 0)]]);
+
+        // Act
+        var figures = GeometryFigures.Create(chain);
+
+        // Assert
+        var lines = figures.OfType<TubeFigure>().Single().Lines;
+
+        await Assert.That(lines).HasSingleItem();
+        await Assert.That(lines[0]).IsEquivalentTo([new Vector3D(0, 0, 0), new Vector3D(900, 0, 0), new Vector3D(900, 600, 0), new Vector3D(0, 600, 0)], CollectionOrdering.Matching);
+        await Assert.That(figures.OfType<DirectionsFigure>().Single().Lines).Count().IsEqualTo(3);
+    }
+
+    [Test]
+    public async Task Create_ClosedChainWithRoundingError_EndsAtItsStart()
+    {
+        // Arrange
+        const double error = 1e-10;
+        var chain = new CurveGeometry3D([[new(0, 0, 0), new(900, 0, 0)], [new(900, error, 0), new(900, 600, 0)], [new(900, 600, error), new(error, 0, 0)]]);
+
+        // Act
+        var figures = GeometryFigures.Create(chain);
+
+        // Assert
+        var lines = figures.OfType<TubeFigure>().Single().Lines;
+
+        await Assert.That(lines).HasSingleItem();
+        await Assert.That(lines[0]).IsEquivalentTo([new Vector3D(0, 0, 0), new Vector3D(900, 0, 0), new Vector3D(900, 600, 0), new Vector3D(0, 0, 0)], CollectionOrdering.Matching);
+    }
+
+    [Test]
+    public async Task Create_SeparateCurves_HasSeparateTubes()
+    {
+        // Arrange
+        var curves = new CurveGeometry3D([[new(0, 0, 0), new(900, 0, 0)], [new(900, 1, 0), new(900, 600, 0)]]);
+
+        // Act
+        var figures = GeometryFigures.Create(curves);
+
+        // Assert
+        await Assert.That(figures.OfType<TubeFigure>().Single().Lines).IsEquivalentTo(curves.Lines, CollectionOrdering.Matching);
+    }
+
+    [Test]
+    public async Task Create_CurveAtStartOfClosedContour_HasSeparateTube()
+    {
+        // Arrange
+        Vector3D[] contour = [new(0, 0, 0), new(900, 0, 0), new(900, 600, 0), new(0, 0, 0)];
+        var curves = new CurveGeometry3D([contour, [new(0, 0, 0), new(0, 600, 0)]]);
+
+        // Act
+        var figures = GeometryFigures.Create(curves);
+
+        // Assert
+        await Assert.That(figures.OfType<TubeFigure>().Single().Lines).Count().IsEqualTo(2);
     }
 
     [Test]

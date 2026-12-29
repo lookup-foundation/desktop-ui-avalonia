@@ -208,6 +208,27 @@ public sealed class GeometryViewTests
     }
 
     [Test]
+    [MethodDataSource(nameof(GetCurves))]
+    public async Task Render_ChainOfCurves_HasTubeOfOneCurve(CurveGeometry3D curve)
+    {
+        // Arrange
+        var thickCurve = curve with { Diameter = 150 };
+        var chain = thickCurve with { Lines = [.. curve.Lines.SelectMany(static line => line.Zip(line.Skip(1), static (start, end) => new[] { start, end }))] };
+        var view = CreateView(chain, GeometryView.DirectionColorProperty, color: null);
+        view.CurveColor = null;
+
+        // Act
+        var chainPixels = view.ReadPixels(new PixelSize(Width, Height));
+        view.Geometry = thickCurve;
+        var curvePixels = view.ReadPixels(new PixelSize(Width, Height));
+
+        // Assert
+        await Assert.That(chain.Lines.Count).IsGreaterThan(1);
+        await Assert.That(chainPixels).Contains(Colors.White);
+        await Assert.That(chainPixels.SequenceEqual(curvePixels)).IsTrue();
+    }
+
+    [Test]
     [MethodDataSource(nameof(GetSizes))]
     public async Task Render_ChangedSize_ChangesPictureOnlyInFrame(Geometry3D smallGeometry, Geometry3D largeGeometry)
     {

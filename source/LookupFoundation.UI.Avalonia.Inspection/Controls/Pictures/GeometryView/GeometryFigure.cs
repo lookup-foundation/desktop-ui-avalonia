@@ -75,7 +75,7 @@ internal sealed record SurfaceFigure(GeometryPart Part, Vector3D[] Corners, bool
 /// <summary>
 ///     Represents a tube around lines with the opacity of the geometry.
 /// </summary>
-/// <param name="Lines">The points of each line.</param>
+/// <param name="Lines">The points of each line. Connected curves are one line, and the last point of a closed line is its first point.</param>
 /// <param name="Diameter">The diameter in the units of the geometry, or <see langword="null" /> for a tube with a constant thickness in the picture.</param>
 internal sealed record TubeFigure(IReadOnlyList<Vector3D[]> Lines, double? Diameter) : GeometryFigure(GeometryPart.Surface);
 

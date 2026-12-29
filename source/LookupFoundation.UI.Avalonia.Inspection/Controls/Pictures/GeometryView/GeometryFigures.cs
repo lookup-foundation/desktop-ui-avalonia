@@ -14,6 +14,12 @@ internal static class GeometryFigures
     private const double PlaneShare = 1 / 1.8;
 
     /// <summary>
+    ///     The largest distance between two connected curves in relation to the size of the geometry.
+    /// </summary>
+    /// <remarks>The rounding error of a coordinate is smaller, and this distance is invisible in a picture.</remarks>
+    private const double ConnectionTolerance = 1e-9;
+
+    /// <summary>
     ///     Creates the figures with the sizes of a geometry.
     /// </summary>
     /// <param name="geometry">The geometry.</param>
@@ -174,8 +180,8 @@ internal static class GeometryFigures
             return [];
         }
 
-        var minimum = points.Aggregate(static (first, second) => new Vector3D(Math.Min(first.X, second.X), Math.Min(first.Y, second.Y), Math.Min(first.Z, second.Z)));
-        var maximum = points.Aggregate(static (first, second) => new Vector3D(Math.Max(first.X, second.X), Math.Max(first.Y, second.Y), Math.Max(first.Z, second.Z)));
+        var minimum = points.Aggregate(Vector3D.Min);
+        var maximum = points.Aggregate(Vector3D.Max);
         var center = (minimum + maximum) * 0.5;
 
         return
@@ -189,7 +195,38 @@ internal static class GeometryFigures
 
     private static GeometryFigure[] CreateCurve(Vector3D[][] lines, double? diameter)
     {
-        return lines.Length == 0 ? [] : [new TubeFigure(lines, diameter), new CurvesFigure(lines), new DirectionsFigure(lines)];
+        return lines.Length == 0 ? [] : [new TubeFigure(ConnectLines(lines), diameter), new CurvesFigure(lines), new DirectionsFigure(lines)];
+    }
+
+    // A tube of separate lines has a gap on the outer side of each bend
+    private static Vector3D[][] ConnectLines(Vector3D[][] lines)
+    {
+        var points = lines.SelectMany(static line => line).ToArray();
+        var tolerance = Vector3D.Distance(points.Aggregate(Vector3D.Min), points.Aggregate(Vector3D.Max)) * ConnectionTolerance;
+        var chains = new List<List<Vector3D>>();
+
+        foreach (var line in lines)
+        {
+            if (chains is [.., var chain] && !IsClosed(chain) && AreConnected(chain[^1], line[0]))
+            {
+                chain.AddRange(line.Skip(1));
+            }
+            else
+            {
+                chains.Add([.. line]);
+            }
+        }
+
+        foreach (var chain in chains.Where(IsClosed))
+        {
+            chain[^1] = chain[0];
+        }
+
+        return [.. chains.Select(static chain => chain.ToArray())];
+
+        bool IsClosed(List<Vector3D> chain) => AreConnected(chain[^1], chain[0]);
+
+        bool AreConnected(Vector3D end, Vector3D start) => Vector3D.Distance(end, start) <= tolerance;
     }
 
     private static GeometryFigure[] CreatePoint(double axisLength)
