@@ -113,6 +113,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<ProgressRingViewModel>();
             builder.Services.TryAddScoped<SkeletonViewModel>();
             builder.Services.TryAddScoped<LabelViewModel>();
+            builder.Services.TryAddScoped<MarkdownViewViewModel>();
             builder.Services.TryAddScoped<NumericUpDownViewModel>();
             builder.Services.TryAddScoped<PasswordBoxViewModel>();
             builder.Services.TryAddScoped<TextBlockViewModel>();
