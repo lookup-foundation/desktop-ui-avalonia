@@ -50,6 +50,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<ToggleButtonViewModel>();
             builder.Services.TryAddScoped<ToggleSwitchViewModel>();
             builder.Services.TryAddScoped<DataGridViewModel>();
+            builder.Services.TryAddScoped<KeyValueListViewModel>();
             builder.Services.TryAddScoped<ListBoxViewModel>();
             builder.Services.TryAddScoped<ProChartViewViewModel>();
             builder.Services.TryAddScoped<TableViewViewModel>();

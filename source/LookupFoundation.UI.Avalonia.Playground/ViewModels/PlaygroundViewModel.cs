@@ -255,6 +255,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "KeyValueList",
+                        Description = "Keys and values in two columns, with text you can select and copy.",
+                        PageType = typeof(KeyValueListPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "ProChartView",
                         Description = "Columns and bars that show how often each value occurs.",
                         PageType = typeof(ProChartViewPage)

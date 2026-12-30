@@ -1,0 +1,134 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Collections.KeyValueListPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:collections="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Collections"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="collections:KeyValueListViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Key value list"
+                Description="The values start at one line after the longest key. Drag Width to make the list narrow: each value moves below its key."
+                XamlCode="{Binding Xaml}">
+                <ui:KeyValueList Width="{Binding Width}" HorizontalAlignment="Left">
+                    <ui:KeyValueItem Key="Name" Value="{Binding City.Name}" />
+                    <ui:KeyValueItem Key="Country" Value="{Binding City.Country}" />
+                    <ui:KeyValueItem Key="Continent" Value="{Binding City.Continent}" />
+                    <ui:KeyValueItem Key="Population" Value="{Binding City.Population, StringFormat=N0}" />
+                </ui:KeyValueList>
+                <controls:ControlExample.Options>
+                    <controls:OptionSlider
+                        Header="Width"
+                        Minimum="80"
+                        Maximum="280"
+                        SmallChange="2"
+                        TickFrequency="20"
+                        Value="{Binding Width}" />
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Long texts"
+                Description="A long key moves the values of all items to the right. A long value continues on the next line, below the start of the value."
+                XamlCode="{Binding LongTextsXaml}">
+                <ui:KeyValueList>
+                    <ui:KeyValueItem Key="Name" Value="{Binding City.Name}" />
+                    <ui:KeyValueItem Key="People who live in the city" Value="{Binding City.Population, StringFormat=N0}" />
+                    <ui:KeyValueItem Key="Description" Value="{Binding Description}" />
+                </ui:KeyValueList>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Value that loads"
+                Description="Set IsLoading to show a skeleton in the place of the value. Clear the check box: the value arrives, and the other items have the same place as before."
+                XamlCode="{Binding LoadingXaml}">
+                <ui:KeyValueList>
+                    <ui:KeyValueItem Key="Name" Value="{Binding City.Name}" />
+                    <ui:KeyValueItem
+                        IsLoading="{Binding IsLoading}"
+                        Key="Population"
+                        Value="{Binding Population}" />
+                    <ui:KeyValueItem Key="Country" Value="{Binding City.Country}" />
+                </ui:KeyValueList>
+                <controls:ControlExample.Options>
+                    <CheckBox Content="IsLoading" IsChecked="{Binding IsLoading}" />
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Bound items"
+                Description="Set ItemsSource to the data and ItemContainerTheme to a theme that binds Key and Value. Here, the items are the properties of a product."
+                XamlCode="{Binding ItemsXaml}">
+                <ui:KeyValueList ItemsSource="{Binding Properties}">
+                    <ui:KeyValueList.ItemContainerTheme>
+                        <ControlTheme
+                            x:DataType="sampleData:ProductProperty"
+                            BasedOn="{StaticResource {x:Type ui:KeyValueItem}}"
+                            TargetType="ui:KeyValueItem">
+                            <Setter Property="Key" Value="{Binding Name}" />
+                            <Setter Property="Value" Value="{Binding Value}" />
+                        </ControlTheme>
+                    </ui:KeyValueList.ItemContainerTheme>
+                </ui:KeyValueList>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Selection and clipboard"
+                Description="Drag across a value to select its text. Copy a complete value with Ctrl+C and paste it into the text box: the text comes from ClipboardText and has all digits. A copy of a part has only the selected text."
+                XamlCode="{Binding ClipboardXaml}">
+                <StackPanel Spacing="12">
+                    <ui:KeyValueList>
+                        <ui:KeyValueItem
+                            ClipboardText="24.3817264"
+                            Key="Length"
+                            Value="24.38 m" />
+                        <ui:KeyValueItem
+                            ClipboardText="7.0912458"
+                            Key="Weight"
+                            Value="7.09 kg" />
+                    </ui:KeyValueList>
+                    <TextBox
+                        Width="200"
+                        HorizontalAlignment="Left"
+                        PlaceholderText="Paste a value" />
+                </StackPanel>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Values of several lists"
+                Description="Set the same MinKeyWidth in several lists to start all their values at one line. Drag the slider to 0 to see each list with its own width."
+                XamlCode="{Binding SectionsXaml}">
+                <StackPanel Spacing="12">
+                    <ui:KeyValueList MinKeyWidth="{Binding MinKeyWidth}">
+                        <ui:KeyValueItem Key="Name" Value="{Binding City.Name}" />
+                        <ui:KeyValueItem Key="Country" Value="{Binding City.Country}" />
+                    </ui:KeyValueList>
+                    <ui:KeyValueList MinKeyWidth="{Binding MinKeyWidth}">
+                        <ui:KeyValueItem Key="Population" Value="{Binding City.Population, StringFormat=N0}" />
+                        <ui:KeyValueItem Key="Area" Value="{Binding City.Area, StringFormat='{}{0:N0} km²'}" />
+                    </ui:KeyValueList>
+                </StackPanel>
+                <controls:ControlExample.Options>
+                    <controls:OptionSlider
+                        Header="MinKeyWidth"
+                        Minimum="0"
+                        Maximum="160"
+                        SmallChange="2"
+                        TickFrequency="20"
+                        Value="{Binding MinKeyWidth}" />
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>
