@@ -48,7 +48,7 @@ internal sealed class MarkdownWindow : IDisposable
             });
         }
 
-        // The view finds its theme when the window receives it
+        // The view has its theme after it is attached to the window
         Window.Content = new ScrollViewer { Content = View };
         Window.Show();
         Dispatcher.UIThread.RunJobs();
@@ -135,11 +135,11 @@ internal sealed class MarkdownWindow : IDisposable
     }
 
     /// <summary>
-    ///     Gets the place of a visual in the window.
+    ///     Gets the bounds of a visual in the window.
     /// </summary>
     /// <param name="visual">A visual of the window.</param>
     /// <returns>The rectangle in the coordinates of the window.</returns>
-    public Rect GetPlace(Visual visual)
+    public Rect GetBounds(Visual visual)
     {
         return new Rect(visual.Bounds.Size).TransformToAABB(visual.TransformToVisual(Window)!.Value);
     }
@@ -159,12 +159,12 @@ internal sealed class MarkdownWindow : IDisposable
     }
 
     /// <summary>
-    ///     Starts to count the drawings of the text.
+    ///     Starts to count the renders of the text.
     /// </summary>
     /// <returns>The counter, which starts at zero.</returns>
-    public DrawingCounter CountDrawings()
+    public RenderCounter CountRenders()
     {
-        var counter = new DrawingCounter(Text.RenderController);
+        var counter = new RenderCounter(Text.RenderController);
         Text.RenderController = counter;
         Dispatcher.UIThread.RunJobs();
         counter.Count = 0;
@@ -216,13 +216,13 @@ internal sealed class MarkdownWindow : IDisposable
     }
 
     /// <summary>
-    ///     Represents a controller that counts the drawings of a text.
+    ///     Represents a controller that counts the renders of a text.
     /// </summary>
-    /// <param name="controller">The controller that draws the text.</param>
-    internal sealed class DrawingCounter(IMarkdownRenderController controller) : IMarkdownRenderController
+    /// <param name="controller">The controller that renders the text.</param>
+    internal sealed class RenderCounter(IMarkdownRenderController controller) : IMarkdownRenderController
     {
         /// <summary>
-        ///     Gets or sets the number of drawings.
+        ///     Gets or sets the number of renders.
         /// </summary>
         public int Count { get; set; }
 

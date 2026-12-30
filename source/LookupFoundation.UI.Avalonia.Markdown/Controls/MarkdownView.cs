@@ -8,16 +8,16 @@ using ProMarkdown.Controls;
 namespace LookupFoundation.UI.Avalonia.Markdown;
 
 /// <summary>
-///     Represents a view of a Markdown text that looks as on GitHub, in the colors and the fonts of the theme.
+///     Represents a view that renders a Markdown text in the style of GitHub, with the colors and the fonts of the theme.
 /// </summary>
 /// <remarks>
 ///     <para>
-///         The view shows headings, lists, tasks, quotes, alerts, code, tables, links, and pictures.
-///         It reads the HTML tags <c>br</c>, <c>img</c>, <c>picture</c>, and <c>kbd</c>, hides an HTML comment, and shows each other tag as text.
+///         The view renders headings, lists, tasks, quotes, alerts, code, tables, links, and pictures.
+///         It parses the HTML tags <c>br</c>, <c>img</c>, <c>picture</c>, and <c>kbd</c>, hides an HTML comment, and shows each other tag as text.
 ///     </para>
 ///     <para>
 ///         The view loads the pictures of the text from the network.
-///         It shows the description, the address, and the reason in the place of a picture that isn't available.
+///         If a picture fails to load, the view shows its description, its address, and the error.
 ///     </para>
 ///     <para>
 ///         The height of the view is the height of its text.
@@ -29,7 +29,7 @@ namespace LookupFoundation.UI.Avalonia.Markdown;
 public partial class MarkdownView : TemplatedControl
 {
     /// <summary>
-    ///     The name of the template part that draws the text.
+    ///     The name of the template part that renders the text.
     /// </summary>
     private const string TextPartName = "PART_Text";
 
@@ -71,7 +71,7 @@ public partial class MarkdownView : TemplatedControl
         }
         else if (change.Property == FontFamilyProperty || change.Property == FontSizeProperty || change.Property == ForegroundProperty || change.Property == ThemeVariantScope.ActualThemeVariantProperty)
         {
-            // TODO: Remove this branch when ProMarkdown draws the text once after several changes. Version 0.3.3 draws the complete text after each change, and a control that leaves its window changes all of these properties.
+            // TODO: Remove this branch when ProMarkdown renders the text once after several changes. Version 0.3.3 renders the complete text after each change, and all of these properties change when a control is removed from its window.
             _text?.Markdown = null;
             InvalidateMeasure();
         }

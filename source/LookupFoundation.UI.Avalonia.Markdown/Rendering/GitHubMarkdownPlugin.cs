@@ -13,7 +13,7 @@ using ProMarkdown.Services;
 namespace LookupFoundation.UI.Avalonia.Markdown.Rendering;
 
 /// <summary>
-///     Reads the syntax, the HTML tags, and the links of a text as GitHub does.
+///     Parses the syntax, the HTML tags, and the links of a text by the rules of GitHub.
 /// </summary>
 /// <param name="isDark">A value indicating whether a picture with several sources shows the source of the dark theme.</param>
 internal sealed partial class GitHubMarkdownPlugin(bool isDark) : IMarkdownPlugin, IMarkdownParserPlugin
@@ -39,7 +39,7 @@ internal sealed partial class GitHubMarkdownPlugin(bool isDark) : IMarkdownPlugi
     /// <inheritdoc />
     public void Configure(MarkdownPipelineBuilder builder)
     {
-        // GitHub draws quotation marks, dots, dashes, ":)", "x^2", and text between two lines without a change
+        // GitHub renders quotation marks, dots, dashes, ":)", "x^2", and text between two lines without a change
         builder.Extensions.TryRemove<SmartyPantsExtension>();
         builder.Extensions.TryRemove<YamlFrontMatterExtension>();
         builder.Extensions.Replace<EmojiExtension>(new EmojiExtension(new EmojiMapping(enableSmileys: false)));
@@ -65,7 +65,7 @@ internal sealed partial class GitHubMarkdownPlugin(bool isDark) : IMarkdownPlugi
         }
     }
 
-    // TODO: Remove the tags that ProMarkdown draws. Version 0.3.3 shows each tag as text.
+    // TODO: Remove the tags that ProMarkdown renders. Version 0.3.3 shows each tag as text.
     private void ReplaceInlines(MarkdownDocument document)
     {
         foreach (var inline in document.Descendants<Inline>().ToArray())
@@ -105,7 +105,7 @@ internal sealed partial class GitHubMarkdownPlugin(bool isDark) : IMarkdownPlugi
         }
     }
 
-    // The tag of the picture in the content is an image already, because it comes before the end tag
+    // The tag of the picture in the content is an image already, because it precedes the end tag
     private void ReplacePicture(HtmlInline endTag, IReadOnlyList<Inline> content)
     {
         if (content.OfType<LinkInline>().FirstOrDefault(static link => link.IsImage) is not { } picture)

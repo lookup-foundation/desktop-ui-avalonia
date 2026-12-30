@@ -5,7 +5,7 @@ using Humanizer;
 namespace LookupFoundation.UI.Avalonia.Playground.SampleData;
 
 /// <summary>
-///     Provides the <see cref="Faker" /> extension that writes the Markdown texts of the examples.
+///     Contains the <see cref="Faker" /> extension that generates the Markdown texts of the examples.
 /// </summary>
 [PublicAPI]
 public static class MarkdownSampleExtensions
@@ -23,11 +23,11 @@ public static class MarkdownSampleExtensions
     /// <summary>
     ///     Defines extensions for <see cref="Faker" />.
     /// </summary>
-    /// <param name="faker">The generator that draws the words, the numbers, and the pictures.</param>
+    /// <param name="faker">The generator of the words, the numbers, and the addresses of the pictures.</param>
     extension(Faker faker)
     {
         /// <summary>
-        ///     Writes one Markdown text for each element of the syntax, and a text with every element.
+        ///     Generates one Markdown text for each element of the syntax, and a text with every element.
         /// </summary>
         /// <returns>The texts. The first one contains every element.</returns>
         public IReadOnlyList<MarkdownSample> MarkdownSamples()
@@ -117,7 +117,7 @@ public static class MarkdownSampleExtensions
         private string WriteCode()
         {
             return $$"""
-                     Call `ToString` to write the {{faker.Hacker.Noun()}}.
+                     Call `ToString` to format the {{faker.Hacker.Noun()}}.
 
                      ```csharp
                      foreach (var product in products.Where(product => product.Price < {{faker.Random.Number(10, 100)}}))
@@ -147,7 +147,7 @@ public static class MarkdownSampleExtensions
             return $"""
                     ![{faker.Commerce.ProductName()}]({faker.WritePictureAddress(640, 360)})
 
-                    The width of a small picture is its own width:
+                    A small picture has its original size:
 
                     <img alt="{faker.Commerce.ProductName()}" src="{faker.WritePictureAddress(96, 96)}">
 
@@ -158,7 +158,7 @@ public static class MarkdownSampleExtensions
                       <img alt="{faker.Commerce.ProductName()}" src="{faker.WritePictureAddress(320, 180)}">
                     </picture>
 
-                    A picture that isn't available shows its description, its address, and the reason:
+                    If a picture fails to load, the view shows its description, its address, and the error:
 
                     ![{faker.Commerce.ProductName()}](https://example.com/picture.png)
                     """;

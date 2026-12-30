@@ -344,7 +344,7 @@ Put code into the project of its subject:
 * `tests/LookupFoundation.UI.Avalonia.Tests` — A test of the library, the theme, or an opt-in package.
 * `tests/LookupFoundation.UI.Avalonia.Playground.Tests` — A test of the playground that the gallery of a consumer uses.
 * `tests/LookupFoundation.UI.Avalonia.NativeAot` — The use of a shipped control in the Native AOT check.
-* `tests/LookupFoundation.UI.Avalonia.Benchmarks` — A benchmark of code that runs on each layout or each frame, or that draws a long document.
+* `tests/LookupFoundation.UI.Avalonia.Benchmarks` — A benchmark of code that runs on each layout or each frame, or that renders a long document.
 * `build` — A step of the build, the packages, or the release.
 
 ## Build and verify

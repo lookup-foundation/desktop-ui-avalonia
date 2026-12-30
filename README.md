@@ -18,7 +18,7 @@ Controls, icons, and navigation for Avalonia desktop applications based on the F
 - A sortable, groupable data grid built on ProDataGrid
 - A tree with columns built on TreeDataGrid, for thousands of rows
 - Column and bar charts built on ProCharts, in the colors of the theme
-- A view of a Markdown text that looks as on GitHub, built on ProMarkdown
+- A view that renders a Markdown text in the style of GitHub, built on ProMarkdown
 - One look for the numbers, colors, links, errors, and missing values of an inspected object
 - Native AOT and trimming support for the packages an application ships
 

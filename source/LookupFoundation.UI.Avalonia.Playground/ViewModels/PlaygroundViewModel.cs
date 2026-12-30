@@ -742,7 +742,7 @@ public partial class PlaygroundViewModel : ObservableObject
                     new NavigationItem
                     {
                         Header = "MarkdownView",
-                        Description = "Shows a Markdown text the way GitHub does.",
+                        Description = "Renders a Markdown text in the style of GitHub.",
                         PageType = typeof(MarkdownViewPage)
                     },
                     new NavigationItem

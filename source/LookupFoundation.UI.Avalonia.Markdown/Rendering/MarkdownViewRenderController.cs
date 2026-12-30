@@ -11,7 +11,7 @@ using ProMarkdown.Services;
 namespace LookupFoundation.UI.Avalonia.Markdown.Rendering;
 
 /// <summary>
-///     Draws a text with the plugins of this package, with the fonts of the view, and with the distances of GitHub.
+///     Renders a text with the plugins of this package, with the fonts of the view, and with the spacing of GitHub.
 /// </summary>
 /// <param name="view">The view that shows the text.</param>
 internal sealed class MarkdownViewRenderController(StyledElement view) : IMarkdownRenderController
@@ -55,7 +55,7 @@ internal sealed class MarkdownViewRenderController(StyledElement view) : IMarkdo
     private const double CheckBoxWidth = 24;
 
     /// <summary>
-    ///     The font that the package gives to the code.
+    ///     The font of the code in the package.
     /// </summary>
     private static readonly FontFamily PackageCodeFont = new("Cascadia Mono, Consolas, Courier New");
 
@@ -78,7 +78,7 @@ internal sealed class MarkdownViewRenderController(StyledElement view) : IMarkdo
         // Only a heading has the font of the system
         foreach (var heading in result.Inlines.OfType<InlineUIContainer>().Select(static container => container.Child).OfType<TextBlock>().Where(static text => text.FontFamily == FontFamily.Default))
         {
-            // TODO: Find the headings in another way when ProMarkdown draws them with the font of the control. Version 0.3.3 uses the font of the system.
+            // TODO: Find the headings in another way when ProMarkdown renders them with the font of the control. Version 0.3.3 uses the font of the system.
             heading.FontFamily = request.Context.FontFamily;
             heading.FontSize -= HeadingReduction;
         }
@@ -106,7 +106,7 @@ internal sealed class MarkdownViewRenderController(StyledElement view) : IMarkdo
         {
             if (element is Border border)
             {
-                // The border of a picture receives another content when the picture isn't available
+                // The border of a picture contains the error message after a failed loading
                 border.PropertyChanged += (_, eventArgs) =>
                 {
                     if (eventArgs.Property == Decorator.ChildProperty && border.Child is { } content)
@@ -148,17 +148,17 @@ internal sealed class MarkdownViewRenderController(StyledElement view) : IMarkdo
             }
             else
             {
-                // A picture has the place of the text
+                // The line contains only a picture
                 content.Margin = new Thickness(indent, content.Margin.Top, content.Margin.Right, content.Margin.Bottom);
             }
 
-            // A second line of an item has only spaces in the place of the marker
+            // The marker of a second line contains only spaces
             var isNextItem = index > 2 && inlines[index - 3] is InlineUIContainer { Child: Panel } && !(marker is SelectableTextBlock markerText && string.IsNullOrWhiteSpace(markerText.Inlines?.Text));
             inlines[index - 1] = new InlineUIContainer(new Panel { Margin = new Thickness(0, isNextItem ? ItemSpacing * fontSize : 0, 0, 0), Children = { marker, content } });
         }
     }
 
-    // The marker and the text start at the same place, therefore the clipboard receives them as one line
+    // The marker and the text have the same start position, therefore the clipboard receives them as one line
     private static void AlignMarker(Control marker, double indent, double lineHeight)
     {
         marker.HorizontalAlignment = HorizontalAlignment.Left;

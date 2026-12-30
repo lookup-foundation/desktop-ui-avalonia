@@ -75,7 +75,7 @@ internal sealed class PictureServer : IDisposable
             }
             catch (IOException)
             {
-                // The view cancels a request when it draws the text again
+                // The view cancels a request when it renders the text again
             }
         }
     }

@@ -112,11 +112,11 @@ public sealed class MarkdownViewTests
     }
 
     [Test]
-    public async Task Theme_Change_DrawsTextOnce()
+    public async Task Theme_Change_RendersTextOnce()
     {
         // Arrange
         using var window = new MarkdownWindow("Text");
-        var counter = window.CountDrawings();
+        var counter = window.CountRenders();
 
         // Act
         window.Window.RequestedThemeVariant = ThemeVariant.Dark;
@@ -127,11 +127,11 @@ public sealed class MarkdownViewTests
     }
 
     [Test]
-    public async Task View_LeavesWindow_DrawsNothingUntilReturn()
+    public async Task View_RemovedFromWindow_RendersNothingUntilReturn()
     {
         // Arrange
         using var window = new MarkdownWindow("Text");
-        var counter = window.CountDrawings();
+        var counter = window.CountRenders();
         var content = window.Window.Content;
 
         // Act
@@ -164,7 +164,7 @@ public sealed class MarkdownViewTests
         // Assert
         var lines = window.Find<SelectableTextBlock>().Where(static line => line.Inlines is { Count: > 0 }).ToArray();
         await Assert.That(lines.Select(MarkdownWindow.ReadText)).IsEquivalentTo(["First", "Second"], CollectionOrdering.Matching);
-        await Assert.That(window.GetPlace(lines[1]).Top).IsGreaterThan(window.GetPlace(lines[0]).Top);
+        await Assert.That(window.GetBounds(lines[1]).Top).IsGreaterThan(window.GetBounds(lines[0]).Top);
     }
 
     [Test]
@@ -247,14 +247,14 @@ public sealed class MarkdownViewTests
 
         // Assert
         var text = window.Find<SelectableTextBlock>().Last(static text => text.TextLayout.TextLines.Count > 1);
-        var place = window.GetPlace(text);
+        var bounds = window.GetBounds(text);
         using (Assert.Multiple())
         {
             await Assert.That(text.Padding.Left).IsGreaterThan(0).Because("the marker is in the padding of the text");
             await Assert.That(text.TextLayout.TextLines.Select(static line => line.Start).Distinct()).IsEquivalentTo([0.0]);
-            await Assert.That(place.Right).IsLessThanOrEqualTo(window.GetPlace(window.Text).Right);
+            await Assert.That(bounds.Right).IsLessThanOrEqualTo(window.GetBounds(window.Text).Right);
 
-            window.Window.MouseMove(new Point(place.Left + text.Padding.Left + 4, place.Bottom - 4));
+            window.Window.MouseMove(new Point(bounds.Left + text.Padding.Left + 4, bounds.Bottom - 4));
             await Assert.That($"{window.Text.Cursor}").IsEqualTo(nameof(StandardCursorType.Hand)).Because("the last line starts with a link");
         }
     }
@@ -273,8 +273,8 @@ public sealed class MarkdownViewTests
         // Assert
         var text = window.Find<SelectableTextBlock>().Single(static text => MarkdownWindow.ReadText(text).Trim() is "Text");
         var card = window.Find<Image>().Single().FindAncestorOfType<Border>()!;
-        await Assert.That(window.GetPlace(card).Left).IsEqualTo(window.GetPlace(text).Left + text.Padding.Left).Within(1);
-        await Assert.That(window.GetPlace(card).Right).IsLessThanOrEqualTo(window.GetPlace(window.Text).Right);
+        await Assert.That(window.GetBounds(card).Left).IsEqualTo(window.GetBounds(text).Left + text.Padding.Left).Within(1);
+        await Assert.That(window.GetBounds(card).Right).IsLessThanOrEqualTo(window.GetBounds(window.Text).Right);
     }
 
     [Test]
@@ -284,12 +284,12 @@ public sealed class MarkdownViewTests
         using var window = new MarkdownWindow("- [x] Text");
 
         // Assert
-        var box = window.GetPlace(window.Find<Border>().Single(static border => border.Name is "NormalRectangle"));
+        var box = window.GetBounds(window.Find<Border>().Single(static border => border.Name is "NormalRectangle"));
         var text = window.Find<SelectableTextBlock>().Single(static text => MarkdownWindow.ReadText(text) is "Text");
         using (Assert.Multiple())
         {
-            await Assert.That(box.Center.Y).IsEqualTo(window.GetPlace(text).Top + (text.TextLayout.TextLines[0].Height / 2)).Within(1);
-            await Assert.That(window.GetPlace(text).Left + text.Padding.Left - box.Right).IsBetween(4, 8);
+            await Assert.That(box.Center.Y).IsEqualTo(window.GetBounds(text).Top + (text.TextLayout.TextLines[0].Height / 2)).Within(1);
+            await Assert.That(window.GetBounds(text).Left + text.Padding.Left - box.Right).IsBetween(4, 8);
         }
     }
 
@@ -300,9 +300,9 @@ public sealed class MarkdownViewTests
         using var window = new MarkdownWindow($"First<br>Second<br>{string.Join(' ', Enumerable.Repeat("text", 200))}");
 
         // Assert
-        var places = window.Find<SelectableTextBlock>().Where(static text => text.Inlines is { Count: > 0 } && text is not MarkdownTextBlock).Select(window.GetPlace).ToArray();
+        var bounds = window.Find<SelectableTextBlock>().Where(static text => text.Inlines is { Count: > 0 } && text is not MarkdownTextBlock).Select(window.GetBounds).ToArray();
         var wrappedText = window.Find<SelectableTextBlock>().Single(static text => text is not MarkdownTextBlock && text.TextLayout.TextLines.Count > 1);
-        await Assert.That(places[1].Top - places[0].Top).IsEqualTo(wrappedText.TextLayout.TextLines[0].Height).Within(1).Because("the layout rounds the height of a line to a whole pixel");
+        await Assert.That(bounds[1].Top - bounds[0].Top).IsEqualTo(wrappedText.TextLayout.TextLines[0].Height).Within(1).Because("the layout rounds the height of a line to a whole pixel");
     }
 
     [Test]
@@ -324,7 +324,7 @@ public sealed class MarkdownViewTests
             await Assert.That(cells).Count().IsEqualTo(columnCount * 2);
             await Assert.That(cells.Max(static cell => cell.TextLayout.TextLines.Count)).IsLessThanOrEqualTo(2);
             await Assert.That(view.Extent.Width > view.Viewport.Width).IsEqualTo(isScrollable);
-            await Assert.That(window.GetPlace(view).Right).IsLessThanOrEqualTo(window.GetPlace(window.Text).Right);
+            await Assert.That(window.GetBounds(view).Right).IsLessThanOrEqualTo(window.GetBounds(window.Text).Right);
         }
     }
 
@@ -370,8 +370,8 @@ public sealed class MarkdownViewTests
 
         // Act
         var text = await window.CopyAsync();
-        var place = window.GetPlace(window.Find<SelectableTextBlock>().Last());
-        window.Window.MouseMove(new Point(place.Left + 4, place.Center.Y));
+        var bounds = window.GetBounds(window.Find<SelectableTextBlock>().Last());
+        window.Window.MouseMove(new Point(bounds.Left + 4, bounds.Center.Y));
 
         // Assert
         await Assert.That(text).IsEqualTo(expectedText);

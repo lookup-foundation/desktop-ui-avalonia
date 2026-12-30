@@ -9,7 +9,7 @@ namespace LookupFoundation.UI.Avalonia.Markdown.Rendering;
 /// <summary>
 ///     Marks the start of each line in a list item with a <see cref="ListLineStart" />.
 /// </summary>
-/// <remarks>The plugin comes after <see cref="GitHubMarkdownPlugin" />, which adds the line breaks of the HTML tags.</remarks>
+/// <remarks>Register the plugin after <see cref="GitHubMarkdownPlugin" />, which adds the line breaks of the HTML tags.</remarks>
 internal sealed class ListLinePlugin : IMarkdownPlugin, IMarkdownParserPlugin, IMarkdownInlineRenderingPlugin
 {
     /// <inheritdoc />
@@ -69,7 +69,7 @@ internal sealed class ListLinePlugin : IMarkdownPlugin, IMarkdownParserPlugin, I
         }
     }
 
-    // A quote and an alert draw their content themselves
+    // A quote and an alert render their content themselves
     private static int? FindDepth(ListItemBlock item)
     {
         var depth = 0;

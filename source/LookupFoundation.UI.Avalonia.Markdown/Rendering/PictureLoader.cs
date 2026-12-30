@@ -7,7 +7,7 @@ namespace LookupFoundation.UI.Avalonia.Markdown.Rendering;
 /// <summary>
 ///     Loads the pictures of a text and describes a failure for a person.
 /// </summary>
-/// <remarks>The view shows the message of the exception in the place of the picture.</remarks>
+/// <remarks>The view shows the message of the exception if the picture fails to load.</remarks>
 internal sealed class PictureLoader : IMarkdownImageLoader
 {
     private PictureLoader()

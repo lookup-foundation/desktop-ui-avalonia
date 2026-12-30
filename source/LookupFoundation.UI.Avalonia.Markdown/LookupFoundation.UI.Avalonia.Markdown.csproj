@@ -7,7 +7,7 @@
     <!-- NuGet package -->
     <PropertyGroup>
         <IsPackable>true</IsPackable>
-        <Description>A view of Markdown text with the look of GitHub in the colors and the fonts of the Lookup Foundation theme for Avalonia applications.</Description>
+        <Description>A view for Avalonia applications that renders a Markdown text in the style of GitHub, with the colors and the fonts of the Lookup Foundation theme.</Description>
         <PackageTags>lookup-foundation;avalonia;ui;markdown</PackageTags>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <EnablePackageValidation>true</EnablePackageValidation>

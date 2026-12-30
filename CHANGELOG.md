@@ -12,7 +12,7 @@
 - `LookupFoundation.UI.Avalonia.Inspection` is a package with the values that an inspector shows, for example a number with a unit, a color, a link, an exception, or a missing value.
   `ValueTemplates` draws each type of value in a separate look.
 - `LookupFoundation.UI.Avalonia.Markdown` is a package with `MarkdownView`, a view of a Markdown text on ProMarkdown 0.3.3.
-  The view looks as on GitHub, in the colors and the fonts of the theme.
+  The view renders the text in the style of GitHub, with the colors and the fonts of the theme.
   It shows headings, lists, tasks, quotes, alerts, code, tables, links, and pictures.
 - `DirectionView` and `PointView` of `LookupFoundation.UI.Avalonia.Inspection` draw a direction and a point in a coordinate system.
 - `GeometryView` of `LookupFoundation.UI.Avalonia.Inspection` draws a box, a mesh, a solid, a curve, or a point from above.

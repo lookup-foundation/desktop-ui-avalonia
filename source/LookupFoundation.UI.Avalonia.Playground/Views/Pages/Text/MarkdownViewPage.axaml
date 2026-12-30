@@ -13,7 +13,7 @@
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
-    <!-- Each sample has another height, therefore the list of the samples is at the top of the example. The class gives the setter a higher priority than the template -->
+    <!-- The samples have different heights, therefore the list of the samples is at the top of the example. The class gives the setter a higher priority than the template -->
     <UserControl.Styles>
         <Style Selector="controls|ControlExample.topOptions /template/ Border#PART_OptionsPane > ContentPresenter">
             <Setter Property="VerticalAlignment" Value="Top" />
@@ -25,7 +25,7 @@
             <controls:ControlExample
                 Classes="topOptions"
                 Header="Markdown view"
-                Description="Show a Markdown text the way GitHub does. Select a sample to see one element of the syntax. The code below shows its Markdown."
+                Description="Set Markdown to render a text in the style of GitHub. Select a sample to see one element of the syntax. The C# code contains the Markdown of the sample."
                 XamlCode="{x:Static text:MarkdownViewViewModel.SampleXaml}"
                 CSharpCode="{Binding SampleCode}">
                 <markdown:MarkdownView IsEnabled="{Binding IsSampleEnabled}" Markdown="{Binding Sample.Markdown}" />
@@ -47,7 +47,7 @@
 
             <controls:ControlExample
                 Header="Editor with a preview"
-                Description="Type Markdown on the left, and the view on the right shows the result at once."
+                Description="Edit the Markdown in the text box. The view renders the text after each change."
                 XamlCode="{x:Static text:MarkdownViewViewModel.EditorXaml}">
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
                     <TextBox
