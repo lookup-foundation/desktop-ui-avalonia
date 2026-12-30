@@ -97,6 +97,20 @@
                         <Style Selector="Image">
                             <Setter Property="StretchDirection" Value="DownOnly" />
                         </Style>
+                        <!-- The opacity of a disabled view applies to a check box too, therefore the box has the colors of an enabled one -->
+                        <Style Selector="CheckBox:disabled">
+                            <Style Selector="^ /template/ Border#NormalRectangle">
+                                <Setter Property="Background" Value="{DynamicResource CheckBoxCheckBackgroundFillUnchecked}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource CheckBoxCheckBackgroundStrokeUnchecked}" />
+                            </Style>
+                            <Style Selector="^:checked /template/ Border#NormalRectangle">
+                                <Setter Property="Background" Value="{DynamicResource CheckBoxCheckBackgroundFillChecked}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource CheckBoxCheckBackgroundStrokeChecked}" />
+                            </Style>
+                            <Style Selector="^:checked /template/ Path#CheckGlyph">
+                                <Setter Property="Fill" Value="{DynamicResource CheckBoxCheckGlyphForegroundChecked}" />
+                            </Style>
+                        </Style>
                     </md:MarkdownTextBlock.Styles>
                     <md:MarkdownTextBlock.ContextFlyout>
                         <MenuFlyout Placement="Bottom">

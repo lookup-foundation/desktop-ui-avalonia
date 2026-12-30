@@ -112,6 +112,26 @@ public sealed class MarkdownViewTests
     }
 
     [Test]
+    public async Task IsEnabled_False_DimsTextAndCheckBoxesEqually()
+    {
+        // Arrange
+        using var window = new MarkdownWindow("- [x] Completed task\n- [ ] Open task");
+        var parts = window.Find<Border>().Where(static border => border.Name is "NormalRectangle").ToArray();
+        var enabledColors = parts.Select(static part => $"{part.Background} {part.BorderBrush}").ToArray();
+
+        // Act
+        window.View.IsEnabled = false;
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(window.View.Opacity).IsLessThan(1);
+            await Assert.That(parts.Select(static part => $"{part.Background} {part.BorderBrush}")).IsEquivalentTo(enabledColors, CollectionOrdering.Matching);
+        }
+    }
+
+    [Test]
     public async Task Theme_Change_RendersTextOnce()
     {
         // Arrange
