@@ -68,7 +68,10 @@
                         Name="SearchBoxHost"
                         WindowDecorationProperties.ElementRole="User"
                         Child="{TemplateBinding SearchBox}" />
-                    <ContentPresenter Name="EndToolsPresenter" Content="{TemplateBinding EndTools}" />
+                    <ContentPresenter
+                        Name="EndToolsPresenter"
+                        Content="{TemplateBinding EndTools}"
+                        ContentTemplate="{TemplateBinding EndToolsTemplate}" />
                 </controls:SearchToolbarPanel>
             </ControlTemplate>
         </Setter>
