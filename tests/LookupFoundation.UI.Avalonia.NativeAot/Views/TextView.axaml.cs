@@ -17,10 +17,11 @@ public sealed partial class TextView : UserControl
     }
 
     /// <summary>
-    ///     Opens the drop-down list of the auto-complete box.
+    ///     Opens the drop-down list of the auto-complete box and the tooltip of the trimmed text.
     /// </summary>
     public void OpenPopups()
     {
         Suggestions.IsDropDownOpen = true;
+        ToolTip.SetIsOpen(TrimmedTextBlock, value: true);
     }
 }

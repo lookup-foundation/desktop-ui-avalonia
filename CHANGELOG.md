@@ -21,6 +21,7 @@
   The bar appears after 300 milliseconds and pulses.
 - `SettingsGroup` shows related settings cards and settings expanders on one surface, under a header and a description.
   A line separates the visible rows.
+- `TrimmedText.HasToolTip` shows the complete text of a trimmed `TextBlock` in a tooltip.
 - The `subtle` class of a `ToggleButton` removes the fill and the border of a button that is switched off.
   A button that is switched on has the fill of a selected item in the navigation menu and draws its icon and its text in the accent text color.
 - The `icon` class of a `Button` and a `ToggleButton` makes the button a square of 32 pixels, or of 28 pixels in the compact density.
