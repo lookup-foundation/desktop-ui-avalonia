@@ -18,7 +18,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Slider"
-                        Description="Drag the thumb or click the track to change the value between Minimum and Maximum. A vertical slider has its maximum at the top, and IsDirectionReversed swaps the ends of the track. Set TickPlacement to draw a tick mark every TickFrequency, and IsSnapToTickEnabled to True to move the thumb only to the ticks."
+                        Description="Selects a value from a range, for example the volume. Set TickPlacement to draw a tick mark every TickFrequency, and IsSnapToTickEnabled to True to stop only at the ticks. IsDirectionReversed swaps the ends of the track."
                         XamlCode="{Binding RangeXaml}"
                         Output="{Binding RangeOutput}">
                         <StackPanel Spacing="8">
@@ -98,7 +98,7 @@
 
                     <controls:ControlExample
                         Header="Keyboard steps"
-                        Description="Focus the slider and press the arrow keys to step by SmallChange, or Page Up and Page Down to step by LargeChange."
+                        Description="SmallChange is the step of the arrow keys, and LargeChange is the step of Page Up and Page Down"
                         XamlCode="{Binding KeyboardXaml}"
                         Output="{Binding KeyboardOutput}">
                         <Slider

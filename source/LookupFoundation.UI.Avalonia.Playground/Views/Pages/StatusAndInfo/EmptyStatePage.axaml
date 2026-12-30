@@ -27,7 +27,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Empty state"
-                Description="An empty state explains why a page is empty, like after a search for a misspelled word. Header names the reason, and Description suggests what to do next. Clear the description or the icon to see the layout without it."
+                Description="Explains why a page is empty and what to do next, for example after a search without results. Header states the reason, and Description suggests the next step."
                 XamlCode="{Binding Xaml}">
                 <ui:EmptyState
                     Classes.searchIcon="{Binding HasIcon}"
@@ -56,7 +56,7 @@
 
             <controls:ControlExample
                 Header="Empty state with an action"
-                Description="Put a button in Content to suggest the next step, like opening a document."
+                Description="Put a button in Content for the next step, for example to open a document"
                 XamlCode="{Binding ActionXaml}"
                 Output="{Binding ActionOutput}">
                 <ui:EmptyState Header="No open document" Description="Open a document to see its pages.">

@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Wrap panel"
-                Description="A wrap panel fills a line with items, and the next item starts a new line when the line is full. Make the window narrower to see the items wrap."
+                Description="Fills a line with items and starts a new line when it's full, for example for a list of tags"
                 XamlCode="{Binding WrapXaml}">
                 <ItemsControl ItemsSource="{Binding Tiles}">
                     <ItemsControl.ItemsPanel>

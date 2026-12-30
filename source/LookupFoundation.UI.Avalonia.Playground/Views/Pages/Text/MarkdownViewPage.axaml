@@ -27,7 +27,7 @@
                     <controls:ControlExample
                         Classes="topOptions"
                         Header="Markdown view"
-                        Description="Set Markdown to render a text in the style of GitHub. Select a sample to see one element of the syntax. The C# code contains the Markdown of the sample."
+                        Description="Renders a text in the style of GitHub, for example release notes. Select a sample to see one element of the syntax. The C# code contains the Markdown of the sample."
                         XamlCode="{x:Static text:MarkdownViewViewModel.SampleXaml}"
                         CSharpCode="{Binding SampleCode}">
                         <markdown:MarkdownView IsEnabled="{Binding IsSampleEnabled}" Markdown="{Binding Sample.Markdown}" />
@@ -49,7 +49,7 @@
 
                     <controls:ControlExample
                         Header="Editor with a preview"
-                        Description="Edit the Markdown in the text box. The view renders the text after each change."
+                        Description="The view renders the text after each change"
                         XamlCode="{x:Static text:MarkdownViewViewModel.EditorXaml}">
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
                             <TextBox

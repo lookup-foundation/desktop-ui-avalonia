@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Tab strip"
-                        Description="A tab strip shows only a row of tabs. Bind SelectedIndex to show the content of the selected tab anywhere on the page. A disabled tab is visible, but you can't select it."
+                        Description="Shows only a row of tabs. Bind SelectedIndex to show the content of the selected tab anywhere on the page."
                         XamlCode="{Binding SelectionXaml}">
                         <StackPanel Spacing="12">
                             <TabStrip SelectedIndex="{Binding SelectedIndex}">
@@ -36,7 +36,7 @@
 
                     <controls:ControlExample
                         Header="Tabs with icons"
-                        Description="Set Icon of a tab to show an icon before its text."
+                        Description="Set Icon of a tab to show an icon before its text"
                         XamlCode="{x:Static navigation:TabStripViewModel.IconsXaml}">
                         <TabStrip>
                             <TabStripItem Content="Photos">

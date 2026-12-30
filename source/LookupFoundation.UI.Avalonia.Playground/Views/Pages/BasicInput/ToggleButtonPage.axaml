@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Toggle button"
-                        Description="Click a toggle button to check it, and click it again to uncheck it. Set IsThreeState to True to click through a third, indeterminate state."
+                        Description="Turns an option on with one click and off with the next. Set IsThreeState to True to add a third, indeterminate state."
                         XamlCode="{Binding StandardXaml}">
                         <ToggleButton
                             Classes.subtle="{Binding IsStandardSubtle}"
@@ -41,7 +41,7 @@
 
                     <controls:ControlExample
                         Header="In a toolbar"
-                        Description="Click a button to turn its format on or off, or hover over it to see the name of the format. The subtle class removes the frame, and the icon class makes the button square."
+                        Description="The subtle class removes the frame, and the icon class makes the button square. A tooltip names the format."
                         XamlCode="{x:Static basicInput:ToggleButtonViewModel.ToolbarXaml}">
                         <StackPanel Orientation="Horizontal" Spacing="4">
                             <ToggleButton

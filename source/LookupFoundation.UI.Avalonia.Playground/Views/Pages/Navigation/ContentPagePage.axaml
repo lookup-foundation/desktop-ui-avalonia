@@ -27,7 +27,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Content page"
-                Description="A content page shows one piece of content. Set TopCommandBar and BottomCommandBar to dock a bar above and below it. A navigation page or a tabbed page shows the Header of the page."
+                Description="Shows one piece of content with optional command bars. Set TopCommandBar and BottomCommandBar to dock a bar above and below it. A navigation page or a tabbed page shows the Header of the page."
                 XamlCode="{Binding CommandBarsXaml}"
                 Output="{Binding CommandOutput}">
                 <Border Classes="frame" Height="320">
@@ -79,7 +79,7 @@
 
             <controls:ControlExample
                 Header="Content alignment"
-                Description="Set HorizontalContentAlignment and VerticalContentAlignment to place content that is smaller than the page, like a message on an empty page."
+                Description="Set HorizontalContentAlignment and VerticalContentAlignment to place content that is smaller than the page, for example a message on an empty page"
                 XamlCode="{Binding AlignmentXaml}">
                 <Border Classes="frame" Height="200">
                     <ContentPage HorizontalContentAlignment="{Binding HorizontalContentAlignment}" VerticalContentAlignment="{Binding VerticalContentAlignment}">

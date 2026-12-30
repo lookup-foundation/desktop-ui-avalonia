@@ -19,7 +19,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Sheet view"
-                Description="The sheet view shows a sheet and its viewports to scale. Add viewports to fill the sheet."
+                Description="Shows a sheet and its viewports to scale"
                 XamlCode="{Binding Xaml}"
                 CSharpCode="{Binding Code}">
                 <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
@@ -49,7 +49,7 @@
 
             <controls:ControlExample
                 Header="Sheet formats"
-                Description="The whole sheet fits the picture in every format. The picture clips a viewport at the edge of the sheet."
+                Description="The whole sheet fits the picture in every format. A viewport ends at the edge of the sheet."
                 XamlCode="{Binding SheetsXaml}">
                 <ItemsControl ItemsSource="{Binding Sheets}">
                     <ItemsControl.ItemsPanel>

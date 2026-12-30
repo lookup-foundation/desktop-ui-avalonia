@@ -18,7 +18,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Scroll viewer"
-                        Description="A scroll viewer shows a part of content that is larger than its own size. Scroll with the wheel, drag a scroll bar, or swipe on a touch screen. Hold Shift with the wheel to scroll sideways."
+                        Description="Scrolls content that is larger than its area. With Shift, the mouse wheel scrolls sideways."
                         XamlCode="{Binding BothDirectionsXaml}"
                         Output="{Binding BothDirectionsOutput}">
                         <ScrollViewer
@@ -79,7 +79,7 @@
 
                     <controls:ControlExample
                         Header="Snap points"
-                        Description="Snap points stop the scroll at the edge of an item. Set HorizontalSnapPointsType to Mandatory to stop at the nearest item, or to MandatorySingle to move one item at a time. Set HorizontalSnapPointsAlignment to pick the edge of the item that lines up with the viewport."
+                        Description="Stop the scroll at the edge of an item. Set HorizontalSnapPointsType to Mandatory to stop at the nearest item, or to MandatorySingle to move one item at a time. HorizontalSnapPointsAlignment selects the edge of the item."
                         XamlCode="{Binding SnapXaml}">
                         <ScrollViewer
                             HorizontalScrollBarVisibility="Auto"

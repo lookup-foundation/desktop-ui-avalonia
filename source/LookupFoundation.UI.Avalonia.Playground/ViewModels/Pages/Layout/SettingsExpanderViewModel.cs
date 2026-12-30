@@ -70,7 +70,7 @@ public sealed partial class SettingsExpanderViewModel : ObservableObject
     /// <summary>
     ///     Gets the description of the example, or <see langword="null" /> when the example shows none.
     /// </summary>
-    public string? Description => HasDescription ? "Copy your files to a second drive every day" : null;
+    public string? Description => HasDescription ? "A copy of every file on a second drive" : null;
 
     /// <summary>
     ///     Gets the XAML of the example with the current options.
@@ -111,7 +111,7 @@ public sealed partial class SettingsExpanderViewModel : ObservableObject
     public string ItemsSourceXaml { get; } = XamlSnippet.WriteElement("ui:SettingsExpander",
         [
             ("Header", "Messages"),
-            ("Description", "Choose how new messages get your attention"),
+            ("Description", "Signals for new messages"),
             ("ItemsSource", "{Binding Options}")
         ],
         XamlSnippet.WriteElement("ui:SettingsExpander.HeaderIcon", [], XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", "Mail")])),

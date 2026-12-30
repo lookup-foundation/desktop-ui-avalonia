@@ -102,7 +102,7 @@ public sealed partial class SettingsGroupViewModel : ObservableObject
     public string ExpanderXaml { get; } = XamlSnippet.WriteElement("ui:SettingsGroup", [("Header", "Files")],
         XamlSnippet.WriteElement("ui:SettingsCard", [("Header", "Save changes automatically")],
             XamlSnippet.WriteElement("ToggleSwitch", [("IsChecked", "True")])),
-        XamlSnippet.WriteElement("ui:SettingsExpander", [("Header", "Backups"), ("Description", "Copy your files to a second drive every day")],
+        XamlSnippet.WriteElement("ui:SettingsExpander", [("Header", "Backups"), ("Description", "A copy of every file on a second drive")],
             XamlSnippet.WriteElement("ToggleSwitch", [("IsChecked", "True")]),
             XamlSnippet.WriteElement("ui:SettingsExpander.Items", [],
                 XamlSnippet.WriteElement("ui:SettingsCard", [("Header", "Include hidden files")], XamlSnippet.WriteElement("CheckBox", [("IsChecked", "True")])),

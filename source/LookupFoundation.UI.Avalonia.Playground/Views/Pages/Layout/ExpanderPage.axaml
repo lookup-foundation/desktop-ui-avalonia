@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Expander"
-                        Description="Click the header to show or hide the content. Set ExpandDirection to open the content to another side."
+                        Description="Hides content that is necessary only from time to time. Set ExpandDirection to open the content to another side."
                         XamlCode="{Binding HeaderXaml}">
                         <Expander
                             Header="Shipping address"
@@ -46,7 +46,7 @@
 
                     <controls:ControlExample
                         Header="Icon and description"
-                        Description="The header takes any content. This one has an icon and a second line. Set HorizontalAlignment to Stretch to make the expander as wide as its panel."
+                        Description="The header shows any content, here an icon and a second line. Set HorizontalAlignment to Stretch to make the expander as wide as its panel."
                         XamlCode="{Binding RichHeaderXaml}">
                         <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                             <Expander.Header>
@@ -57,7 +57,7 @@
                                         <TextBlock
                                             Theme="{StaticResource CaptionTextBlockStyle}"
                                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                            Text="Choose what you hear about" />
+                                            Text="Events that show a notification" />
                                     </StackPanel>
                                 </StackPanel>
                             </Expander.Header>

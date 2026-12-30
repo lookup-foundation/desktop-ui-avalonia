@@ -22,7 +22,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Path icon"
-                Description="A path icon draws a shape from path data and scales it to its Width and Height. Draw the icons of Fluent System Icons with a symbol icon, and use a path icon for a custom mark, like a logo."
+                Description="Draws a custom mark from path data, for example a logo. For Fluent System Icons, use a symbol icon."
                 XamlCode="{Binding MarkXaml}">
                 <PathIcon
                     Width="{Binding Size}"
@@ -43,7 +43,7 @@
 
             <controls:ControlExample
                 Header="Path icon from a geometry resource"
-                Description="Declare the geometry once as a resource and use it in as many places as you like. The path icon takes the text color of its parent: on an accent button, it turns white."
+                Description="Declare the geometry once as a resource and use it in several places. The icon takes the text color of its parent, for example of an accent button."
                 XamlCode="{Binding ResourceXaml}">
                 <Button Classes.accent="{Binding IsResourceAccent}">
                     <StackPanel Orientation="Horizontal" Spacing="8">

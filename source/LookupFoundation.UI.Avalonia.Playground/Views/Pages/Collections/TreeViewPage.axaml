@@ -20,7 +20,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Tree view"
-                        Description="A tree view shows items in a hierarchy, and a tree data template reads the children of each item from one of its properties. Click a chevron to expand or collapse a folder."
+                        Description="Shows items in a hierarchy. A tree data template reads the children of each item from one of its properties."
                         XamlCode="{Binding FoldersXaml}"
                         Output="{Binding FoldersOutput}">
                         <TreeView
@@ -63,7 +63,7 @@
 
                     <controls:ControlExample
                         Header="Items in XAML"
-                        Description="Declare a fixed tree directly in XAML. Set IsExpanded to open a branch when the view loads."
+                        Description="Declare a fixed tree directly in XAML. Set IsExpanded to True to open a branch from the start."
                         XamlCode="{Binding StaticItemsXaml}">
                         <TreeView>
                             <TreeViewItem Header="Getting started" IsExpanded="True">

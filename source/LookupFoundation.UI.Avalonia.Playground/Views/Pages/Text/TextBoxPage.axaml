@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Text box"
-                        Description="The placeholder shows while the text box is empty. Add the clearButton class for a button that clears the text while the box has the focus. Set UseFloatingPlaceholder to True to move the placeholder above the text as you type."
+                        Description="Accepts one line of text. Add the clearButton class for a button that clears the text while the box has the focus. Set UseFloatingPlaceholder to True to move the placeholder above the text."
                         XamlCode="{Binding TextXaml}">
                         <!-- ReSharper disable once Xaml.StyleClassNotFound -->
                         <TextBox
@@ -45,7 +45,7 @@
 
                     <controls:ControlExample
                         Header="Multi-line text box"
-                        Description="Set AcceptsReturn to True to type several lines. The text box grows up to MaxLines and then scrolls. Set MaxLength to limit the number of characters."
+                        Description="Set AcceptsReturn to True to accept several lines. The text box grows up to MaxLines and then scrolls. MaxLength limits the number of characters."
                         XamlCode="{Binding MultilineXaml}">
                         <TextBox
                             AcceptsReturn="True"
@@ -72,7 +72,7 @@
 
                     <controls:ControlExample
                         Header="Text box with an icon"
-                        Description="Set InnerLeftContent to put an icon before the text, or InnerRightContent to put it after the text."
+                        Description="Set InnerLeftContent to put an icon before the text, or InnerRightContent to put it after the text"
                         XamlCode="{Binding IconXaml}">
                         <TextBox PlaceholderText="Search">
                             <TextBox.InnerLeftContent>
@@ -96,7 +96,7 @@
 
                     <controls:ControlExample
                         Header="Validation error"
-                        Description="When the bound property reports an error, the text box draws a red border and shows the message under it. Type example.com to see the error."
+                        Description="If the bound property reports an error, the text box has a red border and shows the message under it. Type example.com to see the error."
                         XamlCode="{x:Static text:TextBoxViewModel.EmailXaml}">
                         <StackPanel Spacing="4">
                             <Label Content="_Email" Target="EmailBox" />

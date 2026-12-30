@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Button"
-                        Description="Click the button to run its command. The accent class marks the main action of a page, and the danger class marks a destructive one. Set ClickMode to Press to run the command when you press the button, before you release it."
+                        Description="Runs a command. Add the accent class for the main action of a page, and the danger class for a destructive one. Set ClickMode to Press to run the command on the press, before the release."
                         XamlCode="{Binding StandardXaml}"
                         Output="{Binding StandardOutput}">
                         <Button
@@ -59,7 +59,7 @@
 
                     <controls:ControlExample
                         Header="Button with an icon"
-                        Description="Put an icon before or after the text. For a button with only an icon, add the icon class to make it square and a tooltip that names its action."
+                        Description="An icon helps to recognize a frequent action. For a button with only an icon, add the icon class to make it square and a tooltip that names the action."
                         XamlCode="{Binding IconXaml}">
                         <Button
                             Classes.subtle="{Binding IsIconSubtle}"
@@ -89,7 +89,7 @@
 
                     <controls:ControlExample
                         Header="Keyboard shortcuts"
-                        Description="Press Ctrl+S to click the button from anywhere in the window. Set IsDefault to True to click it with Enter, or IsCancel to click it with Esc."
+                        Description="Set HotKey to run the command from anywhere in the window, here with Ctrl+S. Set IsDefault to True to run it with Enter, or IsCancel to run it with Esc."
                         XamlCode="{Binding KeyboardXaml}"
                         Output="{Binding KeyboardOutput}">
                         <Button
@@ -108,7 +108,7 @@
 
                     <controls:ControlExample
                         Header="Repeat button"
-                        Description="A repeat button runs its command again and again while you hold it down. Set Delay for the wait before the first repeat and Interval for the time between repeats."
+                        Description="Runs its command again and again while it's pressed, for example to scroll or to zoom. Delay is the wait before the first repeat, and Interval is the time between repeats."
                         XamlCode="{Binding RepeatXaml}"
                         Output="{Binding RepeatOutput}">
                         <RepeatButton

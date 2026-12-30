@@ -46,5 +46,5 @@ public sealed partial class GroupBoxViewModel : ObservableObject
                 XamlSnippet.WriteElement("TextBlock", [("Text", "Email")]))),
         XamlSnippet.WriteElement("StackPanel", [("Spacing", "8")],
             XamlSnippet.WriteElement("CheckBox", [("Content", "Show a preview of each message"), ("IsChecked", "True")]),
-            XamlSnippet.WriteElement("CheckBox", [("Content", "Mark a message as read when you open it")])));
+            XamlSnippet.WriteElement("CheckBox", [("Content", "Mark an opened message as read")])));
 }

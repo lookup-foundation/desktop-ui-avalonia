@@ -18,7 +18,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Card"
-                Description="A card groups related content on a bordered surface. Set Footer to add a darker band below the content."
+                Description="Groups related content on one surface. Set Footer to add a darker band below the content."
                 XamlCode="{Binding ContentXaml}">
                 <ui:Card Footer="{Binding FooterText}">
                     <StackPanel Spacing="4">
@@ -33,7 +33,7 @@
 
             <controls:ControlExample
                 Header="Footer from a data template"
-                Description="Set Footer to a data object and FooterTemplate to the template that draws it. In this example, the footer shows the file attached to a comment."
+                Description="Set Footer to a data object, and FooterTemplate to the template that draws it. Here, the footer shows the file attached to a comment."
                 XamlCode="{Binding TemplateXaml}">
                 <ui:Card Footer="{Binding Attachment}">
                     <ui:Card.FooterTemplate>
@@ -54,7 +54,7 @@
 
             <controls:ControlExample
                 Header="Actions in the footer"
-                Description="Put the actions of a card in its footer, aligned to the right with the primary action last."
+                Description="Align the actions to the right, with the primary action last"
                 Output="{Binding ActionsOutput}"
                 XamlCode="{Binding ActionsXaml}">
                 <ui:Card>
@@ -80,7 +80,7 @@
 
             <controls:ControlExample
                 Header="Cards in an adaptive grid"
-                Description="Put cards in an adaptive grid to give them one width. The cards share a row and stack in one column when the page is narrow."
+                Description="An adaptive grid gives the cards one width. In a narrow window, the cards stack in one column."
                 XamlCode="{Binding GridXaml}">
                 <ItemsControl ItemsSource="{Binding Cities}">
                     <ItemsControl.ItemsPanel>

@@ -36,7 +36,7 @@ public sealed partial class ContentDialogViewModel : ObservableObject
     /// <summary>
     ///     The message of the dialog with one button.
     /// </summary>
-    public const string UpdateMessage = "The new version installs the next time you start the app.";
+    public const string UpdateMessage = "The new version installs at the next start of the app.";
 
     /// <summary>
     ///     The text of the close button of the dialog with one button and of the dialog in one area.

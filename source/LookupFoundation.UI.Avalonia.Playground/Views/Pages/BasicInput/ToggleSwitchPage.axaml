@@ -18,7 +18,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Toggle switch"
-                        Description="Flip the switch to turn a setting on or off. The content is the header above the switch, and OnContent and OffContent name the state next to it."
+                        Description="Turns a setting on or off with an immediate effect. Content is the header above the switch, and OnContent and OffContent name the state beside it."
                         XamlCode="{Binding StandardXaml}">
                         <ToggleSwitch
                             Content="{Binding StandardHeader}"
@@ -47,7 +47,7 @@
 
                     <controls:ControlExample
                         Header="Toggle switch bound to a setting"
-                        Description="Flip the switch to apply the change immediately. Here, the switch turns the wrapping of a paragraph on or off."
+                        Description="Bind IsChecked to a setting to apply the change immediately. Here, the switch turns the wrapping of a paragraph on or off."
                         XamlCode="{Binding SettingXaml}">
                         <StackPanel Spacing="12">
                             <ToggleSwitch Content="Wrap long lines" IsChecked="{Binding IsWrapEnabled}" />

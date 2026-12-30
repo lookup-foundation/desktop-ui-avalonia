@@ -178,7 +178,7 @@
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                Text="No icons match your search."
+                Text="No icons match the search"
                 IsVisible="{Binding !FilteredSymbols.Count}" />
 
             <!--

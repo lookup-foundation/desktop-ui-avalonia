@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Flyout"
-                Description="A flyout opens next to the button or other element that shows it. Use one to confirm an action that you can't undo: click outside the flyout or press Esc to cancel the action. Set Placement to pick the side and ShowMode to choose how it opens and closes."
+                Description="Shows more content beside a control, for example to confirm an action. A click outside or Esc closes it. Set Placement to select the side, and ShowMode to select how it opens and closes."
                 XamlCode="{Binding ConfirmationXaml}"
                 Output="{Binding ConfirmationOutput}">
                 <Button Content="Empty the trash">
@@ -60,7 +60,7 @@
 
             <controls:ControlExample
                 Header="Flyout with a form"
-                Description="A flyout can show a small form next to the item it changes. Click Rename, type a new name, and press Enter or click Save. Press Esc to cancel the change."
+                Description="Changes a value without another page. Here, Enter or Save applies the new name, and Esc cancels the change."
                 XamlCode="{x:Static dialogsAndFlyouts:FlyoutViewModel.FormXaml}"
                 Output="{Binding RenameOutput}">
                 <StackPanel Orientation="Horizontal" Spacing="12">
@@ -93,7 +93,7 @@
 
             <controls:ControlExample
                 Header="Context flyout"
-                Description="Set ContextFlyout to give any element a context flyout. Right-click the photo card to see the details of the photo."
+                Description="Set ContextFlyout to show details with a right-click. Right-click the photo card to see the details of the photo."
                 XamlCode="{Binding ContextXaml}">
                 <ui:Card HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal" Spacing="12">

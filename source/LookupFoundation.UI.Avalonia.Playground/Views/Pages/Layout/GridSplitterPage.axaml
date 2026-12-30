@@ -26,7 +26,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Grid splitter"
-                        Description="Put a grid splitter in its own column between two columns, and drag it to share the width between them. Press the arrow keys on a focused splitter to resize from the keyboard."
+                        Description="Divides the width between two columns. Put the splitter in a column between them. The arrow keys move a focused splitter."
                         XamlCode="{Binding ColumnsXaml}"
                         Output="{Binding ColumnsOutput}">
                         <Grid Height="160">
@@ -63,7 +63,7 @@
 
                     <controls:ControlExample
                         Header="Resizable rows"
-                        Description="Put a grid splitter in its own row and set ResizeDirection to Rows to resize the rows above and below it."
+                        Description="Put the splitter in its own row and set ResizeDirection to Rows to resize the rows above and below it"
                         XamlCode="{Binding RowsXaml}"
                         Output="{Binding RowsOutput}">
                         <Grid Height="240">

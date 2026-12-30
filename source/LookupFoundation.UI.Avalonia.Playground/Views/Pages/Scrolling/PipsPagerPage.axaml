@@ -18,7 +18,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Pips pager"
-                        Description="A pips pager shows one dot for each page and marks the current one. Click a dot or an arrow to go to another page. Set MaxVisiblePips below NumberOfPages, and the pips scroll to the current page."
+                        Description="Shows the number of pages and the current one. If MaxVisiblePips is less than NumberOfPages, the pips scroll to the current page."
                         XamlCode="{Binding PagerXaml}"
                         Output="{Binding PagerOutput}">
                         <PipsPager
@@ -66,7 +66,7 @@
 
                     <controls:ControlExample
                         Header="Pips pager with a carousel"
-                        Description="Bind the selected page of the pager and the selected item of a carousel to one property. The pager and the carousel then follow each other."
+                        Description="Bind the selected page of the pager and the selected item of the carousel to one property to connect them"
                         XamlCode="{x:Static scrolling:PipsPagerViewModel.CarouselXaml}">
                         <StackPanel Spacing="12">
                             <Carousel

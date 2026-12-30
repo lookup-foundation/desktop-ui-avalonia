@@ -18,7 +18,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Label"
-                        Description="Set Target to the control that the label names, and click the label to move the focus there. An underscore in Content marks the access key: hold Alt to show it, then press the key to jump to the text box."
+                        Description="Names a control. Set Target to the control to move the focus there with a click on the label. An underscore in Content marks the access key: hold Alt to see it."
                         XamlCode="{Binding AccessKeyXaml}">
                         <StackPanel Spacing="4">
                             <Label
@@ -40,7 +40,7 @@
 
                     <controls:ControlExample
                         Header="Labels in a form"
-                        Description="Give each field of a form a label with its own access key. Hold Alt and press the key of a label to jump to its field."
+                        Description="Give the label of each field its own access key. Alt with this key moves the focus to the field."
                         XamlCode="{Binding FormXaml}">
                         <Panel>
                             <StackPanel Spacing="12" IsVisible="{Binding IsLabelAbove}">

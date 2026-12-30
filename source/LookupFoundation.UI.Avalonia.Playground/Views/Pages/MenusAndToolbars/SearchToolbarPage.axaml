@@ -20,7 +20,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Search toolbar"
-                        Description="Move the slider: a narrow toolbar shows a button in place of the text box, and an even narrower one hides its header. Click the button to expand the search box to the width of the toolbar. Escape closes the search and preserves the text."
+                        Description="Combines a header, a search, and buttons in one row. In a narrow toolbar, the search becomes a button that opens the text box over the whole width. Esc closes the search and preserves the text."
                         XamlCode="{Binding ToolbarXaml}"
                         Output="{Binding FileOutput}">
                         <ui:SearchToolbar
@@ -67,7 +67,7 @@
 
                     <controls:ControlExample
                         Header="Search above a list"
-                        Description="Click the search button and type to filter the list. With IsSearchSticky, the search is open while it filters the list, also after a click on a city."
+                        Description="Filters a list by the typed text. With IsSearchSticky, the text box is open while it filters the list, also after a click on a city."
                         XamlCode="{Binding ListXaml}">
                         <DockPanel
                             Width="280"

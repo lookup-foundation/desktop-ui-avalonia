@@ -18,7 +18,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Color picker"
-                        Description="Click the picker and drag in the spectrum, or move the bars for the hue and the opacity. You can also type a color code and press Enter. Set IsAlphaEnabled and IsAlphaVisible to False to pick only opaque colors."
+                        Description="Opens a spectrum, bars for the hue and the opacity, and a field for the color code. Set IsAlphaEnabled and IsAlphaVisible to False for opaque colors only."
                         XamlCode="{Binding PickerXaml}"
                         Output="{Binding PickerOutput}">
                         <ColorPicker
@@ -37,7 +37,7 @@
 
                     <controls:ControlExample
                         Header="Color picker with shades"
-                        Description="Click a shade to select it, or click the color to open the palette. Escape in the palette restores the previous color. The class shades adds the lighter shades on the left and the darker shades on the right."
+                        Description="Offers lighter and darker shades beside the color for a quick choice. Add the shades class to show them. Escape in the palette restores the previous color."
                         XamlCode="{Binding ShadesXaml}"
                         Output="{Binding ShadesOutput}">
                         <ColorPicker Classes="shades" Color="{Binding ShadesColor}" />
@@ -45,7 +45,7 @@
 
                     <controls:ControlExample
                         Header="Color view"
-                        Description="A color view shows the parts of a color picker directly on the page. Its tabs add a palette and a field for each component of the color."
+                        Description="Shows the parts of a color picker directly on the page. The tabs add a palette and a field for each component of the color."
                         XamlCode="{x:Static basicInput:ColorPickerViewModel.ViewXaml}"
                         Output="{Binding ViewOutput}">
                         <ColorView HorizontalAlignment="Left" Color="{Binding ViewColor}" />
@@ -53,7 +53,7 @@
 
                     <controls:ControlExample
                         Header="Color previewer"
-                        Description="Click a lighter shade on the left or a darker shade on the right to select it. Set IsAccentColorsVisible to False to show only the color."
+                        Description="Shows a color between its lighter and darker shades. Click a shade to select it. Set IsAccentColorsVisible to False to show only the color."
                         XamlCode="{Binding PreviewerXaml}"
                         Output="{Binding PreviewerOutput}">
                         <ColorPreviewer

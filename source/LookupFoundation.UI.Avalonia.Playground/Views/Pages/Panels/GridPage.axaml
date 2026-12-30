@@ -23,7 +23,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Grid"
-                Description="Auto fits a column to its content, and a number sets its width in pixels. A star shares the free space: a column of 2* gets twice the share of *."
+                Description="Arranges items in columns and rows. Auto fits a column to its content, and a number sets its width in pixels. A star shares the free space: a column of 2* gets twice the share of *."
                 XamlCode="{Binding ColumnsXaml}">
                 <Grid
                     RowDefinitions="Auto,Auto"
@@ -113,7 +113,7 @@
 
             <controls:ControlExample
                 Header="Cell and span of an item"
-                Description="Set Grid.Row and Grid.Column to put an item in a cell. Rows and columns count from 0. Set a span to stretch the item over more cells."
+                Description="Set Grid.Row and Grid.Column to put an item in a cell, counted from 0. Set Grid.RowSpan and Grid.ColumnSpan to stretch it over more cells."
                 XamlCode="{Binding PlacementXaml}">
                 <Grid
                     Height="184"

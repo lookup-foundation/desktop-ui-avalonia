@@ -18,7 +18,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Transitioning content control"
-                Description="A transitioning content control animates each change of its content. Set IsTransitionReversed to play the transition backward, as the Previous button does, and the cities slide in from the other side."
+                Description="Animates each change of its content. Set IsTransitionReversed to True to play the transition backward, for example for a previous step."
                 XamlCode="{Binding ButtonsXaml}">
                 <StackPanel Spacing="12">
                     <TransitioningContentControl
@@ -60,7 +60,7 @@
 
             <controls:ControlExample
                 Header="Details of the selected item"
-                Description="Bind Content to the selected item of a list. With the default PageTransition, the control fades from the old item to the new one. Click a file to try it."
+                Description="Bind Content to the selected item of a list. The default PageTransition fades from the old item to the new one."
                 XamlCode="{x:Static navigation:TransitioningContentControlViewModel.DetailsXaml}">
                 <Grid ColumnDefinitions="240,*" ColumnSpacing="16">
                     <ListBox ItemsSource="{Binding Files}" SelectedItem="{Binding SelectedFile}">

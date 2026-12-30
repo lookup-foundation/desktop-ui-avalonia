@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Column chart"
-                        Description="A column chart shows how often each range of values occurs. Hover over a column to read its range and its count. Set StartText and EndText to name only the two ends of the chart."
+                        Description="Shows how often each range of values occurs. Hover over a column to read its range and its count. Set StartText and EndText to name only the two ends of the chart."
                         XamlCode="{Binding ColumnXaml}"
                         CSharpCode="{Binding ColumnCode}">
                         <ui:ProChartView
@@ -46,7 +46,7 @@
 
                     <controls:ControlExample
                         Header="Bar chart"
-                        Description="Use bars for values with long names: each name has a full line above its bar. The chart grows with the number of bars."
+                        Description="Compares values with long names. Each name has a full line above its bar, and the chart grows with the number of bars."
                         XamlCode="{x:Static collections:ProChartViewViewModel.BarXaml}"
                         CSharpCode="{x:Static collections:ProChartViewViewModel.BarCode}">
                         <ui:ProChartView MaxWidth="400" ChartModel="{Binding CitiesByContinent}" />
@@ -54,7 +54,7 @@
 
                     <controls:ControlExample
                         Header="Clickable columns"
-                        Description="Set IsItemClickEnabled to True to react to a click on a column. The hit area of each column has the full height of the chart. From the keyboard, press Tab, move with the arrow keys, and press Enter."
+                        Description="Set IsItemClickEnabled to True to react to a click on a column, for example to filter a list. The whole height of a column is clickable. From the keyboard, press Tab, the arrow keys, and Enter."
                         XamlCode="{x:Static collections:ProChartViewViewModel.ClickXaml}"
                         CSharpCode="{x:Static collections:ProChartViewViewModel.ClickCode}"
                         Output="{Binding ClickOutput}">

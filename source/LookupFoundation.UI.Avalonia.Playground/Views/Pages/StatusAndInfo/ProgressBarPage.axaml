@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Progress bar"
-                Description="A progress bar fills as its Value moves from Minimum to Maximum, 0 to 100 by default. Turn on IsIndeterminate while the length of a task is unknown, and turn it off when the app can measure the progress. A vertical bar fills from the bottom."
+                Description="Shows how much of a task is complete. Value moves from Minimum to Maximum, 0 to 100 by default. Set IsIndeterminate to True while the length of the task is unknown."
                 XamlCode="{Binding Xaml}">
                 <ProgressBar
                     Orientation="{Binding Orientation}"
@@ -58,7 +58,7 @@
 
             <controls:ControlExample
                 Header="Indeterminate and vertical bars"
-                Description="An indeterminate bar moves while a task of unknown length runs. Set Orientation to make a bar vertical."
+                Description="An indeterminate bar moves while a task of unknown length runs. Set Orientation to Vertical to fill a bar from the bottom."
                 XamlCode="{Binding VariantsXaml}">
                 <ui:AdaptiveGrid
                     MinItemWidth="240"

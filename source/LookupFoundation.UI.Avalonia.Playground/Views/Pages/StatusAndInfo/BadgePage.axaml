@@ -34,7 +34,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Badge"
-                Description="A badge shows a short value, like a material or the answer to a yes-or-no question. Set Icon to put an icon before the text. For an action, use a button."
+                Description="Shows a short value, for example the material of a product. Set Icon to put an icon before the text. For an action, use a button."
                 XamlCode="{Binding BadgeXaml}">
                 <ui:Badge
                     Classes.checkmark="{Binding HasCheckmark}"
@@ -60,7 +60,7 @@
 
             <controls:ControlExample
                 Header="In a list of properties"
-                Description="Put a badge next to the name of each property to show its value. Here, an icon distinguishes the answers Yes and No."
+                Description="Put a badge beside the name of each property to show its value. Here, the icon distinguishes Yes from No."
                 XamlCode="{Binding PropertiesXaml}">
                 <Grid
                     HorizontalAlignment="Left"
@@ -108,7 +108,7 @@
 
             <controls:ControlExample
                 Header="Badge with a long text"
-                Description="Set MaxWidth to limit the width of a badge. A text that is too long ends with an ellipsis."
+                Description="Set MaxWidth to limit the width of a badge. A longer text ends with an ellipsis."
                 XamlCode="{Binding LongTextXaml}">
                 <ui:Badge MaxWidth="120" Content="Brushed stainless steel" />
             </controls:ControlExample>

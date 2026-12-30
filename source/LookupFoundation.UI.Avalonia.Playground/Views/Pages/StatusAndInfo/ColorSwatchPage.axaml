@@ -18,7 +18,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Color swatch"
-                Description="A color swatch shows a sample of a color. Choose a translucent color to see the checkerboard under it, or None to see a diagonal line."
+                Description="Shows a sample of a color. A checkerboard is visible through a translucent color, and a diagonal line marks a missing one."
                 XamlCode="{Binding Xaml}">
                 <ui:ColorSwatch Color="{Binding SwatchColor}" />
                 <controls:ControlExample.Options>
@@ -35,7 +35,7 @@
 
             <controls:ControlExample
                 Header="In a list of labels"
-                Description="Put a swatch before a name to distinguish the items of a list. Here, the last label has no color yet."
+                Description="Put a swatch before a name to distinguish the items of a list. Here, the last label has no color."
                 XamlCode="{Binding ListXaml}">
                 <ItemsControl ItemsSource="{Binding Labels}">
                     <ItemsControl.ItemsPanel>
@@ -56,7 +56,7 @@
 
             <controls:ControlExample
                 Header="White, black, and transparent colors"
-                Description="A border separates white and black from the page. A checkerboard is visible through a translucent or a transparent color."
+                Description="A border separates white and black from the page. The checkerboard is visible through a translucent or a transparent color."
                 XamlCode="{Binding VariantsXaml}">
                 <ui:AdaptiveGrid
                     MinItemWidth="120"

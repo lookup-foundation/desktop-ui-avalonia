@@ -63,7 +63,7 @@ public sealed partial class InfoBarViewModel : ObservableObject
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Xaml))]
-    public partial string Message { get; set; } = "The app saves your changes on this device. It syncs them when the connection returns.";
+    public partial string Message { get; set; } = "The app saves the changes on this device. It syncs them when the connection returns.";
 
     /// <summary>
     ///     Gets or sets a value indicating whether the info bar shows its close button.

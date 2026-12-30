@@ -25,7 +25,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Geometry view"
-                Description="The geometry view draws a box, a mesh, a solid, a curve, or a point from above. Set Frame to the largest size of the geometry: the scale of the picture is the same while you drag a slider. Hide the surface to see all edges."
+                Description="Shows a box, a mesh, a solid, a curve, or a point from above. Set Frame to the largest size of the geometry to draw every shape at the same scale. Hide the surface to see all edges."
                 XamlCode="{Binding Xaml}"
                 CSharpCode="{Binding Code}">
                 <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
@@ -84,7 +84,7 @@
 
             <controls:ControlExample
                 Header="Kinds of geometry"
-                Description="Arrows show the normal of an open mesh and the direction of a curve. Three lines through a point show the axes."
+                Description="The arrows show the normal of an open mesh and the direction of a curve. The three lines through a point are the axes."
                 XamlCode="{Binding GeometriesXaml}">
                 <ItemsControl ItemsSource="{Binding Geometries}">
                     <ItemsControl.ItemsPanel>

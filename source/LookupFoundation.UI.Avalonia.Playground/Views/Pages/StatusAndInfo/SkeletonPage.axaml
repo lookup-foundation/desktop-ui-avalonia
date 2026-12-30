@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Skeleton"
-                Description="A skeleton is a gray bar that pulses while a value loads. It fills the available space until you set Width."
+                Description="Marks the place of a value while it loads. The skeleton fills the available space until Width is set."
                 XamlCode="{Binding Xaml}">
                 <ui:Skeleton Width="{Binding Width}" Height="{Binding Height}" />
                 <controls:ControlExample.Options>
@@ -44,7 +44,7 @@
 
             <controls:ControlExample
                 Header="Round skeleton"
-                Description="Set CornerRadius to half the height to show a skeleton for a round picture."
+                Description="Set CornerRadius to half the height for a round picture"
                 XamlCode="{Binding RoundXaml}">
                 <ui:Skeleton
                     Width="32"

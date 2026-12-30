@@ -27,7 +27,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Carousel page"
-                Description="A carousel page shows one of its pages at a time, like the steps of a tour. Swipe or press the arrow keys to move between the pages, and the pips pager shows where you are."
+                Description="Shows one page at a time, for example the steps of a tour. Swipe or press the arrow keys to go to the next page."
                 XamlCode="{Binding TourXaml}">
                 <StackPanel Spacing="12">
                     <Border Classes="frame" Height="200">
@@ -45,8 +45,8 @@
                             <ContentPage
                                 HorizontalContentAlignment="Center"
                                 VerticalContentAlignment="Center"
-                                Header="Sync your files">
-                                <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Sync your files" />
+                                Header="Sync files">
+                                <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Sync files" />
                             </ContentPage>
                             <ContentPage
                                 HorizontalContentAlignment="Center"
@@ -79,7 +79,7 @@
 
             <controls:ControlExample
                 Header="Pages from a collection"
-                Description="Bind ItemsSource to a collection, and PageTemplate creates a page for each item."
+                Description="Bind ItemsSource to a collection, and set PageTemplate to create a page for each item"
                 XamlCode="{x:Static navigation:CarouselPageViewModel.CollectionXaml}">
                 <StackPanel Spacing="12">
                     <Border Classes="frame" Height="200">

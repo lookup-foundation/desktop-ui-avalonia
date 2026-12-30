@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Group box"
-                Description="A group box draws a card with a header above a group of controls. The header names what the controls have in common."
+                Description="Groups related controls in a card. The header names what they have in common."
                 XamlCode="{Binding HeaderXaml}">
                 <GroupBox
                     HorizontalAlignment="Left"
@@ -42,7 +42,7 @@
 
             <controls:ControlExample
                 Header="Icon in the header"
-                Description="The header can show an icon next to its text, or any other content you like."
+                Description="The header shows any content, for example an icon beside the text"
                 XamlCode="{Binding IconHeaderXaml}">
                 <GroupBox HorizontalAlignment="Left">
                     <GroupBox.Header>
@@ -53,7 +53,7 @@
                     </GroupBox.Header>
                     <StackPanel Spacing="8">
                         <CheckBox Content="Show a preview of each message" IsChecked="True" />
-                        <CheckBox Content="Mark a message as read when you open it" />
+                        <CheckBox Content="Mark an opened message as read" />
                     </StackPanel>
                 </GroupBox>
             </controls:ControlExample>

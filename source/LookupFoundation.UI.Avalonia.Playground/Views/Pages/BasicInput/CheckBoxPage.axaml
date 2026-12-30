@@ -18,7 +18,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Check box"
-                        Description="Click a check box to turn an option on or off. Set IsThreeState to True to click through a third, indeterminate state."
+                        Description="Turns an option on or off. Set IsThreeState to True to add a third, indeterminate state."
                         XamlCode="{Binding StandardXaml}">
                         <CheckBox
                             Content="{Binding StandardContent}"
@@ -38,7 +38,7 @@
 
                     <controls:ControlExample
                         Header="Parent check box"
-                        Description="The parent check box turns all options on or off. It shows the indeterminate state when only some are on."
+                        Description="Turns a group of options on or off at once. The indeterminate state shows that only some of them are on."
                         XamlCode="{x:Static basicInput:CheckBoxViewModel.GroupXaml}"
                         Output="{Binding GroupOutput}">
                         <StackPanel>

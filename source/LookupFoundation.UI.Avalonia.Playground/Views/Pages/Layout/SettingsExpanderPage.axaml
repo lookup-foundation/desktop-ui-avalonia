@@ -36,7 +36,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Settings expander"
-                        Description="A settings expander groups related settings under one header. Click the chevron to show the nested cards, and see their text line up with the text of the header."
+                        Description="Groups related settings under one header and shows them on demand. The texts of the nested cards are aligned with the text of the header."
                         XamlCode="{Binding Xaml}">
                         <ui:SettingsExpander
                             Classes.withIcon="{Binding HasHeaderIcon}"
@@ -80,11 +80,11 @@
 
                     <controls:ControlExample
                         Header="Settings expander with an items source"
-                        Description="Set ItemTemplate to a settings card to show each item as a nested card."
+                        Description="Set ItemTemplate to a settings card to show each item as a nested card"
                         XamlCode="{Binding ItemsSourceXaml}">
                         <ui:SettingsExpander
                             Header="Messages"
-                            Description="Choose how new messages get your attention"
+                            Description="Signals for new messages"
                             ItemsSource="{Binding Options}">
                             <ui:SettingsExpander.HeaderIcon>
                                 <ui:SymbolIcon Symbol="Mail" />
@@ -161,7 +161,7 @@
                                     MinHeight="0"
                                     Padding="{DynamicResource SettingsExpanderHeaderPadding}"
                                     Header="Sync files on a metered connection"
-                                    Description="Downloads can count against the data limit of your plan."
+                                    Description="Downloads can count against the data limit of the plan"
                                     Background="Transparent"
                                     BorderThickness="0" />
                             </ToggleButton>

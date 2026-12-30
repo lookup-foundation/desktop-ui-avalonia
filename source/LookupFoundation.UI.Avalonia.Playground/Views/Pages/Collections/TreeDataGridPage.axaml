@@ -37,7 +37,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Tree data grid"
-                        Description="A tree data grid shows a hierarchy with columns and scrolls smoothly through thousands of rows. Click a chevron or press the right arrow key to expand a folder, and click a column header to sort the entries."
+                        Description="Shows a hierarchy with columns and scrolls smoothly through thousands of rows. Click a column header to sort the entries."
                         XamlCode="{Binding FoldersXaml}"
                         CSharpCode="{Binding FoldersCode}"
                         Output="{Binding FoldersOutput}">
@@ -69,7 +69,7 @@
 
                     <controls:ControlExample
                         Header="Icons in the rows"
-                        Description="A template column draws its cells with a data template of the page. Set ShowColumnHeaders to False for a tree with one column."
+                        Description="A template column draws its cells with a data template. Set ShowColumnHeaders to False for a tree with one column."
                         XamlCode="{Binding IconFoldersXaml}"
                         CSharpCode="{Binding IconFoldersCode}">
                         <TreeDataGrid
@@ -81,7 +81,7 @@
 
                     <controls:ControlExample
                         Header="Files that load in the background"
-                        Description="Expand a folder to load its files. A skeleton shows while the files load. You can select and expand other folders in the meantime."
+                        Description="Expand a folder to load its files. A skeleton shows while they load, and the other folders are available in the meantime."
                         XamlCode="{Binding LoadingFoldersXaml}"
                         CSharpCode="{Binding LoadingFoldersCode}">
                         <TreeDataGrid

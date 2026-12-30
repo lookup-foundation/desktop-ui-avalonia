@@ -18,7 +18,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Radio button"
-                        Description="Click a radio button to pick one option of a group. Radio buttons with the same GroupName work together, and checking one unchecks the others."
+                        Description="Selects one option of a group. Radio buttons with the same GroupName exclude each other."
                         XamlCode="{Binding GroupXaml}">
                         <StackPanel Orientation="{Binding Orientation}" Spacing="{Binding GroupSpacing}">
                             <RadioButton
@@ -52,7 +52,7 @@
 
                     <controls:ControlExample
                         Header="Radio buttons with a description"
-                        Description="A radio button can show more than a label. Here, a second line explains each option."
+                        Description="Add a second line if the name of an option needs an explanation"
                         XamlCode="{x:Static basicInput:RadioButtonViewModel.DescriptionXaml}"
                         IsXamlExpanded="False">
                         <StackPanel>
@@ -80,7 +80,7 @@
                                     <TextBlock
                                         Theme="{StaticResource CaptionTextBlockStyle}"
                                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                        Text="Runs when you start it" />
+                                        Text="Runs only on demand" />
                                 </StackPanel>
                             </RadioButton>
                         </StackPanel>

@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Relative panel"
-                Description="Each item of a relative panel has a position relative to another item or to an edge of the panel. Move item 1, and items 2 and 3 follow it."
+                Description="Places each item relative to another item or to an edge of the panel. Here, items 2 and 3 follow item 1."
                 XamlCode="{Binding NeighborsXaml}">
                 <RelativePanel Height="200">
                     <controls:NumberedTile
@@ -82,7 +82,7 @@
 
             <controls:ControlExample
                 Header="File row"
-                Description="One relative panel lays out the whole row. Each text block names its neighbor, and AlignRightWithPanel puts the button at the right edge."
+                Description="One panel lays out the whole row. Each text block names its neighbor, and AlignRightWithPanel puts the button at the right edge."
                 XamlCode="{Binding FileRowXaml}">
                 <RelativePanel>
                     <ui:SymbolIcon

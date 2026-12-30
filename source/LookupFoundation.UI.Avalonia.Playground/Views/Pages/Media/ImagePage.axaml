@@ -16,7 +16,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Image"
-                Description="Set Stretch to choose how the picture fills its box, and StretchDirection to stop a small picture from growing or a large one from shrinking. BlendMode mixes the colors of the picture with the background behind it."
+                Description="Shows a picture. Set Stretch to select how it fills its box, and StretchDirection to limit the scale to growing or shrinking. BlendMode mixes its colors with the background behind it."
                 XamlCode="{Binding ImageXaml}">
                 <Border
                     HorizontalAlignment="Left"
@@ -62,7 +62,7 @@
 
             <controls:ControlExample
                 Header="Image in a rounded frame"
-                Description="To round the corners of a picture, put the image in a border with a CornerRadius and set ClipToBounds to True."
+                Description="Put the image in a border with a CornerRadius and set ClipToBounds to True"
                 XamlCode="{Binding FrameXaml}">
                 <Border
                     Width="160"

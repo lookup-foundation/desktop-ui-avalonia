@@ -152,7 +152,7 @@ public sealed partial class ColorsViewModel : ObservableObject
             Resource("SystemFillColorSolidNeutralBrush"),
             Resource("SystemFillColorSolidNeutralBackgroundBrush")),
         Group("Shadows",
-            "Shadows under content dialogs, notifications, and a window that draws its own frame. Set BoxShadow of a border to one of them to give your own surface the same shadow.",
+            "Shadows under content dialogs, notifications, and a window that draws its own frame. Set BoxShadow of a border to one of them to give another surface the same shadow.",
             Resource("ContentDialogBoxShadows"),
             Resource("NotificationCardBoxShadows"),
             Resource("WindowDrawnDecorationsWindowBorderBoxShadow"))

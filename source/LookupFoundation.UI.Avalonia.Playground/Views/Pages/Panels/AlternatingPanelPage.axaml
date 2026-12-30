@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Alternating panel"
-                Description="An alternating panel stacks its items in a column or a row and shades every second one. Each item is a panel, for example a grid. When you hide an item, the stripes still take turns."
+                Description="Shades every second item to make a long list easier to read. The stripes alternate even when an item is hidden."
                 XamlCode="{Binding RowsXaml}">
                 <!-- The scroll viewer fits a horizontal panel into a narrow example area -->
                 <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
@@ -85,8 +85,8 @@
             </controls:ControlExample>
 
             <controls:ControlExample
-                Header="Stripes in your own brushes"
-                Description="Set AlternationBrushes to pick the brushes of the stripes. The rows take the brushes in turn, from the first brush to the last."
+                Header="Stripes in other brushes"
+                Description="Set AlternationBrushes to other brushes. The rows take them in turn, from the first to the last."
                 XamlCode="{Binding BrushesXaml}">
                 <ui:AlternatingPanel>
                     <ui:AlternatingPanel.AlternationBrushes>

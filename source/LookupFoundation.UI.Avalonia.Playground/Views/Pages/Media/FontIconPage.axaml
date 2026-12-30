@@ -23,7 +23,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Font icon"
-                Description="A font icon draws one glyph of a font by its character code. Fluent System Icons has a separate glyph for each design size and each variant. Pick the one that matches FontSize and FontFamily. A symbol icon picks the glyph by name and is easier to read in markup."
+                Description="Draws a glyph of any icon font by its character code. Fluent System Icons has a separate glyph for each design size and each variant. For these icons, use a symbol icon: it finds the glyph by name."
                 XamlCode="{Binding IconXaml}">
                 <ui:FontIcon
                     Classes.filled="{Binding IsFilled}"
@@ -54,7 +54,7 @@
 
             <controls:ControlExample
                 Header="Font icon in a button"
-                Description="The font icon takes the text color of its parent: on an accent button, it's white."
+                Description="The icon takes the text color of its parent, here of an accent button"
                 XamlCode="{Binding ButtonXaml}">
                 <Button Classes.accent="{Binding IsButtonAccent}">
                     <StackPanel Orientation="Horizontal" Spacing="8">

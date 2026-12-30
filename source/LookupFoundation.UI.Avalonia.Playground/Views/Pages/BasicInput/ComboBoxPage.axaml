@@ -34,7 +34,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Combo box"
-                        Description="Click the combo box and pick a color, or focus it and press the arrow keys or the first letter of a color. The placeholder shows until you pick one. Set WrapSelection to True to step from the last color to the first."
+                        Description="Selects one item from a list that opens on demand. The placeholder is visible until the first choice. Set WrapSelection to True to step from the last item to the first with the arrow keys."
                         XamlCode="{Binding HeaderXaml}">
                         <StackPanel Spacing="8">
                             <Label
@@ -70,7 +70,7 @@
 
                     <controls:ControlExample
                         Header="Editable combo box"
-                        Description="Type any font size or pick one from the list. The Text property contains the result."
+                        Description="Accepts any text and also offers common values. The Text property contains the result."
                         XamlCode="{Binding EditableXaml}">
                         <ComboBox
                             MinWidth="120"
@@ -84,7 +84,7 @@
 
                     <controls:ControlExample
                         Header="Combo box with a data template"
-                        Description="The item template draws each city in the list, and the selection box template draws the selected city when the list is closed. Set SelectedValueBinding to read the time zone of the selected city from SelectedValue."
+                        Description="ItemTemplate draws each item in the list, and SelectionBoxItemTemplate draws the selected one in the closed box. Set SelectedValueBinding to read one property of the item from SelectedValue, here the time zone of the city."
                         XamlCode="{Binding TemplateXaml}"
                         Output="{Binding TemplateOutput}">
                         <Panel>

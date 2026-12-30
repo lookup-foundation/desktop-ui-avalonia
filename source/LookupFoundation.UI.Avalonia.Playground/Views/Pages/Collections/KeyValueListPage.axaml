@@ -18,7 +18,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Key value list"
-                Description="The list aligns the values in a column after the longest key. Drag Width to make the list narrow: each value moves below its key."
+                Description="Shows the properties of one object. The values are aligned after the longest key. In a narrow list, each value moves below its key."
                 XamlCode="{Binding Xaml}">
                 <ui:KeyValueList Width="{Binding Width}" HorizontalAlignment="Left">
                     <ui:KeyValueItem Key="Name" Value="{Binding City.Name}" />
@@ -39,7 +39,7 @@
 
             <controls:ControlExample
                 Header="Long texts"
-                Description="A long key moves the values of all items to the right. A long value continues on the next line, below the start of the value."
+                Description="A long key moves all values to the right. A long value continues on the next line, below its start."
                 XamlCode="{Binding LongTextsXaml}">
                 <ui:KeyValueList>
                     <ui:KeyValueItem Key="Name" Value="{Binding City.Name}" />
@@ -50,7 +50,7 @@
 
             <controls:ControlExample
                 Header="Loading value"
-                Description="Set IsLoading to show a skeleton while the value loads. Clear the check box to show the loaded value. The layout of the other items doesn't change."
+                Description="Set IsLoading to show a skeleton while a value loads. The layout of the other items doesn't change."
                 XamlCode="{Binding LoadingXaml}">
                 <ui:KeyValueList>
                     <ui:KeyValueItem Key="Name" Value="{Binding City.Name}" />
@@ -67,7 +67,7 @@
 
             <controls:ControlExample
                 Header="Bound items"
-                Description="Set ItemsSource to the data and ItemContainerTheme to a theme that binds Key and Value. Here, the items are the properties of a product."
+                Description="Set ItemsSource to the data, and ItemContainerTheme to a theme that binds Key and Value. Here, the items are the properties of a product."
                 XamlCode="{Binding ItemsXaml}">
                 <ui:KeyValueList ItemsSource="{Binding Properties}">
                     <ui:KeyValueList.ItemContainerTheme>
@@ -84,7 +84,7 @@
 
             <controls:ControlExample
                 Header="Selection and clipboard"
-                Description="Drag across a value to select its text. Copy a complete value with Ctrl+C and paste it into the text box. The clipboard receives ClipboardText, the number with all its digits. If you copy a part of the value, the clipboard receives only the selected text."
+                Description="Drag across a value to select a part of it, or press Ctrl+C to copy the whole value. Set ClipboardText to copy another text, here the number with all its digits."
                 XamlCode="{Binding ClipboardXaml}">
                 <StackPanel Spacing="12">
                     <ui:KeyValueList>
@@ -106,7 +106,7 @@
 
             <controls:ControlExample
                 Header="Values of several lists"
-                Description="Set the same MinKeyWidth in several lists to align the values of all lists. Drag the slider to 0 to see each list with its own width."
+                Description="Set the same MinKeyWidth in several lists to align their values. With 0, each list has its own width."
                 XamlCode="{Binding SectionsXaml}">
                 <StackPanel Spacing="12">
                     <ui:KeyValueList MinKeyWidth="{Binding MinKeyWidth}">

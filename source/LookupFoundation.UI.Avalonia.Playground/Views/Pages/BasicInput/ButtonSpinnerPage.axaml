@@ -23,7 +23,7 @@
             <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
                 <controls:ControlExample
                     Header="Button spinner"
-                    Description="Click the up and down buttons, or focus the spinner and press the arrow keys or turn the mouse wheel. Change the content in a Spin event handler, and set ValidSpinDirection to turn off a button at the first or the last size. Set Theme to CompactButtonSpinnerTheme to show the buttons in a flyout."
+                    Description="Steps any content up or down, for example a size or a month. Change the content in a Spin event handler, and set ValidSpinDirection to turn off a button at the first or the last value. Set Theme to CompactButtonSpinnerTheme to show the buttons in a flyout."
                     XamlCode="{Binding SizeXaml}"
                     Output="{Binding SizeOutput}">
                     <ButtonSpinner

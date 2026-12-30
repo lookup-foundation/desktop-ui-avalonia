@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Stack panel"
-                Description="A stack panel puts its items one after another in a row or a column, and Spacing puts a gap between them."
+                Description="Places items one after another in a column or a row. Spacing sets the gap between them."
                 XamlCode="{Binding StackXaml}">
                 <ItemsControl ItemsSource="{Binding Tiles}">
                     <ItemsControl.ItemsPanel>
@@ -69,7 +69,7 @@
 
             <controls:ControlExample
                 Header="Items that fill the width"
-                Description="In a vertical stack panel, each item fills the width of the panel. Set HorizontalAlignment of an item to stop it from filling the width."
+                Description="In a vertical stack panel, each item fills the width. Set HorizontalAlignment of an item to give it the width of its content."
                 XamlCode="{Binding StretchXaml}">
                 <StackPanel Spacing="8">
                     <controls:NumberedTile

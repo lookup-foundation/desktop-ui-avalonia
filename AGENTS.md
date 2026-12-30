@@ -172,9 +172,10 @@ Upstream code is third-party source that the repository changes in place:
 * The header of an example is a noun phrase of two to six words in sentence case, without a final period or a leading article.
   It names what sets the example apart: a variant, such as "Clickable settings card", a feature, such as "Content alignment", or a host, such as "In a toolbar".
   The first example has the plain name of the control, such as "Settings card".
-* The description of an example has one to three sentences about what a person sees and does.
-  It names the property that sets a behavior as an instruction, such as "Set ContentAlignment to Vertical to put the control under the header."
-  A behavior that isn't visible at rest comes with the input that shows it, such as "Press Enter", "Drag the thumb", or "Hover over the badge".
+* The description of an example has one to three short sentences.
+  The first one states the purpose of the control or of the variant, such as "Turns a setting on or off with an immediate effect."
+  The next ones name the properties that change the behavior, such as "Set ContentAlignment to Vertical to put a wide control under the header."
+  A behavior that isn't visible at rest comes with the input that shows it, such as "Double-click a cell or press F2 to edit it."
 * A description never states the arrangement of the example, such as the spacing between the cards or a width.
   It doesn't describe the options or the sample data.
 * An example has an output line only when it raises an event or produces a value that the control doesn't show as text: a command that ran, a menu item, a dialog result, a close reason, or a count.
@@ -192,10 +193,17 @@ Upstream code is third-party source that the repository changes in place:
 
 ### Text
 
-* The text of the gallery is written for a person who tries the controls: the menu, the headers, the descriptions, the introductions, and the output lines.
-  It's friendly and varied, in the tone of the WinUI Gallery.
-  A sentence may join two related ideas, speak to the reader, and invite the reader to try an option.
-  No sentence chains several "that" and "which" clauses.
+* The text of the gallery is written for a developer who chooses a control and learns to use it: the menu, the headers, the descriptions, the introductions, and the output lines.
+  It answers three questions: what the control is for, when an application needs it, and which property changes its behavior.
+  It follows the guidelines of JetBrains for a [short text](https://plugins.jetbrains.com/docs/intellij/writing-short.html), a [description](https://plugins.jetbrains.com/docs/intellij/inline-help-text.html), and [punctuation](https://plugins.jetbrains.com/docs/intellij/punctuation.html).
+* A text never explains how a familiar control works, such as that a click checks a check box, and never repeats the header or the label beside it.
+* A text doesn't address the reader with "you" or "your".
+  An instruction is an imperative, such as "Set Icon" or "Press F2".
+* A text of one sentence has no final period.
+  A text of several sentences has a period after each one.
+* The description of a page in the menu is one phrase about what the control is or does, such as "A bar that resizes the rows or columns of a grid".
+* The introduction of a design guidance page is as long as its subject needs.
+  Only a description in a card is short.
 * A verb of the gallery text names the action itself.
   "Hold" describes only a key or a button held down.
   The text has no figurative "keep", "carry", "leave", "live", or "serve", and no abstract "handle", "ensure", "provide", or "enable".
@@ -212,7 +220,7 @@ Upstream code is third-party source that the repository changes in place:
 * A description states what sets a value apart, never that the value is the same in every theme.
 * A header and a description name a control in words, such as "settings card", and a property by its API name.
 * A title, a header, and a button label are in sentence case.
-* A design guidance page opens with two to four sentences: the resource by name, its main rule with the numbers, and the way a page references it in markup.
+* A design guidance page opens with the resource by name, its main rule with the numbers, and the way a page references it in markup.
   The resource is, for example, Segoe UI, the brushes of the theme, or Fluent System Icons.
   The introduction names the resource as the default of Lookup Foundation apps and doesn't list the values that the page shows, such as the design sizes of the icons.
   The introduction has no sentence about type, color, or icons in general.

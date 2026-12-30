@@ -59,7 +59,7 @@
 
             <controls:ControlExample
                 Header="Type ramp"
-                Description="Each step of the ramp sets the size, the line height, and the weight of a text block. Click the copy button of a row to copy the name of its theme."
+                Description="Each step sets the size, the line height, and the weight of a text block. Click the copy button of a row to copy the name of its theme."
                 XamlCode="{Binding RampXaml}">
                 <Grid
                     Classes="ramp"
@@ -420,7 +420,7 @@
 
             <controls:ControlExample
                 Header="Text hierarchy"
-                Description="Use a few steps to build a clear hierarchy: a subtitle for the heading, body text for the content, and a secondary caption for details."
+                Description="A few steps make a page easy to scan: a subtitle for the heading, body text for the content, and a secondary caption for the details"
                 XamlCode="{Binding HierarchyXaml}">
                 <StackPanel Spacing="4">
                     <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="{Binding HeadingText}" />

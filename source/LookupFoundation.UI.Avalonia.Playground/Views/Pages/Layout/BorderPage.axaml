@@ -16,7 +16,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Border"
-                Description="A border draws a background and an outline around one child. Set CornerRadius to round the corners, and Padding to add space between the child and the outline."
+                Description="Draws a background and an outline around one child. Set CornerRadius to round the corners, and Padding to add space between the child and the outline."
                 XamlCode="{Binding BorderXaml}">
                 <Border
                     Padding="{Binding Padding}"
@@ -65,7 +65,7 @@
 
             <controls:ControlExample
                 Header="Border that clips its content"
-                Description="A child with square corners sticks out of a rounded border. Turn on ClipToBounds to cut the child to the rounded corners."
+                Description="Set ClipToBounds to True to cut the child to the rounded corners. Without it, a child with square corners sticks out of the border."
                 XamlCode="{Binding ClipXaml}">
                 <Border
                     Width="240"

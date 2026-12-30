@@ -20,7 +20,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Data grid"
-                        Description="A data grid shows items in rows and columns: click a column header to sort the rows, and the chevron of a group to collapse it. Double-click a cell or press F2 to edit it, then press Enter to save the edit or Esc to cancel it. Turn on CanUserResizeColumns and drag the edge of a column header to change the width of the column."
+                        Description="Shows records in a table with sorting, groups, and editing. Double-click a cell or press F2 to edit it. Set CanUserResizeColumns to True to change the width of a column with the mouse."
                         XamlCode="{Binding GridXaml}"
                         Output="{Binding GridOutput}">
                         <DataGrid
@@ -110,7 +110,7 @@
 
                     <controls:ControlExample
                         Header="Row details"
-                        Description="Set RowDetailsTemplate to show more about an item below its row. Select a row to see its details."
+                        Description="Shows more about the selected row below it. Set RowDetailsTemplate to the content of the details."
                         XamlCode="{Binding DetailsXaml}">
                         <DataGrid
                             MaxHeight="360"
@@ -150,7 +150,7 @@
 
                     <controls:ControlExample
                         Header="Icons in the column headers"
-                        Description="A column header can show an icon next to the column name, or any other content. A header with only an icon needs a tooltip and an automation name."
+                        Description="A column header shows any content, for example an icon beside the name. A header with only an icon needs a tooltip and an automation name."
                         XamlCode="{Binding HeaderIconsXaml}">
                         <DataGrid
                             MaxHeight="360"
@@ -187,7 +187,7 @@
 
                     <controls:ControlExample
                         Header="Data grid in a pane"
-                        Description="Add the subtle class to a data grid inside a pane or a card. The class removes the border, the rounded corners, and the background of the data grid."
+                        Description="Add the subtle class to a data grid inside a pane or a card. The class removes the border, the rounded corners, and the background."
                         XamlCode="{Binding PaneXaml}">
                         <Border
                             Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"

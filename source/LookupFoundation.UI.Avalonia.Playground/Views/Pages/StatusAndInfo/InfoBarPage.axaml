@@ -29,7 +29,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Info bar"
-                        Description="An info bar shows a message about the app on the page until someone closes it. Severity sets its color and its icon. Click the close button or clear IsOpen to close the bar."
+                        Description="Shows a message that is important until it's closed, for example a lost connection. Severity sets the color and the icon."
                         XamlCode="{Binding Xaml}"
                         Output="{Binding Output}">
                         <ui:InfoBar
@@ -72,7 +72,7 @@
 
                     <controls:ControlExample
                         Header="Info bar with an action"
-                        Description="Set ActionButton to put a button after the message. A hyperlink button takes the accent color. When the message wraps, the button moves below it."
+                        Description="Set ActionButton to offer the next step. If the message wraps, the button moves below it."
                         XamlCode="{Binding ActionXaml}"
                         Output="{Binding ActionOutput}">
                         <Panel>
@@ -122,7 +122,7 @@
 
                     <controls:ControlExample
                         Header="Info bar with content"
-                        Description="Set Content to add a control under the title and the message, like the progress bar of an upload. Clear both Title and Message to move the content up next to the icon."
+                        Description="Set Content to add a control under the message, for example the progress of an upload. Without Title and Message, the content is beside the icon."
                         XamlCode="{Binding ContentXaml}">
                         <ui:InfoBar
                             IsOpen="True"

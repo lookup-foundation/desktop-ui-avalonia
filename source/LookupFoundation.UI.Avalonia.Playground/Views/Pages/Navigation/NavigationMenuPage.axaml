@@ -29,7 +29,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Navigation menu"
-                        Description="A navigation menu shows the sections of an app in a drawer. Close the drawer and hover over an icon to see the name of its section. With the keyboard, choose a section with the arrow keys and press Enter to open it."
+                        Description="Shows the sections of an app in a drawer. A closed drawer shows only the icons, and a tooltip names the section."
                         XamlCode="{Binding MenuXaml}">
                         <Border Classes="frame" Height="280">
                             <DrawerPage
@@ -90,7 +90,7 @@
 
                     <controls:ControlExample
                         Header="Expandable categories"
-                        Description="A section with Children is a category. Click it to show or hide its sections. When the drawer is closed, the click opens the drawer too."
+                        Description="A section with Children is a category that shows or hides its sections. In a closed drawer, a click on it opens the drawer too."
                         XamlCode="{x:Static navigation:NavigationMenuViewModel.CategoryXaml}">
                         <Border Classes="frame" Height="320">
                             <DrawerPage

@@ -20,7 +20,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Settings group"
-                        Description="A settings group shows related settings on one surface, with a thin line between them. Make the window narrow and watch the controls move below the headers."
+                        Description="Shows related settings on one surface, with a thin line between them. In a narrow window, the controls move below the headers."
                         XamlCode="{Binding Xaml}">
                         <ui:SettingsGroup
                             Header="{Binding Header}"
@@ -48,7 +48,7 @@
 
                     <controls:ControlExample
                         Header="Settings group with an items source"
-                        Description="Set ItemTemplate to a settings card to show each item as a row."
+                        Description="Set ItemTemplate to a settings card to show each item as a row"
                         XamlCode="{Binding ItemsSourceXaml}">
                         <ui:SettingsGroup Header="Messages" ItemsSource="{Binding Options}">
                             <ui:SettingsGroup.ItemTemplate>
@@ -63,7 +63,7 @@
 
                     <controls:ControlExample
                         Header="Dependent setting"
-                        Description="Bind IsVisible of a row to another setting. Turn on the reminder to choose the time between breaks."
+                        Description="Bind IsVisible of a row to another setting to show the row only when it has an effect. Here, the reminder shows the time between breaks."
                         XamlCode="{Binding DependentSettingXaml}">
                         <ui:SettingsGroup Header="Breaks">
                             <ui:SettingsCard Header="Remind me to take a break">
@@ -83,13 +83,13 @@
 
                     <controls:ControlExample
                         Header="Settings expander in a group"
-                        Description="A settings expander can be a row too. Click the chevron to show its nested cards inside the group."
+                        Description="A settings expander works as a row too, and its nested cards open inside the group"
                         XamlCode="{Binding ExpanderXaml}">
                         <ui:SettingsGroup Header="Files">
                             <ui:SettingsCard Header="Save changes automatically">
                                 <ToggleSwitch IsChecked="True" />
                             </ui:SettingsCard>
-                            <ui:SettingsExpander Header="Backups" Description="Copy your files to a second drive every day">
+                            <ui:SettingsExpander Header="Backups" Description="A copy of every file on a second drive">
                                 <ToggleSwitch IsChecked="True" />
                                 <ui:SettingsExpander.Items>
                                     <ui:SettingsCard Header="Include hidden files">
@@ -142,7 +142,7 @@
                             <ui:SettingsGroup
                                 Width="280"
                                 Header="Files that sync on a metered connection"
-                                Description="Downloads can count against the data limit of your plan.">
+                                Description="Downloads can count against the data limit of the plan">
                                 <ui:SettingsCard Header="Photos and videos from this device" Description="Large files can use up the data limit in a day.">
                                     <ToggleSwitch />
                                 </ui:SettingsCard>

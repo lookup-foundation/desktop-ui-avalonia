@@ -20,7 +20,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Navigation anchor"
-                        Description="A navigation anchor is a header that opens a whole section. Put it above a short preview of the section, and click the header to open the rest."
+                        Description="Opens a whole section with a click on its header. Put the anchor above a short preview of the section."
                         XamlCode="{Binding SectionXaml}"
                         Output="{Binding SectionOutput}">
                         <StackPanel Spacing="8">
@@ -58,7 +58,7 @@
 
                     <controls:ControlExample
                         Header="Anchors with a shared command"
-                        Description="Anchors can share one command, and CommandParameter identifies the section to open."
+                        Description="Several anchors use one command, and CommandParameter identifies the section to open"
                         XamlCode="{x:Static navigation:NavigationAnchorViewModel.HomeXaml}"
                         Output="{Binding HomeOutput}">
                         <StackPanel Spacing="4">

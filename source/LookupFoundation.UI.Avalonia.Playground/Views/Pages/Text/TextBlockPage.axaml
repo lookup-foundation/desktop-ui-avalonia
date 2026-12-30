@@ -39,7 +39,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Text block"
-                Description="Set TextWrapping to break a long line at the edge of the text block, and TextTrimming to end a cut line with an ellipsis. MaxLines limits the number of lines. Set Theme to a step of the type ramp, and open the Typography page to see every step."
+                Description="Shows text. Set TextWrapping to break a long line, TextTrimming to end it with an ellipsis, and MaxLines to limit the number of lines. Set Theme to a step of the type ramp."
                 XamlCode="{Binding TextXaml}">
                 <TextBlock
                     Classes.caption="{Binding ThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=CaptionTextBlockStyle}"
@@ -102,7 +102,7 @@
 
             <controls:ControlExample
                 Header="Tooltip of a trimmed text"
-                Description="Set TrimmedText.HasToolTip to True and hover over the text: a tooltip shows all of it. The tooltip opens only when the text ends with an ellipsis."
+                Description="Set TrimmedText.HasToolTip to True to show the whole text in a tooltip. The tooltip opens only if the text ends with an ellipsis."
                 XamlCode="{Binding TrimmedXaml}">
                 <TextBlock
                     Width="{x:Static text:TextBlockViewModel.TrimmedWidth}"
@@ -117,7 +117,7 @@
 
             <controls:ControlExample
                 Header="Inline formatting"
-                Description="Put Run, Bold, Italic, and Underline elements in a text block to change the weight, the style, or the color of a part of the text. A LineBreak starts a new line."
+                Description="Put Run, Bold, Italic, and Underline elements in a text block to change the look of a part of the text. A LineBreak starts a new line."
                 XamlCode="{Binding InlineXaml}">
                 <TextBlock TextWrapping="Wrap">
                     <Bold>
@@ -137,7 +137,7 @@
 
             <controls:ControlExample
                 Header="Selectable text"
-                Description="Drag across the text of a selectable text block to select a part, and press Ctrl+C to copy it. You can't edit the text."
+                Description="Use a selectable text block for text that people copy, for example an error message"
                 XamlCode="{Binding SelectableXaml}"
                 Output="{Binding SelectionOutput}">
                 <SelectableTextBlock

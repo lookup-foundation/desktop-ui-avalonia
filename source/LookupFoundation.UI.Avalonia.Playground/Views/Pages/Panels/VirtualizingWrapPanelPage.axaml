@@ -29,7 +29,7 @@
             <controls:ControlExample
                 x:Name="LongListExample"
                 Header="Virtualizing wrap panel"
-                Description="A virtualizing wrap panel creates only the items you can see, plus a buffer before and after them. CacheLength sets the buffer as a multiple of the visible area. Scroll the list to see the range of created items change."
+                Description="Creates only the visible items of a long list and a buffer before and after them. CacheLength sets the buffer as a multiple of the visible area."
                 XamlCode="{Binding LongListXaml}">
                 <ui:VirtualizingItemsControl
                     x:Name="LongList"
@@ -98,7 +98,7 @@
 
             <controls:ControlExample
                 Header="Items of different sizes"
-                Description="Turn on IsVariableItemSizeEnabled to give each item its own size. ItemAlignment lines up the smaller items of a line with the larger ones."
+                Description="Set IsVariableItemSizeEnabled to True to give each item its own size. ItemAlignment aligns the smaller items of a line with the larger ones."
                 XamlCode="{Binding SizesXaml}">
                 <ui:VirtualizingItemsControl ItemsSource="{Binding SizedTiles}">
                     <ui:VirtualizingItemsControl.ItemsPanel>

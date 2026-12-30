@@ -28,7 +28,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Tabbed page"
-                Description="A tabbed page shows one tab for each of its pages, with the header and the icon of the page. Auto places the tabs at the bottom on a phone and at the top elsewhere. Press Ctrl+Tab to open the next page, or turn on IsGestureEnabled and swipe."
+                Description="Shows a tab for each of its pages, with the header and the icon of the page. Auto places the tabs at the bottom on a phone and at the top elsewhere. Ctrl+Tab opens the next page, and IsGestureEnabled adds a swipe."
                 XamlCode="{Binding TabsXaml}">
                 <Border Classes="frame" Height="280">
                     <TabbedPage
@@ -83,7 +83,7 @@
 
             <controls:ControlExample
                 Header="Pages from a collection"
-                Description="Bind ItemsSource to a collection, and PageTemplate creates a page for each item."
+                Description="Bind ItemsSource to a collection, and set PageTemplate to create a page for each item"
                 XamlCode="{x:Static navigation:TabbedPageViewModel.CollectionXaml}">
                 <Border Classes="frame" Height="200">
                     <TabbedPage ItemsSource="{Binding CityNames}">

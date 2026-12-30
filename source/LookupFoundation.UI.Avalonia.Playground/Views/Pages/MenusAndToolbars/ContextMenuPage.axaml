@@ -18,7 +18,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Context menu"
-                Description="Right-click a file, or select it and press the Menu key. The menu acts on the selected file, and its items look and work like the items of a menu bar."
+                Description="Shows the commands of one item. Right-click a file, or select it and press the Menu key."
                 XamlCode="{Binding ListXaml}"
                 Output="{Binding ListOutput}">
                 <ListBox
@@ -89,7 +89,7 @@
 
             <controls:ControlExample
                 Header="Opening event"
-                Description="The Opening event comes before the menu opens, and your code can cancel it. Here, the page cancels it while the note is locked. Lock the note and right-click it to try."
+                Description="Handle the Opening event to cancel the menu. Here, the menu of a locked note doesn't open. Lock the note and right-click it to try."
                 XamlCode="{x:Static menusAndToolbars:ContextMenuViewModel.NoteXaml}"
                 Output="{Binding NoteOutput}">
                 <Border

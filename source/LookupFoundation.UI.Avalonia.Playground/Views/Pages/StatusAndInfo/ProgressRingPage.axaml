@@ -23,7 +23,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Progress ring"
-                Description="An indeterminate ring spins while a task of unknown length runs. Turn off IsIndeterminate to fill the ring clockwise from the top as Value grows, and set Background to draw a track under the arc. An inactive ring is invisible and still takes up its space in the layout."
+                Description="Shows in a small space that a task is running. Set IsIndeterminate to False to fill the ring as Value grows, and Background to draw a track under the arc. An inactive ring is invisible and still takes up its space."
                 XamlCode="{Binding Xaml}">
                 <ui:ProgressRing
                     Classes.track="{Binding HasTrack}"
@@ -59,7 +59,7 @@
 
             <controls:ControlExample
                 Header="Progress ring in a button"
-                Description="A small ring before the button text shows that the command is running. Click Save to watch the ring while the command runs."
+                Description="Shows that the command of the button is running. Click Save to see the ring."
                 XamlCode="{x:Static statusAndInfo:ProgressRingViewModel.SaveXaml}">
                 <!-- ReSharper disable once Xaml.StyleClassNotFound -->
                 <Button Classes="accent" Command="{Binding SaveCommand}">
@@ -75,7 +75,7 @@
 
             <controls:ControlExample
                 Header="Progress ring with a value"
-                Description="An arc shows the part of the task that is complete. A track shows the length of the whole task."
+                Description="The arc shows the complete part of a task, and the track shows the whole task"
                 XamlCode="{Binding VariantsXaml}">
                 <ui:AdaptiveGrid
                     MinItemWidth="120"
