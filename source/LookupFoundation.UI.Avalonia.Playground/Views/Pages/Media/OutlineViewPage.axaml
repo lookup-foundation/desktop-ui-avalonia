@@ -7,80 +7,101 @@
     xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
     xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection"
     xmlns:media="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media"
-    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
-    xmlns:ui="https://github.com/lookup-foundation"
     x:DataType="media:OutlineViewViewModel"
     d:DesignHeight="800"
     d:DesignWidth="800"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
-    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-        <StackPanel Spacing="16">
-            <controls:ControlExample
-                Header="Outline view"
-                Description="The outline view fills the area between a border and its openings. An arrow shows the direction of each side. Add an opening, or add corners until most sides are too short for an arrow."
-                XamlCode="{Binding Xaml}"
-                CSharpCode="{Binding Code}">
-                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
-                <inspection:OutlineView
-                    Width="{Binding Width}"
-                    Height="{x:Static media:PictureOptions.ShapeHeight}"
-                    UseLayoutRounding="False"
-                    Loops="{Binding Loops}" />
-                <controls:ControlExample.Options>
-                    <StackPanel Spacing="12">
-                        <controls:OptionSlider
-                            Header="Corners"
-                            Minimum="{x:Static media:OutlineViewViewModel.MinimumCornerCount}"
-                            Maximum="{x:Static media:OutlineViewViewModel.MaximumCornerCount}"
-                            TickFrequency="4"
-                            Value="{Binding CornerCount}" />
-                        <controls:OptionSlider
-                            Header="Openings"
-                            Minimum="0"
-                            Maximum="{x:Static media:OutlineViewViewModel.MaximumOpeningCount}"
-                            TickFrequency="1"
-                            Value="{Binding OpeningCount}" />
-                        <controls:OptionSlider
-                            Header="Width"
-                            Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
-                            Maximum="{x:Static media:OutlineViewViewModel.MaximumWidth}"
-                            SmallChange="2"
-                            TickFrequency="20"
-                            Value="{Binding Width}" />
-                    </StackPanel>
-                </controls:ControlExample.Options>
-            </controls:ControlExample>
-
-            <controls:ControlExample
-                Header="Openings and arcs"
-                Description="A contour can go clockwise or counterclockwise. An arc is one segment with many points and has one arrow."
-                XamlCode="{Binding OutlinesXaml}">
-                <ItemsControl ItemsSource="{Binding Outlines}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <ui:AdaptiveGrid
-                                MinItemWidth="{x:Static media:PictureOptions.MinimumWidth}"
-                                ColumnSpacing="16"
-                                RowSpacing="16" />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="sampleData:OutlinePicture">
-                            <StackPanel Spacing="8">
-                                <inspection:OutlineView Height="{x:Static media:PictureOptions.ShapeHeight}" Loops="{Binding Loops}" />
-                                <TextBlock
-                                    HorizontalAlignment="Center"
-                                    Text="{Binding Name}"
-                                    TextAlignment="Center"
-                                    TextWrapping="Wrap" />
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Outline view"
+                        Description="The outline view fills the area between a border and its openings. An arrow shows the direction of each side. Add an opening, or add corners until most sides are too short for an arrow."
+                        XamlCode="{Binding Xaml}"
+                        CSharpCode="{Binding Code}">
+                        <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
+                        <inspection:OutlineView
+                            Width="{Binding Width}"
+                            Height="{x:Static media:PictureOptions.ShapeHeight}"
+                            UseLayoutRounding="False"
+                            Loops="{Binding Loops}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <controls:OptionSlider
+                                    Header="Corners"
+                                    Minimum="{x:Static media:OutlineViewViewModel.MinimumCornerCount}"
+                                    Maximum="{x:Static media:OutlineViewViewModel.MaximumCornerCount}"
+                                    TickFrequency="4"
+                                    Value="{Binding CornerCount}" />
+                                <controls:OptionSlider
+                                    Header="Openings"
+                                    Minimum="0"
+                                    Maximum="{x:Static media:OutlineViewViewModel.MaximumOpeningCount}"
+                                    TickFrequency="1"
+                                    Value="{Binding OpeningCount}" />
+                                <controls:OptionSlider
+                                    Header="Width"
+                                    Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                                    Maximum="{x:Static media:OutlineViewViewModel.MaximumWidth}"
+                                    SmallChange="2"
+                                    TickFrequency="20"
+                                    Value="{Binding Width}" />
                             </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix States="Rest">
+                    <controls:StateMatrixRow Header="Openings">
+                        <DataTemplate>
+                            <inspection:OutlineView
+                                Width="{x:Static media:OutlineViewViewModel.MaximumWidth}"
+                                Height="{x:Static media:PictureOptions.ShapeHeight}"
+                                Loops="{x:Static media:OutlineViewViewModel.Openings}" />
                         </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </controls:ControlExample>
-        </StackPanel>
-    </ScrollViewer>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Arc">
+                        <DataTemplate>
+                            <inspection:OutlineView
+                                Width="{x:Static media:OutlineViewViewModel.MaximumWidth}"
+                                Height="{x:Static media:PictureOptions.ShapeHeight}"
+                                Loops="{x:Static media:OutlineViewViewModel.Arch}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Short sides">
+                        <DataTemplate>
+                            <inspection:OutlineView
+                                Width="{x:Static media:OutlineViewViewModel.MaximumWidth}"
+                                Height="{x:Static media:PictureOptions.ShapeHeight}"
+                                Loops="{x:Static media:OutlineViewViewModel.ShortSides}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Separate contours">
+                        <DataTemplate>
+                            <inspection:OutlineView
+                                Width="{x:Static media:OutlineViewViewModel.MaximumWidth}"
+                                Height="{x:Static media:PictureOptions.ShapeHeight}"
+                                Loops="{x:Static media:OutlineViewViewModel.SeparateContours}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Narrow">
+                        <DataTemplate>
+                            <inspection:OutlineView
+                                Width="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                                Height="{x:Static media:PictureOptions.ShapeHeight}"
+                                Loops="{x:Static media:OutlineViewViewModel.Openings}" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
 
 </UserControl>

@@ -40,19 +40,7 @@
                         Description="Click a shade to select it, or click the color to open the palette. Escape in the palette restores the previous color. The class shades adds the lighter shades on the left and the darker shades on the right."
                         XamlCode="{Binding ShadesXaml}"
                         Output="{Binding ShadesOutput}">
-                        <ColorPicker
-                            Classes="shades"
-                            Width="{Binding ShadesWidth}"
-                            Color="{Binding ShadesColor}" />
-                        <controls:ControlExample.Options>
-                            <controls:OptionSlider
-                                Header="Width"
-                                Minimum="180"
-                                Maximum="440"
-                                SmallChange="2"
-                                TickFrequency="20"
-                                Value="{Binding ShadesWidth}" />
-                        </controls:ControlExample.Options>
+                        <ColorPicker Classes="shades" Color="{Binding ShadesColor}" />
                     </controls:ControlExample>
 
                     <controls:ControlExample
@@ -106,6 +94,14 @@
                     <controls:StateMatrixRow Header="Shades">
                         <DataTemplate>
                             <ColorPicker Classes="shades" Color="#1E90FF" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Shades, wide">
+                        <DataTemplate>
+                            <ColorPicker
+                                Classes="shades"
+                                Width="240"
+                                Color="#1E90FF" />
                         </DataTemplate>
                     </controls:StateMatrixRow>
                     <controls:StateMatrixRow Header="Shades, gray">

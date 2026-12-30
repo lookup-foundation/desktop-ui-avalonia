@@ -13,70 +13,104 @@
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
-    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-        <StackPanel Spacing="16">
-            <controls:ControlExample
-                Header="Skeleton"
-                Description="A skeleton is a gray bar that pulses in the place of a value while the value loads. It fills the available space until you set Width."
-                XamlCode="{Binding Xaml}">
-                <ui:Skeleton Width="{Binding Width}" Height="{Binding Height}" />
-                <controls:ControlExample.Options>
-                    <StackPanel Spacing="12">
-                        <StackPanel Spacing="4">
-                            <Label Content="Width" Target="WidthBox" />
-                            <ComboBox
-                                x:Name="WidthBox"
-                                HorizontalAlignment="Stretch"
-                                ItemsSource="{Binding Widths}"
-                                SelectedItem="{Binding Width}" />
-                        </StackPanel>
-                        <StackPanel Spacing="4">
-                            <Label Content="Height" Target="HeightBox" />
-                            <ComboBox
-                                x:Name="HeightBox"
-                                HorizontalAlignment="Stretch"
-                                ItemsSource="{Binding Heights}"
-                                SelectedItem="{Binding Height}" />
-                        </StackPanel>
-                    </StackPanel>
-                </controls:ControlExample.Options>
-            </controls:ControlExample>
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Skeleton"
+                        Description="A skeleton is a gray bar that pulses in the place of a value while the value loads. It fills the available space until you set Width."
+                        XamlCode="{Binding Xaml}">
+                        <ui:Skeleton Width="{Binding Width}" Height="{Binding Height}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Width" Target="WidthBox" />
+                                    <ComboBox
+                                        x:Name="WidthBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Widths}"
+                                        SelectedItem="{Binding Width}" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="Height" Target="HeightBox" />
+                                    <ComboBox
+                                        x:Name="HeightBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Heights}"
+                                        SelectedItem="{Binding Height}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
 
-            <controls:ControlExample
-                Header="Round skeleton"
-                Description="Set CornerRadius to half the height to show the place of a round picture."
-                XamlCode="{Binding RoundXaml}">
-                <ui:Skeleton
-                    Width="32"
-                    Height="32"
-                    CornerRadius="16" />
-            </controls:ControlExample>
+                    <controls:ControlExample
+                        Header="Round skeleton"
+                        Description="Set CornerRadius to half the height to show the place of a round picture."
+                        XamlCode="{Binding RoundXaml}">
+                        <ui:Skeleton
+                            Width="32"
+                            Height="32"
+                            CornerRadius="16" />
+                    </controls:ControlExample>
 
-            <controls:ControlExample
-                Header="Comment that loads"
-                Description="Click Load again to see two bars until the comment arrives. With Fast load, the comment appears immediately."
-                XamlCode="{Binding LoadingXaml}">
-                <Panel>
-                    <StackPanel Spacing="4" IsVisible="{Binding LoadCommand.IsRunning}">
-                        <ui:Skeleton Width="120" Margin="0,4" />
-                        <ui:Skeleton Margin="0,4" />
-                    </StackPanel>
-                    <StackPanel Spacing="4" IsVisible="{Binding !LoadCommand.IsRunning}">
-                        <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding Comment.Author}" />
-                        <TextBlock Text="{Binding Comment.Text}" TextTrimming="CharacterEllipsis" />
-                    </StackPanel>
-                </Panel>
-                <controls:ControlExample.Options>
-                    <StackPanel Spacing="12">
-                        <CheckBox Content="Fast load" IsChecked="{Binding IsFastLoad}" />
-                        <Button
-                            HorizontalAlignment="Stretch"
-                            Content="Load again"
-                            Command="{Binding LoadCommand}" />
-                    </StackPanel>
-                </controls:ControlExample.Options>
-            </controls:ControlExample>
-        </StackPanel>
-    </ScrollViewer>
+                    <controls:ControlExample
+                        Header="Comment that loads"
+                        Description="Click Load again to see two bars until the comment arrives. With Fast load, the comment appears immediately."
+                        XamlCode="{Binding LoadingXaml}">
+                        <Panel>
+                            <StackPanel Spacing="4" IsVisible="{Binding LoadCommand.IsRunning}">
+                                <ui:Skeleton Width="120" Margin="0,4" />
+                                <ui:Skeleton Margin="0,4" />
+                            </StackPanel>
+                            <StackPanel Spacing="4" IsVisible="{Binding !LoadCommand.IsRunning}">
+                                <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding Comment.Author}" />
+                                <TextBlock Text="{Binding Comment.Text}" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </Panel>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <CheckBox Content="Fast load" IsChecked="{Binding IsFastLoad}" />
+                                <Button
+                                    HorizontalAlignment="Stretch"
+                                    Content="Load again"
+                                    Command="{Binding LoadCommand}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix States="Rest">
+                    <controls:StateMatrixRow Header="Line of a text">
+                        <DataTemplate>
+                            <ui:Skeleton Width="160" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Full width">
+                        <DataTemplate>
+                            <ui:Skeleton Width="320" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Round picture">
+                        <DataTemplate>
+                            <ui:Skeleton
+                                Width="32"
+                                Height="32"
+                                CornerRadius="16" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Picture">
+                        <DataTemplate>
+                            <ui:Skeleton Width="160" Height="96" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
 
 </UserControl>
