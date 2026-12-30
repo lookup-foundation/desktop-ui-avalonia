@@ -12,8 +12,16 @@ namespace LookupFoundation.UI.Avalonia.Inspection;
 public sealed partial class SheetView : Control
 {
     private const double Padding = 20;
-    private const double FillOpacity = 0.5;
-    private const double SheetOpacity = 0.4;
+    /// <summary>
+    ///     The opacity of the area of a viewport, the same as in an <see cref="OutlineView" />.
+    /// </summary>
+    private const double FillOpacity = 0.3;
+
+    /// <summary>
+    ///     The opacity of the border of the sheet.
+    /// </summary>
+    /// <remarks>With this opacity, the contrast between the border and the background is at least 3:1.</remarks>
+    private const double SheetOpacity = 0.5;
 
     static SheetView()
     {

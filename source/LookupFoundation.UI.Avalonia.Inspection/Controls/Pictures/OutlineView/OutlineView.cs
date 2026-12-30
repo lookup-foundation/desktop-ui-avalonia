@@ -13,7 +13,12 @@ namespace LookupFoundation.UI.Avalonia.Inspection;
 public sealed partial class OutlineView : Control
 {
     private const double Padding = 20;
-    private const double FillOpacity = 0.5;
+    /// <summary>
+    ///     The opacity of the area between the loops.
+    /// </summary>
+    /// <remarks>With this opacity, the contrast between a loop and the area is at least 3:1 for each accent color of Windows.</remarks>
+    private const double FillOpacity = 0.3;
+
     private const double LineThickness = 2;
 
     static OutlineView()

@@ -26,7 +26,7 @@ internal static class SurfaceLight
     /// </summary>
     /// <remarks>
     ///     With this direction, the tones of the three visible faces of a box have equal steps.
-    ///     The contrast between two neighboring faces of a solid with the default color is at least 1.25:1 in both themes.
+    ///     The contrast between two neighboring faces of a solid with the default color is at least 1.24:1 in both themes.
     /// </remarks>
     private static Vector3D LightDirection { get; } = Vector3D.Normalize(new Vector3D(0, -1, 2));
 

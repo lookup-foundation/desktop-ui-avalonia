@@ -10,10 +10,8 @@
     </Design.PreviewWith>
 
     <ControlTheme x:Key="{x:Type inspection:OutlineView}" TargetType="inspection:OutlineView">
-        <Setter Property="AccentBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
-
-        <!-- The theme has no color for an arrow on an accent surface -->
-        <Setter Property="DirectionBrush" Value="#FF591E" />
+        <Setter Property="AccentBrush" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+        <Setter Property="DirectionBrush" Value="{DynamicResource TextFillColorPrimaryBrush}" />
     </ControlTheme>
 
 </ResourceDictionary>
