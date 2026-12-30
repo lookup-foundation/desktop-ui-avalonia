@@ -41,6 +41,22 @@
                 <CommandBarButton Label="Settings" />
             </CommandBar.SecondaryCommands>
         </CommandBar>
+
+        <ui:SearchToolbar Header="Files" EndTools="End">
+            <ui:SearchToolbar.SearchBox>
+                <TextBox PlaceholderText="Search files" />
+            </ui:SearchToolbar.SearchBox>
+            <TextBlock VerticalAlignment="Center" Text="Tools" />
+        </ui:SearchToolbar>
+
+        <ui:SearchToolbar
+            Header="Cities"
+            IsSearchAlwaysCollapsed="True"
+            IsSearchOpen="True">
+            <ui:SearchToolbar.SearchBox>
+                <TextBox PlaceholderText="Search cities" />
+            </ui:SearchToolbar.SearchBox>
+        </ui:SearchToolbar>
     </StackPanel>
 
 </UserControl>
