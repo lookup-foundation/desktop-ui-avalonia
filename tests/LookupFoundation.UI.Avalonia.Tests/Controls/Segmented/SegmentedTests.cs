@@ -6,6 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
+using Avalonia.Data;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Layout;
@@ -312,6 +313,86 @@ public sealed class SegmentedTests
 
         // Assert
         await Assert.That(segmented.SelectedIndex).IsEqualTo(0);
+    }
+
+    [Test]
+    [Arguments(nameof(Segmented.SelectedIndex), true)]
+    [Arguments(nameof(Segmented.SelectedIndex), false)]
+    [Arguments(nameof(Segmented.SelectedItem), true)]
+    [Arguments(nameof(Segmented.SelectedItem), false)]
+    public async Task Selection_BoundValueChangesInAClosedFlyout_SelectsTheNewSegment(string propertyName, bool isInline)
+    {
+        // Arrange
+        var segmented = isInline ? CreateSegmented() : new Segmented { ItemsSource = new[] { "Day", "Week", "Month" } };
+        var isIndex = propertyName == nameof(Segmented.SelectedIndex);
+        var values = isIndex ? [0, 1, 2] : segmented.Items.ToArray();
+        var source = new ContentControl { Content = values[0] };
+        segmented.Bind(isIndex ? SelectingItemsControl.SelectedIndexProperty : SelectingItemsControl.SelectedItemProperty, new Binding(nameof(ContentControl.Content)) { Source = source, Mode = BindingMode.TwoWay });
+        var button = new Button { Flyout = new Flyout { Content = segmented } };
+        using var window = ControlWindow.Show(button);
+        window.Window.Styles.Add(CreateEqualPanelStyle());
+        button.Flyout.ShowAt(button);
+        Dispatcher.UIThread.RunJobs();
+        segmented.SelectedIndex = 1;
+        button.Flyout.Hide();
+        Dispatcher.UIThread.RunJobs();
+
+        // Act
+        source.Content = values[2];
+        button.Flyout.ShowAt(button);
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(source.Content).IsEqualTo(values[2]);
+            await Assert.That(segmented.SelectedIndex).IsEqualTo(2);
+            await Assert.That(FindSelectedIndexes(segmented)).IsEquivalentTo([2]);
+        }
+    }
+
+    [Test]
+    public async Task SelectedIndex_ChangesOnAReplacedPage_SelectsTheNewSegment()
+    {
+        // Arrange
+        var segmented = CreateSegmented();
+        var page = new ContentControl { Content = segmented };
+        using var window = ControlWindow.Show(page);
+        window.Window.Styles.Add(CreateEqualPanelStyle());
+        window.Window.UpdateLayout();
+        window.Click(segmented.ContainerFromIndex(1)!);
+        page.Content = null;
+        window.Window.UpdateLayout();
+
+        // Act
+        segmented.SelectedIndex = 2;
+        page.Content = segmented;
+        window.Window.UpdateLayout();
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(segmented.SelectedIndex).IsEqualTo(2);
+            await Assert.That(FindSelectedIndexes(segmented)).IsEquivalentTo([2]);
+        }
+    }
+
+    [Test]
+    public async Task IsSelected_SetOnASegmentInMarkup_SelectsTheSegment()
+    {
+        // Arrange
+        var segmented = CreateSegmented();
+        ((SegmentedItem)segmented.Items[1]!).IsSelected = true;
+
+        // Act
+        using var window = ControlWindow.Show(segmented);
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(segmented.SelectedIndex).IsEqualTo(1);
+            await Assert.That(FindSelectedIndexes(segmented)).IsEquivalentTo([1]);
+        }
     }
 
     [Test]
@@ -1046,6 +1127,23 @@ public sealed class SegmentedTests
             transition.Duration = ControlledEasing.Duration;
             transition.Easing = easing;
         }
+    }
+
+    /// <summary>
+    ///     Creates a style that sets the panel of each segmented control.
+    /// </summary>
+    /// <remarks>A control without a logical parent has no styles of the window, and its panel changes to the default panel.</remarks>
+    private static Style CreateEqualPanelStyle()
+    {
+        return new Style(static selector => selector.OfType<Segmented>())
+        {
+            Setters = { new Setter(ItemsControl.ItemsPanelProperty, new FuncTemplate<Panel?>(static () => new EqualPanel())) }
+        };
+    }
+
+    private static int[] FindSelectedIndexes(Segmented segmented)
+    {
+        return [.. Enumerable.Range(0, segmented.ItemCount).Where(index => segmented.ContainerFromIndex(index) is SegmentedItem { IsSelected: true })];
     }
 
     private static Border FindSelectionIndicator(Segmented segmented)
