@@ -13,6 +13,11 @@ internal static class SurfaceLight
     /// </summary>
     public const double DarkestTone = 0.675;
 
+    /// <summary>
+    ///     The largest tone difference that <see cref="CreateShades" /> doesn't show.
+    /// </summary>
+    public const double ToneStep = 1d / (4 * byte.MaxValue);
+
     private const double MiddleTone = 0.65;
     private const double ToneRange = 0.35;
 
@@ -41,6 +46,18 @@ internal static class SurfaceLight
     public static double GetTone(Vector3D first, Vector3D second, Vector3D third)
     {
         var normal = (second - first).Cross(third - first);
+
+        return GetTone(normal, normal);
+    }
+
+    /// <summary>
+    ///     Gets the tone of a curved surface at a corner of a triangle.
+    /// </summary>
+    /// <param name="normal">The normal of the surface at the corner.</param>
+    /// <param name="triangleNormal">The normal of the triangle.</param>
+    /// <returns>The part of the color from 0.3 to 1.</returns>
+    public static double GetTone(Vector3D normal, Vector3D triangleNormal)
+    {
         var length = normal.Length;
         if (length == 0)
         {
@@ -48,7 +65,7 @@ internal static class SurfaceLight
         }
 
         // Both sides of a triangle have the same tone
-        var direction = Vector3D.Dot(normal, ViewerDirection) < 0 ? -1 : 1;
+        var direction = Vector3D.Dot(triangleNormal, ViewerDirection) < 0 ? -1 : 1;
 
         return MiddleTone + ToneRange * direction * Vector3D.Dot(normal, LightDirection) / length;
     }
@@ -62,5 +79,21 @@ internal static class SurfaceLight
     public static Color Shade(Color color, double tone)
     {
         return Color.FromRgb((byte)Math.Round(color.R * tone), (byte)Math.Round(color.G * tone), (byte)Math.Round(color.B * tone));
+    }
+
+    /// <summary>
+    ///     Creates the shades of a color for the tones from 0 to 1.
+    /// </summary>
+    /// <param name="color">The color.</param>
+    /// <returns>The shades in equal steps from black to the color, four for each of the 255 steps of a color channel.</returns>
+    public static uint[] CreateShades(Color color)
+    {
+        var shades = new uint[(int)Math.Round(1 / ToneStep) + 1];
+        for (var index = 0; index < shades.Length; index++)
+        {
+            shades[index] = Shade(color, index * ToneStep).ToUInt32();
+        }
+
+        return shades;
     }
 }

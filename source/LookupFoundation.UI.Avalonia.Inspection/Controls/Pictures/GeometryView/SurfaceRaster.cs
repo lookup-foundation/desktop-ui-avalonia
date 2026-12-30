@@ -57,6 +57,22 @@ internal sealed class SurfaceRaster : IDisposable
     /// <param name="color">The opaque color, or <see langword="null" /> for a triangle that only covers the lines behind it.</param>
     public void Add(Vector3D first, Vector3D second, Vector3D third, Color? color)
     {
+        Add(first, second, third, [0, 0, 0], [color?.ToUInt32() ?? 0]);
+    }
+
+    /// <summary>
+    ///     Adds a triangle with a continuous shade.
+    /// </summary>
+    /// <param name="first">The first corner in the units of the drawing. A nearer corner has a greater third coordinate.</param>
+    /// <param name="second">The second corner.</param>
+    /// <param name="third">The third corner.</param>
+    /// <param name="tones">The tones of the three corners from 0 to 1.</param>
+    /// <param name="shades">The opaque colors for the tones from 0 to 1 in equal steps.</param>
+    public void Add(Vector3D first, Vector3D second, Vector3D third, ReadOnlySpan<double> tones, ReadOnlySpan<uint> shades)
+    {
+        var lastIndex = shades.Length - 1;
+        var (firstShade, secondShade, thirdShade) = (tones[0] * lastIndex, tones[1] * lastIndex, tones[2] * lastIndex);
+
         first *= _scale;
         second *= _scale;
         third *= _scale;
@@ -65,6 +81,7 @@ internal sealed class SurfaceRaster : IDisposable
         if (area < 0)
         {
             (second, third) = (third, second);
+            (secondShade, thirdShade) = (thirdShade, secondShade);
             area = -area;
         }
 
@@ -74,9 +91,10 @@ internal sealed class SurfaceRaster : IDisposable
             return;
         }
 
-        var value = color?.ToUInt32() ?? 0;
-        var depthStepX = ((second.Z - first.Z) * (third.Y - first.Y) - (third.Z - first.Z) * (second.Y - first.Y)) / area;
-        var depthStepY = ((third.Z - first.Z) * (second.X - first.X) - (second.Z - first.Z) * (third.X - first.X)) / area;
+        var (depthStepX, depthStepY) = GetSteps(first, second, third, area);
+        var (shadeStepX, shadeStepY) = GetSteps(first with { Z = firstShade }, second with { Z = secondShade }, third with { Z = thirdShade }, area);
+        var darkestShade = Math.Min(firstShade, Math.Min(secondShade, thirdShade));
+        var lightestShade = Math.Max(firstShade, Math.Max(secondShade, thirdShade));
         var top = Math.Max((int)Math.Floor(Math.Min(first.Y, Math.Min(second.Y, third.Y))), 0);
         var bottom = Math.Min((int)Math.Ceiling(Math.Max(first.Y, Math.Max(second.Y, third.Y))), _height);
 
@@ -98,13 +116,15 @@ internal sealed class SurfaceRaster : IDisposable
             }
 
             var depth = first.Z + (start + 0.5 - first.X) * depthStepX + (y - first.Y) * depthStepY;
+            var shade = firstShade + (start + 0.5 - first.X) * shadeStepX + (y - first.Y) * shadeStepY;
 
-            for (var index = row * _width + start; index <= row * _width + end; index++, depth += depthStepX)
+            for (var index = row * _width + start; index <= row * _width + end; index++, depth += depthStepX, shade += shadeStepX)
             {
                 if (depth > _depths[index])
                 {
                     _depths[index] = (float)depth;
-                    _colors[index] = value;
+                    // The steps of a very narrow triangle have a large rounding error
+                    _colors[index] = shades[(int)(double.MinNative(double.MaxNative(shade, darkestShade), lightestShade) + 0.5)];
                 }
             }
         }
@@ -178,6 +198,12 @@ internal sealed class SurfaceRaster : IDisposable
     private static double GetArea(Vector3D first, Vector3D second, Vector3D third)
     {
         return (second.X - first.X) * (third.Y - first.Y) - (second.Y - first.Y) * (third.X - first.X);
+    }
+
+    // The change of the third coordinate for one sample to the right and for one sample down
+    private static (double X, double Y) GetSteps(Vector3D first, Vector3D second, Vector3D third, double area)
+    {
+        return (((second.Z - first.Z) * (third.Y - first.Y) - (third.Z - first.Z) * (second.Y - first.Y)) / area, ((third.Z - first.Z) * (second.X - first.X) - (second.Z - first.Z) * (third.X - first.X)) / area);
     }
 
     // The inner side of each edge is to the right of its direction, because the vertical axis points down

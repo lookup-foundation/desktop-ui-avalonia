@@ -328,31 +328,27 @@ public sealed partial class GeometryView : Control
                 continue;
             }
 
-            var tones = GetTones(surface);
+            uint[]? shades = null;
 
             for (var index = 0; index < surface.Corners.Length; index += 3)
             {
-                raster.Add(
-                    projection.Project(surface.Corners[index]),
-                    projection.Project(surface.Corners[index + 1]),
-                    projection.Project(surface.Corners[index + 2]),
-                    color is { } value ? SurfaceLight.Shade(value, tones[index / 3]) : null);
+                var (first, second, third) = (projection.Project(surface.Corners[index]), projection.Project(surface.Corners[index + 1]), projection.Project(surface.Corners[index + 2]));
+                var tones = surface.Tones.AsSpan(index, 3);
+
+                if (color is not { } surfaceColor)
+                {
+                    raster.Add(first, second, third, color: null);
+                }
+                else if (Math.Abs(tones[1] - tones[0]) < SurfaceLight.ToneStep && Math.Abs(tones[2] - tones[0]) < SurfaceLight.ToneStep)
+                {
+                    raster.Add(first, second, third, SurfaceLight.Shade(surfaceColor, tones[0]));
+                }
+                else
+                {
+                    raster.Add(first, second, third, tones, shades ??= SurfaceLight.CreateShades(surfaceColor));
+                }
             }
         }
-    }
-
-    // The lightest triangle has exactly the color of the surface
-    private static double[] GetTones(SurfaceFigure surface)
-    {
-        var tones = new double[surface.Corners.Length / 3];
-        for (var index = 0; index < tones.Length; index++)
-        {
-            tones[index] = SurfaceLight.GetTone(surface.Corners[index * 3], surface.Corners[index * 3 + 1], surface.Corners[index * 3 + 2]);
-        }
-
-        var lightestTone = tones.DefaultIfEmpty(1).Max();
-
-        return Array.ConvertAll(tones, tone => tone / lightestTone);
     }
 
     private static void DrawBehindSurfaces(DrawingContext context, GeometryFigure figure, IBrush brush, LineSplitter splitter, AxonometricProjection projection)

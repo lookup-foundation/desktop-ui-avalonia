@@ -20,7 +20,7 @@
 - `DirectionView` and `PointView` of `LookupFoundation.UI.Avalonia.Inspection` draw a direction and a point in a coordinate system.
 - `GeometryView` of `LookupFoundation.UI.Avalonia.Inspection` draws a box, a mesh, a solid, a curve, or a point from above.
   Its properties change the colors, the opacity of the surface, and the visible parts.
-  A curved surface of a solid, for example of a cylinder, has an outline where it turns away from the viewer.
+  A curved surface of a solid, for example of a cylinder, has a continuous shade and an outline where it turns away from the viewer.
 - `OutlineView` of `LookupFoundation.UI.Avalonia.Inspection` draws an outline with its openings and the direction of each segment.
 - `SheetView` of `LookupFoundation.UI.Avalonia.Inspection` draws a sheet and its viewports to scale.
 - The pictures of a direction, a point, a geometry, an outline, and a sheet have fixed colors in the light and in the dark theme.

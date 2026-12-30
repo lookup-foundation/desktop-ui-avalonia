@@ -69,8 +69,9 @@ internal closed record GeometryFigure(GeometryPart Part);
 /// </summary>
 /// <param name="Part">The part that determines the color.</param>
 /// <param name="Corners">The corners of the triangles, three for each one.</param>
+/// <param name="Tones">The part of the color at each corner from 0 to 1. The lightest corner has exactly the color of the surface.</param>
 /// <param name="IsPlane"><see langword="true" /> for a plane through a point; otherwise, <see langword="false" />.</param>
-internal sealed record SurfaceFigure(GeometryPart Part, Vector3D[] Corners, bool IsPlane = false) : GeometryFigure(Part);
+internal sealed record SurfaceFigure(GeometryPart Part, Vector3D[] Corners, double[] Tones, bool IsPlane = false) : GeometryFigure(Part);
 
 /// <summary>
 ///     Represents a tube around lines with the opacity of the geometry.

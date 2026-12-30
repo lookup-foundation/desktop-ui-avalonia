@@ -82,7 +82,7 @@ internal static class GeometryFigures
 
         return
         [
-            new SurfaceFigure(GeometryPart.Surface, Select(triangles)),
+            CreateSurface(GeometryPart.Surface, Select(triangles)),
             new EdgesFigure(GeometryPart.Edges, Array.ConvertAll(edges, Select)),
             new CornerAxesFigure(minimum, Sign: 1),
             new CornerAxesFigure(maximum, Sign: -1)
@@ -101,7 +101,8 @@ internal static class GeometryFigures
         var normals = extrusion == 0 ? null : GetNormals(corners);
         var movedCorners = Array.ConvertAll(corners, Move);
 
-        yield return new SurfaceFigure(GeometryPart.Surface, movedCorners);
+        // The picture of a mesh shows its triangles, and each triangle has one shade
+        yield return CreateSurface(GeometryPart.Surface, movedCorners);
         yield return new TrianglesFigure(movedCorners);
 
         if (FindCommonNormal(corners) is { } normal)
@@ -183,16 +184,30 @@ internal static class GeometryFigures
         var minimum = points.Aggregate(Vector3D.Min);
         var maximum = points.Aggregate(Vector3D.Max);
         var center = (minimum + maximum) * 0.5;
-        var silhouette = SilhouetteEdges.Find(corners, edges, GetTolerance(minimum, maximum));
+        var surface = new SolidSurface(corners, edges, GetTolerance(minimum, maximum));
 
         return
         [
-            new SurfaceFigure(GeometryPart.Surface, Array.ConvertAll(corners, Move)),
-            new SilhouetteFigure(Array.ConvertAll(silhouette, side => Array.ConvertAll(side, Move))),
+            new SurfaceFigure(GeometryPart.Surface, Array.ConvertAll(corners, Move), NormalizeTones(surface.GetTones())),
+            new SilhouetteFigure(Array.ConvertAll(surface.FindSilhouette(), side => Array.ConvertAll(side, Move))),
             new EdgesFigure(GeometryPart.Edges, Array.ConvertAll(edges, edge => Array.ConvertAll(edge, Move)))
         ];
 
         Vector3D Move(Vector3D corner) => center + (corner - center) * scale;
+    }
+
+    private static SurfaceFigure CreateSurface(GeometryPart part, Vector3D[] corners)
+    {
+        var tones = corners.Chunk(3).SelectMany(static triangle => Enumerable.Repeat(SurfaceLight.GetTone(triangle[0], triangle[1], triangle[2]), triangle.Length));
+
+        return new SurfaceFigure(part, corners, NormalizeTones([.. tones]));
+    }
+
+    private static double[] NormalizeTones(double[] tones)
+    {
+        var lightestTone = tones.DefaultIfEmpty(1).Max();
+
+        return Array.ConvertAll(tones, tone => tone / lightestTone);
     }
 
     private static GeometryFigure[] CreateCurve(Vector3D[][] lines, double? diameter)
@@ -254,7 +269,7 @@ internal static class GeometryFigures
         {
             var (first, second, third, fourth) = (direction + side, side - direction, -direction - side, direction - side);
 
-            return new SurfaceFigure(axis, [first, second, third, first, third, fourth], IsPlane: true);
+            return CreateSurface(axis, [first, second, third, first, third, fourth]) with { IsPlane = true };
         }
     }
 }
