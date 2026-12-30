@@ -22,7 +22,7 @@ public sealed class ColorPickerShadesTests
     [Arguments("#808080", "#808080", new[] { "#B3B3B3", "#9A9A9A", "#666666", "#4D4D4D" })]
     [Arguments("#000000", "#000000", new[] { "#333333", "#1A1A1A", "#000000", "#000000" })]
     [Arguments("#FFFFFF", "#FFFFFF", new[] { "#FFFFFF", "#FFFFFF", "#E6E6E6", "#CCCCCC" })]
-    [Arguments("#801E90FF", "#1E90FF80", new[] { "#4BA6FF80", "#359BFF80", "#1B82E680", "#1873CC80" })]
+    [Arguments("#801E90FF", "#801E90FF", new[] { "#804BA6FF", "#80359BFF", "#801B82E6", "#801873CC" })]
     public async Task Shades_Color_AreLighterOnTheLeftAndDarkerOnTheRight(string color, string code, string[] expectedShades)
     {
         // Arrange
@@ -40,6 +40,43 @@ public sealed class ColorPickerShadesTests
             await Assert.That(shades.Select(static shade => AutomationProperties.GetName(shade)!)).IsEquivalentTo(expectedShades, CollectionOrdering.Matching);
             await Assert.That(shades.Select(static shade => shade.Bounds.Width)).All(static width => width == 24);
             await Assert.That(FindCode(picker).Text).IsEqualTo(code);
+        }
+    }
+
+    [Test]
+    public async Task Code_TranslucentColor_IsTheColorInXaml()
+    {
+        // Arrange
+        var picker = CreatePicker("#401E90FF");
+
+        // Act
+        using var window = ColorPickerWindow.Open(picker);
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(Color.Parse(FindCode(picker).Text!)).IsEqualTo(picker.Color);
+            await Assert.That(Color.Parse($"#{window.HexTextBox.Text}")).IsEqualTo(picker.Color);
+        }
+    }
+
+    [Test]
+    public async Task HexInputAlphaPosition_Trailing_ChangesEachCode()
+    {
+        // Arrange
+        var picker = CreatePicker("#401E90FF");
+        using var window = ColorPickerWindow.Open(picker);
+
+        // Act
+        picker.HexInputAlphaPosition = AlphaComponentPosition.Trailing;
+        picker.Color = Color.Parse("#801E90FF");
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(FindCode(picker).Text).IsEqualTo("#1E90FF80");
+            await Assert.That(ToolTip.GetTip(FindShades(picker)[^1])).IsEqualTo("#1873CC80");
+            await Assert.That(window.HexTextBox.Text).IsEqualTo("1E90FF80");
         }
     }
 

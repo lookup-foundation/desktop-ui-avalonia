@@ -35,6 +35,12 @@ internal sealed partial class ColorShadeButton : Button
     [GeneratedStyledProperty]
     public partial int Steps { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the position of the opacity in the code of the shade.
+    /// </summary>
+    [GeneratedStyledProperty]
+    public partial AlphaComponentPosition AlphaPosition { get; set; }
+
     /// <inheritdoc />
     protected override void OnClick()
     {
@@ -46,7 +52,7 @@ internal sealed partial class ColorShadeButton : Button
     {
         base.OnPropertyChanged(change);
 
-        if (change.Property == ColorProperty || change.Property == StepsProperty)
+        if (change.Property == ColorProperty || change.Property == StepsProperty || change.Property == AlphaPositionProperty)
         {
             UpdateShade();
         }
@@ -55,7 +61,7 @@ internal sealed partial class ColorShadeButton : Button
     private void UpdateShade()
     {
         var shade = GetShade();
-        var code = ColorShades.FormatCode(shade);
+        var code = ColorShades.FormatCode(shade, AlphaPosition);
 
         Background = new ImmutableSolidColorBrush(shade);
         ToolTip.SetTip(this, code);

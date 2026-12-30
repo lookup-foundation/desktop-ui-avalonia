@@ -29,9 +29,13 @@ internal sealed class ColorShades : Grid
     public static IValueConverter IsTranslucent { get; } = new FuncValueConverter<Color, bool>(static color => color.A < byte.MaxValue);
 
     /// <summary>
-    ///     Gets the converter from a color to its code.
+    ///     Gets the converter from a color and the position of the opacity to the code of the color.
     /// </summary>
-    public static IValueConverter ToCode { get; } = new FuncValueConverter<Color, string>(FormatCode);
+    public static IMultiValueConverter ToCode { get; } = new FuncMultiValueConverter<object, string?>(static values => values switch
+    {
+        [Color color, AlphaComponentPosition alphaPosition] => FormatCode(color, alphaPosition),
+        _ => null
+    });
 
     /// <summary>
     ///     Gets the converter from a color and the text brush of the theme to the brush of a text on the color.
@@ -48,10 +52,11 @@ internal sealed class ColorShades : Grid
     ///     Formats a color as the code that the palette shows.
     /// </summary>
     /// <param name="color">The color.</param>
-    /// <returns>The code, for example <c>#1E90FF</c>. A translucent color has its opacity at the end.</returns>
-    public static string FormatCode(Color color)
+    /// <param name="alphaPosition">The position of the opacity in the code of a translucent color.</param>
+    /// <returns>The code, for example <c>#1E90FF</c>, or <c>#801E90FF</c> with the leading opacity.</returns>
+    public static string FormatCode(Color color, AlphaComponentPosition alphaPosition)
     {
-        return ColorToHexConverter.ToHexString(color, AlphaComponentPosition.Trailing, includeAlpha: color.A < byte.MaxValue, includeSymbol: true);
+        return ColorToHexConverter.ToHexString(color, alphaPosition, includeAlpha: color.A < byte.MaxValue, includeSymbol: true);
     }
 
     /// <inheritdoc />

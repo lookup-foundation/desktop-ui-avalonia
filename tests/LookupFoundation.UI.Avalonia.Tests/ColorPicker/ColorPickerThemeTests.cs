@@ -55,13 +55,13 @@ public sealed class ColorPickerThemeTests
             await Assert.That(opacities[1]).Satisfies(color => color is { R: < 60, B: > 230 }).Because("the right end of the opacity bar is the opaque color");
             await Assert.That(int.Abs(opacities[0].R - opacities[0].B)).IsLessThan(40).Because("the left end shows the surface under the bar");
             await Assert.That(window.HexTextBox.IsEffectivelyVisible).IsTrue();
-            await Assert.That(window.HexTextBox.Text).IsEqualTo("1E90FFC0");
+            await Assert.That(window.HexTextBox.Text).IsEqualTo("C01E90FF");
         }
     }
 
     [Test]
     [Arguments("FF0000", "#FFFF0000", 0d, 100d)]
-    [Arguments("#00ff0080", "#8000FF00", 120d, 50d)]
+    [Arguments("#8000ff00", "#8000FF00", 120d, 50d)]
     [Arguments("0F0", "#FF00FF00", 120d, 100d)]
     public async Task HexTextBox_CodeAndEnter_MovesTheSpectrumAndTheBars(string code, string expectedColor, double expectedHue, double expectedOpacity)
     {
@@ -101,7 +101,7 @@ public sealed class ColorPickerThemeTests
         using (Assert.Multiple())
         {
             await Assert.That(window.HexTextBox.IsFocused).IsFalse();
-            await Assert.That(window.HexTextBox.Text).IsEqualTo("1E90FFC0");
+            await Assert.That(window.HexTextBox.Text).IsEqualTo("C01E90FF");
             await Assert.That(picker.Color).IsEqualTo(DodgerBlue);
         }
     }
@@ -161,7 +161,7 @@ public sealed class ColorPickerThemeTests
         using (Assert.Multiple())
         {
             await Assert.That(picker.Color.A).IsBetween((byte)48, (byte)80);
-            await Assert.That(window.HexTextBox.Text).IsEqualTo($"1E90FF{picker.Color.A:X2}");
+            await Assert.That(window.HexTextBox.Text).IsEqualTo($"{picker.Color.A:X2}1E90FF");
         }
     }
 
@@ -229,9 +229,23 @@ public sealed class ColorPickerThemeTests
         await Assert.That(outline.Stroke).IsSameReferenceAs(window.Window.FindResource(variant, "ControlStrokeColorDefaultBrush"));
     }
 
+    [Test]
+    public async Task ColorView_TranslucentColor_ShowsTheCodeInXaml()
+    {
+        // Arrange
+        var view = new ColorView { Color = DodgerBlue, SelectedIndex = (int)ColorViewTab.Components };
+
+        // Act
+        using var window = ColorPickerWindow.Show(view);
+
+        // Assert
+        var code = view.GetVisualDescendants().OfType<TextBox>().Single(static textBox => textBox.Name is "PART_HexTextBox");
+        await Assert.That(Color.Parse($"#{code.Text}")).IsEqualTo(DodgerBlue);
+    }
+
     private static string FormatCode(Color color)
     {
-        return $"{color.R:X2}{color.G:X2}{color.B:X2}{color.A:X2}";
+        return $"{color.A:X2}{color.R:X2}{color.G:X2}{color.B:X2}";
     }
 
     /// <summary>
