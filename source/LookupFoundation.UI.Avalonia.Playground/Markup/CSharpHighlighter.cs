@@ -39,6 +39,6 @@ internal static partial class CSharpHighlighter
         return match.Groups["keyword"].Success ? XamlTokenKind.Element : XamlTokenKind.Attribute;
     }
 
-    [GeneratedRegex(pattern: """(?<comment>//[^\n]*)|(?<string>\$?"(?:[^"\\\n]|\\.)*")|(?<keyword>\b(?:async|await|bool|false|foreach|in|int|new|null|private|public|return|string|this|true|var|void)\b)|(?<type>\b[A-Z]\w*\b)""")]
+    [GeneratedRegex(pattern: """"(?<comment>//[^\n]*)|(?<string>"""[\s\S]*?"""|\$?"(?:[^"\\\n]|\\.)*")|(?<keyword>\b(?:async|await|bool|false|foreach|in|int|new|null|private|public|return|string|this|true|var|void)\b)|(?<type>\b[A-Z]\w*\b)"""")]
     private static partial Regex CSharpTokenPattern();
 }
