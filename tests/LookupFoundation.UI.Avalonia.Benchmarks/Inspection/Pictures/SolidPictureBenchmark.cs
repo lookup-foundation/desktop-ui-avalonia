@@ -11,23 +11,23 @@ namespace LookupFoundation.UI.Avalonia.Benchmarks.Inspection;
 //
 // BenchmarkDotNet v0.16.0-preview.2, Linux CachyOS
 // AMD Ryzen 9 9950X3D 0.62GHz, 1 CPU, 32 logical and 16 physical cores
-// Memory: 91.95 GB Total, 48.45 GB Available
+// Memory: 91.95 GB Total, 51.5 GB Available
 // .NET SDK 11.0.101
 //   [Host]     : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v4
 //   DefaultJob : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v4
 //
 // ```
 //
-// | Method    | Solid       |      Mean |     Error |    StdDev | Ratio | RatioSD |     Gen0 |     Gen1 |     Gen2 |   Allocated | Alloc Ratio |
-// |-----------|-------------|----------:|----------:|----------:|------:|--------:|---------:|---------:|---------:|------------:|------------:|
-// | NewSolid  | Cylinder    |  1.807 ms | 0.0361 ms | 0.0604 ms |  1.00 |    0.00 |  23.4375 |  21.4844 |  21.4844 |   129.61 KB |        1.00 |
-// | SameSolid | Cylinder    |  1.695 ms | 0.0092 ms | 0.0086 ms |  0.94 |    0.03 |  27.3438 |  27.3438 |  27.3438 |    44.84 KB |        0.35 |
-// |           |             |           |           |           |       |         |          |          |          |             |             |
-// | NewSolid  | CoarseTorus |  4.145 ms | 0.0541 ms | 0.0506 ms |  1.00 |    0.00 | 148.4375 | 140.6250 | 140.6250 |  2149.72 KB |        1.00 |
-// | SameSolid | CoarseTorus |  3.118 ms | 0.0235 ms | 0.0220 ms |  0.75 |    0.01 |  19.5313 |  19.5313 |  19.5313 |   123.27 KB |        0.06 |
-// |           |             |           |           |           |       |         |          |          |          |             |             |
-// | NewSolid  | FineTorus   | 29.473 ms | 0.4972 ms | 0.4407 ms |  1.00 |    0.00 | 843.7500 | 687.5000 | 687.5000 | 40284.93 KB |        1.00 |
-// | SameSolid | FineTorus   | 10.054 ms | 0.0887 ms | 0.0829 ms |  0.34 |    0.01 |        - |        - |        - |   451.28 KB |        0.01 |
+// | Method    | Solid       |      Mean |     Error |    StdDev | Ratio |     Gen0 |     Gen1 |     Gen2 |   Allocated | Alloc Ratio |
+// |-----------|-------------|----------:|----------:|----------:|------:|---------:|---------:|---------:|------------:|------------:|
+// | NewSolid  | Cylinder    |  1.694 ms | 0.0050 ms | 0.0042 ms |  1.00 |  23.4375 |  21.4844 |  21.4844 |   129.61 KB |        1.00 |
+// | SameSolid | Cylinder    |  1.671 ms | 0.0142 ms | 0.0133 ms |  0.99 |  27.3438 |  27.3438 |  27.3438 |    44.85 KB |        0.35 |
+// |           |             |           |           |           |       |          |          |          |             |             |
+// | NewSolid  | CoarseTorus |  4.022 ms | 0.0262 ms | 0.0232 ms |  1.00 | 132.8125 | 125.0000 | 125.0000 |  2149.39 KB |        1.00 |
+// | SameSolid | CoarseTorus |  3.069 ms | 0.0093 ms | 0.0082 ms |  0.76 |  19.5313 |  19.5313 |  19.5313 |   123.27 KB |        0.06 |
+// |           |             |           |           |           |       |          |          |          |             |             |
+// | NewSolid  | FineTorus   | 29.351 ms | 0.1232 ms | 0.1153 ms |  1.00 | 843.7500 | 687.5000 | 687.5000 | 40284.93 KB |        1.00 |
+// | SameSolid | FineTorus   | 10.003 ms | 0.0273 ms | 0.0228 ms |  0.34 |        - |        - |        - |   451.28 KB |        0.01 |
 
 /// <summary>
 ///     Measures the time from a solid with a curved surface to its picture.
