@@ -270,6 +270,21 @@ public static class FakerExtensions
         }
 
         /// <summary>
+        ///     Draws the properties of a product with short values.
+        /// </summary>
+        /// <returns>The material, the color, the department, and the bar code.</returns>
+        public List<ProductProperty> ProductProperties()
+        {
+            return
+            [
+                faker.MaterialProperty(),
+                new ProductProperty { Name = "Color", Value = faker.Commerce.Color() },
+                new ProductProperty { Name = "Department", Value = faker.Commerce.Department() },
+                new ProductProperty { Name = "Bar code", Value = faker.Commerce.Ean13() }
+            ];
+        }
+
+        /// <summary>
         ///     Draws the names of the yes-or-no properties of a product, such as <c>Fire rated</c>.
         /// </summary>
         /// <param name="count">The number of names.</param>

@@ -37,6 +37,7 @@ public sealed partial class CollectionsView : UserControl
             new("Neptune", MoonCount: 16, HasRings: true)
         };
 
+        PlanetFacts.ItemsSource = planets;
         PlanetTable.ItemsSource = planets;
         PlanetGrid.ItemsSource = planets;
 
