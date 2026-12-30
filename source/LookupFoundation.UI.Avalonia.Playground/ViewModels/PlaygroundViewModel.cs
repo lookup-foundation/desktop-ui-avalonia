@@ -82,6 +82,11 @@ public partial class PlaygroundViewModel : ObservableObject
     public partial bool IsPageHeaderVisible { get; private set; }
 
     /// <summary>
+    ///     Gets the title of the gallery that the window and the home page show.
+    /// </summary>
+    public virtual string Title => "LookupFoundation UI";
+
+    /// <summary>
     ///     Gets the page that the window and the first entry of the pane open.
     /// </summary>
     public virtual Type HomePage => typeof(DashboardPage);

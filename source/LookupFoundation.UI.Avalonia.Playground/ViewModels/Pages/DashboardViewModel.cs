@@ -20,7 +20,7 @@ public sealed partial class DashboardViewModel : ObservableObject
     /// <summary>
     ///     Initializes a new instance of the <see cref="DashboardViewModel" /> class.
     /// </summary>
-    /// <param name="playground">The view model of the window, whose menu lists the categories.</param>
+    /// <param name="playground">The view model of the window, which has the title and the menu with the categories.</param>
     /// <param name="navigationService">The service that opens the page of a tile.</param>
     public DashboardViewModel(PlaygroundViewModel playground, INavigationService navigationService)
     {
@@ -32,7 +32,13 @@ public sealed partial class DashboardViewModel : ObservableObject
 
         Categories = categories.Select(NavigationTile.ForCategory).ToList();
         ControlCount = categories.Sum(category => category.Children.Count(child => child.PageType is not null));
+        Title = playground.Title;
     }
+
+    /// <summary>
+    ///     Gets the title of the gallery.
+    /// </summary>
+    public string Title { get; }
 
     /// <summary>
     ///     Gets the tiles of the categories of the menu that open a page.

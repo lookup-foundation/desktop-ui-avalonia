@@ -11,7 +11,7 @@ Lookup Foundation UI Avalonia is the Avalonia component library from which every
   It contains no reference to an application that uses it, no configuration of a service, and no text about a product feature.
   A change that needs that knowledge belongs in the consumer.
 * A consumer extends the playground by deriving `PlaygroundViewModel` and registers the derived type.
-  The derived type uses `BuildMenu` for its categories and `HomePage` for its landing page.
+  The derived type uses `BuildMenu` for its categories, `HomePage` for its landing page, and `Title` for the name of its gallery.
   The playground declares no hook, marker interface, or contribution contract for the pages of a consumer.
 
 ## Layers
