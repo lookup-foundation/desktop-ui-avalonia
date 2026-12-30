@@ -24,7 +24,7 @@ public sealed partial class CarouselPageViewModel : ObservableObject
     /// <summary>
     ///     The headers of the pages of the first example, in their order.
     /// </summary>
-    private static readonly string[] PageHeaders = ["Welcome", "Sync your files", "Get started"];
+    private static readonly string[] PageHeaders = ["Welcome", "Sync files", "Get started"];
 
     /// <summary>
     ///     Gets the XAML of the example that creates a page for each item of a collection.

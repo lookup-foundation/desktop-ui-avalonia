@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Image icon"
-                Description="An image icon draws a picture in its own colors and scales it to fit its Width and Height. Use it for a mark with fixed colors, like the icon of a product."
+                Description="Shows a mark with fixed colors, for example the icon of a product. The picture fits Width and Height."
                 XamlCode="{Binding IconXaml}">
                 <ui:ImageIcon
                     Width="{Binding Size}"
@@ -38,7 +38,7 @@
 
             <controls:ControlExample
                 Header="Image icon in a button"
-                Description="The image icon ignores the text color of its parent and draws the same picture on a default and an accent button."
+                Description="The picture has the same colors on a default and an accent button"
                 XamlCode="{Binding ButtonXaml}">
                 <Button Classes.accent="{Binding IsButtonAccent}">
                     <StackPanel Orientation="Horizontal" Spacing="8">

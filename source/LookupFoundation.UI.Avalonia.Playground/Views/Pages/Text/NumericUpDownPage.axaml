@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Numeric up-down"
-                        Description="Click the spin buttons, press the arrow keys, or turn the mouse wheel to step the value by Increment. Type a number outside Minimum and Maximum, and the box returns to the last valid value when it loses the focus. Set ClipValueToMinMax to True to move that number to the nearest limit."
+                        Description="Accepts a number and steps it by Increment. After a number outside Minimum and Maximum, the box returns to the last valid value. Set ClipValueToMinMax to True to move the number to the nearest limit."
                         XamlCode="{Binding QuantityXaml}"
                         Output="{Binding QuantityOutput}">
                         <NumericUpDown
@@ -75,7 +75,7 @@
 
                     <controls:ControlExample
                         Header="Formatted number"
-                        Description="Set FormatString to a .NET number format to show fixed decimals, group separators, or the currency of the current culture. Value is the plain number in every format."
+                        Description="Set FormatString to a .NET number format to show decimals, group separators, or a currency. Value is the plain number in every format."
                         XamlCode="{Binding FormatXaml}"
                         Output="{Binding PriceOutput}">
                         <NumericUpDown
@@ -96,7 +96,7 @@
 
                     <controls:ControlExample
                         Header="Numeric up-down with a clear button"
-                        Description="Add the clearButton class to show a button that clears the value while the box has the focus. An empty box shows its placeholder, and InnerLeftContent puts an icon before the number."
+                        Description="Add the clearButton class to show a button that clears the value while the box has the focus. Set InnerLeftContent to put an icon before the number."
                         XamlCode="{Binding ClearXaml}">
                         <NumericUpDown
                             Classes.clearButton="{Binding HasClearButton}"

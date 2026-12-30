@@ -18,7 +18,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Calendar date picker"
-                        Description="Type a date or pick one from the calendar. Set SelectedDateFormat to change how the box writes the date, or set it to Custom and give CustomDateFormatString a .NET date format string. Set UseFloatingPlaceholder to True to move the placeholder above a date."
+                        Description="Accepts a typed date or a date from the calendar. Set SelectedDateFormat to Custom and CustomDateFormatString to a .NET format string to change the text of the date. Set UseFloatingPlaceholder to True to move the placeholder above it."
                         XamlCode="{Binding HeaderXaml}">
                         <StackPanel Spacing="8">
                             <Label
@@ -70,7 +70,7 @@
 
                     <controls:ControlExample
                         Header="Date range"
-                        Description="Set DisplayDateStart and DisplayDateEnd to offer only the dates in a range. Type a date outside the range or a blacked-out date, and the picker rejects it and raises DateValidationError. BlackoutDates of a calendar date picker exists after its template is applied. Add a CalendarDateRange to it in a TemplateApplied handler."
+                        Description="Set DisplayDateStart and DisplayDateEnd to accept only the dates of a range. A date outside it raises DateValidationError. To exclude more dates, add a CalendarDateRange to BlackoutDates in a TemplateApplied handler."
                         XamlCode="{Binding RangeXaml}"
                         Output="{Binding RangeOutput}">
                         <CalendarDatePicker

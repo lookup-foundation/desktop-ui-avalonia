@@ -19,7 +19,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Direction view"
-                Description="An arrow shows the direction of the vector. Dashed lines show its projection onto the XY plane and the height of its end. Drag a slider to turn the arrow."
+                Description="Shows the direction of a vector. The dashed lines are its projection onto the XY plane and the height of its end."
                 XamlCode="{Binding Xaml}">
                 <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:DirectionView
@@ -62,7 +62,7 @@
 
             <controls:ControlExample
                 Header="Special directions"
-                Description="If a vector points below the XY plane, the dashed line of the height is above its end. A circle with a dot shows a vector toward the viewer. A circle with a cross shows a vector away from the viewer. For a zero vector, the picture shows only the axes."
+                Description="A circle with a dot is a vector toward the viewer, and a circle with a cross is a vector away from the viewer. A zero vector shows only the axes. Below the XY plane, the dashed line of the height is above the end of the arrow."
                 XamlCode="{Binding DirectionsXaml}">
                 <ItemsControl ItemsSource="{Binding Directions}">
                     <ItemsControl.ItemsPanel>

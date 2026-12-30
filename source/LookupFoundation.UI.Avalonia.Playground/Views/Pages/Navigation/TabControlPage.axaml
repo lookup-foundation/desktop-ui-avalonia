@@ -20,7 +20,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Tab control"
-                        Description="A tab control shows the content of the selected tab. Set TabStripPlacement to move the tabs to another side. A disabled tab is visible, but you can't select it."
+                        Description="Switches between several views in one area. Set TabStripPlacement to move the tabs to another side."
                         XamlCode="{Binding PlacementXaml}">
                         <TabControl
                             MinHeight="120"
@@ -61,7 +61,7 @@
 
                     <controls:ControlExample
                         Header="Tabs with icons"
-                        Description="Set Icon of a tab to show an icon before its header."
+                        Description="Set Icon of a tab to show an icon before its header"
                         XamlCode="{Binding IconsXaml}">
                         <TabControl>
                             <TabItem Header="Photos">
@@ -87,7 +87,7 @@
 
                     <controls:ControlExample
                         Header="Tabs from a collection"
-                        Description="Bind ItemsSource to a collection to get a tab for each item. ItemTemplate draws the header, and ContentTemplate draws the content. Click the close button of a tab to close its document."
+                        Description="Bind ItemsSource to a collection to create a tab for each item. ItemTemplate draws the header, and ContentTemplate draws the content."
                         XamlCode="{x:Static navigation:TabControlViewModel.DocumentsXaml}"
                         Output="{Binding DocumentsOutput}">
                         <TabControl

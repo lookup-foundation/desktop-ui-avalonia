@@ -18,7 +18,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Calendar"
-                        Description="Click a date to select it. In a range mode of SelectionMode, Shift-click the last date of a range, and with multiple ranges, hold Ctrl to add a date. Set AllowTapRangeSelection to False to end a single range only with Shift-click, and add a CalendarDateRange to BlackoutDates to stop a person from selecting its days."
+                        Description="Selects a date directly on the page. Set SelectionMode to select a range or several ranges, and AllowTapRangeSelection to False to end a range only with Shift+click. Add a CalendarDateRange to BlackoutDates to exclude its days."
                         XamlCode="{Binding SelectionXaml}"
                         Output="{Binding SelectionOutput}">
                         <Calendar
@@ -73,7 +73,7 @@
 
                     <controls:ControlExample
                         Header="Calendar with a date range"
-                        Description="Set DisplayDateStart and DisplayDateEnd to show only the dates in a range. Click the header to see the months of the year, and click it again to see the years of the decade."
+                        Description="Set DisplayDateStart and DisplayDateEnd to show only the dates of a range. Click the header to go from the days to the months and the years."
                         XamlCode="{Binding RangeXaml}"
                         Output="{Binding RangeOutput}">
                         <Calendar

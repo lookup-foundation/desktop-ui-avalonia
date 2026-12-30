@@ -35,7 +35,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Sticky decorator"
-                Description="Scroll the list: the name of a continent is at the top of the list until its last city scrolls out of view. Stretch the decorator over the height of its section. Set Padding to change the distance from the top."
+                Description="Shows the heading of a section until the section scrolls out of view. Stretch the decorator over the height of its section, and set Padding to change the distance from the top."
                 XamlCode="{Binding BesideXaml}">
                 <ScrollViewer Height="240">
                     <ItemsControl ItemsSource="{Binding Continents}">
@@ -63,7 +63,7 @@
 
             <controls:ControlExample
                 Header="Heading above its section"
-                Description="Put the decorator over the rows to place a heading above them. The heading has a background and covers the rows that scroll under it."
+                Description="Put the decorator over the rows to place the heading above them. The background of the heading covers the rows that scroll under it."
                 XamlCode="{Binding AboveXaml}">
                 <ScrollViewer Height="240">
                     <ItemsControl ItemsSource="{Binding Continents}">

@@ -28,7 +28,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Virtualizing items control"
-                Description="A virtualizing items control creates only the items you can see. A long list opens fast and scrolls smoothly. By default, it places the items side by side in rows that wrap. Set ItemsPanel to a virtualizing wrap panel with IsItemStretchingEnabled to stretch the items across each row."
+                Description="Creates only the visible items. A long list opens fast and scrolls smoothly. Set ItemsPanel to a virtualizing wrap panel with IsItemStretchingEnabled to stretch the items across each row."
                 XamlCode="{Binding GridXaml}">
                 <!-- The panel matches the default panel while the cards don't stretch -->
                 <ui:VirtualizingItemsControl Classes="framed" ItemsSource="{Binding Files}">
@@ -64,7 +64,7 @@
 
             <controls:ControlExample
                 Header="Items in a list"
-                Description="Set ItemsPanel to a virtualizing stack panel to show one item per row."
+                Description="Set ItemsPanel to a virtualizing stack panel to show one item per row"
                 XamlCode="{Binding ListXaml}">
                 <ui:VirtualizingItemsControl Classes="framed" ItemsSource="{Binding Files}">
                     <ui:VirtualizingItemsControl.ItemsPanel>
@@ -101,7 +101,7 @@
 
             <controls:ControlExample
                 Header="In a flyout"
-                Description="Put a virtualizing items control in a flyout to choose from a long list of options. Click the button and check a few items."
+                Description="Use the control for a long list of options in a flyout, for example in a filter"
                 XamlCode="{Binding FlyoutXaml}"
                 Output="{Binding CityOutput}">
                 <DropDownButton Content="Cities">

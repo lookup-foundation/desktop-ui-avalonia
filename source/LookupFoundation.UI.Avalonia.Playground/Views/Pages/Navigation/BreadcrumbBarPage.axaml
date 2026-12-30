@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Breadcrumb bar"
-                        Description="The last entry is the current page, and you can't click it. When the bar is too narrow, the first entries move into an ellipsis menu. Press Left or Right to move the focus between the entries, and Enter to click one."
+                        Description="Shows the path to the current page and opens any step of it. In a narrow bar, the first entries move into a menu."
                         XamlCode="{Binding TextBarXaml}"
                         Output="{Binding TextBarOutput}">
                         <ui:BreadcrumbBar
@@ -43,7 +43,7 @@
 
                     <controls:ControlExample
                         Header="Item template"
-                        Description="Set ItemTemplate to draw each entry your way, for example with a folder icon before the name. Click a folder to open it, and the path ends at that folder."
+                        Description="Set ItemTemplate to draw each entry, for example with a folder icon before the name"
                         XamlCode="{x:Static navigation:BreadcrumbBarViewModel.FolderXaml}"
                         Output="{Binding FolderOutput}">
                         <ui:BreadcrumbBar x:Name="FolderBar" ItemsSource="{Binding Folders}">

@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Content dialog"
-                Description="A content dialog covers the window until you pick one of its buttons, and ShowAsync returns the result of that button. Here, Add turns on when you write a comment: bind IsPrimaryButtonEnabled to the state of your form. Set DefaultButton to show a button in the accent style, and press Esc to cancel."
+                Description="Asks for a decision before the work continues. ShowAsync returns the result of the selected button. Set DefaultButton to show a button in the accent style, and bind IsPrimaryButtonEnabled to the state of a form."
                 XamlCode="{Binding CommentXaml}"
                 CSharpCode="{Binding CommentCode}"
                 Output="{Binding CommentOutput}">
@@ -90,7 +90,7 @@
 
             <controls:ControlExample
                 Header="Dialog with one button"
-                Description="A dialog that only shares news needs one button. Set only CloseButtonText: the button takes the right half of the row, and Esc presses it too."
+                Description="A message without a choice needs one button. Set only CloseButtonText."
                 XamlCode="{Binding UpdateXaml}"
                 CSharpCode="{Binding UpdateCode}"
                 Output="{Binding UpdateOutput}">
@@ -102,7 +102,7 @@
 
             <controls:ControlExample
                 Header="Content dialog in one area"
-                Description="A content dialog can cover one area of the page in place of the whole window. Put a ContentPresenter over the area and pass it to the ContentDialog constructor. The area shows one dialog at a time: click Show file details again while the dialog is open."
+                Description="Covers one area of the page in place of the whole window. Put a ContentPresenter over the area and pass it to the ContentDialog constructor. The area shows one dialog at a time."
                 XamlCode="{Binding AreaXaml}"
                 CSharpCode="{Binding AreaCode}"
                 Output="{Binding AreaOutput}">

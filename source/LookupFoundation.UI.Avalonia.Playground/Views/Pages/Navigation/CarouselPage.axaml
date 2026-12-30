@@ -32,7 +32,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Carousel"
-                Description="A carousel shows one item at a time, and the buttons call its Previous and Next methods. Set WrapSelection to go from the last item back to the first, or ViewportFraction below 1 to show a part of the items on both sides. With IsSwipeEnabled, drag an item with the mouse or swipe it on a touch screen."
+                Description="Shows one item at a time. Set WrapSelection to True to go from the last item to the first, or ViewportFraction below 1 to show a part of the items on both sides. With IsSwipeEnabled, drag an item to see the next one."
                 XamlCode="{Binding StandardXaml}">
                 <StackPanel Spacing="12">
                     <Carousel
@@ -80,7 +80,7 @@
 
             <controls:ControlExample
                 Header="Carousel with a pips pager"
-                Description="Bind SelectedPageIndex of a pips pager to SelectedIndex of the carousel. Click a pip or drag an item, and the other control follows."
+                Description="Bind SelectedPageIndex of the pips pager to SelectedIndex of the carousel to connect them"
                 XamlCode="{x:Static navigation:CarouselViewModel.PagerXaml}">
                 <StackPanel Spacing="12">
                     <Carousel

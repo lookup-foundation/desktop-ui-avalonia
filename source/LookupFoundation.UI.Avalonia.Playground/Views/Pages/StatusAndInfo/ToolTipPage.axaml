@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Tooltip"
-                Description="Hover over the button and wait for its tooltip. The tooltip names the action and its shortcut. A button with only an icon needs a tooltip to explain it."
+                Description="Names an action and its shortcut. A button with only an icon needs a tooltip."
                 XamlCode="{Binding ButtonXaml}">
                 <Button
                     ToolTip.Tip="{Binding Tip}"
@@ -53,7 +53,7 @@
 
             <controls:ControlExample
                 Header="Tooltip with rich content"
-                Description="A tooltip can show more than a line of text. Hover over the file name to see its name and details together. The tooltip closes when the pointer moves away. Put content that a person needs to click in a flyout."
+                Description="A tooltip shows any content, here the name and the details of a file. It closes when the pointer moves away: for content with buttons or links, use a flyout."
                 XamlCode="{Binding RichXaml}">
                 <StackPanel
                     HorizontalAlignment="Left"
@@ -73,7 +73,7 @@
 
             <controls:ControlExample
                 Header="Tooltip on a disabled control"
-                Description="A disabled control shows its tooltip only when ToolTip.ShowOnDisabled is set. Use the tooltip to tell people why they can't use the control."
+                Description="Set ToolTip.ShowOnDisabled to True to explain why a control is disabled"
                 XamlCode="{Binding DisabledXaml}">
                 <Button
                     Content="Delete"
@@ -87,7 +87,7 @@
 
             <controls:ControlExample
                 Header="Tooltip with a long text"
-                Description="A long text continues on the next line. Hover over the button to read its tooltip."
+                Description="A long text continues on the next line"
                 XamlCode="{Binding LongTextXaml}">
                 <Button Content="Save" ToolTip.Tip="Save the document under its current name. Use Save as to make a copy under a new name." />
             </controls:ControlExample>

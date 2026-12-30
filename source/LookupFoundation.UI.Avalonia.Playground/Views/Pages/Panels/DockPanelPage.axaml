@@ -16,7 +16,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Dock panel"
-                Description="Set DockPanel.Dock to dock an item to an edge. The panel docks the items in order: an earlier item gets the full length of its edge. The last item fills the space in the middle."
+                Description="Docks items to the edges and fills the middle with the last one. The order matters: an earlier item gets the full length of its edge."
                 XamlCode="{Binding EdgesXaml}">
                 <DockPanel
                     Height="240"
@@ -66,7 +66,7 @@
 
             <controls:ControlExample
                 Header="Button docked to the right"
-                Description="Dock a button to the right. The text box after it fills the rest of the row."
+                Description="Dock a button to the right, and the text box after it fills the rest of the row"
                 XamlCode="{Binding SearchXaml}">
                 <DockPanel HorizontalSpacing="8">
                     <!-- ReSharper disable once Xaml.StyleClassNotFound -->

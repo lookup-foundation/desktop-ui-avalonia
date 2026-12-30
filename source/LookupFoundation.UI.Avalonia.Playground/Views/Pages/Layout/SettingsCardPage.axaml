@@ -29,7 +29,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Settings card"
-                        Description="A settings card shows an icon, a header, and a description on the left, with the control for the setting on the right. Make the card narrower than 476 pixels to see the control move under the header, and narrower than 286 pixels to hide the icon."
+                        Description="Shows one setting: an icon, a header, a description, and the control. In a card narrower than 476 pixels, the control moves under the header. Below 286 pixels, the icon disappears."
                         XamlCode="{Binding Xaml}"
                         Output="{Binding Output}">
                         <!-- The card takes the chosen width up to the width of the example area -->
@@ -75,7 +75,7 @@
 
                     <controls:ControlExample
                         Header="Clickable settings card"
-                        Description="A clickable settings card works like a button and runs its command. It shows a chevron by default: set ActionIcon to draw another icon, or IsActionIconVisible to False to hide it. Hover over the icon of Online help to see its ActionIconToolTip."
+                        Description="Runs a command or opens another page, and the chevron marks the card as clickable. Set ActionIcon to draw another icon and ActionIconToolTip to explain it, or IsActionIconVisible to False to hide it."
                         Output="{Binding ClickableOutput}"
                         XamlCode="{Binding ClickableXaml}">
                         <StackPanel Spacing="4">
@@ -119,7 +119,7 @@
 
                     <controls:ControlExample
                         Header="Content alignment"
-                        Description="Set ContentAlignment to Vertical to put the control under the header and description. Use Left for a control with its own text, like a check box."
+                        Description="Set ContentAlignment to Vertical to put a wide control under the header and the description. Use Left for a control with its own text, for example a check box."
                         XamlCode="{Binding AlignmentXaml}">
                         <StackPanel Spacing="4">
                             <ui:SettingsCard
@@ -143,7 +143,7 @@
 
                     <controls:ControlExample
                         Header="Settings page"
-                        Description="A settings page lists one card for each setting under a section heading. Drag the font size or turn on compact mode."
+                        Description="One card for each setting, grouped under the headings of the sections"
                         XamlCode="{Binding PageXaml}">
                         <StackPanel Spacing="4">
                             <TextBlock
@@ -212,7 +212,7 @@
                                 Width="200"
                                 MinWidth="0"
                                 Header="Sync files on a metered connection"
-                                Description="Downloads can count against the data limit of your plan.">
+                                Description="Downloads can count against the data limit of the plan">
                                 <ToggleSwitch />
                             </ui:SettingsCard>
                         </DataTemplate>

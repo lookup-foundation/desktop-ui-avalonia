@@ -70,7 +70,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Info badge"
-                Description="An info badge is a dot by default. Set Icon to show an icon, or set Value to 0 or more to show a number in place of the icon. Each severity theme comes in a dot, a value, and an icon version, and the icon version draws its own icon."
+                Description="Draws attention to a change, for example an unread message. The badge is a dot by default. Set Icon to show an icon, or Value to 0 or more to show a number."
                 XamlCode="{Binding BadgeXaml}">
                 <ui:InfoBadge
                     Classes.symbolIcon="{Binding HasSymbolIcon}"
@@ -128,7 +128,7 @@
 
             <controls:ControlExample
                 Header="Info badge on a button"
-                Description="Put the badge in the same grid cell as the button and align it to a corner. Click the button to read the messages and clear the count."
+                Description="Put the badge in the grid cell of the button and align it to a corner. Click the button to clear the count."
                 XamlCode="{Binding InboxXaml}"
                 Output="{Binding InboxOutput}">
                 <Grid HorizontalAlignment="Left">
@@ -164,7 +164,7 @@
 
             <controls:ControlExample
                 Header="Dot, number, and icon"
-                Description="A badge is a dot until it has a value or an icon. A value with several digits makes the badge wider. A theme adds the color of a severity."
+                Description="A value with several digits makes the badge wider. A theme adds the color of a severity."
                 XamlCode="{Binding VariantsXaml}">
                 <ui:AdaptiveGrid
                     MinItemWidth="120"

@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Split view"
-                Description="A split view shows a pane next to its content. Set DisplayMode to Inline to place the pane beside the content, or to Overlay to draw it over the content. In the compact modes, a closed pane shrinks to a narrow strip."
+                Description="Shows a pane beside the content, for example a menu. Set DisplayMode to Inline to place the pane beside the content, or to Overlay to draw it over the content. In the compact modes, a closed pane shrinks to a narrow strip."
                 XamlCode="{Binding SplitViewXaml}">
                 <Border
                     Height="320"

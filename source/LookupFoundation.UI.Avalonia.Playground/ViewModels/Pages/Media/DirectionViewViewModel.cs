@@ -31,8 +31,8 @@ public sealed partial class DirectionViewViewModel : ObservableObject
     [
         new("Along the X axis", new Vector3D(1, 0, 0)),
         new("Below the plane", new Vector3D(-0.6, 0, -0.8)),
-        new("Toward you", new Vector3D(1, -1, 1)),
-        new("Away from you", new Vector3D(-1, 1, -1)),
+        new("Toward the viewer", new Vector3D(1, -1, 1)),
+        new("Away from the viewer", new Vector3D(-1, 1, -1)),
         new("Zero vector", new Vector3D(0, 0, 0))
     ];
 

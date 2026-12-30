@@ -86,7 +86,7 @@
 
             <TextBlock
                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                Text="No keys match the filter."
+                Text="No keys match the filter"
                 IsVisible="{Binding !FilteredGroups.Count}" />
         </StackPanel>
     </ScrollViewer>

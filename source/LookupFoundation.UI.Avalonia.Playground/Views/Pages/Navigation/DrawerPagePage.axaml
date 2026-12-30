@@ -27,7 +27,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Drawer page"
-                Description="A drawer page shows a menu in a drawer next to its content, and the pane button opens and closes the drawer. In the compact layouts, a closed drawer shrinks to a strip of icons. When the page is narrower than DrawerBreakpointLength, the drawer opens over the content."
+                Description="Shows a menu in a drawer beside the content. In the compact layouts, a closed drawer shrinks to a strip of icons. On a page narrower than DrawerBreakpointLength, the drawer opens over the content."
                 XamlCode="{Binding DrawerXaml}">
                 <Border Classes="frame" Height="320">
                     <DrawerPage
@@ -171,7 +171,7 @@
 
             <controls:ControlExample
                 Header="Drawer header, footer, and icon"
-                Description="Set DrawerHeader and DrawerFooter to put content above and below the menu, with the footer at the bottom of the drawer. To replace the icon of the pane button, set DrawerIcon to a symbol and DrawerIconTemplate to a template that draws it."
+                Description="Set DrawerHeader and DrawerFooter to put content above and below the menu. Set DrawerIcon and DrawerIconTemplate to replace the icon of the pane button."
                 XamlCode="{x:Static navigation:DrawerPageViewModel.HeaderFooterXaml}">
                 <Border Classes="frame" Height="280">
                     <DrawerPage

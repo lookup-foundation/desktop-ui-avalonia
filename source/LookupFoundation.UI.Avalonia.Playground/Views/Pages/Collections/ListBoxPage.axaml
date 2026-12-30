@@ -20,7 +20,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="List box"
-                        Description="A list box shows items to choose from, one at a time by default. Set SelectionMode to Multiple to select several items, to Toggle to clear a selected item with a click, or to AlwaysSelected to have one item selected at all times."
+                        Description="Shows items to choose from. Set SelectionMode to Multiple to select several items, to Toggle to clear a selected item with a click, or to AlwaysSelected to have one item selected at all times."
                         XamlCode="{Binding SelectionXaml}"
                         Output="{Binding SelectionOutput}">
                         <ListBox
@@ -41,7 +41,7 @@
 
                     <controls:ControlExample
                         Header="Items with a data template"
-                        Description="Set ItemTemplate to lay out each item your way: this list shows an icon next to the name and the details of each file."
+                        Description="Set ItemTemplate to show more than a name. Here, each row has an icon, the name, and the details of a file."
                         XamlCode="{Binding FileXaml}"
                         Output="{Binding FileOutput}">
                         <ListBox ItemsSource="{Binding Files}" SelectedItem="{Binding SelectedFile}">
@@ -74,7 +74,7 @@
 
                     <controls:ControlExample
                         Header="Incremental loading"
-                        Description="Set IncrementalLoading.Command to load more items as you scroll. The command adds the next items before you reach the end of the list. After the last item, CanExecute returns false and the loading stops."
+                        Description="Loads more items before the scroll ends. Set IncrementalLoading.Command to a command that adds the next items. The loading stops when CanExecute returns false."
                         XamlCode="{Binding IncrementalLoadingXaml}"
                         Output="{Binding IncrementalLoadingOutput}">
                         <ListBox

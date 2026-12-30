@@ -18,7 +18,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Time picker"
-                        Description="Click the picker and scroll the lists to the hour and the minute. Set ClockIdentifier to 12HourClock to add a list for AM and PM."
+                        Description="Selects a time from lists of hours and minutes. Set ClockIdentifier to 12HourClock to add a list for AM and PM."
                         XamlCode="{Binding HeaderXaml}">
                         <StackPanel Spacing="8">
                             <Label
@@ -54,7 +54,7 @@
 
                     <controls:ControlExample
                         Header="Time picker with steps"
-                        Description="Set MinuteIncrement to step the minute list, for example every 15 minutes. Set UseSeconds to True to add a list of seconds, and SecondIncrement to set its step."
+                        Description="Set MinuteIncrement to offer only some of the minutes, for example every 15 minutes. Set UseSeconds to True to add a list of seconds, and SecondIncrement to set its step."
                         XamlCode="{Binding StepXaml}">
                         <TimePicker
                             ClockIdentifier="24HourClock"

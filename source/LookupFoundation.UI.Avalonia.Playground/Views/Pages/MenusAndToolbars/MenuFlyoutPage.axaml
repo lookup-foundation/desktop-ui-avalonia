@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Menu flyout"
-                        Description="A menu flyout lists the commands of a button and closes when you pick one. With ShowMode set to TransientWithDismissOnPointerMoveAway, it also closes when the pointer moves away."
+                        Description="Shows the commands of a button and closes after the choice. Set ShowMode to TransientWithDismissOnPointerMoveAway to close it also when the pointer moves away."
                         XamlCode="{Binding ButtonXaml}"
                         Output="{Binding ButtonOutput}">
                         <Button>
@@ -81,7 +81,7 @@
 
                     <controls:ControlExample
                         Header="Context flyout"
-                        Description="Set ContextFlyout of a control to open the menu at the pointer when you right-click. An item with child items opens a submenu."
+                        Description="Set ContextFlyout of a control to open the menu at the pointer with a right-click. An item with child items opens a submenu."
                         XamlCode="{x:Static menusAndToolbars:MenuFlyoutViewModel.ContextXaml}"
                         Output="{Binding ContextOutput}">
                         <Border
@@ -152,7 +152,7 @@
 
                     <controls:ControlExample
                         Header="Check and radio items"
-                        Description="Radio items pick one sort field, and a check item turns descending order on or off. Set StaysOpenOnClick to change both while the flyout is open."
+                        Description="A check item turns an option on or off, and radio items select one of several. Set StaysOpenOnClick to True to change several options at once."
                         XamlCode="{Binding SortXaml}">
                         <Button>
                             <StackPanel Orientation="Horizontal" Spacing="8">

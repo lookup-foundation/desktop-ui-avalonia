@@ -17,7 +17,7 @@ public sealed partial class RadioButtonViewModel : ObservableObject
     [
         ("Daily", "Runs every night at 2:00", false),
         ("Weekly", "Runs on Sunday night", true),
-        ("Manually", "Runs when you start it", false)
+        ("Manually", "Runs only on demand", false)
     ];
 
     /// <summary>

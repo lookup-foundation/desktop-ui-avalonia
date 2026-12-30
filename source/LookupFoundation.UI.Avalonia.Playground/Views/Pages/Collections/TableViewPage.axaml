@@ -29,7 +29,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Table view"
-                        Description="A table view lists items in rows under column headers: drag the edge of a header to resize its column. Sort the items in your view model: the rows appear in the same order. For groups and headers that sort the rows, use a data grid."
+                        Description="Shows items in rows under column headers that can be resized. The rows have the order of the items in the view model. For groups and headers that sort the rows, use a data grid."
                         XamlCode="{Binding TableXaml}"
                         Output="{Binding TableOutput}">
                         <TableView
@@ -80,7 +80,7 @@
 
                     <controls:ControlExample
                         Header="Cells from a data template"
-                        Description="Set CellTemplate of a column to draw its cells with your own template. Here, a star next to the name of a city marks a capital."
+                        Description="Set CellTemplate of a column to draw its cells. Here, a star beside the name of a city marks a capital."
                         XamlCode="{Binding CellTemplateXaml}">
                         <TableView ItemsSource="{Binding ComparedCities}">
                             <TableView.Columns>
@@ -108,7 +108,7 @@
 
                     <controls:ControlExample
                         Header="Table view beside a data grid"
-                        Description="The table view and the data grid share the row height, header, grid lines, and selection. Turn on Compact in the title bar to compare them at compact density."
+                        Description="Both controls have the same row height, header, grid lines, and selection. Turn on Compact in the title bar to compare them at the compact density."
                         XamlCode="{Binding ComparisonXaml}">
                         <Border Container.Name="TabularComparison" Container.Sizing="Width">
                             <UniformGrid

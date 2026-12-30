@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Separator"
-                Description="A separator draws a line across its panel between two groups of content. Set Margin to change the space above and below the line."
+                Description="Divides two groups of content with a line. Set Margin to change the space above and below it."
                 XamlCode="{Binding HorizontalXaml}">
                 <StackPanel>
                     <TextBlock Text="{Binding PersonName}" />
@@ -38,7 +38,7 @@
 
             <controls:ControlExample
                 Header="Vertical separator"
-                Description="A vertical separator divides groups of commands in a row. Set Width and Height to draw the line upright, and Margin to add space beside it."
+                Description="Divides groups of commands in a row. Set Width and Height to draw the line upright, and Margin to add space beside it."
                 XamlCode="{Binding VerticalXaml}">
                 <StackPanel Orientation="Horizontal" Spacing="4">
                     <Button Classes="subtle icon" ToolTip.Tip="Cut">
@@ -59,7 +59,7 @@
 
             <controls:ControlExample
                 Header="Separator in a menu"
-                Description="Set the Header of a menu item to a hyphen to draw a separator between groups of commands."
+                Description="Set Header of a menu item to a hyphen to divide groups of commands"
                 XamlCode="{Binding MenuXaml}">
                 <Button Content="Edit">
                     <Button.Flyout>

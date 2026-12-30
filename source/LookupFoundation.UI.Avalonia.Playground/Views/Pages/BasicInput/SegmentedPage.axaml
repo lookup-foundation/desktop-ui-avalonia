@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Segmented control"
-                        Description="Click a segment to pick one option, or focus the control and press the arrow keys. Set WrapSelection to True to step from the last segment to the first."
+                        Description="Switches between a few options that are all visible, for example the views of a list. Set WrapSelection to True to step from the last segment to the first with the arrow keys."
                         XamlCode="{Binding StandardXaml}">
                         <ui:Segmented
                             Orientation="{Binding StandardOrientation}"
@@ -47,7 +47,7 @@
 
                     <controls:ControlExample
                         Header="Segments with icons"
-                        Description="Set Icon to show a symbol before the text, or above it in a vertical control. Hover over a segment with only an icon to see its name."
+                        Description="Set Icon to show a symbol before the text, or above it in a vertical control. A segment with only an icon needs a tooltip with its name."
                         IsXamlExpanded="False"
                         XamlCode="{Binding IconXaml}">
                         <ui:Segmented Orientation="{Binding IconOrientation}">
@@ -100,7 +100,7 @@
 
                     <controls:ControlExample
                         Header="Segments of equal width"
-                        Description="Set ItemsPanel to an EqualPanel to give every segment the same width. Resize the window: the segments share the width of a stretched control."
+                        Description="Set ItemsPanel to an EqualPanel to give every segment the same width. In a stretched control, the segments share the whole width."
                         XamlCode="{x:Static basicInput:SegmentedViewModel.EqualWidthXaml}">
                         <ui:Segmented HorizontalAlignment="Stretch">
                             <ui:Segmented.ItemsPanel>
@@ -116,7 +116,7 @@
 
                     <controls:ControlExample
                         Header="Bound items"
-                        Description="Set ItemsSource to a list, and each of its items becomes a segment. Bind SelectedItem to read the choice or to change it from code."
+                        Description="Set ItemsSource to create a segment for each item of a list. Bind SelectedItem to read the choice or to change it from code."
                         XamlCode="{x:Static basicInput:SegmentedViewModel.ItemsXaml}">
                         <ui:Segmented ItemsSource="{Binding Filters}" SelectedItem="{Binding SelectedFilter}" />
                     </controls:ControlExample>

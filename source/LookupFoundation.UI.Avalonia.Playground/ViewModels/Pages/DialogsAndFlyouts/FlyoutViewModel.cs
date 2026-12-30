@@ -15,7 +15,7 @@ public sealed partial class FlyoutViewModel : ObservableObject
     /// <summary>
     ///     The question of the confirmation flyout.
     /// </summary>
-    public const string ConfirmationQuestion = "Delete every file in the trash? You can't undo this.";
+    public const string ConfirmationQuestion = "Delete every file in the trash? This can't be undone.";
 
     /// <summary>
     ///     The XAML of the form example: the folder, its name, and the button with the form flyout.

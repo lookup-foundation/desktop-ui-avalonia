@@ -31,7 +31,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Notification"
-                        Description="Show a notification from a view model with INotificationService.Show. It appears in the top-right corner of the window, runs its OnClick action when you click it, and closes by itself after its Expiration. With an Expiration of zero, it closes when you click its close button."
+                        Description="Reports a result in the corner of the window. Show it from a view model with INotificationService.Show, and set OnClick to react to a click. It closes after its Expiration, or with its close button if the Expiration is zero."
                         CSharpCode="{Binding NotificationCode}"
                         Output="{Binding ClickOutput}">
                         <Button Content="Show notification" Command="{Binding ShowNotificationCommand}" />
@@ -69,7 +69,7 @@
 
                     <controls:ControlExample
                         Header="Stacked notifications"
-                        Description="The window shows up to five notifications at once, and a new one closes the oldest. Click Show six notifications and watch the oldest one close when the sixth appears."
+                        Description="The window shows up to five notifications at once, and a sixth one closes the oldest"
                         CSharpCode="{Binding StackCode}"
                         Output="{Binding StackOutput}">
                         <Button Content="Show six notifications" Command="{Binding ShowStackNotificationsCommand}" />

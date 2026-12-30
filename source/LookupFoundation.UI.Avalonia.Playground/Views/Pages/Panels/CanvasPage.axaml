@@ -27,7 +27,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Canvas"
-                Description="Canvas.Left and Canvas.Top set the position of an item in pixels. Items can overlap, and the canvas draws the item with the higher ZIndex on top."
+                Description="Places items at exact positions, for example in a diagram. Canvas.Left and Canvas.Top set the position in pixels. If items overlap, the one with the higher ZIndex is on top."
                 XamlCode="{Binding PositionXaml}">
                 <Canvas Classes="example" Height="200">
                     <controls:NumberedTile
@@ -88,7 +88,7 @@
 
             <controls:ControlExample
                 Header="Items at the corners"
-                Description="Canvas.Right and Canvas.Bottom measure the position from the right and bottom edges. Make the window narrower to see the items on the right move with the edge."
+                Description="Canvas.Right and Canvas.Bottom measure the position from the right and bottom edges. The items move with these edges when the size of the canvas changes."
                 XamlCode="{Binding CornersXaml}">
                 <Canvas Classes="example" Height="160">
                     <controls:NumberedTile

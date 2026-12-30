@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Menu"
-                        Description="Each top-level item of a menu opens a drop-down of commands. An underscore in a header marks its access key: press Alt to show the access keys, then press a letter to pick an item. InputGesture shows the keyboard shortcut of an item."
+                        Description="Groups the commands of an app under a few names. An underscore in a header marks its access key: press Alt to see the keys. InputGesture shows the keyboard shortcut of an item."
                         XamlCode="{x:Static menusAndToolbars:MenuViewModel.MenuBarXaml}"
                         Output="{Binding MenuBarOutput}">
                         <Menu>
@@ -121,7 +121,7 @@
 
                     <controls:ControlExample
                         Header="Commands that can't run"
-                        Description="A menu item is enabled only when its command can run. Cut and Copy need selected text, and Paste needs text on the clipboard. Cut or copy the text to try Paste."
+                        Description="An item is disabled while its command can't run. Here, Cut and Copy need selected text, and Paste needs text on the clipboard."
                         XamlCode="{x:Static menusAndToolbars:MenuViewModel.EditMenuXaml}"
                         Output="{Binding EditOutput}">
                         <Menu>
@@ -159,7 +159,7 @@
 
                     <controls:ControlExample
                         Header="Check and radio items"
-                        Description="A check item turns a setting on or off, and radio items pick one setting from a group. Set StaysOpenOnClick to change several settings while the menu is open."
+                        Description="A check item turns a setting on or off, and radio items select one of several. Set StaysOpenOnClick to True to change several settings at once."
                         XamlCode="{Binding ViewMenuXaml}">
                         <Menu>
                             <MenuItem Header="_View">

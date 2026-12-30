@@ -28,7 +28,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Uniform grid"
-                Description="A uniform grid gives every item a cell of the same size. Set Rows or Columns to 0, and the grid picks a number that fits all the items."
+                Description="Gives every item a cell of the same size. If Rows or Columns is 0, the grid selects a number that fits all items."
                 XamlCode="{Binding CellsXaml}">
                 <ItemsControl ItemsSource="{Binding Tiles}">
                     <ItemsControl.ItemsPanel>
@@ -101,7 +101,7 @@
 
             <controls:ControlExample
                 Header="Month calendar"
-                Description="Set FirstColumn to put empty cells before the first item, like the days before the first of a month."
+                Description="Set FirstColumn to put empty cells before the first item, for example before the first day of a month"
                 XamlCode="{Binding CalendarXaml}">
                 <StackPanel Spacing="8">
                     <ItemsControl ItemsSource="{Binding Weekdays}">

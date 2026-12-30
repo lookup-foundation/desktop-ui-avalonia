@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Equal panel"
-                Description="An equal panel makes every item as large as the largest one. Set HorizontalAlignment to Stretch to spread the items over the full width of the panel. In a narrow window, the wide item gets the width it needs, and the other items share the rest."
+                Description="Makes every item as large as the largest one. Set HorizontalAlignment to Stretch to spread the items over the full width. In a narrow panel, a wide item gets the width it needs, and the others share the rest."
                 XamlCode="{Binding SizeXaml}">
                 <ui:EqualPanel
                     HorizontalAlignment="{Binding PanelAlignment}"
@@ -61,7 +61,7 @@
 
             <controls:ControlExample
                 Header="Dialog buttons of one width"
-                Description="Put buttons in an equal panel to give them one width. Each button takes the width of the longest label. Press the arrow keys to move the focus from one button to the next."
+                Description="Each button takes the width of the longest label. The arrow keys move the focus between the buttons."
                 XamlCode="{Binding ButtonsXaml}"
                 Output="{Binding PickOutput}">
                 <ui:EqualPanel HorizontalAlignment="Left" Spacing="8">

@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Hyperlink button"
-                        Description="Click the link to open the address in your browser. A visited link changes color."
+                        Description="Opens a web page in the browser. A visited link changes its color."
                         XamlCode="{Binding StandardXaml}">
                         <HyperlinkButton
                             Content="{Binding StandardContent}"
@@ -44,7 +44,7 @@
 
                     <controls:ControlExample
                         Header="Hyperlink button with a command"
-                        Description="Set Command in place of NavigateUri to run a command when you click the link. A chevron after the text marks a link to another page in the app."
+                        Description="Set Command in place of NavigateUri to run a command. A chevron after the text marks a link to another page of the app."
                         XamlCode="{Binding CommandXaml}"
                         Output="{Binding CommandOutput}">
                         <HyperlinkButton Command="{Binding ShowFilesCommand}">
@@ -63,7 +63,7 @@
 
                     <controls:ControlExample
                         Header="Hyperlink button inside text"
-                        Description="Put a hyperlink button in an InlineUIContainer to place it in a line of text, and set Padding to 0 to align it with the words around it."
+                        Description="An InlineUIContainer places the link in a line of text. Set Padding to 0 to align the link with the words around it."
                         XamlCode="{x:Static basicInput:HyperlinkButtonViewModel.InlineXaml}">
                         <TextBlock TextWrapping="Wrap">
                             The trash stores deleted files for 30 days. <InlineUIContainer BaselineAlignment="TextBottom">

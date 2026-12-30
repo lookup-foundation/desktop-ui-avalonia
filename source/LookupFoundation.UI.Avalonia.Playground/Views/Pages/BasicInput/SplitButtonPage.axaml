@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Split button"
-                        Description="Click the main part to run its command. Click the arrow to see related commands."
+                        Description="Runs the main command with one click and offers related commands behind the arrow"
                         XamlCode="{Binding StandardXaml}"
                         Output="{Binding StandardOutput}">
                         <SplitButton
@@ -46,7 +46,7 @@
 
                     <controls:ControlExample
                         Header="Split button with the last choice"
-                        Description="Pick a format to export right away. The main part then repeats your last choice."
+                        Description="The main part repeats the last choice from the menu. Here, it exports a file in the last selected format."
                         XamlCode="{Binding ExportXaml}"
                         Output="{Binding ExportOutput}">
                         <SplitButton
@@ -74,7 +74,7 @@
 
                     <controls:ControlExample
                         Header="Toggle split button"
-                        Description="The main part turns the list on or off. The menu picks bullets or numbers."
+                        Description="Turns a feature on or off and offers its variants behind the arrow. Here, the menu selects bullets or numbers."
                         XamlCode="{Binding ListXaml}">
                         <ToggleSplitButton
                             IsChecked="{Binding IsListOn}"

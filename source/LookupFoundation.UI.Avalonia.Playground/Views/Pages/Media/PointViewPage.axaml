@@ -19,7 +19,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Point view"
-                Description="A dot shows the position of Point in the coordinate system. A dashed line shows each coordinate. Drag a slider below zero to see the negative side of an axis. Set XText, YText, and ZText to show a unit."
+                Description="Shows the position of a point in a coordinate system. A dashed line shows each coordinate. Set XText, YText, and ZText to show the coordinates with a unit."
                 XamlCode="{Binding Xaml}">
                 <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:PointView
@@ -66,7 +66,7 @@
 
             <controls:ControlExample
                 Header="Special points"
-                Description="The line of a small coordinate has a minimum length. If you don't set a text, the label shows the coordinate."
+                Description="The line of a small coordinate has a minimum length. Without a text, the label shows the number."
                 XamlCode="{Binding PointsXaml}">
                 <ItemsControl ItemsSource="{Binding Points}">
                     <ItemsControl.ItemsPanel>

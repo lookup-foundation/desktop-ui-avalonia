@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Command bar"
-                        Description="The primary commands show in the bar, and the secondary commands open from the More button at the end. Click a toggle command to turn it on, and click it again to turn it off. With IsSticky, the menu is still open after a click outside it."
+                        Description="Shows the frequent commands in the bar and the others in the menu of the More button. With IsSticky, a click outside doesn't close the menu."
                         XamlCode="{Binding CommandXaml}"
                         Output="{Binding CommandOutput}">
                         <CommandBar
@@ -101,7 +101,7 @@
 
                     <controls:ControlExample
                         Header="Content and dynamic overflow"
-                        Description="Set Content to show text at the start of the bar. With IsDynamicOverflowEnabled, the last commands move to the overflow menu when the bar is too narrow. A higher DynamicOverflowOrder moves a command there sooner."
+                        Description="Set Content to show text at the start of the bar. With IsDynamicOverflowEnabled, the last commands move to the menu when the bar is too narrow. A higher DynamicOverflowOrder moves a command there sooner."
                         XamlCode="{Binding OverflowXaml}"
                         Output="{Binding FileOutput}">
                         <!-- The bar takes the chosen width up to the width of the example area -->

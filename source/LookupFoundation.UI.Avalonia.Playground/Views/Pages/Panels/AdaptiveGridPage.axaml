@@ -19,7 +19,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Adaptive grid"
-                Description="An adaptive grid fills its width with as many columns as fit, each at least MinItemWidth wide. Make the window narrower to see fewer columns."
+                Description="Fills its width with as many columns as fit. MinItemWidth is the smallest width of a column."
                 XamlCode="{Binding ColumnsXaml}">
                 <ItemsControl ItemsSource="{Binding Tiles}">
                     <ItemsControl.ItemsPanel>
@@ -83,7 +83,7 @@
 
             <controls:ControlExample
                 Header="Cards of equal height"
-                Description="The cards of a row take the height of the tallest card. The rows line up even when a comment wraps. Make the window narrower to see the rows grow."
+                Description="The cards of a row take the height of the tallest one. The rows line up even when a comment wraps."
                 XamlCode="{Binding CardsXaml}">
                 <ItemsControl ItemsSource="{Binding Comments}">
                     <ItemsControl.ItemsPanel>

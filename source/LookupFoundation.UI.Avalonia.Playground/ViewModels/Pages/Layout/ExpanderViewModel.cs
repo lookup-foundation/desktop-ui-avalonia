@@ -67,7 +67,7 @@ public sealed partial class ExpanderViewModel : ObservableObject
             [
                 ("Theme", "{StaticResource CaptionTextBlockStyle}"),
                 ("Foreground", "{DynamicResource TextFillColorSecondaryBrush}"),
-                ("Text", "Choose what you hear about")
+                ("Text", "Events that show a notification")
             ]));
 
         var header = XamlSnippet.WriteElement("Expander.Header", [],

@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Value templates"
-                        Description="Bind a ContentControl to a value, and the type of the value selects its data template. Choose another type to see a unit in the secondary text color, a color sample, or a link that opens an object."
+                        Description="Show a value of any type. Bind a ContentControl to the value, and its type selects the data template, for example a number with a unit, a color sample, or a link."
                         CSharpCode="{Binding ValueCode}"
                         Output="{Binding ValueOutput}">
                         <ContentControl Content="{Binding SelectedType.Value}" />
@@ -38,7 +38,7 @@
 
                     <controls:ControlExample
                         Header="In a list of properties"
-                        Description="In a list with values of different types, a missing value, an empty text, and an error have different styles. Hover over the error or the description to read the whole text."
+                        Description="A missing value, an empty text, and an error have different styles. Hover over the error or the description to read the whole text."
                         XamlCode="{Binding PropertiesXaml}">
                         <TableView ItemsSource="{Binding Properties}">
                             <TableView.Columns>
@@ -59,7 +59,7 @@
 
                     <controls:ControlExample
                         Header="Long list of values"
-                        Description="Create a value on the first read, and a long list creates only the values you scroll to. Scroll the list and watch the number of created values grow."
+                        Description="Create a value on the first read, and a long list creates only the visible values. Scroll the list to see their number grow."
                         CSharpCode="{x:Static statusAndInfo:ValueTemplatesViewModel.ReadingCode}"
                         Output="{Binding ReadingsOutput}">
                         <DataGrid

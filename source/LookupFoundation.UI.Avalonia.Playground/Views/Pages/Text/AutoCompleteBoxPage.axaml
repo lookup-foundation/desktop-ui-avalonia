@@ -20,7 +20,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Auto-complete box"
-                        Description="Start typing a city name, and the auto-complete box suggests the cities that match. Pick one with the arrow keys and Enter, or click it. Set IsTextCompletionEnabled to True to fill in the rest of the first match as you type."
+                        Description="Suggests the items that match the typed text. Set IsTextCompletionEnabled to True to complete the text with the first match."
                         XamlCode="{Binding AutoCompleteXaml}">
                         <AutoCompleteBox
                             Width="280"
@@ -66,7 +66,7 @@
 
                     <controls:ControlExample
                         Header="Auto-complete box with a data template"
-                        Description="Set ItemTemplate to draw each suggestion your way. ValueMemberBinding chooses the text of a suggestion: the filter matches it, and a pick puts it in the box."
+                        Description="Set ItemTemplate to draw each suggestion. ValueMemberBinding selects the text that the filter compares and that a choice puts in the box."
                         XamlCode="{x:Static text:AutoCompleteBoxViewModel.TemplateXaml}"
                         Output="{Binding TemplateOutput}">
                         <AutoCompleteBox

@@ -18,7 +18,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Date picker"
-                        Description="Click the picker and scroll each list to the day, the month, and the year. Set DayVisible, MonthVisible, or YearVisible to False to hide a list: a birthday needs only the day and the month."
+                        Description="Selects a date from lists of days, months, and years. Set DayVisible, MonthVisible, or YearVisible to False to hide a list. A birthday, for example, needs only the day and the month."
                         XamlCode="{Binding HeaderXaml}">
                         <StackPanel Spacing="8">
                             <Label
@@ -51,7 +51,7 @@
 
                     <controls:ControlExample
                         Header="Formats and a year range"
-                        Description="Set DayFormat, MonthFormat, and YearFormat to a .NET date format string to change the text of each list. Set MinYear and MaxYear to limit the years the list offers."
+                        Description="Set DayFormat, MonthFormat, and YearFormat to .NET format strings to change the texts of the lists. Set MinYear and MaxYear to limit the years."
                         XamlCode="{Binding FormatXaml}">
                         <DatePicker
                             DayFormat="{Binding DayFormat}"
