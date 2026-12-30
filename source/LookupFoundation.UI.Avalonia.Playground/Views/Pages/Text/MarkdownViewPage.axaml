@@ -1,0 +1,65 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Text.MarkdownViewPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:markdown="using:LookupFoundation.UI.Avalonia.Markdown"
+    xmlns:text="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Text"
+    x:DataType="text:MarkdownViewViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <!-- Each sample has another height, therefore the list of the samples is at the top of the example. The class gives the setter a higher priority than the template -->
+    <UserControl.Styles>
+        <Style Selector="controls|ControlExample.topOptions /template/ Border#PART_OptionsPane > ContentPresenter">
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Classes="topOptions"
+                Header="Markdown view"
+                Description="Show a Markdown text the way GitHub does. Select a sample to see one element of the syntax. The code below shows its Markdown."
+                XamlCode="{x:Static text:MarkdownViewViewModel.SampleXaml}"
+                CSharpCode="{Binding SampleCode}">
+                <markdown:MarkdownView IsEnabled="{Binding IsSampleEnabled}" Markdown="{Binding Sample.Markdown}" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Sample" Target="SampleBox" />
+                            <ComboBox
+                                x:Name="SampleBox"
+                                HorizontalAlignment="Stretch"
+                                DisplayMemberBinding="{Binding Name}"
+                                ItemsSource="{Binding Samples}"
+                                SelectedItem="{Binding Sample}" />
+                        </StackPanel>
+                        <CheckBox Content="IsEnabled" IsChecked="{Binding IsSampleEnabled}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Editor with a preview"
+                Description="Type Markdown on the left, and the view on the right shows the result at once."
+                XamlCode="{x:Static text:MarkdownViewViewModel.EditorXaml}">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                    <TextBox
+                        AcceptsReturn="True"
+                        AutomationProperties.Name="Markdown"
+                        MinLines="8"
+                        Text="{Binding EditedMarkdown}"
+                        TextWrapping="Wrap" />
+                    <markdown:MarkdownView Grid.Column="1" Markdown="{Binding EditedMarkdown}" />
+                </Grid>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>
