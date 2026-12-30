@@ -23,6 +23,10 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///         A child that needs less than the common length doesn't shrink.
 ///     </para>
 ///     <para>
+///         The panel measures a child that shrinks a second time, with its shorter length.
+///         A picture then scales into this length, and a text wraps or ends with an ellipsis.
+///     </para>
+///     <para>
 ///         If <see cref="Layoutable.UseLayoutRounding" /> is <see langword="true" />, the spacing and the length of each child are whole device pixels.
 ///         If the equal shares have a remainder, each of the first children that share the length takes one more device pixel.
 ///         When the panel grows by one device pixel, one child grows by this pixel and the children after it move by it.
@@ -36,24 +40,19 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 public sealed partial class EqualPanel : Panel, INavigableContainer
 {
     /// <summary>
-    ///     The height of the tallest visible child in the last measure.
+    ///     The length that each visible child needs, from its first measure.
     /// </summary>
-    private double _maxItemHeight;
+    private readonly List<double> _neededLengths = [];
 
     /// <summary>
-    ///     The width of the widest visible child in the last measure.
+    ///     The length that each visible child receives.
     /// </summary>
-    private double _maxItemWidth;
+    private readonly List<double> _receivedLengths = [];
 
     /// <summary>
-    ///     The sum of the desired lengths of the visible children in the last measure, without the spacing.
+    ///     The size of the largest visible child across the <see cref="Orientation" />.
     /// </summary>
-    private double _totalItemsLength;
-
-    /// <summary>
-    ///     The number of visible children in the last measure.
-    /// </summary>
-    private int _visibleItemsCount;
+    private double _maxCrossLength;
 
     static EqualPanel()
     {
@@ -107,12 +106,10 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
     /// <inheritdoc />
     protected override Size MeasureOverride(Size availableSize)
     {
-        _maxItemWidth = 0;
-        _maxItemHeight = 0;
-        _totalItemsLength = 0;
-        _visibleItemsCount = 0;
-
         var isHorizontal = Orientation == Orientation.Horizontal;
+        var maxNeededLength = 0d;
+
+        _neededLengths.Clear();
         foreach (var child in Children)
         {
             if (!child.IsVisible)
@@ -122,13 +119,12 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
 
             child.Measure(availableSize);
 
-            _visibleItemsCount++;
-            _maxItemWidth = Math.Max(_maxItemWidth, child.DesiredSize.Width);
-            _maxItemHeight = Math.Max(_maxItemHeight, child.DesiredSize.Height);
-            _totalItemsLength += GetLength(child.DesiredSize, isHorizontal);
+            var neededLength = GetLength(child.DesiredSize, isHorizontal);
+            _neededLengths.Add(neededLength);
+            maxNeededLength = Math.Max(maxNeededLength, neededLength);
         }
 
-        if (_visibleItemsCount == 0)
+        if (_neededLengths.Count == 0)
         {
             return default;
         }
@@ -139,28 +135,30 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
         // The panel stretches only into a finite length, because an infinite length has no equal share
         var desiredLength = isStretched && !double.IsInfinity(availableLength)
             ? availableLength
-            : (isHorizontal ? _maxItemWidth : _maxItemHeight) * _visibleItemsCount + GetRoundedSpacing() * (_visibleItemsCount - 1);
+            : maxNeededLength * _neededLengths.Count + GetRoundedSpacing() * (_neededLengths.Count - 1);
 
-        return isHorizontal ? new Size(desiredLength, _maxItemHeight) : new Size(_maxItemWidth, desiredLength);
+        // The arrange rounds the length of the panel up to a device pixel
+        var panelLength = Math.Min(desiredLength, availableLength);
+        ShareLength(UseLayoutRounding ? LayoutHelper.RoundLayoutValueUp(panelLength, LayoutHelper.GetLayoutScale(this)) : panelLength);
+        MeasureShortenedChildren(availableSize, isHorizontal);
+
+        return isHorizontal ? new Size(desiredLength, _maxCrossLength) : new Size(_maxCrossLength, desiredLength);
     }
 
     /// <inheritdoc />
     protected override Size ArrangeOverride(Size finalSize)
     {
-        if (_visibleItemsCount == 0)
+        if (_neededLengths.Count == 0)
         {
             return finalSize;
         }
 
         var isHorizontal = Orientation == Orientation.Horizontal;
         var spacing = GetRoundedSpacing();
-        var scale = LayoutHelper.GetLayoutScale(this);
-
-        var availableLength = Math.Max(GetLength(finalSize, isHorizontal) - spacing * (_visibleItemsCount - 1), val2: 0);
-        var isSpaceSufficient = _totalItemsLength <= availableLength;
-        var (equalShare, sharedLength, sharingCount) = GetEqualShare(availableLength, isHorizontal, isSpaceSufficient);
+        ShareLength(GetLength(finalSize, isHorizontal));
 
         var offset = 0d;
+        var index = 0;
         foreach (var child in Children)
         {
             if (!child.IsVisible)
@@ -168,25 +166,13 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
                 continue;
             }
 
-            var itemLength = GetLength(child.DesiredSize, isHorizontal);
-            if (isSpaceSufficient ? itemLength <= equalShare : itemLength >= equalShare)
-            {
-                // Each division rounds up: the first children take the remainder, one device pixel each
-                itemLength = sharedLength / sharingCount;
-                if (UseLayoutRounding)
-                {
-                    itemLength = LayoutHelper.RoundLayoutValueUp(itemLength, scale);
-                }
-
-                sharedLength -= itemLength;
-                sharingCount--;
-            }
-
+            var receivedLength = _receivedLengths[index];
             child.Arrange(isHorizontal
-                ? new Rect(offset, y: 0, itemLength, _maxItemHeight)
-                : new Rect(x: 0, offset, _maxItemWidth, itemLength));
+                ? new Rect(offset, y: 0, receivedLength, _maxCrossLength)
+                : new Rect(x: 0, offset, _maxCrossLength, receivedLength));
 
-            offset += itemLength + spacing;
+            offset += receivedLength + spacing;
+            index++;
         }
 
         return finalSize;
@@ -203,41 +189,94 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
     }
 
     /// <summary>
-    ///     Gets the equal share of the children that don't take their desired length.
+    ///     Measures each child again that receives less than the length that it needs, and determines the size across the orientation.
+    /// </summary>
+    /// <param name="availableSize">The available size of the panel.</param>
+    /// <param name="isHorizontal"><see langword="true" /> to shorten the width of a child; otherwise, <see langword="false" /> to shorten the height.</param>
+    private void MeasureShortenedChildren(Size availableSize, bool isHorizontal)
+    {
+        _maxCrossLength = 0;
+
+        var index = 0;
+        foreach (var child in Children)
+        {
+            if (!child.IsVisible)
+            {
+                continue;
+            }
+
+            var receivedLength = _receivedLengths[index];
+            if (receivedLength < _neededLengths[index])
+            {
+                child.Measure(isHorizontal ? availableSize.WithWidth(receivedLength) : availableSize.WithHeight(receivedLength));
+            }
+
+            _maxCrossLength = Math.Max(_maxCrossLength, GetLength(child.DesiredSize, !isHorizontal));
+            index++;
+        }
+    }
+
+    /// <summary>
+    ///     Divides a length of the panel among the visible children.
+    /// </summary>
+    /// <param name="panelLength">The length of the panel with the spacing.</param>
+    private void ShareLength(double panelLength)
+    {
+        var scale = LayoutHelper.GetLayoutScale(this);
+        var availableLength = Math.Max(panelLength - GetRoundedSpacing() * (_neededLengths.Count - 1), val2: 0);
+        var isSpaceSufficient = _neededLengths.Sum() <= availableLength;
+        var (equalShare, sharedLength, sharingCount) = GetEqualShare(availableLength, isSpaceSufficient);
+
+        _receivedLengths.Clear();
+        foreach (var neededLength in _neededLengths)
+        {
+            var receivedLength = neededLength;
+            if (isSpaceSufficient ? neededLength <= equalShare : neededLength >= equalShare)
+            {
+                // Each division rounds up: the first children take the remainder, one device pixel each
+                receivedLength = sharedLength / sharingCount;
+                if (UseLayoutRounding)
+                {
+                    receivedLength = LayoutHelper.RoundLayoutValueUp(receivedLength, scale);
+                }
+
+                sharedLength -= receivedLength;
+                sharingCount--;
+            }
+
+            _receivedLengths.Add(receivedLength);
+        }
+    }
+
+    /// <summary>
+    ///     Gets the equal share of the children that don't take the length that they need.
     /// </summary>
     /// <param name="availableLength">The length of the panel without the spacing.</param>
-    /// <param name="isHorizontal"><see langword="true" /> to compare the widths of the children; otherwise, <see langword="false" /> to compare the heights.</param>
-    /// <param name="isSpaceSufficient"><see langword="true" /> if the sum of the desired lengths fits into <paramref name="availableLength" />; otherwise, <see langword="false" />.</param>
+    /// <param name="isSpaceSufficient"><see langword="true" /> if the sum of the needed lengths fits into <paramref name="availableLength" />; otherwise, <see langword="false" />.</param>
     /// <returns>The share that selects the children, the length that these children divide, and their number.</returns>
     /// <remarks>
-    ///     A child takes its desired length if the length is longer than the share of a sufficient space or shorter than the share of an insufficient space.
+    ///     A child takes the length that it needs if this length is longer than the share of a sufficient space or shorter than the share of an insufficient space.
     ///     Each such child changes the share of the others.
     /// </remarks>
-    private (double EqualShare, double SharedLength, int SharingCount) GetEqualShare(double availableLength, bool isHorizontal, bool isSpaceSufficient)
+    private (double EqualShare, double SharedLength, int SharingCount) GetEqualShare(double availableLength, bool isSpaceSufficient)
     {
-        var equalShare = availableLength / _visibleItemsCount;
-        var previousCount = _visibleItemsCount;
+        var equalShare = availableLength / _neededLengths.Count;
+        var previousCount = _neededLengths.Count;
 
         while (true)
         {
             var sharedLength = availableLength;
             var sharingCount = 0;
 
-            foreach (var child in Children)
+            foreach (var neededLength in _neededLengths)
             {
-                if (!child.IsVisible)
-                {
-                    continue;
-                }
-
-                var desiredLength = GetLength(child.DesiredSize, isHorizontal);
-                if (isSpaceSufficient ? desiredLength <= equalShare : desiredLength >= equalShare)
+                if (isSpaceSufficient ? neededLength <= equalShare : neededLength >= equalShare)
                 {
                     sharingCount++;
                 }
                 else
                 {
-                    sharedLength -= desiredLength;
+                    sharedLength -= neededLength;
                 }
             }
 

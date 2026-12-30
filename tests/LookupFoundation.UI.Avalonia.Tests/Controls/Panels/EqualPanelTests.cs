@@ -156,6 +156,120 @@ public sealed class EqualPanelTests
     }
 
     [Test]
+    [Arguments(Orientation.Horizontal)]
+    [Arguments(Orientation.Vertical)]
+    public async Task Measure_PicturesLongerThanTheShare_ScalesThePicturesIntoTheShare(Orientation orientation)
+    {
+        // Arrange
+        var isHorizontal = orientation == Orientation.Horizontal;
+        var pictureSize = isHorizontal ? new Size(width: 200, height: 100) : new Size(width: 100, height: 200);
+        var pictures = Enumerable.Range(start: 0, count: 3).Select(_ => new Viewbox { Child = new Border { Width = pictureSize.Width, Height = pictureSize.Height } }).ToArray();
+        var panel = new EqualPanel { Orientation = orientation, Spacing = 8 };
+        panel.Children.AddRange(pictures.Select(picture => new StackPanel { Orientation = isHorizontal ? Orientation.Vertical : Orientation.Horizontal, Children = { picture } }));
+
+        // Act
+        Layout(panel, isHorizontal ? new Size(width: 316, height: 1000) : new Size(width: 1000, height: 316));
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(pictures.Select(picture => picture.Bounds.Size)).All(size => size == pictureSize / 2);
+            await Assert.That(panel.DesiredSize).IsEqualTo(isHorizontal ? new Size(width: 316, height: 50) : new Size(width: 50, height: 316));
+        }
+    }
+
+    [Test]
+    public async Task Measure_TrimmedTextsLongerThanTheShare_EndTheTextsWithAnEllipsisInTheShare()
+    {
+        // Arrange
+        var texts = Enumerable.Range(start: 0, count: 3).Select(_ => new TextBlock { Text = "A text that is longer than its share", TextTrimming = TextTrimming.CharacterEllipsis }).ToArray();
+        var panel = new EqualPanel { Spacing = 8 };
+        panel.Children.AddRange(texts.Select(text => new StackPanel { Children = { text } }));
+
+        // Act
+        Layout(panel, new Size(width: 316, height: 1000));
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(texts.Select(text => text.Bounds.Width)).All(width => width == 100);
+            await Assert.That(texts.Select(text => text.TextLayout.TextLines[0].HasCollapsed)).All(isTrimmed => isTrimmed);
+        }
+    }
+
+    [Test]
+    [Arguments(HorizontalAlignment.Stretch)]
+    [Arguments(HorizontalAlignment.Left)]
+    public async Task Measure_WrappedTextLongerThanTheShare_TakesTheHeightOfItsLines(HorizontalAlignment alignment)
+    {
+        // Arrange
+        const string wrappedText = "A text that is longer than its share";
+        var panel = new EqualPanel
+        {
+            HorizontalAlignment = alignment,
+            Spacing = 8,
+            Children = { new TextBlock { Text = wrappedText, TextWrapping = TextWrapping.Wrap }, new TextBlock { Text = wrappedText }, new TextBlock { Text = wrappedText } }
+        };
+        var separateText = new TextBlock { Text = wrappedText, TextWrapping = TextWrapping.Wrap };
+        separateText.Measure(new Size(width: 100, height: 1000));
+
+        // Act
+        Layout(panel, new Size(width: 316, height: 1000));
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(separateText.TextLayout.TextLines).Count().IsGreaterThan(1);
+            await Assert.That(panel.DesiredSize.Height).IsEqualTo(separateText.DesiredSize.Height);
+            await Assert.That(panel.Children.Select(child => child.Bounds.Size)).All(size => size == new Size(width: 100, separateText.DesiredSize.Height));
+        }
+    }
+
+    [Test]
+    [Arguments(166d)]
+    [Arguments(200d)]
+    [Arguments(double.PositiveInfinity)]
+    public async Task Measure_ChildrenFit_MeasuresEachChildOnce(double availableWidth)
+    {
+        // Arrange
+        MeasuredChild[] children = [new(80), new(50), new(20)];
+        var panel = new EqualPanel { Spacing = 8 };
+        panel.Children.AddRange(children);
+
+        // Act
+        panel.Measure(new Size(availableWidth, height: 1000));
+
+        // Assert
+        await Assert.That(children.Select(child => child.AvailableSizes)).All(sizes => sizes is [var size] && size == new Size(availableWidth, height: 1000));
+    }
+
+    [Test]
+    [Arguments(Orientation.Horizontal)]
+    [Arguments(Orientation.Vertical)]
+    public async Task Measure_ChildrenNeedMoreThanTheAvailableLength_MeasuresOnlyTheShortenedChildrenAgain(Orientation orientation)
+    {
+        // Arrange
+        var isHorizontal = orientation == Orientation.Horizontal;
+        var availableSize = isHorizontal ? new Size(width: 136, height: 1000) : new Size(width: 1000, height: 136);
+        MeasuredChild[] children = [new(80), new(50), new(200) { IsVisible = false }, new(20)];
+        var panel = new EqualPanel { Orientation = orientation, Spacing = 8 };
+        panel.Children.AddRange(children);
+
+        // Act
+        panel.Measure(availableSize);
+
+        // Assert
+        var share = isHorizontal ? new Size(width: 50, height: 1000) : new Size(width: 1000, height: 50);
+        using (Assert.Multiple())
+        {
+            await Assert.That(children[0].AvailableSizes).IsEquivalentTo([availableSize, share], CollectionOrdering.Matching);
+            await Assert.That(children[1].AvailableSizes).IsEquivalentTo([availableSize], CollectionOrdering.Matching).Because("the child needs exactly its share");
+            await Assert.That(children[2].AvailableSizes).IsEmpty().Because("the child is hidden");
+            await Assert.That(children[3].AvailableSizes).IsEquivalentTo([availableSize], CollectionOrdering.Matching);
+        }
+    }
+
+    [Test]
     public async Task Measure_NoVisibleChildren_TakesNoSpace()
     {
         // Arrange
