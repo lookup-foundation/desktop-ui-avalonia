@@ -1,0 +1,118 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:markdown="using:LookupFoundation.UI.Avalonia.Markdown"
+    xmlns:md="using:ProMarkdown.Controls"
+    xmlns:services="using:ProMarkdown.Services">
+
+    <Design.PreviewWith>
+        <markdown:MarkdownView
+            Width="480"
+            Margin="20"
+            Markdown="Text with **bold** words and `code`" />
+    </Design.PreviewWith>
+
+    <!--
+        The theme has no purple brush, therefore the colors of an important alert come from GitHub Primer.
+        Light: fgColor-done and bgColor-done-muted. Dark: display-purple-fgColor and bgColor-done-muted.
+        The text color fgColor-done of the dark theme is too dark for this page: its contrast is 4.3, and WCAG 2 requires 4.5.
+    -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <services:MarkdownThemePalette
+                x:Key="MarkdownViewPalette"
+                Accent="{StaticResource AccentFillColorDefaultBrush}"
+                Border="{StaticResource SurfaceStrokeColorDefaultBrush}"
+                CautionAccent="{StaticResource SystemFillColorCriticalBrush}"
+                CautionBackground="{StaticResource SystemFillColorCriticalBackgroundBrush}"
+                CodeHeaderBackground="{StaticResource ControlAltFillColorSecondaryBrush}"
+                Foreground="{StaticResource TextFillColorPrimaryBrush}"
+                HyperlinkForeground="{StaticResource AccentTextFillColorPrimaryBrush}"
+                ImportantAccent="#8250DF"
+                ImportantBackground="#FBEFFF"
+                InlineCodeBackground="{StaticResource ControlAltFillColorTertiaryBrush}"
+                MutedForeground="{StaticResource TextFillColorSecondaryBrush}"
+                NoteAccent="{StaticResource AccentTextFillColorPrimaryBrush}"
+                NoteBackground="{StaticResource SystemFillColorAttentionBackgroundBrush}"
+                QuoteBorder="{StaticResource ControlStrongStrokeColorDefaultBrush}"
+                Surface="{StaticResource CardBackgroundFillColorDefaultBrush}"
+                SurfaceRaised="{StaticResource CardBackgroundFillColorSecondaryBrush}"
+                TableAlternateRowBackground="{StaticResource SubtleFillColorTransparentBrush}"
+                TableHeaderBackground="{StaticResource ControlAltFillColorSecondaryBrush}"
+                TipAccent="{StaticResource SystemFillColorSuccessBrush}"
+                TipBackground="{StaticResource SystemFillColorSuccessBackgroundBrush}"
+                WarningAccent="{StaticResource SystemFillColorCautionBrush}"
+                WarningBackground="{StaticResource SystemFillColorCautionBackgroundBrush}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <services:MarkdownThemePalette
+                x:Key="MarkdownViewPalette"
+                IsDark="True"
+                Accent="{StaticResource AccentFillColorDefaultBrush}"
+                Border="{StaticResource SurfaceStrokeColorDefaultBrush}"
+                CautionAccent="{StaticResource SystemFillColorCriticalBrush}"
+                CautionBackground="{StaticResource SystemFillColorCriticalBackgroundBrush}"
+                CodeHeaderBackground="{StaticResource ControlAltFillColorSecondaryBrush}"
+                Foreground="{StaticResource TextFillColorPrimaryBrush}"
+                HyperlinkForeground="{StaticResource AccentTextFillColorPrimaryBrush}"
+                ImportantAccent="#B687F7"
+                ImportantBackground="#26AB7DF8"
+                InlineCodeBackground="{StaticResource ControlAltFillColorTertiaryBrush}"
+                MutedForeground="{StaticResource TextFillColorSecondaryBrush}"
+                NoteAccent="{StaticResource AccentTextFillColorPrimaryBrush}"
+                NoteBackground="{StaticResource SystemFillColorAttentionBackgroundBrush}"
+                QuoteBorder="{StaticResource ControlStrongStrokeColorDefaultBrush}"
+                Surface="{StaticResource CardBackgroundFillColorDefaultBrush}"
+                SurfaceRaised="{StaticResource CardBackgroundFillColorSecondaryBrush}"
+                TableAlternateRowBackground="{StaticResource SubtleFillColorTransparentBrush}"
+                TableHeaderBackground="{StaticResource ControlAltFillColorSecondaryBrush}"
+                TipAccent="{StaticResource SystemFillColorSuccessBrush}"
+                TipBackground="{StaticResource SystemFillColorSuccessBackgroundBrush}"
+                WarningAccent="{StaticResource SystemFillColorCautionBrush}"
+                WarningBackground="{StaticResource SystemFillColorCautionBackgroundBrush}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!-- Turns the primary text color of the theme into the disabled text color: 36% of 89% -->
+    <x:Double x:Key="MarkdownViewDisabledOpacity">0.4</x:Double>
+
+    <ControlTheme x:Key="{x:Type markdown:MarkdownView}" TargetType="markdown:MarkdownView">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <md:MarkdownTextBlock
+                    Name="PART_Text"
+                    Theme="{StaticResource {x:Type SelectableTextBlock}}"
+                    Padding="{TemplateBinding Padding}"
+                    TextWrapping="Wrap"
+                    ThemePalette="{DynamicResource MarkdownViewPalette}">
+                    <md:MarkdownTextBlock.Resources>
+                        <!-- The check box of a task has the height of a text line -->
+                        <x:Double x:Key="CheckBoxMinHeight">16</x:Double>
+                        <x:Double x:Key="CheckBoxSize">16</x:Double>
+                        <x:Double x:Key="CheckBoxGlyphSize">10</x:Double>
+                    </md:MarkdownTextBlock.Resources>
+                    <md:MarkdownTextBlock.Styles>
+                        <!-- The package enlarges a small picture to the width of the text -->
+                        <Style Selector="Image">
+                            <Setter Property="StretchDirection" Value="DownOnly" />
+                        </Style>
+                    </md:MarkdownTextBlock.Styles>
+                    <md:MarkdownTextBlock.ContextFlyout>
+                        <MenuFlyout Placement="Bottom">
+                            <MenuItem
+                                Header="{DynamicResource StringTextFlyoutCopyText}"
+                                Command="{Binding $parent[md:MarkdownTextBlock].CopySelectionCommand}"
+                                InputGesture="{x:Static TextBox.CopyGesture}" />
+                        </MenuFlyout>
+                    </md:MarkdownTextBlock.ContextFlyout>
+                </md:MarkdownTextBlock>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="{DynamicResource MarkdownViewDisabledOpacity}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

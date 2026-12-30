@@ -98,7 +98,7 @@ Upstream code is third-party source that the repository changes in place:
 * A template has the fewest elements that draw the look.
 * The library draws a state, an animation, or a visible focus for every control that has one.
 * No template names a font family: the text of a control is in Segoe UI, from `ContentControlThemeFontFamily`.
-  Only a code block uses Commit Mono.
+  Only code uses Commit Mono, from `ContentControlMonoThemeFontFamily`: a code block, and the code in a Markdown text.
 * A control takes the corner radius `ControlCornerRadius`.
   A card, a panel, and a flyout surface take `OverlayCornerRadius`.
 * Every list of the button classes reads default, accent, subtle, danger, icon: in the gallery, in the styles, and in the documents.
@@ -325,7 +325,7 @@ Each concept has one term, in the code and in the documents.
   A playground control with several files has its own folder, as `Controls/StateMatrix/` and `Controls/BrushSwatch/` are.
   The control folders add no namespace.
   The styles of the playground controls are the files of `Styles/Controls/`.
-* A test of the theme or of an opt-in package in `LookupFoundation.UI.Avalonia.Tests` is in the folder of its subject: `Theme/`, `DataGrid/`, `Charts/`, `ColorPicker/`, `TreeDataGrid/`, or `Inspection/`.
+* A test of the theme or of an opt-in package in `LookupFoundation.UI.Avalonia.Tests` is in the folder of its subject: `Theme/`, `DataGrid/`, `Charts/`, `ColorPicker/`, `TreeDataGrid/`, `Markdown/`, or `Inspection/`.
 
 ## Repository map
 
@@ -337,13 +337,14 @@ Put code into the project of its subject:
 * `source/LookupFoundation.UI.Avalonia.Charts` — The theme of `ProChartView` and the additions to ProCharts.
 * `source/LookupFoundation.UI.Avalonia.ColorPicker` — The themes of `ColorPicker` and `ColorPreviewer`.
 * `source/LookupFoundation.UI.Avalonia.TreeDataGrid` — The theme of `TreeDataGrid`.
+* `source/LookupFoundation.UI.Avalonia.Markdown` — The view of a Markdown text on ProMarkdown.
 * `source/LookupFoundation.UI.Avalonia.Inspection` — A type of value that an inspector shows, its view, and the drawing of a geometry, a point, a direction, a sheet, or layers.
 * `source/LookupFoundation.UI.Avalonia.Playground` — A page of a control, its view model, and the sample data.
 * `source/LookupFoundation.UI.Avalonia.Gallery` — The start of the gallery application.
 * `tests/LookupFoundation.UI.Avalonia.Tests` — A test of the library, the theme, or an opt-in package.
 * `tests/LookupFoundation.UI.Avalonia.Playground.Tests` — A test of the playground that the gallery of a consumer uses.
 * `tests/LookupFoundation.UI.Avalonia.NativeAot` — The use of a shipped control in the Native AOT check.
-* `tests/LookupFoundation.UI.Avalonia.Benchmarks` — A benchmark of code that runs on each layout or each frame.
+* `tests/LookupFoundation.UI.Avalonia.Benchmarks` — A benchmark of code that runs on each layout or each frame, or that draws a long document.
 * `build` — A step of the build, the packages, or the release.
 
 ## Build and verify
