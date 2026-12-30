@@ -10,7 +10,7 @@ namespace LookupFoundation.UI.Avalonia.Inspection;
 ///     The data templates of an application contain one instance.
 ///     It shows the types of values of this library.
 ///     A derived type of an application requires a data template of the application.
-///     The resources <c>TextValueOneMoreLineFormat</c> and <c>TextValueMoreLinesFormat</c> of an application replace the texts <c>+{0} line</c> and <c>+{0} lines</c> after the first line of a text.
+///     The resources <c>TextValueOneMoreLineFormat</c> and <c>TextValueMoreLinesFormat</c> of an application replace the texts <c>+{0} line</c> and <c>+{0:N0} lines</c> after the first line of a text.
 /// </remarks>
 /// <example>
 ///     <code>

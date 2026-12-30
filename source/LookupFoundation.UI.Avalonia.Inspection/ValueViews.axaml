@@ -10,7 +10,7 @@
 
     <!-- An application translates the texts with resources of the same keys -->
     <x:String x:Key="TextValueOneMoreLineFormat">+{0} line</x:String>
-    <x:String x:Key="TextValueMoreLinesFormat">+{0} lines</x:String>
+    <x:String x:Key="TextValueMoreLinesFormat">+{0:N0} lines</x:String>
 
     <inspection:MoreLinesConverter
         x:Key="MoreLinesConverter"
