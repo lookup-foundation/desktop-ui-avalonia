@@ -87,6 +87,11 @@ public sealed partial class BadgeViewModel : ObservableObject
         XamlSnippet.WriteElement("TextBlock", [("Grid.Row", "2"), ("VerticalAlignment", "Center"), ("Text", SampleYesNoPropertyNames[1])]),
         WriteBadge("No", nameof(Symbol.SubtractCircle), [("Grid.Row", "2"), ("Grid.Column", "1")]));
 
+    /// <summary>
+    ///     Gets the XAML of the badge with a long text.
+    /// </summary>
+    public string LongTextXaml { get; } = WriteBadge("Brushed stainless steel", symbol: null, [("MaxWidth", "120")]);
+
     private static string WriteBadge(string content, string? symbol, IEnumerable<(string Name, string? Value)> layout)
     {
         var icon = symbol is null ? null : XamlSnippet.WriteElement("ui:Badge.Icon", [], XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", symbol)]));

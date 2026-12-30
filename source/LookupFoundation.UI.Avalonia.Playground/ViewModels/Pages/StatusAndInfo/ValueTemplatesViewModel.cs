@@ -68,18 +68,20 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
 
         SelectedType = ValueTypes[0];
 
-        var manufacturer = faker.Company.CompanyName();
         Properties =
         [
             new InspectedProperty { Name = "Width", Value = new QuantityValue("900", "mm") },
+            new InspectedProperty { Name = "Hinges", Value = new QuantityValue("3", string.Empty) },
             new InspectedProperty { Name = "Position", Value = new VectorValue("1200", "350", "0") },
             new InspectedProperty { Name = "Material", Value = new TextValue(faker.Commerce.ProductMaterial()) },
             new InspectedProperty { Name = "Description", Value = new TextValue(string.Join(separator: '\n', faker.Commerce.ProductName(), faker.Commerce.ProductName(), faker.Commerce.ProductName())) },
+            new InspectedProperty { Name = "Notes", Value = new TextValue(faker.Lorem.Sentence(wordCount: 20)) },
             new InspectedProperty { Name = "Label", Value = new TextValue(string.Empty) },
             new InspectedProperty { Name = "Manual", Value = new PathValue($@"C:\Manuals\{faker.DocumentName("pdf")}") },
             new InspectedProperty { Name = "Color", Value = new ColorValue(Color.Parse("#8E562E")) },
+            new InspectedProperty { Name = "Glass", Value = new ColorValue(Color.Parse("#801E90FF")) },
             new InspectedProperty { Name = "Second color", Value = new NullValue(NullValueKind.Color) },
-            new InspectedProperty { Name = "Manufacturer", Value = new LinkValue(manufacturer, "Company", new RelayCommand(() => PropertiesOutput = $"Opened {manufacturer}")) },
+            new InspectedProperty { Name = "Manufacturer", Value = new LinkValue(faker.Company.CompanyName(), "Company", new RelayCommand(static () => { })) },
             new InspectedProperty { Name = "Successor", Value = new NullValue() },
             new InspectedProperty { Name = "Weight", Value = new NullValue(NullValueKind.Text) },
             new InspectedProperty { Name = "Price", Value = new ErrorValue("TimeoutException", "The price service took more than 30 seconds to respond.") },
@@ -118,13 +120,6 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
     /// <value>An empty string until the first click.</value>
     [ObservableProperty]
     public partial string ValueOutput { get; private set; } = string.Empty;
-
-    /// <summary>
-    ///     Gets the line under the list of properties that reports a click on the manufacturer.
-    /// </summary>
-    /// <value>An empty string until the first click.</value>
-    [ObservableProperty]
-    public partial string PropertiesOutput { get; private set; } = string.Empty;
 
     /// <summary>
     ///     Gets the line under the long list that reports the number of created values.

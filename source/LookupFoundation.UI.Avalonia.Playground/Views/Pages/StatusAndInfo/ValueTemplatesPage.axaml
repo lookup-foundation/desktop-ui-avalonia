@@ -39,8 +39,7 @@
                     <controls:ControlExample
                         Header="In a list of properties"
                         Description="In a list with values of different types, a missing value, an empty text, and an error look different at a glance. Hover over the error or the description to read the whole text."
-                        XamlCode="{Binding PropertiesXaml}"
-                        Output="{Binding PropertiesOutput}">
+                        XamlCode="{Binding PropertiesXaml}">
                         <TableView ItemsSource="{Binding Properties}">
                             <TableView.Columns>
                                 <TableViewColumn
@@ -87,92 +86,11 @@
         </TabItem>
         <TabItem Header="States">
             <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <controls:StateMatrix States="Rest">
-                    <controls:StateMatrixRow Header="Number with a unit">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.Quantity}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Number">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.Number}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Vector">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.Vector}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Text">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.Text}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Long text">
-                        <DataTemplate>
-                            <ContentControl MaxWidth="160" Content="{x:Static sampleData:StateValues.LongText}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Empty text">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.EmptyText}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Several lines">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.Lines}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Path">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.Path}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Color">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.Color}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Translucent color">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.TranslucentColor}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Link">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.Link}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Link, disabled">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.DisabledLink}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Missing object">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.MissingObject}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Missing text or number">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.MissingText}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Missing color">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.MissingColor}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Error">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.Error}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="State">
-                        <DataTemplate>
-                            <ContentControl Content="{x:Static sampleData:StateValues.State}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
+                <controls:StateMatrix States="Rest,PointerOver,Pressed,Disabled">
+                    <controls:StateMatrixRow
+                        Header="Link"
+                        StateControlName="LinkButton"
+                        Template="{x:Static sampleData:StateValues.LinkTemplate}" />
                 </controls:StateMatrix>
             </ScrollViewer>
         </TabItem>

@@ -182,8 +182,8 @@ public sealed partial class InfoBadgeViewModel : ObservableObject
             var kind = Value >= 0 ? "Value" : Icon == NoIcon ? "Dot" : "Icon";
             var icon = Icon switch
             {
-                SymbolIconChoice => XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", nameof(Symbol.Alert))]),
-                FontIconChoice => string.Create(CultureInfo.InvariantCulture, $"<ui:FontIcon Glyph=\"&#x{char.ConvertToUtf32(FontIconGlyph, 0):X};\" />"),
+                SymbolIconChoice => WriteSymbolIcon(),
+                FontIconChoice => WriteFontIcon(),
                 _ => null
             };
 
@@ -229,10 +229,31 @@ public sealed partial class InfoBadgeViewModel : ObservableObject
         }
     }
 
+    /// <summary>
+    ///     Gets the XAML of the dot, the numbers, and the icons.
+    /// </summary>
+    public string VariantsXaml { get; } = string.Join(separator: '\n',
+        XamlSnippet.WriteElement("ui:InfoBadge", []),
+        XamlSnippet.WriteElement("ui:InfoBadge", [("Value", "23")]),
+        XamlSnippet.WriteElement("ui:InfoBadge", [("Value", "128")]),
+        XamlSnippet.WriteElement("ui:InfoBadge", [], XamlSnippet.WriteElement("ui:InfoBadge.Icon", [], WriteSymbolIcon())),
+        XamlSnippet.WriteElement("ui:InfoBadge", [], XamlSnippet.WriteElement("ui:InfoBadge.Icon", [], WriteFontIcon())),
+        XamlSnippet.WriteElement("ui:InfoBadge", [("Theme", "{StaticResource CriticalValueInfoBadgeTheme}"), ("Value", "3")]));
+
     [RelayCommand]
     private void OpenInbox()
     {
         InboxOutput = UnreadCount == 0 ? "Opened the inbox" : $"Opened the inbox and read {"message".ToQuantity(UnreadCount)}";
         UnreadCount = 0;
+    }
+
+    private static string WriteSymbolIcon()
+    {
+        return XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", nameof(Symbol.Alert))]);
+    }
+
+    private static string WriteFontIcon()
+    {
+        return string.Create(CultureInfo.InvariantCulture, $"<ui:FontIcon Glyph=\"&#x{char.ConvertToUtf32(FontIconGlyph, 0):X};\" />");
     }
 }

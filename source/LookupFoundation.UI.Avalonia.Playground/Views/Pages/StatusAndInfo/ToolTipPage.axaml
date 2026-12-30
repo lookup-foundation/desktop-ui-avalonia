@@ -13,115 +13,85 @@
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
-    <TabControl Classes="page">
-        <TabItem Header="Examples">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="16">
-                    <controls:ControlExample
-                        Header="Tooltip"
-                        Description="Hover over the button and wait for its tooltip. The tooltip names the action and its shortcut. A button with only an icon needs a tooltip to explain it."
-                        XamlCode="{Binding ButtonXaml}">
-                        <Button
-                            ToolTip.Tip="{Binding Tip}"
-                            ToolTip.Placement="{Binding Placement}"
-                            ToolTip.ShowDelay="{Binding ShowDelay}">
-                            <ui:SymbolIcon Symbol="Save" />
-                        </Button>
-                        <controls:ControlExample.Options>
-                            <StackPanel Spacing="12">
-                                <StackPanel Spacing="4">
-                                    <Label Content="ToolTip.Tip" Target="TipBox" />
-                                    <TextBox x:Name="TipBox" Text="{Binding Tip}" />
-                                </StackPanel>
-                                <StackPanel Spacing="4">
-                                    <Label Content="ToolTip.Placement" Target="PlacementBox" />
-                                    <ComboBox
-                                        x:Name="PlacementBox"
-                                        HorizontalAlignment="Stretch"
-                                        ItemsSource="{Binding Placements}"
-                                        SelectedItem="{Binding Placement}" />
-                                </StackPanel>
-                                <StackPanel Spacing="4">
-                                    <Label Content="ToolTip.ShowDelay" Target="ShowDelayBox" />
-                                    <ComboBox
-                                        x:Name="ShowDelayBox"
-                                        HorizontalAlignment="Stretch"
-                                        ItemsSource="{Binding ShowDelays}"
-                                        SelectedItem="{Binding ShowDelay}" />
-                                </StackPanel>
-                            </StackPanel>
-                        </controls:ControlExample.Options>
-                    </controls:ControlExample>
-
-                    <controls:ControlExample
-                        Header="Tooltip with rich content"
-                        Description="A tooltip can show more than a line of text. Hover over the file name to see its name and details together. The tooltip closes when the pointer moves away. Put content that a person needs to click in a flyout."
-                        XamlCode="{Binding RichXaml}">
-                        <StackPanel
-                            HorizontalAlignment="Left"
-                            Background="Transparent"
-                            Orientation="Horizontal"
-                            Spacing="12">
-                            <ToolTip.Tip>
-                                <StackPanel Spacing="2">
-                                    <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding File.Name}" />
-                                    <TextBlock Text="{Binding File.Details}" />
-                                </StackPanel>
-                            </ToolTip.Tip>
-                            <ui:SymbolIcon Symbol="Document" FontSize="24" />
-                            <TextBlock VerticalAlignment="Center" Text="{Binding File.Name}" />
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Tooltip"
+                Description="Hover over the button and wait for its tooltip. The tooltip names the action and its shortcut. A button with only an icon needs a tooltip to explain it."
+                XamlCode="{Binding ButtonXaml}">
+                <Button
+                    ToolTip.Tip="{Binding Tip}"
+                    ToolTip.Placement="{Binding Placement}"
+                    ToolTip.ShowDelay="{Binding ShowDelay}">
+                    <ui:SymbolIcon Symbol="Save" />
+                </Button>
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="ToolTip.Tip" Target="TipBox" />
+                            <TextBox x:Name="TipBox" Text="{Binding Tip}" />
                         </StackPanel>
-                    </controls:ControlExample>
+                        <StackPanel Spacing="4">
+                            <Label Content="ToolTip.Placement" Target="PlacementBox" />
+                            <ComboBox
+                                x:Name="PlacementBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding Placements}"
+                                SelectedItem="{Binding Placement}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="ToolTip.ShowDelay" Target="ShowDelayBox" />
+                            <ComboBox
+                                x:Name="ShowDelayBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding ShowDelays}"
+                                SelectedItem="{Binding ShowDelay}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
 
-                    <controls:ControlExample
-                        Header="Tooltip on a disabled control"
-                        Description="A disabled control shows its tooltip only when ToolTip.ShowOnDisabled is set. Use the tooltip to tell people why they can't use the control."
-                        XamlCode="{Binding DisabledXaml}">
-                        <Button
-                            Content="Delete"
-                            IsEnabled="False"
-                            ToolTip.Tip="The file is shared. Ask the owner to delete it."
-                            ToolTip.ShowOnDisabled="{Binding IsShownOnDisabled}" />
-                        <controls:ControlExample.Options>
-                            <CheckBox Content="ToolTip.ShowOnDisabled" IsChecked="{Binding IsShownOnDisabled}" />
-                        </controls:ControlExample.Options>
-                    </controls:ControlExample>
+            <controls:ControlExample
+                Header="Tooltip with rich content"
+                Description="A tooltip can show more than a line of text. Hover over the file name to see its name and details together. The tooltip closes when the pointer moves away. Put content that a person needs to click in a flyout."
+                XamlCode="{Binding RichXaml}">
+                <StackPanel
+                    HorizontalAlignment="Left"
+                    Background="Transparent"
+                    Orientation="Horizontal"
+                    Spacing="12">
+                    <ToolTip.Tip>
+                        <StackPanel Spacing="2">
+                            <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding File.Name}" />
+                            <TextBlock Text="{Binding File.Details}" />
+                        </StackPanel>
+                    </ToolTip.Tip>
+                    <ui:SymbolIcon Symbol="Document" FontSize="24" />
+                    <TextBlock VerticalAlignment="Center" Text="{Binding File.Name}" />
                 </StackPanel>
-            </ScrollViewer>
-        </TabItem>
-        <TabItem Header="States">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <!--
-                    A tooltip takes no input.
-                    The theme shows it only with :open.
-                -->
-                <controls:StateMatrix States="Rest">
-                    <controls:StateMatrix.CellPseudoClasses>
-                        <controls:StateMatrixPseudoClass Name=":open" />
-                    </controls:StateMatrix.CellPseudoClasses>
-                    <controls:StateMatrixRow Header="Text">
-                        <DataTemplate>
-                            <ToolTip Content="Save (Ctrl+S)" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Long text">
-                        <DataTemplate>
-                            <ToolTip Content="Save the document under its current name. Use Save as to make a copy under a new name." />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Rich content">
-                        <DataTemplate>
-                            <ToolTip>
-                                <StackPanel Spacing="2">
-                                    <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="Quarterly report.docx" />
-                                    <TextBlock Text="Document · 820 KB" />
-                                </StackPanel>
-                            </ToolTip>
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                </controls:StateMatrix>
-            </ScrollViewer>
-        </TabItem>
-    </TabControl>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Tooltip on a disabled control"
+                Description="A disabled control shows its tooltip only when ToolTip.ShowOnDisabled is set. Use the tooltip to tell people why they can't use the control."
+                XamlCode="{Binding DisabledXaml}">
+                <Button
+                    Content="Delete"
+                    IsEnabled="False"
+                    ToolTip.Tip="The file is shared. Ask the owner to delete it."
+                    ToolTip.ShowOnDisabled="{Binding IsShownOnDisabled}" />
+                <controls:ControlExample.Options>
+                    <CheckBox Content="ToolTip.ShowOnDisabled" IsChecked="{Binding IsShownOnDisabled}" />
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Tooltip with a long text"
+                Description="A long text continues on the next line. Hover over the button to read its tooltip."
+                XamlCode="{Binding LongTextXaml}">
+                <Button Content="Save" ToolTip.Tip="Save the document under its current name. Use Save as to make a copy under a new name." />
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
 
 </UserControl>

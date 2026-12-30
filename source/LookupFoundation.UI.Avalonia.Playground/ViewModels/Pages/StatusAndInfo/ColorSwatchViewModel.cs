@@ -50,6 +50,15 @@ public sealed partial class ColorSwatchViewModel : ObservableObject
     public string Xaml => XamlSnippet.WriteElement("ui:ColorSwatch", [("Color", ColorName == NoColor ? null : ColorName)]);
 
     /// <summary>
+    ///     Gets the XAML of the white, black, and transparent colors.
+    /// </summary>
+    public string VariantsXaml { get; } = string.Join(separator: '\n',
+        XamlSnippet.WriteElement("ui:ColorSwatch", [("Color", "White")]),
+        XamlSnippet.WriteElement("ui:ColorSwatch", [("Color", "Black")]),
+        XamlSnippet.WriteElement("ui:ColorSwatch", [("Color", "#801E90FF")]),
+        XamlSnippet.WriteElement("ui:ColorSwatch", [("Color", "Transparent")]));
+
+    /// <summary>
     ///     Gets the XAML of the list of colors.
     /// </summary>
     public string ListXaml { get; } = XamlSnippet.WriteElement("ItemsControl", [("ItemsSource", "{Binding Labels}")],
