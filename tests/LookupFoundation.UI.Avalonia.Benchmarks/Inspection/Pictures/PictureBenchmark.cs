@@ -55,7 +55,7 @@ public class PictureBenchmark
         return Draw(new DirectionView
         {
             Direction = new Vector3D(0.48, 0.6, 0.64),
-            AccentBrush = Brushes.Blue,
+            DirectionBrush = Brushes.Blue,
             LabelBrush = Brushes.Black
         });
     }
@@ -69,7 +69,7 @@ public class PictureBenchmark
             XText = "-29000 mm",
             YText = "-20304.57 mm",
             ZText = "-250 mm",
-            AccentBrush = Brushes.Blue,
+            PointBrush = Brushes.Blue,
             LabelBrush = Brushes.Black
         });
     }
@@ -82,7 +82,8 @@ public class PictureBenchmark
         return Draw(new OutlineView
         {
             Loops = [new OutlineLoop(corners.Select((corner, index) => new[] { corner, corners[(index + 1) % corners.Length] }).ToArray())],
-            AccentBrush = Brushes.Blue,
+            LineBrush = Brushes.Blue,
+            SurfaceBrush = Brushes.LightBlue,
             DirectionBrush = Brushes.Red
         });
     }
@@ -94,7 +95,8 @@ public class PictureBenchmark
         {
             SheetSize = new Size(841, 594),
             Viewports = [new Rect(40, 40, 300, 200), new Rect(440, 40, 300, 200), new Rect(40, 340, 300, 200)],
-            AccentBrush = Brushes.Blue,
+            ViewportBorderBrush = Brushes.Blue,
+            ViewportBrush = Brushes.LightBlue,
             LineBrush = Brushes.Black
         });
     }

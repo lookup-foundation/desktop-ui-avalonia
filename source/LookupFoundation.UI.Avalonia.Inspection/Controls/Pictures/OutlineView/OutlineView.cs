@@ -13,12 +13,11 @@ namespace LookupFoundation.UI.Avalonia.Inspection;
 public sealed partial class OutlineView : Control
 {
     private const double Padding = 20;
-    private const double FillOpacity = 0.5;
     private const double LineThickness = 2;
 
     static OutlineView()
     {
-        AffectsRender<OutlineView>(LoopsProperty, AccentBrushProperty, DirectionBrushProperty);
+        AffectsRender<OutlineView>(LoopsProperty, LineBrushProperty, SurfaceBrushProperty, DirectionBrushProperty);
     }
 
     /// <summary>
@@ -33,10 +32,16 @@ public sealed partial class OutlineView : Control
     public partial IReadOnlyList<OutlineLoop>? Loops { get; set; }
 
     /// <summary>
-    ///     Gets or sets the brush of the loops and of the area between them.
+    ///     Gets or sets the brush of the loops.
     /// </summary>
     [GeneratedStyledProperty]
-    public partial IBrush? AccentBrush { get; set; }
+    public partial IBrush? LineBrush { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the brush of the area between the loops.
+    /// </summary>
+    [GeneratedStyledProperty]
+    public partial IBrush? SurfaceBrush { get; set; }
 
     /// <summary>
     ///     Gets or sets the brush of the arrows that show the directions of the segments.
@@ -63,12 +68,7 @@ public sealed partial class OutlineView : Control
         var transform = CreateTransform(contours);
         var geometry = CreateGeometry(contours, transform);
 
-        using (context.PushOpacity(FillOpacity))
-        {
-            context.DrawGeometry(AccentBrush, pen: null, geometry);
-        }
-
-        context.DrawGeometry(brush: null, new Pen(AccentBrush, LineThickness, lineJoin: PenLineJoin.Round), geometry);
+        context.DrawGeometry(SurfaceBrush, new Pen(LineBrush, LineThickness, lineJoin: PenLineJoin.Round), geometry);
 
         foreach (var segment in loops.SelectMany(static loop => loop.Segments))
         {

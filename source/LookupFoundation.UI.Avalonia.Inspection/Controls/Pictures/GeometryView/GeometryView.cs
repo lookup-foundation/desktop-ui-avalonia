@@ -48,8 +48,8 @@ public sealed partial class GeometryView : Control
     ///     The opacity of the planes of a point.
     /// </summary>
     /// <remarks>
-    ///     The default color of the X axis in the light theme has the smallest contrast.
-    ///     With this opacity, the contrast is 1.24:1 between the axis and its plane, and 1.19:1 between the plane and the background.
+    ///     The default color of the Z axis in the dark theme has the smallest contrast.
+    ///     With this opacity, the contrast is 2.75:1 between the axis and its plane, and 1.74:1 between the plane and the background.
     /// </remarks>
     private const double PlaneOpacity = 0.35;
 

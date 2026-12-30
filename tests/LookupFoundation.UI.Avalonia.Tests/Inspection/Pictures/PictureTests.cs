@@ -84,7 +84,7 @@ public sealed class PictureTests
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(GetColor(direction.AccentBrush)).IsEqualTo(FindColor("AccentFillColorDefaultBrush"));
+            await Assert.That(GetColor(direction.DirectionBrush)).IsEqualTo(FindColor("DirectionViewDirectionBrush"));
             await Assert.That(GetColor(direction.LabelBrush)).IsEqualTo(FindColor("TextFillColorSecondaryBrush"));
             await Assert.That(GetColor(sheet.LineBrush)).IsEqualTo(FindColor("TextFillColorPrimaryBrush"));
             await Assert.That(GetColor(layers.LineBrush)).IsEqualTo(FindColor("TextFillColorPrimaryBrush"));
@@ -101,7 +101,7 @@ public sealed class PictureTests
         // Arrange
         PictureExtensions.IncludePictureStyles();
         var brush = new ImmutableSolidColorBrush(Colors.Green);
-        Application.Current!.Styles.Add(new Style(static selector => selector.OfType<DirectionView>()) { Setters = { new Setter(DirectionView.AccentBrushProperty, brush) } });
+        Application.Current!.Styles.Add(new Style(static selector => selector.OfType<DirectionView>()) { Setters = { new Setter(DirectionView.DirectionBrushProperty, brush) } });
         Application.Current.Styles.Add(new Style(static selector => selector.OfType<GeometryView>()) { Setters = { new Setter(GeometryView.EdgeColorProperty, Colors.Green) } });
         var direction = new DirectionView();
         var geometry = new GeometryView();
@@ -110,7 +110,7 @@ public sealed class PictureTests
         using var window = ControlWindow.Show(new StackPanel { Children = { direction, geometry } });
 
         // Assert
-        await Assert.That(direction.AccentBrush).IsEqualTo(brush);
+        await Assert.That(direction.DirectionBrush).IsEqualTo(brush);
         await Assert.That(geometry.EdgeColor).IsEqualTo(Colors.Green);
         await Assert.That(geometry.SurfaceColor).IsNotNull();
     }
@@ -165,12 +165,12 @@ public sealed class PictureTests
 
     public static IEnumerable<Func<Func<Control>>> GetEmptyPictures()
     {
-        yield return static () => static () => new DirectionView { AccentBrush = Brushes.Red, LabelBrush = Brushes.Red };
-        yield return static () => static () => new PointView { AccentBrush = Brushes.Red, LabelBrush = Brushes.Red, XText = "1" };
-        yield return static () => static () => new OutlineView { AccentBrush = Brushes.Red, DirectionBrush = Brushes.Red };
-        yield return static () => static () => new OutlineView { AccentBrush = Brushes.Red, DirectionBrush = Brushes.Red, Loops = [] };
-        yield return static () => static () => new OutlineView { AccentBrush = Brushes.Red, DirectionBrush = Brushes.Red, Loops = [new OutlineLoop([]), new OutlineLoop([[], [new(0, 0, 0)]])] };
-        yield return static () => static () => new SheetView { AccentBrush = Brushes.Red, LineBrush = Brushes.Red, Viewports = [new Rect(0, 0, 100, 100)] };
+        yield return static () => static () => new DirectionView { DirectionBrush = Brushes.Red, LabelBrush = Brushes.Red };
+        yield return static () => static () => new PointView { PointBrush = Brushes.Red, LabelBrush = Brushes.Red, XText = "1" };
+        yield return static () => static () => new OutlineView { LineBrush = Brushes.Red, SurfaceBrush = Brushes.Red, DirectionBrush = Brushes.Red };
+        yield return static () => static () => new OutlineView { LineBrush = Brushes.Red, SurfaceBrush = Brushes.Red, DirectionBrush = Brushes.Red, Loops = [] };
+        yield return static () => static () => new OutlineView { LineBrush = Brushes.Red, SurfaceBrush = Brushes.Red, DirectionBrush = Brushes.Red, Loops = [new OutlineLoop([]), new OutlineLoop([[], [new(0, 0, 0)]])] };
+        yield return static () => static () => new SheetView { ViewportBorderBrush = Brushes.Red, ViewportBrush = Brushes.Red, LineBrush = Brushes.Red, Viewports = [new Rect(0, 0, 100, 100)] };
         yield return static () => static () => new MaterialLayersView { LabelBrush = Brushes.Red, LineBrush = Brushes.Red, TotalText = "1" };
         yield return static () => static () => new MaterialLayersView { LabelBrush = Brushes.Red, LineBrush = Brushes.Red, Layers = [] };
         yield return static () => static () => CreateGeometryView(geometry: null);
@@ -196,10 +196,10 @@ public sealed class PictureTests
     {
         foreach (var number in new[] { double.NaN, double.PositiveInfinity, double.NegativeInfinity, double.MaxValue, double.Epsilon, 0 })
         {
-            yield return () => () => new DirectionView { Direction = new Vector3D(number, 1, 0), AccentBrush = Brushes.Red, LabelBrush = Brushes.Blue };
-            yield return () => () => new PointView { Point = new Vector3D(number, 1, 0), AccentBrush = Brushes.Red, LabelBrush = Brushes.Blue };
-            yield return () => () => new OutlineView { Loops = [new OutlineLoop([[new(0, 0, 0), new(number, 0, 0)], [new(number, 0, 0), new(1, 1, 0)], [new(1, 1, 0), new(0, 0, 0)]])], AccentBrush = Brushes.Red, DirectionBrush = Brushes.Blue };
-            yield return () => () => new SheetView { SheetSize = new Size(100, 100), Viewports = [new Rect(number, 0, 10, 10)], AccentBrush = Brushes.Red, LineBrush = Brushes.Blue };
+            yield return () => () => new DirectionView { Direction = new Vector3D(number, 1, 0), DirectionBrush = Brushes.Red, LabelBrush = Brushes.Blue };
+            yield return () => () => new PointView { Point = new Vector3D(number, 1, 0), PointBrush = Brushes.Red, LabelBrush = Brushes.Blue };
+            yield return () => () => new OutlineView { Loops = [new OutlineLoop([[new(0, 0, 0), new(number, 0, 0)], [new(number, 0, 0), new(1, 1, 0)], [new(1, 1, 0), new(0, 0, 0)]])], LineBrush = Brushes.Red, SurfaceBrush = Brushes.Red, DirectionBrush = Brushes.Blue };
+            yield return () => () => new SheetView { SheetSize = new Size(100, 100), Viewports = [new Rect(number, 0, 10, 10)], ViewportBorderBrush = Brushes.Red, ViewportBrush = Brushes.Red, LineBrush = Brushes.Blue };
             yield return () => () => new MaterialLayersView { Layers = [new MaterialLayer(number, Colors.Red), new MaterialLayer(Thickness: 1, Colors.Blue)], LabelBrush = Brushes.Red, LineBrush = Brushes.Blue };
             yield return () => () => CreateGeometryView(new BoxGeometry3D(default, new Vector3D(number, 1, 1)));
             yield return () => () => CreateGeometryView(GeometrySamples.Rectangle with { Extrusion = number });

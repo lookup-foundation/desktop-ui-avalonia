@@ -19,19 +19,17 @@
     </Design.PreviewWith>
 
     <ControlTheme x:Key="{x:Type inspection:GeometryView}" TargetType="inspection:GeometryView">
+        <Setter Property="SurfaceColor" Value="{DynamicResource GeometryViewSurfaceColor}" />
+        <Setter Property="EdgeColor" Value="{DynamicResource GeometryViewLineColor}" />
+        <Setter Property="MeshColor" Value="{DynamicResource GeometryViewLineColor}" />
+        <Setter Property="NormalColor" Value="{DynamicResource TextFillColorPrimary}" />
+        <Setter Property="AxisColor" Value="{DynamicResource TextFillColorPrimary}" />
+        <Setter Property="CurveColor" Value="{DynamicResource GeometryViewLineColor}" />
+        <Setter Property="DirectionColor" Value="{DynamicResource TextFillColorPrimary}" />
+        <Setter Property="XAxisColor" Value="{DynamicResource GeometryViewXAxisColor}" />
+        <Setter Property="YAxisColor" Value="{DynamicResource GeometryViewYAxisColor}" />
+        <Setter Property="ZAxisColor" Value="{DynamicResource GeometryViewZAxisColor}" />
         <Setter Property="LineBrush" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-
-        <!-- The theme has no colors for the parts of a geometry. The surface, the lines, and the arrows have different colors in both themes. -->
-        <Setter Property="SurfaceColor" Value="#1E90FF" />
-        <Setter Property="EdgeColor" Value="#1E51FF" />
-        <Setter Property="MeshColor" Value="#1E51FF" />
-        <Setter Property="NormalColor" Value="#FF591E" />
-        <Setter Property="AxisColor" Value="#FF591E" />
-        <Setter Property="CurveColor" Value="#1E51FF" />
-        <Setter Property="DirectionColor" Value="#FF591E" />
-        <Setter Property="XAxisColor" Value="#1EE3FF" />
-        <Setter Property="YAxisColor" Value="#1E90FF" />
-        <Setter Property="ZAxisColor" Value="#1E51FF" />
     </ControlTheme>
 
 </ResourceDictionary>

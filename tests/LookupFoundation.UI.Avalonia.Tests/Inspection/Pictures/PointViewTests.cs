@@ -329,7 +329,7 @@ public sealed class PointViewTests
             XText = format(point.X),
             YText = format(point.Y),
             ZText = format(point.Z),
-            AccentBrush = Brushes.Red,
+            PointBrush = Brushes.Red,
             LabelBrush = Brushes.Blue,
             [TextElement.FontFamilyProperty] = new FontFamily(HeadlessApplication.TestFontFamilyName)
         };

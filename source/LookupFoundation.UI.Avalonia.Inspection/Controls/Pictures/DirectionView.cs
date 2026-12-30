@@ -19,7 +19,7 @@ public sealed partial class DirectionView : Control
 {
     static DirectionView()
     {
-        AffectsRender<DirectionView>(DirectionProperty, AccentBrushProperty, LabelBrushProperty, TextElement.FontFamilyProperty, TextElement.FontSizeProperty);
+        AffectsRender<DirectionView>(DirectionProperty, DirectionBrushProperty, LabelBrushProperty, TextElement.FontFamilyProperty, TextElement.FontSizeProperty);
     }
 
     /// <summary>
@@ -37,7 +37,7 @@ public sealed partial class DirectionView : Control
     ///     Gets or sets the brush of the arrow and of its dashed lines.
     /// </summary>
     [GeneratedStyledProperty]
-    public partial IBrush? AccentBrush { get; set; }
+    public partial IBrush? DirectionBrush { get; set; }
 
     /// <summary>
     ///     Gets or sets the brush of the axes and of their names.
@@ -75,11 +75,11 @@ public sealed partial class DirectionView : Control
         if (Point.Distance(origin, end.ToPoint()) >= ArrowExtensions.GetHeadLength(ArrowExtensions.VectorThickness))
         {
             // The projection to the horizontal plane shows the height of the vector
-            AxonometricAxes.DrawDashes(context, AccentBrush, origin, projection.Project(new Vector3D(vector.X, vector.Y, 0)).ToPoint(), end.ToPoint());
-            context.DrawEllipse(AccentBrush, pen: null, origin, ArrowExtensions.OriginRadius, ArrowExtensions.OriginRadius);
+            AxonometricAxes.DrawDashes(context, DirectionBrush, origin, projection.Project(new Vector3D(vector.X, vector.Y, 0)).ToPoint(), end.ToPoint());
+            context.DrawEllipse(DirectionBrush, pen: null, origin, ArrowExtensions.OriginRadius, ArrowExtensions.OriginRadius);
         }
 
-        context.DrawArrow(AccentBrush, origin, end.ToPoint(), ArrowExtensions.VectorThickness, end.Z > 0);
+        context.DrawArrow(DirectionBrush, origin, end.ToPoint(), ArrowExtensions.VectorThickness, end.Z > 0);
     }
 
     /// <inheritdoc />

@@ -84,7 +84,7 @@ public sealed class OutlineViewTests
 
     private static OutlineView CreateArea(params OutlineLoop[] loops)
     {
-        return new OutlineView { Loops = loops, AccentBrush = Brushes.Blue };
+        return new OutlineView { Loops = loops, SurfaceBrush = Brushes.Blue };
     }
 
     private static OutlineLoop CreateLoop(IReadOnlyList<(double X, double Y)> corners)

@@ -10,7 +10,7 @@
     </Design.PreviewWith>
 
     <ControlTheme x:Key="{x:Type inspection:DirectionView}" TargetType="inspection:DirectionView">
-        <Setter Property="AccentBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+        <Setter Property="DirectionBrush" Value="{DynamicResource DirectionViewDirectionBrush}" />
         <Setter Property="LabelBrush" Value="{DynamicResource TextFillColorSecondaryBrush}" />
         <Setter Property="TextElement.FontSize" Value="{DynamicResource CaptionTextBlockFontSize}" />
     </ControlTheme>

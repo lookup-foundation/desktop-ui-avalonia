@@ -1,0 +1,37 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- No designer preview: the file contains only colors and brushes -->
+
+    <!-- The accent color marks an interactive element and its state, therefore a picture has fixed colors -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <Color x:Key="GeometryViewSurfaceColor">#A6D8FF</Color>
+            <Color x:Key="GeometryViewLineColor">#002642</Color>
+            <Color x:Key="GeometryViewXAxisColor">#005A9E</Color>
+            <Color x:Key="GeometryViewYAxisColor">#004275</Color>
+            <Color x:Key="GeometryViewZAxisColor">#002642</Color>
+            <SolidColorBrush x:Key="PointViewPointBrush" Color="#005A9E" />
+            <SolidColorBrush x:Key="DirectionViewDirectionBrush" Color="#005A9E" />
+            <SolidColorBrush x:Key="OutlineViewLineBrush" Color="{DynamicResource GeometryViewLineColor}" />
+            <SolidColorBrush x:Key="OutlineViewSurfaceBrush" Color="{DynamicResource GeometryViewSurfaceColor}" />
+            <SolidColorBrush x:Key="SheetViewViewportBorderBrush" Color="{DynamicResource GeometryViewLineColor}" />
+            <SolidColorBrush x:Key="SheetViewViewportBrush" Color="{DynamicResource GeometryViewSurfaceColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <Color x:Key="GeometryViewSurfaceColor">#005A9E</Color>
+            <Color x:Key="GeometryViewLineColor">#A6D8FF</Color>
+            <Color x:Key="GeometryViewXAxisColor">#A6D8FF</Color>
+            <Color x:Key="GeometryViewYAxisColor">#76B9ED</Color>
+            <Color x:Key="GeometryViewZAxisColor">#429CE3</Color>
+            <SolidColorBrush x:Key="PointViewPointBrush" Color="#76B9ED" />
+            <SolidColorBrush x:Key="DirectionViewDirectionBrush" Color="#76B9ED" />
+            <SolidColorBrush x:Key="OutlineViewLineBrush" Color="{DynamicResource GeometryViewLineColor}" />
+            <SolidColorBrush x:Key="OutlineViewSurfaceBrush" Color="{DynamicResource GeometryViewSurfaceColor}" />
+            <SolidColorBrush x:Key="SheetViewViewportBorderBrush" Color="{DynamicResource GeometryViewLineColor}" />
+            <SolidColorBrush x:Key="SheetViewViewportBrush" Color="{DynamicResource GeometryViewSurfaceColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+</ResourceDictionary>
