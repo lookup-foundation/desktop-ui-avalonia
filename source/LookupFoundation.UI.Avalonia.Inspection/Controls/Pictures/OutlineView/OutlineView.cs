@@ -27,7 +27,7 @@ public sealed partial class OutlineView : Control
     /// <value>Defaults to <see langword="null" />: the control draws nothing.</value>
     /// <remarks>
     ///     The scale of the picture depends on the loops.
-    ///     A loop with less than three points has no area, and the picture doesn't contain it.
+    ///     A loop with fewer than three points has no area, and the picture doesn't contain it.
     /// </remarks>
     [GeneratedStyledProperty]
     public partial IReadOnlyList<OutlineLoop>? Loops { get; set; }
