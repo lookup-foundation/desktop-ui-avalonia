@@ -1,7 +1,9 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Headless;
 using Avalonia.Input;
+using Avalonia.Media;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Icons;
 using TUnit.Core.Executors;
@@ -12,6 +14,8 @@ namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 public sealed class LongTextThemeTests
 {
     private const string LongText = "Download the quarterly report of the design team";
+    private const string PlaceholderPartName = "PART_Placeholder";
+    private const string EditableComboBox = "Editable ComboBox";
     private const string OverflowCommandBarButton = "CommandBarButton in overflow";
     private const string OverflowCommandBarToggleButton = "CommandBarToggleButton in overflow";
 
@@ -48,6 +52,100 @@ public sealed class LongTextThemeTests
             await Assert.That(text.TextLayout.Width).IsLessThanOrEqualTo(text.Bounds.Width).Because("the text draws nothing past its own bounds");
             await Assert.That(BoundsIn(text, control).Right).IsLessThanOrEqualTo(control.Bounds.Width);
         }
+    }
+
+    [Test]
+    [Arguments(nameof(TextBox))]
+    [Arguments(nameof(AutoCompleteBox))]
+    [Arguments(nameof(NumericUpDown))]
+    [Arguments(EditableComboBox)]
+    public async Task Placeholder_LongerThanTheControl_EndsInAnEllipsis(string kindName)
+    {
+        // Arrange
+        var control = CreateInput(kindName);
+        control.Width = 160;
+
+        // Act
+        using var window = ControlWindow.Show(control);
+
+        // Assert
+        var placeholder = FindPart<TextBlock>(control, PlaceholderPartName);
+        using (Assert.Multiple())
+        {
+            await Assert.That(placeholder.TextLayout.TextLines.Single().HasCollapsed).IsTrue().Because("the text ends in an ellipsis");
+            await Assert.That(BoundsIn(placeholder, control).Right).IsLessThanOrEqualTo(control.Bounds.Width);
+        }
+    }
+
+    [Test]
+    [Arguments(nameof(TextBox))]
+    [Arguments(nameof(AutoCompleteBox))]
+    [Arguments(nameof(NumericUpDown))]
+    [Arguments(EditableComboBox)]
+    public async Task Placeholder_ControlWithoutWidth_IsComplete(string kindName)
+    {
+        // Arrange
+        var control = CreateInput(kindName);
+
+        // Act
+        using var window = ControlWindow.Show(control, width: 800);
+
+        // Assert
+        var placeholder = FindPart<TextBlock>(control, PlaceholderPartName);
+        await Assert.That(placeholder.TextLayout.TextLines.Single().HasCollapsed).IsFalse().Because("the control is as wide as its placeholder");
+    }
+
+    [Test]
+    public async Task FloatingPlaceholder_LongerThanTheControl_EndsInAnEllipsis()
+    {
+        // Arrange
+        var textBox = new TextBox { Width = 160, Text = "Text", PlaceholderText = LongText, UseFloatingPlaceholder = true };
+
+        // Act
+        using var window = ControlWindow.Show(textBox);
+
+        // Assert
+        var placeholder = FindPart<TextBlock>(textBox, "PART_FloatingPlaceholder");
+        using (Assert.Multiple())
+        {
+            await Assert.That(placeholder.IsEffectivelyVisible).IsTrue();
+            await Assert.That(placeholder.TextLayout.TextLines.Single().HasCollapsed).IsTrue().Because("the text ends in an ellipsis");
+        }
+    }
+
+    [Test]
+    public async Task Placeholder_WrappedText_ShowsEveryWord()
+    {
+        // Arrange
+        var textBox = new TextBox { Width = 160, TextWrapping = TextWrapping.Wrap, PlaceholderText = LongText };
+
+        // Act
+        using var window = ControlWindow.Show(textBox);
+
+        // Assert
+        var placeholder = FindPart<TextBlock>(textBox, PlaceholderPartName);
+        using (Assert.Multiple())
+        {
+            await Assert.That(placeholder.TextLayout.TextLines.Count).IsGreaterThan(1);
+            await Assert.That(placeholder.TextLayout.TextLines.Any(static line => line.HasCollapsed)).IsFalse();
+            await Assert.That(BoundsIn(placeholder, textBox).Bottom).IsLessThanOrEqualTo(textBox.Bounds.Height);
+        }
+    }
+
+    [Test]
+    public async Task Placeholder_Pointer_HitsTheTextUnderIt()
+    {
+        // Arrange
+        var textBox = new TextBox { Width = 160, PlaceholderText = LongText };
+
+        // Act
+        using var window = ControlWindow.Show(textBox);
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        var center = BoundsIn(FindPart<TextBlock>(textBox, PlaceholderPartName), window.Window).Center;
+        var target = window.Window.InputHitTest(center) as Visual;
+
+        // Assert
+        await Assert.That(target!.GetSelfAndVisualAncestors()).Contains(FindPart<ScrollViewer>(textBox, "PART_ScrollViewer")).Because("the scroll viewer has the cursor of a text");
     }
 
     [Test]
@@ -168,6 +266,18 @@ public sealed class LongTextThemeTests
                 LabelPosition = CommandBarDefaultLabelPosition.Right,
                 IsInOverflow = true
             },
+            _ => throw new ArgumentOutOfRangeException(nameof(kindName), kindName, "The test creates no control of this kind")
+        };
+    }
+
+    private static Control CreateInput(string kindName)
+    {
+        return kindName switch
+        {
+            nameof(TextBox) => new TextBox { PlaceholderText = LongText },
+            nameof(AutoCompleteBox) => new AutoCompleteBox { PlaceholderText = LongText },
+            nameof(NumericUpDown) => new NumericUpDown { PlaceholderText = LongText },
+            EditableComboBox => new ComboBox { IsEditable = true, PlaceholderText = LongText },
             _ => throw new ArgumentOutOfRangeException(nameof(kindName), kindName, "The test creates no control of this kind")
         };
     }

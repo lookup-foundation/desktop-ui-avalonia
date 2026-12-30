@@ -224,15 +224,36 @@
                                   Grid.ColumnSpan="1"
                                   VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
                                   Content="{TemplateBinding InnerLeftContent}"/>
+                <!-- Lookup Foundation: the placeholder is outside the scroll viewer, and a text longer than the control ends in an ellipsis -->
+                <Panel Grid.Column="1" Margin="{TemplateBinding Padding}">
+                  <TextBlock Name="PART_Placeholder"
+                             Foreground="{TemplateBinding PlaceholderForeground}"
+                             Opacity="{DynamicResource TextControlPlaceholderOpacity}"
+                             Text="{TemplateBinding PlaceholderText}"
+                             TextAlignment="{TemplateBinding TextAlignment}"
+                             TextWrapping="{TemplateBinding TextWrapping}"
+                             TextTrimming="CharacterEllipsis"
+                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                    <TextBlock.IsVisible>
+                      <MultiBinding Converter="{x:Static BoolConverters.And}">
+                        <Binding ElementName="PART_TextPresenter" Path="PreeditText" Converter="{x:Static StringConverters.IsNullOrEmpty}"/>
+                        <Binding RelativeSource="{RelativeSource TemplatedParent}" Path="Text" Converter="{x:Static StringConverters.IsNullOrEmpty}"/>
+                      </MultiBinding>
+                    </TextBlock.IsVisible>
+                  </TextBlock>
+                </Panel>
                 <DockPanel x:Name="PART_InnerDockPanel"
                            Grid.Column="1"
                            Grid.ColumnSpan="1"
                            Margin="{TemplateBinding Padding}">
+                  <!-- Lookup Foundation: a text longer than the control ends in an ellipsis -->
                   <TextBlock Name="PART_FloatingPlaceholder"
                              Foreground="{TemplateBinding PlaceholderForeground}"
                              Margin="0,0,0,4"
                              IsVisible="False"
                              Text="{TemplateBinding PlaceholderText}"
+                             TextTrimming="CharacterEllipsis"
                              DockPanel.Dock="Top" />
 
                   <ScrollViewer Name="PART_ScrollViewer"
@@ -242,22 +263,6 @@
                                 AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}"
                                 BringIntoViewOnFocusChange="{TemplateBinding (ScrollViewer.BringIntoViewOnFocusChange)}">
                     <Panel>
-                      <TextBlock Name="PART_Placeholder"
-                                 Foreground="{TemplateBinding PlaceholderForeground}"
-                                 Opacity="{DynamicResource TextControlPlaceholderOpacity}"
-                                 Text="{TemplateBinding PlaceholderText}"
-                                 TextAlignment="{TemplateBinding TextAlignment}"
-                                 TextWrapping="{TemplateBinding TextWrapping}"
-                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
-                        <TextBlock.IsVisible>
-                          <MultiBinding Converter="{x:Static BoolConverters.And}">
-                            <Binding ElementName="PART_TextPresenter" Path="PreeditText" Converter="{x:Static StringConverters.IsNullOrEmpty}"/>
-                            <Binding RelativeSource="{RelativeSource TemplatedParent}" Path="Text" Converter="{x:Static StringConverters.IsNullOrEmpty}"/>
-                          </MultiBinding>
-                        </TextBlock.IsVisible>
-                      </TextBlock>
-
                       <TextPresenter Name="PART_TextPresenter"
                                      Text="{TemplateBinding Text, Mode=TwoWay}"
                                      CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}"

@@ -1,0 +1,90 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Text.MarkdownViewPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:markdown="using:LookupFoundation.UI.Avalonia.Markdown"
+    xmlns:text="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Text"
+    x:DataType="text:MarkdownViewViewModel"
+    d:DesignHeight="1200"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <!-- The samples have different heights, therefore the list of the samples is at the top of the example. The class gives the setter a higher priority than the template -->
+    <UserControl.Styles>
+        <Style Selector="controls|ControlExample.topOptions /template/ Border#PART_OptionsPane > ContentPresenter">
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
+    </UserControl.Styles>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Classes="topOptions"
+                        Header="Markdown view"
+                        Description="Set Markdown to render a text in the style of GitHub. Select a sample to see one element of the syntax. The C# code contains the Markdown of the sample."
+                        XamlCode="{x:Static text:MarkdownViewViewModel.SampleXaml}"
+                        CSharpCode="{Binding SampleCode}">
+                        <markdown:MarkdownView IsEnabled="{Binding IsSampleEnabled}" Markdown="{Binding Sample.Markdown}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Sample" Target="SampleBox" />
+                                    <ComboBox
+                                        x:Name="SampleBox"
+                                        HorizontalAlignment="Stretch"
+                                        DisplayMemberBinding="{Binding Name}"
+                                        ItemsSource="{Binding Samples}"
+                                        SelectedItem="{Binding Sample}" />
+                                </StackPanel>
+                                <CheckBox Content="IsEnabled" IsChecked="{Binding IsSampleEnabled}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Editor with a preview"
+                        Description="Edit the Markdown in the text box. The view renders the text after each change."
+                        XamlCode="{x:Static text:MarkdownViewViewModel.EditorXaml}">
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <TextBox
+                                AcceptsReturn="True"
+                                AutomationProperties.Name="Markdown"
+                                MinLines="8"
+                                Text="{Binding EditedMarkdown}"
+                                TextWrapping="Wrap" />
+                            <markdown:MarkdownView Grid.Column="1" Markdown="{Binding EditedMarkdown}" />
+                        </Grid>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix States="Rest,Disabled">
+                    <controls:StateMatrixRow Header="Text">
+                        <DataTemplate>
+                            <markdown:MarkdownView Width="280" Markdown="Text with a **bold** word, a [link](https://example.com), and `code`" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Tasks">
+                        <DataTemplate>
+                            <markdown:MarkdownView Width="280" Markdown="- [x] Completed task&#10;- [ ] Open task" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Alert">
+                        <DataTemplate>
+                            <markdown:MarkdownView Width="280" Markdown="&gt; [!WARNING]&#10;&gt; Text of the alert" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

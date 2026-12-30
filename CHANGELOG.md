@@ -14,6 +14,9 @@
   A click on a column or a bar, or Enter on the focused one, raises `ItemClicked` of `ProChartView`.
 - `LookupFoundation.UI.Avalonia.Inspection` is a package with the values that an inspector shows, for example a number with a unit, a color, a link, an exception, or a missing value.
   `ValueTemplates` has a data template for each type of value.
+- `LookupFoundation.UI.Avalonia.Markdown` is a package with `MarkdownView`, a view of a Markdown text on ProMarkdown 0.3.3.
+  The view renders the text in the style of GitHub, with the colors and the fonts of the theme.
+  It shows headings, lists, tasks, quotes, alerts, code, tables, links, and pictures.
 - `DirectionView` and `PointView` of `LookupFoundation.UI.Avalonia.Inspection` draw a direction and a point in a coordinate system.
 - `GeometryView` of `LookupFoundation.UI.Avalonia.Inspection` draws a box, a mesh, a solid, a curve, or a point from above.
   Its properties change the colors, the opacity of the surface, and the visible parts.
@@ -32,6 +35,8 @@
 - The `subtle` class of a `ToggleButton` removes the fill and the border of a button that is switched off.
   A button that is switched on has the fill of a selected item in the navigation menu and draws its icon and its text in the accent text color.
 - The `icon` class of a `Button` and a `ToggleButton` makes the button a square of 32 pixels, or of 28 pixels in the compact density.
+- A placeholder that is longer than its `TextBox`, `AutoCompleteBox`, `NumericUpDown`, or editable `ComboBox` ends with an ellipsis.
+  Its last visible letter was cut.
 - With a light accent color, a link and an accent button of the dark theme have the hue of the accent color.
   They were white or almost white.
 - `LookupFoundation.UI.Avalonia.ColorPicker` is a package with a theme of the Avalonia `ColorPicker`.
