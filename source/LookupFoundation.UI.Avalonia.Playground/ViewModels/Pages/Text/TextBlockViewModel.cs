@@ -18,6 +18,12 @@ public sealed partial class TextBlockViewModel : ObservableObject
     public const string NoTheme = "None";
 
     /// <summary>
+    ///     The width of the trimmed text example in pixels.
+    /// </summary>
+    /// <remarks>The text ends with an ellipsis at this width.</remarks>
+    public const double TrimmedWidth = 160;
+
+    /// <summary>
     ///     The name of the trimming mode that shows the whole text.
     /// </summary>
     private const string NoTrimming = "None";
@@ -142,13 +148,6 @@ public sealed partial class TextBlockViewModel : ObservableObject
     public partial int MaxLines { get; set; }
 
     /// <summary>
-    ///     Gets or sets the width of the trimmed text example.
-    /// </summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(TrimmedXaml))]
-    public partial double TrimmedWidth { get; set; } = 160;
-
-    /// <summary>
     ///     Gets or sets a value indicating whether the trimmed text example has a tooltip.
     /// </summary>
     [ObservableProperty]
@@ -227,7 +226,7 @@ public sealed partial class TextBlockViewModel : ObservableObject
     /// </summary>
     public string TrimmedXaml => XamlSnippet.WriteElement("TextBlock",
     [
-        ("Width", $"{TrimmedWidth}"),
+        XamlSnippet.Attribute("Width", TrimmedWidth, double.NaN),
         ("Text", Address),
         ("TextTrimming", "CharacterEllipsis"),
         XamlSnippet.Attribute("ui:TrimmedText.HasToolTip", HasTrimmedToolTip, defaultValue: false)

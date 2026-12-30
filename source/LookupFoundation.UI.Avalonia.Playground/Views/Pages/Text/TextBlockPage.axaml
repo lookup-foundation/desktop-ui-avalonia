@@ -102,25 +102,16 @@
 
             <controls:ControlExample
                 Header="Tooltip of a trimmed text"
-                Description="Set TrimmedText.HasToolTip to True and hover over the text: a tooltip shows all of it. The tooltip opens only when the text ends with an ellipsis. Make the text block wide enough to read the whole address, and try again."
+                Description="Set TrimmedText.HasToolTip to True and hover over the text: a tooltip shows all of it. The tooltip opens only when the text ends with an ellipsis."
                 XamlCode="{Binding TrimmedXaml}">
                 <TextBlock
-                    Width="{Binding TrimmedWidth}"
+                    Width="{x:Static text:TextBlockViewModel.TrimmedWidth}"
                     HorizontalAlignment="Left"
                     Text="{Binding Address}"
                     TextTrimming="CharacterEllipsis"
                     ui:TrimmedText.HasToolTip="{Binding HasTrimmedToolTip}" />
                 <controls:ControlExample.Options>
-                    <StackPanel Spacing="12">
-                        <controls:OptionSlider
-                            Header="Width"
-                            Minimum="40"
-                            Maximum="300"
-                            SmallChange="2"
-                            TickFrequency="20"
-                            Value="{Binding TrimmedWidth}" />
-                        <CheckBox Content="TrimmedText.HasToolTip" IsChecked="{Binding HasTrimmedToolTip}" />
-                    </StackPanel>
+                    <CheckBox Content="TrimmedText.HasToolTip" IsChecked="{Binding HasTrimmedToolTip}" />
                 </controls:ControlExample.Options>
             </controls:ControlExample>
 

@@ -55,18 +55,21 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     ];
 
     /// <summary>
-    ///     Gets the geometries beside each other: extreme sizes, an open surface, a closed surface, a solid, curves, and a point.
+    ///     Gets the geometries beside each other: boxes of extreme sizes, an open surface, a closed surface, a solid, curves, and a point.
     /// </summary>
     public IReadOnlyList<GeometryPicture> Geometries { get; } =
     [
-        new("Box of 100 × 100 × 30000", new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(100, 30000, 100))),
+        new("Box", CreateBox(height: 2_500)),
+        new("Long box", new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(100, 30000, 100))),
         new("Box without a height", CreateBox(height: 0)),
         new("Open mesh", CreateRoof()),
         new("Closed mesh", CreatePyramid()),
         new("Solid", CreateStep()),
+        new("Solid without a surface", CreateStep()) { IsSurfaceVisible = false },
         new("Curves", CreatePipe()),
         new("Closed curve", CreateRing()),
-        new("Point", new PointGeometry3D())
+        new("Point", new PointGeometry3D()),
+        new("Point without planes", new PointGeometry3D()) { ArePlanesVisible = false }
     ];
 
     /// <summary>
@@ -167,9 +170,9 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     public string Code => $"Geometry = {WriteGeometry(Size)};\nFrame = {WriteGeometry(MaximumSize)};";
 
     /// <summary>
-    ///     Gets the XAML of the geometries beside each other.
+    ///     Gets the XAML of the geometries beside each other: a picture with the default options, a picture without a surface, and a picture without the planes of a point.
     /// </summary>
-    public string GeometriesXaml { get; } = XamlSnippet.WriteElement("inspection:GeometryView", [XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN), ("Geometry", "{Binding Geometry}")]);
+    public string GeometriesXaml => string.Join(separator: '\n', Geometries.Select(WritePicture).Distinct());
 
     partial void OnSelectedKindChanged(GeometryKind value)
     {
@@ -187,6 +190,17 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     private string WriteGeometry(double size)
     {
         return SelectedKind.WriteCode(size.ToString(CultureInfo.InvariantCulture));
+    }
+
+    private static string WritePicture(GeometryPicture picture)
+    {
+        return XamlSnippet.WriteElement("inspection:GeometryView",
+        [
+            XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN),
+            ("Geometry", "{Binding Geometry}"),
+            ("SurfaceColor", picture.IsSurfaceVisible ? null : "{x:Null}"),
+            XamlSnippet.Attribute("ArePlanesVisible", picture.ArePlanesVisible, defaultValue: true)
+        ]);
     }
 
     private static BoxGeometry3D CreateBox(double height)

@@ -98,7 +98,11 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="sampleData:GeometryPicture">
                             <StackPanel Spacing="8">
-                                <inspection:GeometryView Height="{x:Static media:PictureOptions.ShapeHeight}" Geometry="{Binding Geometry}" />
+                                <inspection:GeometryView
+                                    Classes.withoutSurface="{Binding !IsSurfaceVisible}"
+                                    Height="{x:Static media:PictureOptions.ShapeHeight}"
+                                    Geometry="{Binding Geometry}"
+                                    ArePlanesVisible="{Binding ArePlanesVisible}" />
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     Text="{Binding Name}"

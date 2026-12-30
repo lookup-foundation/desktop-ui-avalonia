@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
+using Avalonia.Controls.Templates;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Layout;
@@ -346,6 +347,22 @@ public sealed class SearchToolbarTests
 
         // Assert
         await Assert.That(GetPlace((Control)toolbar.Content, toolbar).X).IsEqualTo(expectedStart);
+    }
+
+    [Test]
+    public async Task EndToolsTemplate_ToolsFromData_RendersThem()
+    {
+        // Arrange
+        var toolbar = CreateToolbar(width: 500);
+        toolbar.EndTools = "Sort";
+        toolbar.EndToolsTemplate = new FuncDataTemplate<string>((text, _) => new Button { Content = text, Width = EndToolsWidth });
+
+        // Act
+        using var window = ControlWindow.Show(toolbar, width: 600);
+
+        // Assert
+        var button = toolbar.GetVisualDescendants().OfType<Button>().Single(static button => button.Content is "Sort");
+        await Assert.That(GetPlace(button, toolbar).Right).IsEqualTo(500);
     }
 
     private static SearchToolbar CreateToolbar(double width)

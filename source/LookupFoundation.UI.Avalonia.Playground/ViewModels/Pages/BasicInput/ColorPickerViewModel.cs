@@ -56,13 +56,6 @@ public sealed partial class ColorPickerViewModel : ObservableObject
     public partial Color ShadesColor { get; set; } = Colors.SteelBlue;
 
     /// <summary>
-    ///     Gets or sets the width of the picker with shades, in pixels.
-    /// </summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShadesXaml))]
-    public partial double ShadesWidth { get; set; } = 240;
-
-    /// <summary>
     ///     Gets the line under the picker with shades that reports its color.
     /// </summary>
     /// <value>An empty string until the first change of the color.</value>
@@ -114,14 +107,9 @@ public sealed partial class ColorPickerViewModel : ObservableObject
     ]);
 
     /// <summary>
-    ///     Gets the XAML of the picker with shades with the current options.
+    ///     Gets the XAML of the picker with shades.
     /// </summary>
-    public string ShadesXaml => XamlSnippet.WriteElement("ColorPicker",
-    [
-        ("Classes", "shades"),
-        XamlSnippet.Attribute("Width", ShadesWidth, double.NaN),
-        ("Color", "{Binding Color}")
-    ]);
+    public string ShadesXaml { get; } = XamlSnippet.WriteElement("ColorPicker", [("Classes", "shades"), ("Color", "{Binding Color}")]);
 
     /// <summary>
     ///     Gets the XAML of the previewer with the current options.

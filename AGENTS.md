@@ -11,7 +11,7 @@ Lookup Foundation UI Avalonia is the Avalonia component library from which every
   It contains no reference to an application that uses it, no configuration of a service, and no text about a product feature.
   A change that needs that knowledge belongs in the consumer.
 * A consumer extends the playground by deriving `PlaygroundViewModel` and registers the derived type.
-  The derived type uses `BuildMenu` for its categories and `HomePage` for its landing page.
+  The derived type uses `BuildMenu` for its categories, `HomePage` for its landing page, and `Title` for the name of its gallery.
   The playground declares no hook, marker interface, or contribution contract for the pages of a consumer.
 
 ## Layers
@@ -143,7 +143,8 @@ Upstream code is third-party source that the repository changes in place:
   A page of a control with visual states has an **Examples** tab and a **States** tab, written by hand in XAML.
   A page without a **States** tab shows its examples without tabs.
 * A **States** tab shows a state that the theme draws through another pseudo-class or on a template part with a `StateMatrixPseudoClass`, never with a style of the page.
-* A control without an interaction state, such as `Badge`, shows its display states in the rows of a `StateMatrix` with `States="Rest"`.
+* A page has a **States** tab only if the control looks different in at least two states.
+  A control with one state, such as `GeometryView`, shows its variants beside each other in an example.
 * A category of the menu is a short noun phrase in sentence case, such as "Basic input" or "Dialogs and flyouts".
   It takes the name of the WinUI Gallery where that gallery has the category.
 * The menu names a page by the type of its control, such as `SettingsCard`.

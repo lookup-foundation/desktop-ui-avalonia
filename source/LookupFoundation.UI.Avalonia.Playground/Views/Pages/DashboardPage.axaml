@@ -63,7 +63,7 @@
                             <TextBlock
                                 Theme="{StaticResource TitleLargeTextBlockStyle}"
                                 VerticalAlignment="Center"
-                                Text="LookupFoundation UI" />
+                                Text="{Binding Title}" />
                         </StackPanel>
                         <TextBlock
                             Theme="{StaticResource BodyTextBlockStyle}"

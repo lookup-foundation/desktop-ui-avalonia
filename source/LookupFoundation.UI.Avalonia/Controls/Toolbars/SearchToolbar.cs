@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -64,6 +65,12 @@ public partial class SearchToolbar : HeaderedContentControl
     /// </summary>
     [GeneratedStyledProperty]
     public partial object? EndTools { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the data template that renders <see cref="EndTools" />.
+    /// </summary>
+    [GeneratedStyledProperty]
+    public partial IDataTemplate? EndToolsTemplate { get; set; }
 
     /// <summary>
     ///     Gets or sets the text box of the search.

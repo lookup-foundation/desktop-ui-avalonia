@@ -47,6 +47,8 @@
 - `FooterItemsSource` of a `NavigationMenu` lists the sections at the bottom of the menu.
   The other sections scroll above them.
 - The arrow keys move the focus in a `NavigationMenu`.
+- `Title` of `PlaygroundViewModel` is the title of a gallery.
+  The window, the taskbar, and the home page show it.
 - `OptionSlider` of `LookupFoundation.UI.Avalonia.Playground` is a slider for the options of a `ControlExample`.
   It shows the name and the value of the option above the slider and tick marks below it.
   Enter or Space opens the focused section.
