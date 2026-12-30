@@ -36,6 +36,26 @@
                     </controls:ControlExample>
 
                     <controls:ControlExample
+                        Header="Color picker with shades"
+                        Description="Click a shade to select it, or click the color to open the palette. Escape in the palette restores the previous color. The class shades adds the lighter shades on the left and the darker shades on the right."
+                        XamlCode="{Binding ShadesXaml}"
+                        Output="{Binding ShadesOutput}">
+                        <ColorPicker
+                            Classes="shades"
+                            Width="{Binding ShadesWidth}"
+                            Color="{Binding ShadesColor}" />
+                        <controls:ControlExample.Options>
+                            <controls:OptionSlider
+                                Header="Width"
+                                Minimum="180"
+                                Maximum="440"
+                                SmallChange="2"
+                                TickFrequency="20"
+                                Value="{Binding ShadesWidth}" />
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
                         Header="Color view"
                         Description="A color view shows the parts of a color picker directly on the page. Its tabs add a palette and a field for each component of the color."
                         XamlCode="{x:Static basicInput:ColorPickerViewModel.ViewXaml}"
@@ -81,6 +101,31 @@
                     <controls:StateMatrixRow Header="Transparent color">
                         <DataTemplate>
                             <ColorPicker Color="#401E90FF" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Shades">
+                        <DataTemplate>
+                            <ColorPicker Classes="shades" Color="#1E90FF" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Shades, gray">
+                        <DataTemplate>
+                            <ColorPicker Classes="shades" Color="#808080" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Shades, black">
+                        <DataTemplate>
+                            <ColorPicker Classes="shades" Color="#000000" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Shades, white">
+                        <DataTemplate>
+                            <ColorPicker Classes="shades" Color="#FFFFFF" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Shades, transparent">
+                        <DataTemplate>
+                            <ColorPicker Classes="shades" Color="#401E90FF" />
                         </DataTemplate>
                     </controls:StateMatrixRow>
                 </controls:StateMatrix>

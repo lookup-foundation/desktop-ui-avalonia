@@ -28,4 +28,9 @@
         <Setter Property="Stroke" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
     </Style>
 
+    <!-- The theme of Avalonia writes the opacity at the end of the code, and XAML reads it at the start -->
+    <Style Selector="ColorView">
+        <Setter Property="HexInputAlphaPosition" Value="Leading" />
+    </Style>
+
 </Styles>

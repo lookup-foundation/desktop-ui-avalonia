@@ -50,6 +50,26 @@ public sealed partial class ColorPickerViewModel : ObservableObject
     public partial string PickerOutput { get; private set; } = string.Empty;
 
     /// <summary>
+    ///     Gets or sets the color of the picker with shades.
+    /// </summary>
+    [ObservableProperty]
+    public partial Color ShadesColor { get; set; } = Colors.SteelBlue;
+
+    /// <summary>
+    ///     Gets or sets the width of the picker with shades, in pixels.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShadesXaml))]
+    public partial double ShadesWidth { get; set; } = 240;
+
+    /// <summary>
+    ///     Gets the line under the picker with shades that reports its color.
+    /// </summary>
+    /// <value>An empty string until the first change of the color.</value>
+    [ObservableProperty]
+    public partial string ShadesOutput { get; private set; } = string.Empty;
+
+    /// <summary>
     ///     Gets or sets the color of the color view.
     /// </summary>
     [ObservableProperty]
@@ -94,6 +114,16 @@ public sealed partial class ColorPickerViewModel : ObservableObject
     ]);
 
     /// <summary>
+    ///     Gets the XAML of the picker with shades with the current options.
+    /// </summary>
+    public string ShadesXaml => XamlSnippet.WriteElement("ColorPicker",
+    [
+        ("Classes", "shades"),
+        XamlSnippet.Attribute("Width", ShadesWidth, double.NaN),
+        ("Color", "{Binding Color}")
+    ]);
+
+    /// <summary>
     ///     Gets the XAML of the previewer with the current options.
     /// </summary>
     public string PreviewerXaml => XamlSnippet.WriteElement("ColorPreviewer",
@@ -105,6 +135,11 @@ public sealed partial class ColorPickerViewModel : ObservableObject
     partial void OnPickerColorChanged(Color value)
     {
         PickerOutput = FormatOutput(value);
+    }
+
+    partial void OnShadesColorChanged(Color value)
+    {
+        ShadesOutput = FormatOutput(value);
     }
 
     partial void OnViewColorChanged(Color value)

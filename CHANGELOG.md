@@ -33,6 +33,10 @@
   They were white or almost white.
 - `LookupFoundation.UI.Avalonia.ColorPicker` is a package with a theme of the Avalonia `ColorPicker`.
   The picker opens a spectrum, a bar for the hue, a bar for the opacity, and a field for the color code.
+  The code of a translucent color in a `ColorPicker` and a `ColorView` has the form `#AARRGGBB`, as in XAML.
+- The `shades` class of a `ColorPicker` shows the color code between two lighter and two darker shades.
+  A click on a shade selects it.
+  Escape in the palette restores the color.
 - `LookupFoundation.UI.Avalonia.ColorPicker` contains a theme of the Avalonia `ColorPreviewer`.
   The previewer is one strip with lighter shades on the left and darker shades on the right.
   A click selects a shade.
