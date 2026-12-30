@@ -20,7 +20,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Settings group"
-                        Description="A settings group shows related settings on one surface, with a thin line between them. Make the window narrow and watch the controls move under their names."
+                        Description="A settings group shows related settings on one surface, with a thin line between them. Make the window narrow and watch the controls move below the headers."
                         XamlCode="{Binding Xaml}">
                         <ui:SettingsGroup
                             Header="{Binding Header}"

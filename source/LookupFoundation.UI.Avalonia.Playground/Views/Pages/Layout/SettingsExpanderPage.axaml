@@ -80,7 +80,7 @@
 
                     <controls:ControlExample
                         Header="Settings expander with an items source"
-                        Description="Set ItemTemplate to a settings card to give each item the nested look."
+                        Description="Set ItemTemplate to a settings card to show each item as a nested card."
                         XamlCode="{Binding ItemsSourceXaml}">
                         <ui:SettingsExpander
                             Header="Messages"

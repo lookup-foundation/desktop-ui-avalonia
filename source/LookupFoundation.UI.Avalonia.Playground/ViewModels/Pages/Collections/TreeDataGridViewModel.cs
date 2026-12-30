@@ -28,9 +28,9 @@ public sealed partial class TreeDataGridViewModel : ObservableObject
     public static readonly TimeSpan LoadingDuration = TimeSpan.FromSeconds(1.5);
 
     /// <summary>
-    ///     The entry that a folder shows until its files arrive.
+    ///     The entry that a folder shows while its files load.
     /// </summary>
-    /// <remarks>The template of the page draws an entry without a name as a gray bar.</remarks>
+    /// <remarks>The template of the page draws an entry without a name as a skeleton.</remarks>
     private static readonly FileEntry LoadingPlaceholder = new() { Name = string.Empty };
 
     /// <summary>

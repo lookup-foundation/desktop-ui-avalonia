@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Skeleton"
-                Description="A skeleton is a gray bar that pulses in the place of a value while the value loads. It fills the available space until you set Width."
+                Description="A skeleton is a gray bar that pulses while a value loads. It fills the available space until you set Width."
                 XamlCode="{Binding Xaml}">
                 <ui:Skeleton Width="{Binding Width}" Height="{Binding Height}" />
                 <controls:ControlExample.Options>
@@ -44,7 +44,7 @@
 
             <controls:ControlExample
                 Header="Round skeleton"
-                Description="Set CornerRadius to half the height to show the place of a round picture."
+                Description="Set CornerRadius to half the height to show a skeleton for a round picture."
                 XamlCode="{Binding RoundXaml}">
                 <ui:Skeleton
                     Width="32"
@@ -54,7 +54,7 @@
 
             <controls:ControlExample
                 Header="Comment that loads"
-                Description="Click Load again to see two bars until the comment arrives. With Fast load, the comment appears immediately."
+                Description="Click Load again to see two skeletons while the comment loads. With Fast load, the comment appears immediately."
                 XamlCode="{Binding LoadingXaml}">
                 <Panel>
                     <StackPanel Spacing="4" IsVisible="{Binding LoadCommand.IsRunning}">

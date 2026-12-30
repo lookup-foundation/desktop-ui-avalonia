@@ -94,7 +94,7 @@
         </TabItem>
         <TabItem Header="States">
             <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <!-- A date picker draws the pointer-over and pressed looks on its flyout button. -->
+                <!-- A date picker draws the pointer-over and pressed styles on its flyout button. -->
                 <controls:StateMatrix>
                     <controls:StateMatrixRow Header="No date" StatePartName="PART_FlyoutButton">
                         <DataTemplate>

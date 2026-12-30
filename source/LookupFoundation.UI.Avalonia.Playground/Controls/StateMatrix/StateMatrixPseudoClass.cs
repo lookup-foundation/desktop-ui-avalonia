@@ -4,7 +4,7 @@ namespace LookupFoundation.UI.Avalonia.Playground.Controls;
 ///     Represents a pseudo-class that a <see cref="StateMatrixRow" /> forces on its control or on a template part of the control.
 /// </summary>
 /// <remarks>
-///     A theme can draw a state through a pseudo-class other than the one of the state, such as <c>:selected</c> for the pointer-over look of a menu item.
+///     A theme can draw a state through a pseudo-class other than the one of the state, such as <c>:selected</c> for the pointer-over style of a menu item.
 ///     A pseudo-class without a state, such as <c>:last</c> of a breadcrumb bar item, describes the variant of the row and applies in every column.
 /// </remarks>
 [PublicAPI]

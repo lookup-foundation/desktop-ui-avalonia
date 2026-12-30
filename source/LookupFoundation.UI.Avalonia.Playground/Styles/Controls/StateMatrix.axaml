@@ -35,7 +35,7 @@
                     CornerRadius="{TemplateBinding CornerRadius}"
                     ClipToBounds="True">
                     <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-                        <!-- The cells that the matrix creates in code, outside the template, take their look from the styles of the grid -->
+                        <!-- The styles of the grid apply to the cells that the matrix creates in code, outside the template -->
                         <Grid Name="PART_Cells" Margin="{TemplateBinding Padding}">
                             <Grid.Styles>
                                 <Style Selector="TextBlock.stateHeader">

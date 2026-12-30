@@ -58,7 +58,7 @@
 
                     <controls:ControlExample
                         Header="Anchors with a shared command"
-                        Description="Anchors can share one command, and CommandParameter tells the command which section to open."
+                        Description="Anchors can share one command, and CommandParameter identifies the section to open."
                         XamlCode="{x:Static navigation:NavigationAnchorViewModel.HomeXaml}"
                         Output="{Binding HomeOutput}">
                         <StackPanel Spacing="4">
