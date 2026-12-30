@@ -59,6 +59,53 @@ public sealed class GeometryViewTests
     }
 
     [Test]
+    public async Task Render_CurvedSurface_HasOutlineOnBothSides()
+    {
+        // Arrange
+        const int row = Height / 2;
+        const int outlineThickness = 2;
+        var view = CreateView(GeometrySamples.Cylinder, GeometryView.EdgeColorProperty, Colors.Red);
+
+        // Act
+        var pixels = view.ReadPixels(new PixelSize(Width, Height))[FindPixel(0, row)..FindPixel(0, row + 1)];
+
+        // Assert
+        var firstColumn = Array.FindIndex(pixels, static pixel => pixel.A > 0);
+        var lastColumn = Array.FindLastIndex(pixels, static pixel => pixel.A > 0);
+
+        using (Assert.Multiple())
+        {
+            await Assert.That(pixels[firstColumn..(firstColumn + outlineThickness)]).Contains(Colors.Red);
+            await Assert.That(pixels[(lastColumn - outlineThickness + 1)..(lastColumn + 1)]).Contains(Colors.Red);
+            await Assert.That(pixels.Count(static pixel => pixel == Colors.Red)).IsLessThanOrEqualTo(2 * outlineThickness);
+        }
+    }
+
+    [Test]
+    public async Task Render_CurvedSurfaceBehindOtherSurface_HasNoOutline()
+    {
+        // Arrange
+        var center = new Vector3D(1, -1, 1) * 5000;
+        var (right, up) = (new Vector3D(1, 1, 0) * 2000, new Vector3D(-1, 1, 2) * 2000);
+        var count = GeometrySamples.Cylinder.Positions.Count;
+        var geometry = new SolidGeometry3D(
+            [.. GeometrySamples.Cylinder.Positions, center - right - up, center + right - up, center + right + up, center - right + up],
+            [.. GeometrySamples.Cylinder.TriangleIndices, count, count + 1, count + 2, count, count + 2, count + 3],
+            []);
+        var view = CreateView(geometry, GeometryView.EdgeColorProperty, Colors.Red);
+        view.SurfaceOpacity = 0;
+
+        // Act
+        var hiddenCount = view.ReadPixels(new PixelSize(Width, Height)).Count(static pixel => pixel.A > 0);
+        view.Geometry = geometry with { TriangleIndices = GeometrySamples.Cylinder.TriangleIndices };
+        var visibleCount = view.ReadPixels(new PixelSize(Width, Height)).Count(static pixel => pixel.A > 0);
+
+        // Assert
+        await Assert.That(hiddenCount).IsEqualTo(0);
+        await Assert.That(visibleCount).IsGreaterThan(0);
+    }
+
+    [Test]
     public async Task Render_HiddenSurfaceOfMesh_ShowsOnlyItsLines()
     {
         // Arrange

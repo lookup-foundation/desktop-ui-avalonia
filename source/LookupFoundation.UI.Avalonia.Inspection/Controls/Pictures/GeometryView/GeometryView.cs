@@ -117,6 +117,7 @@ public sealed partial class GeometryView : Control
     /// <summary>
     ///     Gets or sets the color of the edges of a box or a solid, or <see langword="null" /> to hide them.
     /// </summary>
+    /// <remarks>The outline of a curved surface of a solid has the same color.</remarks>
     [GeneratedStyledProperty]
     public partial Color? EdgeColor { get; set; }
 
@@ -289,8 +290,8 @@ public sealed partial class GeometryView : Control
             EdgesFigure edges => edges.Lines.SelectMany(static line => line),
             CurvesFigure curves => curves.Lines.SelectMany(static line => line),
             AxisFigure axis => [axis.End, -axis.End],
-            // These figures begin on the figures above and have a length in pixels
-            TubeFigure or TrianglesFigure or DirectionsFigure or NormalFigure or CornerAxesFigure => []
+            // These figures are on the figures above or begin there with a length in pixels
+            TubeFigure or SilhouetteFigure or TrianglesFigure or DirectionsFigure or NormalFigure or CornerAxesFigure => []
         };
     }
 
@@ -387,6 +388,9 @@ public sealed partial class GeometryView : Control
         {
             case EdgesFigure edges:
                 DrawVisibleParts(context, brush, edges.Lines.SelectMany(line => splitter.Split(projection.ProjectLine(line))), WideThickness);
+                break;
+            case SilhouetteFigure silhouette:
+                DrawVisibleParts(context, brush, silhouette.Lines.SelectMany(line => splitter.Split(projection.ProjectLine(line))), WideThickness);
                 break;
             case TrianglesFigure triangles:
                 DrawTriangles(context, brush, triangles, splitter, projection);
