@@ -383,6 +383,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "StickyDecorator",
+                        Description = "Shows the heading of a section while you scroll through it.",
+                        PageType = typeof(StickyDecoratorPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "Viewbox",
                         Description = "Scales its content up or down to fill the space.",
                         PageType = typeof(ViewboxPage)

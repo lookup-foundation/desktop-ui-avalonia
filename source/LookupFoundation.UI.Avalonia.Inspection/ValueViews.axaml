@@ -56,7 +56,8 @@
         <TextBlock
             VerticalAlignment="Center"
             TextTrimming="CharacterEllipsis"
-            ToolTip.Tip="{Binding Text}">
+            ToolTip.Tip="{Binding Text}"
+            ui:TrimmedText.HasToolTip="True">
             <Run Text="{Binding Number, Mode=OneWay}" /><Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Unit, StringFormat=' {0}', Mode=OneWay}" />
         </TextBlock>
     </DataTemplate>
@@ -65,7 +66,8 @@
         <TextBlock
             VerticalAlignment="Center"
             TextTrimming="CharacterEllipsis"
-            ToolTip.Tip="{Binding Text}">
+            ToolTip.Tip="{Binding Text}"
+            ui:TrimmedText.HasToolTip="True">
             <Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="X " /><Run Text="{Binding X, Mode=OneWay}" /><Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="   Y " /><Run Text="{Binding Y, Mode=OneWay}" /><Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="   Z " /><Run Text="{Binding Z, Mode=OneWay}" />
         </TextBlock>
     </DataTemplate>

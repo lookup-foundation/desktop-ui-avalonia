@@ -1,7 +1,8 @@
 <UserControl
     x:Class="LookupFoundation.UI.Avalonia.NativeAot.Views.TextView"
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="https://github.com/lookup-foundation">
 
     <StackPanel Spacing="16">
         <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Text" />
@@ -9,6 +10,14 @@
         <Label Content="Label" />
 
         <SelectableTextBlock Text="Selectable text" />
+
+        <TextBlock
+            x:Name="TrimmedTextBlock"
+            Width="80"
+            HorizontalAlignment="Left"
+            Text="A long text with an ellipsis"
+            TextTrimming="CharacterEllipsis"
+            ui:TrimmedText.HasToolTip="True" />
 
         <TextBox MaxLength="80" PlaceholderText="Comment" />
 
