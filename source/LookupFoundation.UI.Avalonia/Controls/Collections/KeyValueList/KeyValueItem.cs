@@ -66,9 +66,9 @@ public sealed partial class KeyValueItem : TemplatedControl
     public partial string? Value { get; set; }
 
     /// <summary>
-    ///     Gets or sets a value indicating whether the item shows a <see cref="Skeleton" /> in the place of the value.
+    ///     Gets or sets a value indicating whether the value is loading.
     /// </summary>
-    /// <remarks>The item has the height of one line of text until the value arrives.</remarks>
+    /// <remarks>The item shows a <see cref="Skeleton" /> with the height of one line of text while the value loads.</remarks>
     [GeneratedStyledProperty]
     public partial bool IsLoading { get; set; }
 
@@ -130,7 +130,7 @@ public sealed partial class KeyValueItem : TemplatedControl
     }
 
     /// <summary>
-    ///     Changes the width of the key and the place of the value.
+    ///     Changes the width of the key and the position of the value.
     /// </summary>
     /// <param name="keyWidth">The width of the longest key in the list.</param>
     /// <param name="isStacked"><see langword="true" /> to show the value below the key; otherwise, <see langword="false" />.</param>

@@ -18,7 +18,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Key value list"
-                Description="The values start at one line after the longest key. Drag Width to make the list narrow: each value moves below its key."
+                Description="The list aligns the values in a column after the longest key. Drag Width to make the list narrow: each value moves below its key."
                 XamlCode="{Binding Xaml}">
                 <ui:KeyValueList Width="{Binding Width}" HorizontalAlignment="Left">
                     <ui:KeyValueItem Key="Name" Value="{Binding City.Name}" />
@@ -50,7 +50,7 @@
 
             <controls:ControlExample
                 Header="Value that loads"
-                Description="Set IsLoading to show a skeleton in the place of the value. Clear the check box: the value arrives, and the other items have the same place as before."
+                Description="Set IsLoading to show a skeleton while the value loads. Clear the check box to show the loaded value. The layout of the other items doesn't change."
                 XamlCode="{Binding LoadingXaml}">
                 <ui:KeyValueList>
                     <ui:KeyValueItem Key="Name" Value="{Binding City.Name}" />
@@ -84,7 +84,7 @@
 
             <controls:ControlExample
                 Header="Selection and clipboard"
-                Description="Drag across a value to select its text. Copy a complete value with Ctrl+C and paste it into the text box: the text comes from ClipboardText and has all digits. A copy of a part has only the selected text."
+                Description="Drag across a value to select its text. Copy a complete value with Ctrl+C and paste it into the text box. The clipboard receives ClipboardText, the number with all its digits. If you copy a part of the value, the clipboard receives only the selected text."
                 XamlCode="{Binding ClipboardXaml}">
                 <StackPanel Spacing="12">
                     <ui:KeyValueList>
@@ -106,7 +106,7 @@
 
             <controls:ControlExample
                 Header="Values of several lists"
-                Description="Set the same MinKeyWidth in several lists to start all their values at one line. Drag the slider to 0 to see each list with its own width."
+                Description="Set the same MinKeyWidth in several lists to align the values of all lists. Drag the slider to 0 to see each list with its own width."
                 XamlCode="{Binding SectionsXaml}">
                 <StackPanel Spacing="12">
                     <ui:KeyValueList MinKeyWidth="{Binding MinKeyWidth}">

@@ -12,7 +12,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///         For bound items, set <see cref="ItemsControl.ItemContainerTheme" /> to a theme that binds <see cref="KeyValueItem.Key" /> and <see cref="KeyValueItem.Value" />.
 ///     </para>
 ///     <para>
-///         The values of all items start at one line, after the longest key.
+///         The list aligns the values of all items in a column after the longest key.
 ///         If the longest key and the space after it have half of the width of the list or more, each value is below its key.
 ///     </para>
 ///     <para>
@@ -27,7 +27,7 @@ public sealed partial class KeyValueList : ItemsControl
     ///     Gets or sets the minimum width of the column with the keys.
     /// </summary>
     /// <value>Defaults to 0: the column is as wide as the longest key.</value>
-    /// <remarks>Several lists with the same value start their values at one line if no key is wider.</remarks>
+    /// <remarks>Lists with the same minimum width align their values if no key is wider.</remarks>
     [GeneratedStyledProperty]
     public partial double MinKeyWidth { get; set; }
 

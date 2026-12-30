@@ -154,7 +154,7 @@ public sealed class KeyValueListTests
     }
 
     [Test]
-    public async Task MinKeyWidth_TwoLists_StartTheirValuesAtOneLine()
+    public async Task MinKeyWidth_TwoLists_AlignsTheirValues()
     {
         // Arrange
         var first = CreateList(CreateItem("Area", "24.38 m²"));
@@ -173,7 +173,7 @@ public sealed class KeyValueListTests
     [Test]
     [Arguments(ListWidth)]
     [Arguments(60)]
-    public async Task IsLoading_ValueArrives_ReplacesSkeletonWithoutChangeOfHeight(double width)
+    public async Task IsLoading_LoadedValue_ReplacesSkeletonWithoutChangeOfHeight(double width)
     {
         // Arrange
         var item = new KeyValueItem { Key = "Heat", IsLoading = true };

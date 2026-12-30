@@ -5,7 +5,7 @@ using Avalonia.VisualTree;
 namespace LookupFoundation.UI.Avalonia.Controls;
 
 /// <summary>
-///     Represents the panel of a <see cref="KeyValueList" /> that gives the keys of all items the same width.
+///     Represents the panel of a <see cref="KeyValueList" /> that aligns the values of all items.
 /// </summary>
 internal sealed class KeyValueListPanel : StackPanel
 {
