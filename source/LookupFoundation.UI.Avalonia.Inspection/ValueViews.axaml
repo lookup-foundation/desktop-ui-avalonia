@@ -112,6 +112,7 @@
     <DataTemplate x:Key="Link" x:DataType="inspection:LinkValue">
         <DockPanel VerticalAlignment="Center" HorizontalSpacing="8">
             <Button
+                x:Name="LinkButton"
                 Theme="{StaticResource LinkTheme}"
                 Content="{Binding Name}"
                 Command="{Binding Command}" />

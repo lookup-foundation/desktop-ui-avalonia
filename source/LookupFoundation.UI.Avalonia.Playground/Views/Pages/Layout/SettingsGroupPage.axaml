@@ -105,10 +105,10 @@
         </TabItem>
         <TabItem Header="States">
             <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <controls:StateMatrix States="Rest">
+                <controls:StateMatrix States="Rest,Disabled">
                     <controls:StateMatrixRow Header="Rows">
                         <DataTemplate>
-                            <ui:SettingsGroup Width="320">
+                            <ui:SettingsGroup Width="280">
                                 <ui:SettingsCard Header="First setting" />
                                 <ui:SettingsCard Header="Second setting" />
                             </ui:SettingsGroup>
@@ -117,7 +117,7 @@
                     <controls:StateMatrixRow Header="Header and description">
                         <DataTemplate>
                             <ui:SettingsGroup
-                                Width="320"
+                                Width="280"
                                 Header="Header"
                                 Description="Description">
                                 <ui:SettingsCard Header="First setting" />
@@ -127,7 +127,7 @@
                     </controls:StateMatrixRow>
                     <controls:StateMatrixRow Header="Expanded row">
                         <DataTemplate>
-                            <ui:SettingsGroup Width="320" Header="Header">
+                            <ui:SettingsGroup Width="280" Header="Header">
                                 <ui:SettingsExpander Header="First setting" IsExpanded="True">
                                     <ui:SettingsExpander.Items>
                                         <ui:SettingsCard Header="Nested setting" />
@@ -137,22 +137,10 @@
                             </ui:SettingsGroup>
                         </DataTemplate>
                     </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Disabled">
-                        <DataTemplate>
-                            <ui:SettingsGroup
-                                Width="320"
-                                Header="Header"
-                                Description="Description"
-                                IsEnabled="False">
-                                <ui:SettingsCard Header="First setting" />
-                                <ui:SettingsCard Header="Second setting" />
-                            </ui:SettingsGroup>
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
                     <controls:StateMatrixRow Header="Long text">
                         <DataTemplate>
                             <ui:SettingsGroup
-                                Width="320"
+                                Width="280"
                                 Header="Files that sync on a metered connection"
                                 Description="Downloads can count against the data limit of your plan.">
                                 <ui:SettingsCard Header="Photos and videos from this device" Description="Large files can use up the data limit in a day.">

@@ -72,12 +72,15 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
         Properties =
         [
             new InspectedProperty { Name = "Width", Value = new QuantityValue("900", "mm") },
+            new InspectedProperty { Name = "Hinges", Value = new QuantityValue("3", string.Empty) },
             new InspectedProperty { Name = "Position", Value = new VectorValue("1200", "350", "0") },
             new InspectedProperty { Name = "Material", Value = new TextValue(faker.Commerce.ProductMaterial()) },
             new InspectedProperty { Name = "Description", Value = new TextValue(string.Join(separator: '\n', faker.Commerce.ProductName(), faker.Commerce.ProductName(), faker.Commerce.ProductName())) },
+            new InspectedProperty { Name = "Notes", Value = new TextValue(faker.Lorem.Sentence(wordCount: 20)) },
             new InspectedProperty { Name = "Label", Value = new TextValue(string.Empty) },
             new InspectedProperty { Name = "Manual", Value = new PathValue($@"C:\Manuals\{faker.DocumentName("pdf")}") },
             new InspectedProperty { Name = "Color", Value = new ColorValue(Color.Parse("#8E562E")) },
+            new InspectedProperty { Name = "Glass", Value = new ColorValue(Color.Parse("#801E90FF")) },
             new InspectedProperty { Name = "Second color", Value = new NullValue(NullValueKind.Color) },
             new InspectedProperty { Name = "Manufacturer", Value = new LinkValue(manufacturer, "Company", new RelayCommand(() => PropertiesOutput = $"Opened {manufacturer}")) },
             new InspectedProperty { Name = "Successor", Value = new NullValue() },
