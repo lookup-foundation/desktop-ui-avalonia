@@ -117,6 +117,11 @@
                             <TextBox Width="120" PlaceholderText="Name" />
                         </DataTemplate>
                     </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Long placeholder">
+                        <DataTemplate>
+                            <TextBox Width="120" PlaceholderText="Name of the city or the country" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
                     <controls:StateMatrixRow Header="Text">
                         <DataTemplate>
                             <TextBox Width="120" Text="Lisbon" />
