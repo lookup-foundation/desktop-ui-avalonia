@@ -35,181 +35,118 @@
         </Style>
     </UserControl.Styles>
 
-    <TabControl Classes="page">
-        <TabItem Header="Examples">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="16">
-                    <controls:ControlExample
-                        Header="Text block"
-                        Description="Set TextWrapping to break a long line at the edge of the text block, and TextTrimming to end a cut line with an ellipsis. MaxLines limits the number of lines. Set Theme to a step of the type ramp, and open the Typography page to see every step."
-                        XamlCode="{Binding TextXaml}">
-                        <TextBlock
-                            Classes.caption="{Binding ThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=CaptionTextBlockStyle}"
-                            Classes.body="{Binding ThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=BodyTextBlockStyle}"
-                            Classes.bodyStrong="{Binding ThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=BodyStrongTextBlockStyle}"
-                            Classes.bodyLarge="{Binding ThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=BodyLargeTextBlockStyle}"
-                            Classes.subtitle="{Binding ThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=SubtitleTextBlockStyle}"
-                            Classes.title="{Binding ThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=TitleTextBlockStyle}"
-                            TextWrapping="{Binding TextWrapping}"
-                            TextTrimming="{Binding TextTrimming}"
-                            TextAlignment="{Binding TextAlignment}"
-                            MaxLines="{Binding MaxLines}"
-                            Text="{Binding Paragraph}" />
-                        <controls:ControlExample.Options>
-                            <StackPanel Spacing="12">
-                                <StackPanel Spacing="4">
-                                    <Label Content="Theme" Target="ThemeBox" />
-                                    <ComboBox
-                                        x:Name="ThemeBox"
-                                        HorizontalAlignment="Stretch"
-                                        ItemsSource="{Binding ThemeNames}"
-                                        SelectedItem="{Binding ThemeName}" />
-                                </StackPanel>
-                                <StackPanel Spacing="4">
-                                    <Label Content="TextWrapping" Target="TextWrappingBox" />
-                                    <ComboBox
-                                        x:Name="TextWrappingBox"
-                                        HorizontalAlignment="Stretch"
-                                        ItemsSource="{Binding TextWrappings}"
-                                        SelectedItem="{Binding TextWrapping}" />
-                                </StackPanel>
-                                <StackPanel Spacing="4">
-                                    <Label Content="TextTrimming" Target="TextTrimmingBox" />
-                                    <ComboBox
-                                        x:Name="TextTrimmingBox"
-                                        HorizontalAlignment="Stretch"
-                                        ItemsSource="{Binding TextTrimmings}"
-                                        SelectedItem="{Binding TextTrimmingName}" />
-                                </StackPanel>
-                                <StackPanel Spacing="4">
-                                    <Label Content="TextAlignment" Target="TextAlignmentBox" />
-                                    <ComboBox
-                                        x:Name="TextAlignmentBox"
-                                        HorizontalAlignment="Stretch"
-                                        ItemsSource="{Binding TextAlignments}"
-                                        SelectedItem="{Binding TextAlignment}" />
-                                </StackPanel>
-                                <StackPanel Spacing="4">
-                                    <Label Content="MaxLines" Target="MaxLinesBox" />
-                                    <NumericUpDown
-                                        x:Name="MaxLinesBox"
-                                        Minimum="0"
-                                        Maximum="5"
-                                        FormatString="0"
-                                        Value="{Binding MaxLines}" />
-                                </StackPanel>
-                            </StackPanel>
-                        </controls:ControlExample.Options>
-                    </controls:ControlExample>
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Text block"
+                Description="Set TextWrapping to break a long line at the edge of the text block, and TextTrimming to end a cut line with an ellipsis. MaxLines limits the number of lines. Set Theme to a step of the type ramp, and open the Typography page to see every step."
+                XamlCode="{Binding TextXaml}">
+                <TextBlock
+                    Classes.caption="{Binding ThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=CaptionTextBlockStyle}"
+                    Classes.body="{Binding ThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=BodyTextBlockStyle}"
+                    Classes.bodyStrong="{Binding ThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=BodyStrongTextBlockStyle}"
+                    Classes.bodyLarge="{Binding ThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=BodyLargeTextBlockStyle}"
+                    Classes.subtitle="{Binding ThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=SubtitleTextBlockStyle}"
+                    Classes.title="{Binding ThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=TitleTextBlockStyle}"
+                    TextWrapping="{Binding TextWrapping}"
+                    TextTrimming="{Binding TextTrimming}"
+                    TextAlignment="{Binding TextAlignment}"
+                    MaxLines="{Binding MaxLines}"
+                    Text="{Binding Paragraph}" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Theme" Target="ThemeBox" />
+                            <ComboBox
+                                x:Name="ThemeBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding ThemeNames}"
+                                SelectedItem="{Binding ThemeName}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="TextWrapping" Target="TextWrappingBox" />
+                            <ComboBox
+                                x:Name="TextWrappingBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding TextWrappings}"
+                                SelectedItem="{Binding TextWrapping}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="TextTrimming" Target="TextTrimmingBox" />
+                            <ComboBox
+                                x:Name="TextTrimmingBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding TextTrimmings}"
+                                SelectedItem="{Binding TextTrimmingName}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="TextAlignment" Target="TextAlignmentBox" />
+                            <ComboBox
+                                x:Name="TextAlignmentBox"
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding TextAlignments}"
+                                SelectedItem="{Binding TextAlignment}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <Label Content="MaxLines" Target="MaxLinesBox" />
+                            <NumericUpDown
+                                x:Name="MaxLinesBox"
+                                Minimum="0"
+                                Maximum="5"
+                                FormatString="0"
+                                Value="{Binding MaxLines}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
 
-                    <controls:ControlExample
-                        Header="Tooltip of a trimmed text"
-                        Description="Set TrimmedText.HasToolTip to True and hover over the text: a tooltip shows all of it. The tooltip opens only when the text ends with an ellipsis."
-                        XamlCode="{Binding TrimmedXaml}">
-                        <TextBlock
-                            Width="{x:Static text:TextBlockViewModel.TrimmedWidth}"
-                            HorizontalAlignment="Left"
-                            Text="{Binding Address}"
-                            TextTrimming="CharacterEllipsis"
-                            ui:TrimmedText.HasToolTip="{Binding HasTrimmedToolTip}" />
-                        <controls:ControlExample.Options>
-                            <CheckBox Content="TrimmedText.HasToolTip" IsChecked="{Binding HasTrimmedToolTip}" />
-                        </controls:ControlExample.Options>
-                    </controls:ControlExample>
+            <controls:ControlExample
+                Header="Tooltip of a trimmed text"
+                Description="Set TrimmedText.HasToolTip to True and hover over the text: a tooltip shows all of it. The tooltip opens only when the text ends with an ellipsis."
+                XamlCode="{Binding TrimmedXaml}">
+                <TextBlock
+                    Width="{x:Static text:TextBlockViewModel.TrimmedWidth}"
+                    HorizontalAlignment="Left"
+                    Text="{Binding Address}"
+                    TextTrimming="CharacterEllipsis"
+                    ui:TrimmedText.HasToolTip="{Binding HasTrimmedToolTip}" />
+                <controls:ControlExample.Options>
+                    <CheckBox Content="TrimmedText.HasToolTip" IsChecked="{Binding HasTrimmedToolTip}" />
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
 
-                    <controls:ControlExample
-                        Header="Inline formatting"
-                        Description="Put Run, Bold, Italic, and Underline elements in a text block to change the weight, the style, or the color of a part of the text. A LineBreak starts a new line."
-                        XamlCode="{Binding InlineXaml}">
-                        <TextBlock TextWrapping="Wrap">
-                            <Bold>
-                                <Run Text="{Binding PersonName}" />
-                            </Bold>
-                            <Run Text="shared" />
-                            <Underline>
-                                <Run Text="{Binding FileName}" />
-                            </Underline>
-                            <Run Text="with you." />
-                            <LineBreak />
-                            <Italic Foreground="{DynamicResource TextFillColorSecondaryBrush}">
-                                <Run Text="{Binding FileDetails}" />
-                            </Italic>
-                        </TextBlock>
-                    </controls:ControlExample>
+            <controls:ControlExample
+                Header="Inline formatting"
+                Description="Put Run, Bold, Italic, and Underline elements in a text block to change the weight, the style, or the color of a part of the text. A LineBreak starts a new line."
+                XamlCode="{Binding InlineXaml}">
+                <TextBlock TextWrapping="Wrap">
+                    <Bold>
+                        <Run Text="{Binding PersonName}" />
+                    </Bold>
+                    <Run Text="shared" />
+                    <Underline>
+                        <Run Text="{Binding FileName}" />
+                    </Underline>
+                    <Run Text="with you." />
+                    <LineBreak />
+                    <Italic Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                        <Run Text="{Binding FileDetails}" />
+                    </Italic>
+                </TextBlock>
+            </controls:ControlExample>
 
-                    <controls:ControlExample
-                        Header="Selectable text"
-                        Description="Drag across the text of a selectable text block to select a part, and press Ctrl+C to copy it. You can't edit the text."
-                        XamlCode="{Binding SelectableXaml}"
-                        Output="{Binding SelectionOutput}">
-                        <SelectableTextBlock
-                            TextWrapping="Wrap"
-                            Text="{Binding Address}"
-                            SelectionStart="{Binding SelectionStart, Mode=TwoWay}"
-                            SelectionEnd="{Binding SelectionEnd, Mode=TwoWay}" />
-                    </controls:ControlExample>
-                </StackPanel>
-            </ScrollViewer>
-        </TabItem>
-
-        <TabItem Header="States">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <controls:StateMatrix States="Rest">
-                    <controls:StateMatrixRow Header="Short text">
-                        <DataTemplate>
-                            <TextBlock Text="Meeting room" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Trimmed text">
-                        <DataTemplate>
-                            <TextBlock
-                                Width="120"
-                                HorizontalAlignment="Left"
-                                Text="Meeting room with a screen"
-                                TextTrimming="CharacterEllipsis" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Trimmed long word">
-                        <DataTemplate>
-                            <TextBlock
-                                Width="120"
-                                HorizontalAlignment="Left"
-                                Text="Interdisciplinary"
-                                FontSize="20"
-                                TextTrimming="CharacterEllipsis" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Wrapped text">
-                        <DataTemplate>
-                            <TextBlock
-                                Width="120"
-                                HorizontalAlignment="Left"
-                                Text="Meeting room with a screen"
-                                TextWrapping="Wrap" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Two lines at most">
-                        <DataTemplate>
-                            <TextBlock
-                                Width="120"
-                                HorizontalAlignment="Left"
-                                MaxLines="2"
-                                Text="Meeting room with a screen, a whiteboard, and twelve seats"
-                                TextTrimming="CharacterEllipsis"
-                                TextWrapping="Wrap" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Selected text">
-                        <DataTemplate>
-                            <SelectableTextBlock
-                                Text="Meeting room"
-                                SelectionStart="0"
-                                SelectionEnd="7" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                </controls:StateMatrix>
-            </ScrollViewer>
-        </TabItem>
-    </TabControl>
+            <controls:ControlExample
+                Header="Selectable text"
+                Description="Drag across the text of a selectable text block to select a part, and press Ctrl+C to copy it. You can't edit the text."
+                XamlCode="{Binding SelectableXaml}"
+                Output="{Binding SelectionOutput}">
+                <SelectableTextBlock
+                    TextWrapping="Wrap"
+                    Text="{Binding Address}"
+                    SelectionStart="{Binding SelectionStart, Mode=TwoWay}"
+                    SelectionEnd="{Binding SelectionEnd, Mode=TwoWay}" />
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
 
 </UserControl>

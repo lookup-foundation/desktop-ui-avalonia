@@ -7,6 +7,8 @@
     xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
     xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection"
     xmlns:media="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
     x:DataType="media:GeometryViewViewModel"
     d:DesignHeight="800"
     d:DesignWidth="800"
@@ -19,176 +21,99 @@
         </Style>
     </UserControl.Styles>
 
-    <TabControl Classes="page">
-        <TabItem Header="Examples">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="16">
-                    <controls:ControlExample
-                        Header="Geometry view"
-                        Description="The geometry view draws a box, a mesh, a solid, a curve, or a point from above. Set Frame to the largest size of the geometry: the scale of the picture is the same while you drag a slider. Hide the surface to see all edges."
-                        XamlCode="{Binding Xaml}"
-                        CSharpCode="{Binding Code}">
-                        <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
-                        <inspection:GeometryView
-                            Classes.withoutSurface="{Binding !IsSurfaceVisible}"
-                            Width="{Binding Width}"
-                            Height="{x:Static media:PictureOptions.ShapeHeight}"
-                            UseLayoutRounding="False"
-                            Geometry="{Binding Geometry}"
-                            Frame="{Binding Frame}"
-                            SurfaceOpacity="{Binding SurfaceOpacity}"
-                            ArePlanesVisible="{Binding ArePlanesVisible}" />
-                        <controls:ControlExample.Options>
-                            <StackPanel Spacing="12">
-                                <StackPanel Spacing="4">
-                                    <Label Content="Geometry" Target="KindBox" />
-                                    <ComboBox
-                                        x:Name="KindBox"
-                                        HorizontalAlignment="Stretch"
-                                        DisplayMemberBinding="{Binding Name}"
-                                        ItemsSource="{Binding Kinds}"
-                                        SelectedItem="{Binding SelectedKind}" />
-                                </StackPanel>
-                                <controls:OptionSlider
-                                    Header="{Binding SelectedKind.SizeName}"
-                                    Minimum="0"
-                                    Maximum="{Binding MaximumSize}"
-                                    SmallChange="{Binding SizeStep}"
-                                    TickFrequency="{Binding SelectedKind.TickFrequency}"
-                                    Value="{Binding Size}" />
-                                <controls:OptionSlider
-                                    Header="SurfaceOpacity"
-                                    Minimum="0"
-                                    Maximum="1"
-                                    SmallChange="0.01"
-                                    TickFrequency="0.1"
-                                    Value="{Binding SurfaceOpacity}" />
-                                <CheckBox
-                                    Content="Surface"
-                                    IsEnabled="{Binding !IsPoint}"
-                                    IsChecked="{Binding IsSurfaceVisible}" />
-                                <CheckBox
-                                    Content="ArePlanesVisible"
-                                    IsEnabled="{Binding IsPoint}"
-                                    IsChecked="{Binding ArePlanesVisible}" />
-                                <controls:OptionSlider
-                                    Header="Width"
-                                    Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
-                                    Maximum="{Binding MaximumWidth}"
-                                    SmallChange="2"
-                                    TickFrequency="10"
-                                    Value="{Binding Width}" />
-                            </StackPanel>
-                        </controls:ControlExample.Options>
-                    </controls:ControlExample>
-                </StackPanel>
-            </ScrollViewer>
-        </TabItem>
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Geometry view"
+                Description="The geometry view draws a box, a mesh, a solid, a curve, or a point from above. Set Frame to the largest size of the geometry: the scale of the picture is the same while you drag a slider. Hide the surface to see all edges."
+                XamlCode="{Binding Xaml}"
+                CSharpCode="{Binding Code}">
+                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
+                <inspection:GeometryView
+                    Classes.withoutSurface="{Binding !IsSurfaceVisible}"
+                    Width="{Binding Width}"
+                    Height="{x:Static media:PictureOptions.ShapeHeight}"
+                    UseLayoutRounding="False"
+                    Geometry="{Binding Geometry}"
+                    Frame="{Binding Frame}"
+                    SurfaceOpacity="{Binding SurfaceOpacity}"
+                    ArePlanesVisible="{Binding ArePlanesVisible}" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <Label Content="Geometry" Target="KindBox" />
+                            <ComboBox
+                                x:Name="KindBox"
+                                HorizontalAlignment="Stretch"
+                                DisplayMemberBinding="{Binding Name}"
+                                ItemsSource="{Binding Kinds}"
+                                SelectedItem="{Binding SelectedKind}" />
+                        </StackPanel>
+                        <controls:OptionSlider
+                            Header="{Binding SelectedKind.SizeName}"
+                            Minimum="0"
+                            Maximum="{Binding MaximumSize}"
+                            SmallChange="{Binding SizeStep}"
+                            TickFrequency="{Binding SelectedKind.TickFrequency}"
+                            Value="{Binding Size}" />
+                        <controls:OptionSlider
+                            Header="SurfaceOpacity"
+                            Minimum="0"
+                            Maximum="1"
+                            SmallChange="0.01"
+                            TickFrequency="0.1"
+                            Value="{Binding SurfaceOpacity}" />
+                        <CheckBox
+                            Content="Surface"
+                            IsEnabled="{Binding !IsPoint}"
+                            IsChecked="{Binding IsSurfaceVisible}" />
+                        <CheckBox
+                            Content="ArePlanesVisible"
+                            IsEnabled="{Binding IsPoint}"
+                            IsChecked="{Binding ArePlanesVisible}" />
+                        <controls:OptionSlider
+                            Header="Width"
+                            Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                            Maximum="{Binding MaximumWidth}"
+                            SmallChange="2"
+                            TickFrequency="10"
+                            Value="{Binding Width}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
 
-        <TabItem Header="States">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <controls:StateMatrix States="Rest">
-                    <controls:StateMatrixRow Header="Box">
-                        <DataTemplate>
-                            <inspection:GeometryView
-                                Width="{x:Static media:GeometryViewViewModel.MaximumStateWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                Geometry="{x:Static media:GeometryViewViewModel.Box}" />
+            <controls:ControlExample
+                Header="Kinds of geometry"
+                Description="An open mesh has an arrow with the direction of its surface. A curve has an arrow with its direction. The lines of a point show the three axes."
+                XamlCode="{Binding GeometriesXaml}">
+                <ItemsControl ItemsSource="{Binding Geometries}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ui:AdaptiveGrid
+                                MinItemWidth="{x:Static media:PictureOptions.MinimumWidth}"
+                                ColumnSpacing="16"
+                                RowSpacing="16" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sampleData:GeometryPicture">
+                            <StackPanel Spacing="8">
+                                <inspection:GeometryView
+                                    Classes.withoutSurface="{Binding !IsSurfaceVisible}"
+                                    Height="{x:Static media:PictureOptions.ShapeHeight}"
+                                    Geometry="{Binding Geometry}"
+                                    ArePlanesVisible="{Binding ArePlanesVisible}" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Text="{Binding Name}"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
                         </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Long box">
-                        <DataTemplate>
-                            <inspection:GeometryView
-                                Width="{x:Static media:GeometryViewViewModel.MaximumStateWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                Geometry="{x:Static media:GeometryViewViewModel.LongBox}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Box without a height">
-                        <DataTemplate>
-                            <inspection:GeometryView
-                                Width="{x:Static media:GeometryViewViewModel.MaximumStateWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                Geometry="{x:Static media:GeometryViewViewModel.FlatBox}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Open mesh">
-                        <DataTemplate>
-                            <inspection:GeometryView
-                                Width="{x:Static media:GeometryViewViewModel.MaximumStateWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                Geometry="{x:Static media:GeometryViewViewModel.OpenMesh}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Closed mesh">
-                        <DataTemplate>
-                            <inspection:GeometryView
-                                Width="{x:Static media:GeometryViewViewModel.MaximumStateWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                Geometry="{x:Static media:GeometryViewViewModel.ClosedMesh}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Solid">
-                        <DataTemplate>
-                            <inspection:GeometryView
-                                Width="{x:Static media:GeometryViewViewModel.MaximumStateWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                Geometry="{x:Static media:GeometryViewViewModel.Solid}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Solid without a surface">
-                        <DataTemplate>
-                            <inspection:GeometryView
-                                Width="{x:Static media:GeometryViewViewModel.MaximumStateWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                Geometry="{x:Static media:GeometryViewViewModel.Solid}"
-                                SurfaceColor="{x:Null}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Curves">
-                        <DataTemplate>
-                            <inspection:GeometryView
-                                Width="{x:Static media:GeometryViewViewModel.MaximumStateWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                Geometry="{x:Static media:GeometryViewViewModel.Curves}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Closed curve">
-                        <DataTemplate>
-                            <inspection:GeometryView
-                                Width="{x:Static media:GeometryViewViewModel.MaximumStateWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                Geometry="{x:Static media:GeometryViewViewModel.ClosedCurve}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Point">
-                        <DataTemplate>
-                            <inspection:GeometryView
-                                Width="{x:Static media:GeometryViewViewModel.MaximumStateWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                Geometry="{x:Static media:GeometryViewViewModel.Point}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Point without planes">
-                        <DataTemplate>
-                            <inspection:GeometryView
-                                Width="{x:Static media:GeometryViewViewModel.MaximumStateWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                Geometry="{x:Static media:GeometryViewViewModel.Point}"
-                                ArePlanesVisible="False" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Narrow">
-                        <DataTemplate>
-                            <inspection:GeometryView
-                                Width="{x:Static media:PictureOptions.MinimumShapeWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                Geometry="{x:Static media:GeometryViewViewModel.Box}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                </controls:StateMatrix>
-            </ScrollViewer>
-        </TabItem>
-    </TabControl>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
 
 </UserControl>

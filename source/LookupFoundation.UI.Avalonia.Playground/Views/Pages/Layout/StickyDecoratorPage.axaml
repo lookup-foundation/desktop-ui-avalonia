@@ -31,212 +31,61 @@
         </DataTemplate>
     </UserControl.DataTemplates>
 
-    <TabControl Classes="page">
-        <TabItem Header="Examples">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="16">
-                    <controls:ControlExample
-                        Header="Sticky decorator"
-                        Description="Scroll the list: the name of a continent moves with you until its last city scrolls away. Stretch the decorator over the height of its section to give the name this space. Set Padding to change the distance from the top."
-                        XamlCode="{Binding BesideXaml}">
-                        <ScrollViewer Height="240">
-                            <ItemsControl ItemsSource="{Binding Continents}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="sampleData:Continent">
-                                        <Grid ColumnDefinitions="120,*">
-                                            <ui:StickyDecorator Padding="{Binding $parent[UserControl].((layout:StickyDecoratorViewModel)DataContext).Padding}">
-                                                <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding Name}" />
-                                            </ui:StickyDecorator>
-                                            <ItemsControl Grid.Column="1" ItemsSource="{Binding Cities}" />
-                                        </Grid>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </ScrollViewer>
-                        <controls:ControlExample.Options>
-                            <controls:OptionSlider
-                                Header="Padding"
-                                Minimum="0"
-                                Maximum="20"
-                                TickFrequency="2"
-                                Value="{Binding PaddingSize}" />
-                        </controls:ControlExample.Options>
-                    </controls:ControlExample>
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Sticky decorator"
+                Description="Scroll the list: the name of a continent moves with you until its last city scrolls away. Stretch the decorator over the height of its section to give the name this space. Set Padding to change the distance from the top."
+                XamlCode="{Binding BesideXaml}">
+                <ScrollViewer Height="240">
+                    <ItemsControl ItemsSource="{Binding Continents}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="sampleData:Continent">
+                                <Grid ColumnDefinitions="120,*">
+                                    <ui:StickyDecorator Padding="{Binding $parent[UserControl].((layout:StickyDecoratorViewModel)DataContext).Padding}">
+                                        <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding Name}" />
+                                    </ui:StickyDecorator>
+                                    <ItemsControl Grid.Column="1" ItemsSource="{Binding Cities}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+                <controls:ControlExample.Options>
+                    <controls:OptionSlider
+                        Header="Padding"
+                        Minimum="0"
+                        Maximum="20"
+                        TickFrequency="2"
+                        Value="{Binding PaddingSize}" />
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
 
-                    <controls:ControlExample
-                        Header="Heading above its section"
-                        Description="Put the decorator over the rows to place a heading above them. The heading has a background and covers the rows that scroll under it."
-                        XamlCode="{Binding AboveXaml}">
-                        <ScrollViewer Height="240">
-                            <ItemsControl ItemsSource="{Binding Continents}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="sampleData:Continent">
-                                        <Panel>
-                                            <ItemsControl Margin="0,32,0,0" ItemsSource="{Binding Cities}" />
-                                            <ui:StickyDecorator>
-                                                <Border Height="32" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">
-                                                    <TextBlock
-                                                        Theme="{StaticResource BodyStrongTextBlockStyle}"
-                                                        VerticalAlignment="Center"
-                                                        Text="{Binding Name}" />
-                                                </Border>
-                                            </ui:StickyDecorator>
-                                        </Panel>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </ScrollViewer>
-                    </controls:ControlExample>
-                </StackPanel>
-            </ScrollViewer>
-        </TabItem>
-
-        <TabItem Header="States">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <controls:StateMatrix States="Rest">
-                    <controls:StateMatrixRow Header="Start of the section">
-                        <DataTemplate>
-                            <ScrollViewer
-                                Width="240"
-                                Height="96"
-                                Offset="0,0">
-                                <StackPanel>
-                                    <Grid ColumnDefinitions="96,*">
-                                        <ui:StickyDecorator>
+            <controls:ControlExample
+                Header="Heading above its section"
+                Description="Put the decorator over the rows to place a heading above them. The heading has a background and covers the rows that scroll under it."
+                XamlCode="{Binding AboveXaml}">
+                <ScrollViewer Height="240">
+                    <ItemsControl ItemsSource="{Binding Continents}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="sampleData:Continent">
+                                <Panel>
+                                    <ItemsControl Margin="0,32,0,0" ItemsSource="{Binding Cities}" />
+                                    <ui:StickyDecorator>
+                                        <Border Height="32" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">
                                             <TextBlock
                                                 Theme="{StaticResource BodyStrongTextBlockStyle}"
-                                                LineHeight="24"
-                                                Text="Europe" />
-                                        </ui:StickyDecorator>
-                                        <TextBlock
-                                            Grid.Column="1"
-                                            LineHeight="24"
-                                            Text="Berlin&#10;Lisbon&#10;Madrid" />
-                                    </Grid>
-                                    <Grid ColumnDefinitions="96,*">
-                                        <ui:StickyDecorator>
-                                            <TextBlock
-                                                Theme="{StaticResource BodyStrongTextBlockStyle}"
-                                                LineHeight="24"
-                                                Text="Asia" />
-                                        </ui:StickyDecorator>
-                                        <TextBlock
-                                            Grid.Column="1"
-                                            LineHeight="24"
-                                            Text="Delhi&#10;Osaka&#10;Seoul&#10;Tokyo" />
-                                    </Grid>
-                                </StackPanel>
-                            </ScrollViewer>
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Middle of the section">
-                        <DataTemplate>
-                            <ScrollViewer
-                                Width="240"
-                                Height="96"
-                                Offset="0,24">
-                                <StackPanel>
-                                    <Grid ColumnDefinitions="96,*">
-                                        <ui:StickyDecorator>
-                                            <TextBlock
-                                                Theme="{StaticResource BodyStrongTextBlockStyle}"
-                                                LineHeight="24"
-                                                Text="Europe" />
-                                        </ui:StickyDecorator>
-                                        <TextBlock
-                                            Grid.Column="1"
-                                            LineHeight="24"
-                                            Text="Berlin&#10;Lisbon&#10;Madrid" />
-                                    </Grid>
-                                    <Grid ColumnDefinitions="96,*">
-                                        <ui:StickyDecorator>
-                                            <TextBlock
-                                                Theme="{StaticResource BodyStrongTextBlockStyle}"
-                                                LineHeight="24"
-                                                Text="Asia" />
-                                        </ui:StickyDecorator>
-                                        <TextBlock
-                                            Grid.Column="1"
-                                            LineHeight="24"
-                                            Text="Delhi&#10;Osaka&#10;Seoul&#10;Tokyo" />
-                                    </Grid>
-                                </StackPanel>
-                            </ScrollViewer>
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="End of the section">
-                        <DataTemplate>
-                            <ScrollViewer
-                                Width="240"
-                                Height="96"
-                                Offset="0,60">
-                                <StackPanel>
-                                    <Grid ColumnDefinitions="96,*">
-                                        <ui:StickyDecorator>
-                                            <TextBlock
-                                                Theme="{StaticResource BodyStrongTextBlockStyle}"
-                                                LineHeight="24"
-                                                Text="Europe" />
-                                        </ui:StickyDecorator>
-                                        <TextBlock
-                                            Grid.Column="1"
-                                            LineHeight="24"
-                                            Text="Berlin&#10;Lisbon&#10;Madrid" />
-                                    </Grid>
-                                    <Grid ColumnDefinitions="96,*">
-                                        <ui:StickyDecorator>
-                                            <TextBlock
-                                                Theme="{StaticResource BodyStrongTextBlockStyle}"
-                                                LineHeight="24"
-                                                Text="Asia" />
-                                        </ui:StickyDecorator>
-                                        <TextBlock
-                                            Grid.Column="1"
-                                            LineHeight="24"
-                                            Text="Delhi&#10;Osaka&#10;Seoul&#10;Tokyo" />
-                                    </Grid>
-                                </StackPanel>
-                            </ScrollViewer>
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="With a padding">
-                        <DataTemplate>
-                            <ScrollViewer
-                                Width="240"
-                                Height="96"
-                                Offset="0,24">
-                                <StackPanel>
-                                    <Grid ColumnDefinitions="96,*">
-                                        <ui:StickyDecorator Padding="8,4">
-                                            <TextBlock
-                                                Theme="{StaticResource BodyStrongTextBlockStyle}"
-                                                LineHeight="24"
-                                                Text="Europe" />
-                                        </ui:StickyDecorator>
-                                        <TextBlock
-                                            Grid.Column="1"
-                                            LineHeight="24"
-                                            Text="Berlin&#10;Lisbon&#10;Madrid" />
-                                    </Grid>
-                                    <Grid ColumnDefinitions="96,*">
-                                        <ui:StickyDecorator Padding="8,4">
-                                            <TextBlock
-                                                Theme="{StaticResource BodyStrongTextBlockStyle}"
-                                                LineHeight="24"
-                                                Text="Asia" />
-                                        </ui:StickyDecorator>
-                                        <TextBlock
-                                            Grid.Column="1"
-                                            LineHeight="24"
-                                            Text="Delhi&#10;Osaka&#10;Seoul&#10;Tokyo" />
-                                    </Grid>
-                                </StackPanel>
-                            </ScrollViewer>
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                </controls:StateMatrix>
-            </ScrollViewer>
-        </TabItem>
-    </TabControl>
+                                                VerticalAlignment="Center"
+                                                Text="{Binding Name}" />
+                                        </Border>
+                                    </ui:StickyDecorator>
+                                </Panel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
 
 </UserControl>

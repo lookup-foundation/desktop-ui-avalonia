@@ -7,108 +7,77 @@
     xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
     xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection"
     xmlns:media="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
     x:DataType="media:SheetViewViewModel"
     d:DesignHeight="800"
     d:DesignWidth="800"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
-    <TabControl Classes="page">
-        <TabItem Header="Examples">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="16">
-                    <controls:ControlExample
-                        Header="Sheet view"
-                        Description="The sheet view shows a sheet with the places of its viewports in the right proportions. Add viewports to fill the sheet."
-                        XamlCode="{Binding Xaml}"
-                        CSharpCode="{Binding Code}">
-                        <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
-                        <inspection:SheetView
-                            Width="{Binding Width}"
-                            Height="{x:Static media:PictureOptions.ShapeHeight}"
-                            UseLayoutRounding="False"
-                            SheetSize="{Binding SheetSize}"
-                            Viewports="{Binding Viewports}" />
-                        <controls:ControlExample.Options>
-                            <StackPanel Spacing="12">
-                                <controls:OptionSlider
-                                    Header="Viewports"
-                                    Minimum="0"
-                                    Maximum="{x:Static media:SheetViewViewModel.MaximumViewportCount}"
-                                    TickFrequency="1"
-                                    Value="{Binding ViewportCount}" />
-                                <controls:OptionSlider
-                                    Header="Width"
-                                    Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
-                                    Maximum="{x:Static media:SheetViewViewModel.MaximumWidth}"
-                                    TickFrequency="20"
-                                    Value="{Binding Width}" />
-                            </StackPanel>
-                        </controls:ControlExample.Options>
-                    </controls:ControlExample>
-                </StackPanel>
-            </ScrollViewer>
-        </TabItem>
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Sheet view"
+                Description="The sheet view shows a sheet with the places of its viewports in the right proportions. Add viewports to fill the sheet."
+                XamlCode="{Binding Xaml}"
+                CSharpCode="{Binding Code}">
+                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
+                <inspection:SheetView
+                    Width="{Binding Width}"
+                    Height="{x:Static media:PictureOptions.ShapeHeight}"
+                    UseLayoutRounding="False"
+                    SheetSize="{Binding SheetSize}"
+                    Viewports="{Binding Viewports}" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <controls:OptionSlider
+                            Header="Viewports"
+                            Minimum="0"
+                            Maximum="{x:Static media:SheetViewViewModel.MaximumViewportCount}"
+                            TickFrequency="1"
+                            Value="{Binding ViewportCount}" />
+                        <controls:OptionSlider
+                            Header="Width"
+                            Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                            Maximum="{x:Static media:SheetViewViewModel.MaximumWidth}"
+                            TickFrequency="20"
+                            Value="{Binding Width}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
 
-        <TabItem Header="States">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <controls:StateMatrix States="Rest">
-                    <controls:StateMatrixRow Header="Landscape">
-                        <DataTemplate>
-                            <inspection:SheetView
-                                Width="{x:Static media:SheetViewViewModel.MaximumWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                SheetSize="841,594"
-                                Viewports="{x:Static media:SheetViewViewModel.LandscapeViewports}" />
+            <controls:ControlExample
+                Header="Sheet formats"
+                Description="The whole sheet fits the picture in every format. If a viewport crosses the border of the sheet, the picture shows the part inside the sheet."
+                XamlCode="{Binding SheetsXaml}">
+                <ItemsControl ItemsSource="{Binding Sheets}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ui:AdaptiveGrid
+                                MinItemWidth="{x:Static media:PictureOptions.MinimumWidth}"
+                                ColumnSpacing="16"
+                                RowSpacing="16" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sampleData:SheetPicture">
+                            <StackPanel Spacing="8">
+                                <inspection:SheetView
+                                    Height="{x:Static media:PictureOptions.ShapeHeight}"
+                                    SheetSize="{Binding SheetSize}"
+                                    Viewports="{Binding Viewports}" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Text="{Binding Name}"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
                         </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Portrait">
-                        <DataTemplate>
-                            <inspection:SheetView
-                                Width="{x:Static media:SheetViewViewModel.MaximumWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                SheetSize="594,841"
-                                Viewports="{x:Static media:SheetViewViewModel.PortraitViewports}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Long sheet">
-                        <DataTemplate>
-                            <inspection:SheetView
-                                Width="{x:Static media:SheetViewViewModel.MaximumWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                SheetSize="2523,297"
-                                Viewports="{x:Static media:SheetViewViewModel.LongSheetViewports}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Over the border">
-                        <DataTemplate>
-                            <inspection:SheetView
-                                Width="{x:Static media:SheetViewViewModel.MaximumWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                SheetSize="841,594"
-                                Viewports="{x:Static media:SheetViewViewModel.CrossingViewports}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Without viewports">
-                        <DataTemplate>
-                            <inspection:SheetView
-                                Width="{x:Static media:SheetViewViewModel.MaximumWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                SheetSize="841,594" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Narrow">
-                        <DataTemplate>
-                            <inspection:SheetView
-                                Width="{x:Static media:PictureOptions.MinimumShapeWidth}"
-                                Height="{x:Static media:PictureOptions.ShapeHeight}"
-                                SheetSize="841,594"
-                                Viewports="{x:Static media:SheetViewViewModel.LandscapeViewports}" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                </controls:StateMatrix>
-            </ScrollViewer>
-        </TabItem>
-    </TabControl>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
 
 </UserControl>

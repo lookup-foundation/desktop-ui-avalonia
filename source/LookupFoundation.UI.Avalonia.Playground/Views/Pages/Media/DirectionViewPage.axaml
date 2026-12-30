@@ -7,116 +7,87 @@
     xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
     xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection"
     xmlns:media="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
     x:DataType="media:DirectionViewViewModel"
     d:DesignHeight="800"
     d:DesignWidth="800"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
-    <TabControl Classes="page">
-        <TabItem Header="Examples">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="16">
-                    <controls:ControlExample
-                        Header="Direction view"
-                        Description="An arrow shows where the vector in Direction points. Dashed lines connect its end with the plane of X and Y. Drag a slider to turn the arrow."
-                        XamlCode="{Binding Xaml}">
-                        <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
-                        <inspection:DirectionView
-                            Width="{Binding Width}"
-                            Height="{x:Static media:PictureOptions.LowHeight}"
-                            UseLayoutRounding="False"
-                            Direction="{Binding Direction}" />
-                        <controls:ControlExample.Options>
-                            <StackPanel Spacing="12">
-                                <controls:OptionSlider
-                                    Header="X"
-                                    Minimum="-1"
-                                    Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
-                                    SmallChange="0.02"
-                                    TickFrequency="0.2"
-                                    Value="{Binding X}" />
-                                <controls:OptionSlider
-                                    Header="Y"
-                                    Minimum="-1"
-                                    Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
-                                    SmallChange="0.02"
-                                    TickFrequency="0.2"
-                                    Value="{Binding Y}" />
-                                <controls:OptionSlider
-                                    Header="Z"
-                                    Minimum="-1"
-                                    Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
-                                    SmallChange="0.02"
-                                    TickFrequency="0.2"
-                                    Value="{Binding Z}" />
-                                <controls:OptionSlider
-                                    Header="Width"
-                                    Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
-                                    Maximum="{x:Static media:DirectionViewViewModel.MaximumWidth}"
-                                    TickFrequency="10"
-                                    Value="{Binding Width}" />
-                            </StackPanel>
-                        </controls:ControlExample.Options>
-                    </controls:ControlExample>
-                </StackPanel>
-            </ScrollViewer>
-        </TabItem>
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Direction view"
+                Description="An arrow shows where the vector in Direction points. Dashed lines connect its end with the plane of X and Y. Drag a slider to turn the arrow."
+                XamlCode="{Binding Xaml}">
+                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
+                <inspection:DirectionView
+                    Width="{Binding Width}"
+                    Height="{x:Static media:PictureOptions.LowHeight}"
+                    UseLayoutRounding="False"
+                    Direction="{Binding Direction}" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <controls:OptionSlider
+                            Header="X"
+                            Minimum="-1"
+                            Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
+                            SmallChange="0.02"
+                            TickFrequency="0.2"
+                            Value="{Binding X}" />
+                        <controls:OptionSlider
+                            Header="Y"
+                            Minimum="-1"
+                            Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
+                            SmallChange="0.02"
+                            TickFrequency="0.2"
+                            Value="{Binding Y}" />
+                        <controls:OptionSlider
+                            Header="Z"
+                            Minimum="-1"
+                            Maximum="{x:Static media:DirectionViewViewModel.MaximumCoordinate}"
+                            SmallChange="0.02"
+                            TickFrequency="0.2"
+                            Value="{Binding Z}" />
+                        <controls:OptionSlider
+                            Header="Width"
+                            Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                            Maximum="{x:Static media:DirectionViewViewModel.MaximumWidth}"
+                            TickFrequency="10"
+                            Value="{Binding Width}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
 
-        <TabItem Header="States">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <controls:StateMatrix States="Rest">
-                    <controls:StateMatrixRow Header="Along the X axis">
-                        <DataTemplate>
-                            <inspection:DirectionView
-                                Width="{x:Static media:DirectionViewViewModel.MaximumWidth}"
-                                Height="{x:Static media:PictureOptions.LowHeight}"
-                                Direction="1,0,0" />
+            <controls:ControlExample
+                Header="Special directions"
+                Description="Below the plane, the dashed line goes up from the end of the arrow. A circle with a dot points straight at you, and a circle with a cross points away from you. A zero vector has only the axes."
+                XamlCode="{Binding DirectionsXaml}">
+                <ItemsControl ItemsSource="{Binding Directions}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ui:AdaptiveGrid
+                                MinItemWidth="{x:Static media:PictureOptions.MinimumWidth}"
+                                ColumnSpacing="16"
+                                RowSpacing="16" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sampleData:DirectionPicture">
+                            <StackPanel Spacing="8">
+                                <inspection:DirectionView Height="{x:Static media:PictureOptions.LowHeight}" Direction="{Binding Direction}" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Text="{Binding Name}"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
                         </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Below the plane">
-                        <DataTemplate>
-                            <inspection:DirectionView
-                                Width="{x:Static media:DirectionViewViewModel.MaximumWidth}"
-                                Height="{x:Static media:PictureOptions.LowHeight}"
-                                Direction="-0.6,0,-0.8" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Toward you">
-                        <DataTemplate>
-                            <inspection:DirectionView
-                                Width="{x:Static media:DirectionViewViewModel.MaximumWidth}"
-                                Height="{x:Static media:PictureOptions.LowHeight}"
-                                Direction="1,-1,1" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Away from you">
-                        <DataTemplate>
-                            <inspection:DirectionView
-                                Width="{x:Static media:DirectionViewViewModel.MaximumWidth}"
-                                Height="{x:Static media:PictureOptions.LowHeight}"
-                                Direction="-1,1,-1" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Zero vector">
-                        <DataTemplate>
-                            <inspection:DirectionView
-                                Width="{x:Static media:DirectionViewViewModel.MaximumWidth}"
-                                Height="{x:Static media:PictureOptions.LowHeight}"
-                                Direction="0,0,0" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Narrow">
-                        <DataTemplate>
-                            <inspection:DirectionView
-                                Width="{x:Static media:PictureOptions.MinimumShapeWidth}"
-                                Height="{x:Static media:PictureOptions.LowHeight}"
-                                Direction="0,0.6,0.8" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                </controls:StateMatrix>
-            </ScrollViewer>
-        </TabItem>
-    </TabControl>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
 
 </UserControl>

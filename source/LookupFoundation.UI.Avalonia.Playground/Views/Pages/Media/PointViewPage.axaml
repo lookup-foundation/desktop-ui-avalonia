@@ -7,123 +7,91 @@
     xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
     xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection"
     xmlns:media="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
     x:DataType="media:PointViewViewModel"
     d:DesignHeight="800"
     d:DesignWidth="800"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
-    <TabControl Classes="page">
-        <TabItem Header="Examples">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="16">
-                    <controls:ControlExample
-                        Header="Point view"
-                        Description="A dot shows the place of Point between the axes, and a dashed line follows each coordinate. Drag a slider below zero to see the negative side of an axis. Set XText, YText, and ZText to show a unit."
-                        XamlCode="{Binding Xaml}">
-                        <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
-                        <inspection:PointView
-                            Width="{Binding Width}"
-                            Height="{x:Static media:PictureOptions.LowHeight}"
-                            UseLayoutRounding="False"
-                            Point="{Binding Point}"
-                            XText="{Binding XText}"
-                            YText="{Binding YText}"
-                            ZText="{Binding ZText}" />
-                        <controls:ControlExample.Options>
-                            <StackPanel Spacing="12">
-                                <controls:OptionSlider
-                                    Header="X"
-                                    Minimum="-30000"
-                                    Maximum="{x:Static media:PointViewViewModel.MaximumCoordinate}"
-                                    SmallChange="500"
-                                    TickFrequency="5000"
-                                    Value="{Binding X}" />
-                                <controls:OptionSlider
-                                    Header="Y"
-                                    Minimum="-30000"
-                                    Maximum="{x:Static media:PointViewViewModel.MaximumCoordinate}"
-                                    SmallChange="500"
-                                    TickFrequency="5000"
-                                    Value="{Binding Y}" />
-                                <controls:OptionSlider
-                                    Header="Z"
-                                    Minimum="-30000"
-                                    Maximum="{x:Static media:PointViewViewModel.MaximumCoordinate}"
-                                    SmallChange="500"
-                                    TickFrequency="5000"
-                                    Value="{Binding Z}" />
-                                <CheckBox Content="Texts with a unit" IsChecked="{Binding HasTexts}" />
-                                <controls:OptionSlider
-                                    Header="Width"
-                                    Minimum="{x:Static media:PointViewViewModel.MinimumWidth}"
-                                    Maximum="{x:Static media:PointViewViewModel.MaximumWidth}"
-                                    TickFrequency="20"
-                                    Value="{Binding Width}" />
-                            </StackPanel>
-                        </controls:ControlExample.Options>
-                    </controls:ControlExample>
-                </StackPanel>
-            </ScrollViewer>
-        </TabItem>
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Point view"
+                Description="A dot shows the place of Point between the axes, and a dashed line follows each coordinate. Drag a slider below zero to see the negative side of an axis. Set XText, YText, and ZText to show a unit."
+                XamlCode="{Binding Xaml}">
+                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
+                <inspection:PointView
+                    Width="{Binding Width}"
+                    Height="{x:Static media:PictureOptions.LowHeight}"
+                    UseLayoutRounding="False"
+                    Point="{Binding Point}"
+                    XText="{Binding XText}"
+                    YText="{Binding YText}"
+                    ZText="{Binding ZText}" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <controls:OptionSlider
+                            Header="X"
+                            Minimum="-30000"
+                            Maximum="{x:Static media:PointViewViewModel.MaximumCoordinate}"
+                            SmallChange="500"
+                            TickFrequency="5000"
+                            Value="{Binding X}" />
+                        <controls:OptionSlider
+                            Header="Y"
+                            Minimum="-30000"
+                            Maximum="{x:Static media:PointViewViewModel.MaximumCoordinate}"
+                            SmallChange="500"
+                            TickFrequency="5000"
+                            Value="{Binding Y}" />
+                        <controls:OptionSlider
+                            Header="Z"
+                            Minimum="-30000"
+                            Maximum="{x:Static media:PointViewViewModel.MaximumCoordinate}"
+                            SmallChange="500"
+                            TickFrequency="5000"
+                            Value="{Binding Z}" />
+                        <CheckBox Content="Texts with a unit" IsChecked="{Binding HasTexts}" />
+                        <controls:OptionSlider
+                            Header="Width"
+                            Minimum="{x:Static media:PointViewViewModel.MinimumWidth}"
+                            Maximum="{x:Static media:PointViewViewModel.MaximumWidth}"
+                            TickFrequency="20"
+                            Value="{Binding Width}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
 
-        <TabItem Header="States">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <controls:StateMatrix States="Rest">
-                    <controls:StateMatrixRow Header="Texts with a unit">
-                        <DataTemplate>
-                            <inspection:PointView
-                                Width="{x:Static media:PointViewViewModel.MaximumWidth}"
-                                Height="{x:Static media:PictureOptions.LowHeight}"
-                                Point="12450,7200,3600"
-                                XText="12450 mm"
-                                YText="7200 mm"
-                                ZText="3600 mm" />
+            <controls:ControlExample
+                Header="Special points"
+                Description="A coordinate that is too short for the scale of the picture still has a visible line. Without a text, a label shows the number."
+                XamlCode="{Binding PointsXaml}">
+                <ItemsControl ItemsSource="{Binding Points}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ui:AdaptiveGrid
+                                MinItemWidth="{x:Static media:PictureOptions.MinimumWidth}"
+                                ColumnSpacing="16"
+                                RowSpacing="16" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sampleData:PointPicture">
+                            <StackPanel Spacing="8">
+                                <inspection:PointView Height="{x:Static media:PictureOptions.LowHeight}" Point="{Binding Point}" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Text="{Binding Name}"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
                         </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Negative coordinates">
-                        <DataTemplate>
-                            <inspection:PointView
-                                Width="{x:Static media:PointViewViewModel.MaximumWidth}"
-                                Height="{x:Static media:PictureOptions.LowHeight}"
-                                Point="-12450,-7200,-3600" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Short beside long">
-                        <DataTemplate>
-                            <inspection:PointView
-                                Width="{x:Static media:PointViewViewModel.MaximumWidth}"
-                                Height="{x:Static media:PictureOptions.LowHeight}"
-                                Point="100,30000,100" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="On the ground">
-                        <DataTemplate>
-                            <inspection:PointView
-                                Width="{x:Static media:PointViewViewModel.MaximumWidth}"
-                                Height="{x:Static media:PictureOptions.LowHeight}"
-                                Point="12450,-7200,0" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Origin">
-                        <DataTemplate>
-                            <inspection:PointView
-                                Width="{x:Static media:PointViewViewModel.MaximumWidth}"
-                                Height="{x:Static media:PictureOptions.LowHeight}"
-                                Point="0,0,0" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Narrow">
-                        <DataTemplate>
-                            <inspection:PointView
-                                Width="{x:Static media:PointViewViewModel.MinimumWidth}"
-                                Height="{x:Static media:PictureOptions.LowHeight}"
-                                Point="12450,7200,3600" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                </controls:StateMatrix>
-            </ScrollViewer>
-        </TabItem>
-    </TabControl>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
 
 </UserControl>

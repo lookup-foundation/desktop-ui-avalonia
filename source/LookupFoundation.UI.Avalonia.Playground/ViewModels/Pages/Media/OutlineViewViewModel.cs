@@ -3,35 +3,36 @@ using Avalonia;
 using CommunityToolkit.Mvvm.ComponentModel;
 using LookupFoundation.UI.Avalonia.Inspection;
 using LookupFoundation.UI.Avalonia.Playground.Markup;
+using LookupFoundation.UI.Avalonia.Playground.SampleData;
 
 namespace LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media;
 
 /// <summary>
-///     Represents the view model of the outline view page: the contours of the example, its code, and the contours of the tab with the states.
+///     Represents the view model of the outline view page: the contours of the first example, the contours beside each other, and the code of the examples.
 /// </summary>
 [UsedImplicitly]
 public sealed partial class OutlineViewViewModel : ObservableObject
 {
     /// <summary>
-    ///     The smallest number of corners in the example.
+    ///     The smallest number of corners in the first example.
     /// </summary>
     /// <remarks>These corners specify the scale and the center of the picture.</remarks>
     public const double MinimumCornerCount = 4;
 
     /// <summary>
-    ///     The largest number of corners in the example.
+    ///     The largest number of corners in the first example.
     /// </summary>
     /// <remarks>In a picture with the largest width, most sides of a contour with this number of corners are too short for an arrow.</remarks>
     public const double MaximumCornerCount = 32;
 
     /// <summary>
-    ///     The largest number of openings in the example.
+    ///     The largest number of openings in the first example.
     /// </summary>
     /// <remarks>A contour with four corners has space for this number of openings beside each other.</remarks>
     public const double MaximumOpeningCount = 3;
 
     /// <summary>
-    ///     The largest width of the example in pixels.
+    ///     The largest width of the first example in pixels.
     /// </summary>
     /// <remarks>In a wider picture, the height limits the scale.</remarks>
     public const double MaximumWidth = 330;
@@ -52,53 +53,44 @@ public sealed partial class OutlineViewViewModel : ObservableObject
     private const int ArcPointCount = 17;
 
     /// <summary>
-    ///     Gets a contour with two openings that have opposite directions.
+    ///     Gets the contours beside each other: openings with opposite directions, an arc, short sides, and separate contours.
     /// </summary>
-    public static IReadOnlyList<OutlineLoop> Openings { get; } = [CreateRectangle(0, 0, 8000, 6000), CreateRectangle(1000, 1000, 2000, 4000), Reverse(CreateRectangle(5000, 1000, 2000, 4000))];
+    public IReadOnlyList<OutlinePicture> Outlines { get; } =
+    [
+        new("Openings", [CreateRectangle(0, 0, 8000, 6000), CreateRectangle(1000, 1000, 2000, 4000), Reverse(CreateRectangle(5000, 1000, 2000, 4000))]),
+        new("Arc", [CreateArch()]),
+        new("Short sides", [CreatePolygon((int)MaximumCornerCount)]),
+        new("Separate contours", [CreateRectangle(0, 0, 3000, 6000), CreateRectangle(5000, 0, 3000, 6000)])
+    ];
 
     /// <summary>
-    ///     Gets a contour with an arc.
-    /// </summary>
-    public static IReadOnlyList<OutlineLoop> Arch { get; } = [CreateArch()];
-
-    /// <summary>
-    ///     Gets a contour whose sides are too short for an arrow.
-    /// </summary>
-    public static IReadOnlyList<OutlineLoop> ShortSides { get; } = [CreatePolygon((int)MaximumCornerCount)];
-
-    /// <summary>
-    ///     Gets two contours beside each other.
-    /// </summary>
-    public static IReadOnlyList<OutlineLoop> SeparateContours { get; } = [CreateRectangle(0, 0, 3000, 6000), CreateRectangle(5000, 0, 3000, 6000)];
-
-    /// <summary>
-    ///     Gets or sets the number of corners in the example.
+    ///     Gets or sets the number of corners in the first example.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Loops), nameof(Code))]
     public partial int CornerCount { get; set; } = 8;
 
     /// <summary>
-    ///     Gets or sets the number of openings in the example.
+    ///     Gets or sets the number of openings in the first example.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Loops), nameof(Code))]
     public partial int OpeningCount { get; set; } = 1;
 
     /// <summary>
-    ///     Gets or sets the width of the example in pixels.
+    ///     Gets or sets the width of the first example in pixels.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Xaml))]
     public partial double Width { get; set; } = MaximumWidth;
 
     /// <summary>
-    ///     Gets the contours of the example: the border and its openings.
+    ///     Gets the contours of the first example: the border and its openings.
     /// </summary>
     public IReadOnlyList<OutlineLoop> Loops => [CreatePolygon(CornerCount), .. Enumerable.Range(start: 0, OpeningCount).Select(CreateOpening)];
 
     /// <summary>
-    ///     Gets the XAML of the example with the current options.
+    ///     Gets the XAML of the first example with the current options.
     /// </summary>
     public string Xaml => XamlSnippet.WriteElement("inspection:OutlineView",
     [
@@ -108,9 +100,14 @@ public sealed partial class OutlineViewViewModel : ObservableObject
     ]);
 
     /// <summary>
-    ///     Gets the C# that creates the contours of the example.
+    ///     Gets the C# that creates the contours of the first example.
     /// </summary>
     public string Code => $"Loops =\n[\n{string.Join(",\n", Loops.Select(WriteLoop))}\n];";
+
+    /// <summary>
+    ///     Gets the XAML of the contours beside each other.
+    /// </summary>
+    public string OutlinesXaml { get; } = XamlSnippet.WriteElement("inspection:OutlineView", [XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN), ("Loops", "{Binding Loops}")]);
 
     private static OutlineLoop CreatePolygon(int cornerCount)
     {

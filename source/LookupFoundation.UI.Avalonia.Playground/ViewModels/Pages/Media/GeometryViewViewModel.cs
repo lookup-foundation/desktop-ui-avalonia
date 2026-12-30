@@ -3,21 +3,16 @@ using Avalonia;
 using CommunityToolkit.Mvvm.ComponentModel;
 using LookupFoundation.UI.Avalonia.Inspection;
 using LookupFoundation.UI.Avalonia.Playground.Markup;
+using LookupFoundation.UI.Avalonia.Playground.SampleData;
 
 namespace LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media;
 
 /// <summary>
-///     Represents the view model of the geometry view page: the kind and the size of the geometry in the example, its code, and the geometries of the tab with the states.
+///     Represents the view model of the geometry view page: the kind and the size of the geometry in the first example, the geometries beside each other, and the code of the examples.
 /// </summary>
 [UsedImplicitly]
 public sealed partial class GeometryViewViewModel : ObservableObject
 {
-    /// <summary>
-    ///     The width of a geometry on the tab with the states in pixels.
-    /// </summary>
-    /// <remarks>In a wider picture, the height limits the scale of each geometry.</remarks>
-    public const double MaximumStateWidth = 280;
-
     /// <summary>
     ///     The height of the roof in millimeters.
     /// </summary>
@@ -42,7 +37,7 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     }
 
     /// <summary>
-    ///     Gets the kinds of a geometry that the example offers.
+    ///     Gets the kinds of a geometry that the first example offers.
     /// </summary>
     /// <remarks>
     ///     The largest height of the box is its length.
@@ -60,130 +55,103 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     ];
 
     /// <summary>
-    ///     Gets a box.
+    ///     Gets the geometries beside each other: boxes of extreme sizes, an open surface, a closed surface, a solid, curves, and a point.
     /// </summary>
-    public static Geometry3D Box { get; } = CreateBox(height: 2_500);
+    public IReadOnlyList<GeometryPicture> Geometries { get; } =
+    [
+        new("Box", CreateBox(height: 2_500)),
+        new("Long box", new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(100, 30000, 100))),
+        new("Box without a height", CreateBox(height: 0)),
+        new("Open mesh", CreateRoof()),
+        new("Closed mesh", CreatePyramid()),
+        new("Solid", CreateStep()),
+        new("Solid without a surface", CreateStep()) { IsSurfaceVisible = false },
+        new("Curves", CreatePipe()),
+        new("Closed curve", CreateRing()),
+        new("Point", new PointGeometry3D()),
+        new("Point without planes", new PointGeometry3D()) { ArePlanesVisible = false }
+    ];
 
     /// <summary>
-    ///     Gets a box that is much longer than wide.
-    /// </summary>
-    public static Geometry3D LongBox { get; } = new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(100, 30_000, 100));
-
-    /// <summary>
-    ///     Gets a box without a height.
-    /// </summary>
-    public static Geometry3D FlatBox { get; } = CreateBox(height: 0);
-
-    /// <summary>
-    ///     Gets a mesh with an open surface.
-    /// </summary>
-    public static Geometry3D OpenMesh { get; } = CreateRoof();
-
-    /// <summary>
-    ///     Gets a mesh with a closed surface.
-    /// </summary>
-    public static Geometry3D ClosedMesh { get; } = CreatePyramid();
-
-    /// <summary>
-    ///     Gets a solid.
-    /// </summary>
-    public static Geometry3D Solid { get; } = CreateStep();
-
-    /// <summary>
-    ///     Gets curves.
-    /// </summary>
-    public static Geometry3D Curves { get; } = CreatePipe();
-
-    /// <summary>
-    ///     Gets a closed curve.
-    /// </summary>
-    public static Geometry3D ClosedCurve { get; } = CreateRing();
-
-    /// <summary>
-    ///     Gets a point.
-    /// </summary>
-    public static Geometry3D Point { get; } = new PointGeometry3D();
-
-    /// <summary>
-    ///     Gets or sets the kind of the geometry in the example: one of <see cref="Kinds" />.
+    ///     Gets or sets the kind of the geometry in the first example: one of <see cref="Kinds" />.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Geometry), nameof(Frame), nameof(IsPoint), nameof(Xaml), nameof(Code))]
     public partial GeometryKind SelectedKind { get; set; }
 
     /// <summary>
-    ///     Gets the largest size of the geometry in the example.
+    ///     Gets the largest size of the geometry in the first example.
     /// </summary>
     /// <remarks>The frame of the picture has this size, and the geometry fills the picture.</remarks>
     [ObservableProperty]
     public partial double MaximumSize { get; private set; } = 1;
 
     /// <summary>
-    ///     Gets the step between two sizes of the geometry in the example.
+    ///     Gets the step between two sizes of the geometry in the first example.
     /// </summary>
     [ObservableProperty]
     public partial double SizeStep { get; private set; }
 
     /// <summary>
-    ///     Gets or sets the size of the geometry in the example.
+    ///     Gets or sets the size of the geometry in the first example.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Geometry), nameof(Code))]
     public partial double Size { get; set; } = 0.5;
 
     /// <summary>
-    ///     Gets or sets the opacity of the surface in the example.
+    ///     Gets or sets the opacity of the surface in the first example.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Xaml))]
     public partial double SurfaceOpacity { get; set; } = 0.8;
 
     /// <summary>
-    ///     Gets or sets a value indicating whether the example has a surface.
+    ///     Gets or sets a value indicating whether the first example has a surface.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Xaml))]
     public partial bool IsSurfaceVisible { get; set; } = true;
 
     /// <summary>
-    ///     Gets or sets a value indicating whether the example has the planes of a point.
+    ///     Gets or sets a value indicating whether the first example has the planes of a point.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Xaml))]
     public partial bool ArePlanesVisible { get; set; } = true;
 
     /// <summary>
-    ///     Gets the largest width of the example in pixels.
+    ///     Gets the largest width of the first example in pixels.
     /// </summary>
     /// <remarks>In a wider picture, the height limits the scale of the selected kind.</remarks>
     [ObservableProperty]
     public partial double MaximumWidth { get; private set; }
 
     /// <summary>
-    ///     Gets or sets the width of the example in pixels.
+    ///     Gets or sets the width of the first example in pixels.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Xaml))]
     public partial double Width { get; set; }
 
     /// <summary>
-    ///     Gets the geometry of the example.
+    ///     Gets the geometry of the first example.
     /// </summary>
     public Geometry3D Geometry => SelectedKind.Create(Size);
 
     /// <summary>
-    ///     Gets a value indicating whether the geometry of the example is a point.
+    ///     Gets a value indicating whether the geometry of the first example is a point.
     /// </summary>
     /// <remarks>A point has planes in place of a surface.</remarks>
     public bool IsPoint => Geometry is PointGeometry3D;
 
     /// <summary>
-    ///     Gets the geometry that specifies the scale of the example.
+    ///     Gets the geometry that specifies the scale of the first example.
     /// </summary>
     public Geometry3D Frame => SelectedKind.Create(MaximumSize);
 
     /// <summary>
-    ///     Gets the XAML of the example with the current options.
+    ///     Gets the XAML of the first example with the current options.
     /// </summary>
     public string Xaml => XamlSnippet.WriteElement("inspection:GeometryView",
     [
@@ -197,9 +165,14 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     ]);
 
     /// <summary>
-    ///     Gets the C# that creates the geometry of the example.
+    ///     Gets the C# that creates the geometry of the first example.
     /// </summary>
     public string Code => $"Geometry = {WriteGeometry(Size)};\nFrame = {WriteGeometry(MaximumSize)};";
+
+    /// <summary>
+    ///     Gets the XAML of the geometries beside each other: a picture with the default options, a picture without a surface, and a picture without the planes of a point.
+    /// </summary>
+    public string GeometriesXaml => string.Join(separator: '\n', Geometries.Select(WritePicture).Distinct());
 
     partial void OnSelectedKindChanged(GeometryKind value)
     {
@@ -217,6 +190,17 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     private string WriteGeometry(double size)
     {
         return SelectedKind.WriteCode(size.ToString(CultureInfo.InvariantCulture));
+    }
+
+    private static string WritePicture(GeometryPicture picture)
+    {
+        return XamlSnippet.WriteElement("inspection:GeometryView",
+        [
+            XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN),
+            ("Geometry", "{Binding Geometry}"),
+            ("SurfaceColor", picture.IsSurfaceVisible ? null : "{x:Null}"),
+            XamlSnippet.Attribute("ArePlanesVisible", picture.ArePlanesVisible, defaultValue: true)
+        ]);
     }
 
     private static BoxGeometry3D CreateBox(double height)

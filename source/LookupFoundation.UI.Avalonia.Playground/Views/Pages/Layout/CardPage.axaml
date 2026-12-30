@@ -14,121 +14,93 @@
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
-    <TabControl Classes="page">
-        <TabItem Header="Examples">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="16">
-                    <controls:ControlExample
-                        Header="Card"
-                        Description="A card groups related content on a bordered surface. Set Footer to add a darker band below the content."
-                        XamlCode="{Binding ContentXaml}">
-                        <ui:Card Footer="{Binding FooterText}">
-                            <StackPanel Spacing="4">
-                                <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding PlaceName}" />
-                                <TextBlock Text="{Binding PlaceAddress}" TextWrapping="Wrap" />
-                            </StackPanel>
-                        </ui:Card>
-                        <controls:ControlExample.Options>
-                            <CheckBox Content="Footer" IsChecked="{Binding HasFooter}" />
-                        </controls:ControlExample.Options>
-                    </controls:ControlExample>
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Card"
+                Description="A card groups related content on a bordered surface. Set Footer to add a darker band below the content."
+                XamlCode="{Binding ContentXaml}">
+                <ui:Card Footer="{Binding FooterText}">
+                    <StackPanel Spacing="4">
+                        <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding PlaceName}" />
+                        <TextBlock Text="{Binding PlaceAddress}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </ui:Card>
+                <controls:ControlExample.Options>
+                    <CheckBox Content="Footer" IsChecked="{Binding HasFooter}" />
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
 
-                    <controls:ControlExample
-                        Header="Footer from a data template"
-                        Description="Set Footer to a data object and FooterTemplate to the template that draws it. In this example, the footer shows the file attached to a comment."
-                        XamlCode="{Binding TemplateXaml}">
-                        <ui:Card Footer="{Binding Attachment}">
-                            <ui:Card.FooterTemplate>
-                                <DataTemplate x:DataType="sampleData:FileEntry">
-                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <ui:SymbolIcon Symbol="Document" />
-                                        <TextBlock Text="{Binding Name}" />
-                                        <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Details}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ui:Card.FooterTemplate>
-                            <StackPanel Spacing="4">
-                                <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding Comment.Author}" />
-                                <TextBlock Text="{Binding Comment.Text}" TextWrapping="Wrap" />
+            <controls:ControlExample
+                Header="Footer from a data template"
+                Description="Set Footer to a data object and FooterTemplate to the template that draws it. In this example, the footer shows the file attached to a comment."
+                XamlCode="{Binding TemplateXaml}">
+                <ui:Card Footer="{Binding Attachment}">
+                    <ui:Card.FooterTemplate>
+                        <DataTemplate x:DataType="sampleData:FileEntry">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ui:SymbolIcon Symbol="Document" />
+                                <TextBlock Text="{Binding Name}" />
+                                <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Details}" />
                             </StackPanel>
-                        </ui:Card>
-                    </controls:ControlExample>
+                        </DataTemplate>
+                    </ui:Card.FooterTemplate>
+                    <StackPanel Spacing="4">
+                        <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding Comment.Author}" />
+                        <TextBlock Text="{Binding Comment.Text}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </ui:Card>
+            </controls:ControlExample>
 
-                    <controls:ControlExample
-                        Header="Actions in the footer"
-                        Description="Put the actions of a card in its footer, aligned to the right with the primary action last."
-                        Output="{Binding ActionsOutput}"
-                        XamlCode="{Binding ActionsXaml}">
-                        <ui:Card>
-                            <StackPanel Spacing="4">
-                                <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding SharedFileName}" />
-                                <TextBlock Text="{Binding SharedBy}" TextWrapping="Wrap" />
-                            </StackPanel>
-                            <ui:Card.Footer>
-                                <StackPanel
-                                    HorizontalAlignment="Right"
-                                    Orientation="Horizontal"
-                                    Spacing="8">
-                                    <Button Command="{Binding DismissCommand}" Content="Dismiss" />
-                                    <!-- ReSharper disable once Xaml.StyleClassNotFound -->
-                                    <Button
-                                        Classes="accent"
-                                        Command="{Binding OpenCommand}"
-                                        Content="Open" />
+            <controls:ControlExample
+                Header="Actions in the footer"
+                Description="Put the actions of a card in its footer, aligned to the right with the primary action last."
+                Output="{Binding ActionsOutput}"
+                XamlCode="{Binding ActionsXaml}">
+                <ui:Card>
+                    <StackPanel Spacing="4">
+                        <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding SharedFileName}" />
+                        <TextBlock Text="{Binding SharedBy}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <ui:Card.Footer>
+                        <StackPanel
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal"
+                            Spacing="8">
+                            <Button Command="{Binding DismissCommand}" Content="Dismiss" />
+                            <!-- ReSharper disable once Xaml.StyleClassNotFound -->
+                            <Button
+                                Classes="accent"
+                                Command="{Binding OpenCommand}"
+                                Content="Open" />
+                        </StackPanel>
+                    </ui:Card.Footer>
+                </ui:Card>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Cards in an adaptive grid"
+                Description="Put cards in an adaptive grid to give them one width. The cards share a row and stack in one column when the page is narrow."
+                XamlCode="{Binding GridXaml}">
+                <ItemsControl ItemsSource="{Binding Cities}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ui:AdaptiveGrid MinItemWidth="200" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sampleData:City">
+                            <ui:Card VerticalAlignment="Stretch">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding Name}" />
+                                    <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Country}" />
                                 </StackPanel>
-                            </ui:Card.Footer>
-                        </ui:Card>
-                    </controls:ControlExample>
-
-                    <controls:ControlExample
-                        Header="Cards in an adaptive grid"
-                        Description="Put cards in an adaptive grid to give them one width. The cards share a row and stack in one column when the page is narrow."
-                        XamlCode="{Binding GridXaml}">
-                        <ItemsControl ItemsSource="{Binding Cities}">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <ui:AdaptiveGrid MinItemWidth="200" />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate x:DataType="sampleData:City">
-                                    <ui:Card VerticalAlignment="Stretch">
-                                        <StackPanel Spacing="4">
-                                            <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding Name}" />
-                                            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Country}" />
-                                        </StackPanel>
-                                    </ui:Card>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </controls:ControlExample>
-                </StackPanel>
-            </ScrollViewer>
-        </TabItem>
-
-        <TabItem Header="States">
-            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
-                <controls:StateMatrix States="Rest">
-                    <controls:StateMatrixRow Header="Content">
-                        <DataTemplate>
-                            <ui:Card Content="Meeting room" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Content and footer">
-                        <DataTemplate>
-                            <ui:Card Content="Meeting room" Footer="Free until 14:00" />
-                        </DataTemplate>
-                    </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Long text">
-                        <DataTemplate>
-                            <ui:Card Width="240" Footer="Free until 14:00">
-                                <TextBlock Text="Meeting room with a screen, a whiteboard, and twelve seats" TextWrapping="Wrap" />
                             </ui:Card>
                         </DataTemplate>
-                    </controls:StateMatrixRow>
-                </controls:StateMatrix>
-            </ScrollViewer>
-        </TabItem>
-    </TabControl>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
 
 </UserControl>

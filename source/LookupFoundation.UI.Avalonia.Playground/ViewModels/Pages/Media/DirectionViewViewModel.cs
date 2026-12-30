@@ -2,66 +2,84 @@ using System.Globalization;
 using Avalonia;
 using CommunityToolkit.Mvvm.ComponentModel;
 using LookupFoundation.UI.Avalonia.Playground.Markup;
+using LookupFoundation.UI.Avalonia.Playground.SampleData;
 
 namespace LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media;
 
 /// <summary>
-///     Represents the view model of the direction view page: the coordinates of the example and its XAML.
+///     Represents the view model of the direction view page: the coordinates of the first example, the directions beside each other, and the XAML of each example.
 /// </summary>
 [UsedImplicitly]
 public sealed partial class DirectionViewViewModel : ObservableObject
 {
     /// <summary>
-    ///     The largest coordinate of the direction in the example.
+    ///     The largest coordinate of the direction in the first example.
     /// </summary>
     /// <remarks>A direction with the length 1 has no larger coordinate.</remarks>
     public const double MaximumCoordinate = 1;
 
     /// <summary>
-    ///     The largest width of the example in pixels.
+    ///     The largest width of the first example in pixels.
     /// </summary>
     /// <remarks>In a wider picture, the height limits the length of the axes.</remarks>
     public const double MaximumWidth = 150;
 
     /// <summary>
-    ///     Gets or sets the X coordinate of the direction in the example.
+    ///     Gets the directions beside each other: along an axis, below the plane, toward the viewer, away from the viewer, and the zero vector.
+    /// </summary>
+    public IReadOnlyList<DirectionPicture> Directions { get; } =
+    [
+        new("Along the X axis", new Vector3D(1, 0, 0)),
+        new("Below the plane", new Vector3D(-0.6, 0, -0.8)),
+        new("Toward you", new Vector3D(1, -1, 1)),
+        new("Away from you", new Vector3D(-1, 1, -1)),
+        new("Zero vector", new Vector3D(0, 0, 0))
+    ];
+
+    /// <summary>
+    ///     Gets or sets the X coordinate of the direction in the first example.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Direction), nameof(Xaml))]
     public partial double X { get; set; }
 
     /// <summary>
-    ///     Gets or sets the Y coordinate of the direction in the example.
+    ///     Gets or sets the Y coordinate of the direction in the first example.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Direction), nameof(Xaml))]
     public partial double Y { get; set; } = 0.6;
 
     /// <summary>
-    ///     Gets or sets the Z coordinate of the direction in the example.
+    ///     Gets or sets the Z coordinate of the direction in the first example.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Direction), nameof(Xaml))]
     public partial double Z { get; set; } = 0.8;
 
     /// <summary>
-    ///     Gets or sets the width of the example in pixels.
+    ///     Gets or sets the width of the first example in pixels.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Xaml))]
     public partial double Width { get; set; } = MaximumWidth;
 
     /// <summary>
-    ///     Gets the direction of the example.
+    ///     Gets the direction of the first example.
     /// </summary>
     public Vector3D Direction => new(X, Y, Z);
 
     /// <summary>
-    ///     Gets the XAML of the example with the current options.
+    ///     Gets the XAML of the first example with the current options.
     /// </summary>
     public string Xaml => WriteView(Direction, Width);
 
-    private static string WriteView(Vector3D direction, double width)
+    /// <summary>
+    ///     Gets the XAML of the directions beside each other.
+    /// </summary>
+    public string DirectionsXaml => string.Join(separator: '\n', Directions.Select(static picture => WriteView(picture.Direction)));
+
+    private static string WriteView(Vector3D direction, double width = double.NaN)
     {
         return XamlSnippet.WriteElement("inspection:DirectionView",
         [
