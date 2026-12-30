@@ -18,10 +18,6 @@
         </Border>
     </Design.PreviewWith>
 
-    <ResourceDictionary.MergedDictionaries>
-        <inspection:GeometryViewColors />
-    </ResourceDictionary.MergedDictionaries>
-
     <ControlTheme x:Key="{x:Type inspection:GeometryView}" TargetType="inspection:GeometryView">
         <Setter Property="SurfaceColor" Value="{DynamicResource GeometryViewSurfaceColor}" />
         <Setter Property="EdgeColor" Value="{DynamicResource GeometryViewLineColor}" />

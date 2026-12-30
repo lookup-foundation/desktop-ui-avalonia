@@ -38,7 +38,7 @@ public sealed partial class PointView : Control
             XTextProperty,
             YTextProperty,
             ZTextProperty,
-            AccentBrushProperty,
+            PointBrushProperty,
             LabelBrushProperty,
             TextElement.FontFamilyProperty,
             TextElement.FontSizeProperty);
@@ -76,7 +76,7 @@ public sealed partial class PointView : Control
     ///     Gets or sets the brush of the point and of its dashed lines.
     /// </summary>
     [GeneratedStyledProperty]
-    public partial IBrush? AccentBrush { get; set; }
+    public partial IBrush? PointBrush { get; set; }
 
     /// <summary>
     ///     Gets or sets the brush of the axes and of the texts.
@@ -110,10 +110,10 @@ public sealed partial class PointView : Control
             context.DrawText(label.Text, label.Position);
         }
 
-        AxonometricAxes.DrawDashes(context, AccentBrush, layout.FirstCoordinate, layout.Foot);
-        AxonometricAxes.DrawDashes(context, AccentBrush, layout.SecondCoordinate, layout.Foot);
-        AxonometricAxes.DrawDashes(context, AccentBrush, layout.Foot, layout.Position);
-        context.DrawEllipse(AccentBrush, pen: null, layout.Position, PointRadius, PointRadius);
+        AxonometricAxes.DrawDashes(context, PointBrush, layout.FirstCoordinate, layout.Foot);
+        AxonometricAxes.DrawDashes(context, PointBrush, layout.SecondCoordinate, layout.Foot);
+        AxonometricAxes.DrawDashes(context, PointBrush, layout.Foot, layout.Position);
+        context.DrawEllipse(PointBrush, pen: null, layout.Position, PointRadius, PointRadius);
     }
 
     /// <inheritdoc />

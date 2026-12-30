@@ -20,9 +20,10 @@
 - `DirectionView` and `PointView` of `LookupFoundation.UI.Avalonia.Inspection` draw a direction and a point in a coordinate system.
 - `GeometryView` of `LookupFoundation.UI.Avalonia.Inspection` draws a box, a mesh, a solid, a curve, or a point from above.
   Its properties change the colors, the opacity of the surface, and the visible parts.
-  The default colors are shades of the accent color, with dark edges on a light surface in the light theme and light edges on a dark surface in the dark theme.
 - `OutlineView` of `LookupFoundation.UI.Avalonia.Inspection` draws an outline with its openings and the direction of each segment.
 - `SheetView` of `LookupFoundation.UI.Avalonia.Inspection` draws a sheet and its viewports to scale.
+- The pictures of a direction, a point, a geometry, an outline, and a sheet have fixed shades of blue in the light and in the dark theme.
+  An application can replace each color with a resource, for example `GeometryViewSurfaceColor`.
 - `MaterialLayersView` of `LookupFoundation.UI.Avalonia.Inspection` draws a cross section through layers of materials.
 - `SearchToolbar` is a toolbar with a header, tools, and a search.
   A narrow toolbar shows a button in place of the text box.

@@ -10,7 +10,8 @@
     </Design.PreviewWith>
 
     <ControlTheme x:Key="{x:Type inspection:OutlineView}" TargetType="inspection:OutlineView">
-        <Setter Property="AccentBrush" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+        <Setter Property="LineBrush" Value="{DynamicResource OutlineViewLineBrush}" />
+        <Setter Property="SurfaceBrush" Value="{DynamicResource OutlineViewSurfaceBrush}" />
         <Setter Property="DirectionBrush" Value="{DynamicResource TextFillColorPrimaryBrush}" />
     </ControlTheme>
 

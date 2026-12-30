@@ -129,7 +129,7 @@ public sealed class DirectionViewTests
         return new DirectionView
         {
             Direction = direction,
-            AccentBrush = Brushes.Red,
+            DirectionBrush = Brushes.Red,
             LabelBrush = Brushes.Blue
         };
     }

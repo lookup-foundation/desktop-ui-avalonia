@@ -14,7 +14,7 @@
     </Design.PreviewWith>
 
     <ControlTheme x:Key="{x:Type inspection:PointView}" TargetType="inspection:PointView">
-        <Setter Property="AccentBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+        <Setter Property="PointBrush" Value="{DynamicResource PointViewPointBrush}" />
         <Setter Property="LabelBrush" Value="{DynamicResource TextFillColorSecondaryBrush}" />
         <Setter Property="TextElement.FontSize" Value="{DynamicResource CaptionTextBlockFontSize}" />
     </ControlTheme>

@@ -12,10 +12,6 @@ namespace LookupFoundation.UI.Avalonia.Inspection;
 public sealed partial class SheetView : Control
 {
     private const double Padding = 20;
-    /// <summary>
-    ///     The opacity of the area of a viewport, the same as in an <see cref="OutlineView" />.
-    /// </summary>
-    private const double FillOpacity = 0.3;
 
     /// <summary>
     ///     The opacity of the border of the sheet.
@@ -25,7 +21,7 @@ public sealed partial class SheetView : Control
 
     static SheetView()
     {
-        AffectsRender<SheetView>(SheetSizeProperty, ViewportsProperty, AccentBrushProperty, LineBrushProperty);
+        AffectsRender<SheetView>(SheetSizeProperty, ViewportsProperty, ViewportBorderBrushProperty, ViewportBrushProperty, LineBrushProperty);
     }
 
     /// <summary>
@@ -47,10 +43,16 @@ public sealed partial class SheetView : Control
     public partial IReadOnlyList<Rect>? Viewports { get; set; }
 
     /// <summary>
-    ///     Gets or sets the brush of the viewports.
+    ///     Gets or sets the brush of the border of a viewport.
     /// </summary>
     [GeneratedStyledProperty]
-    public partial IBrush? AccentBrush { get; set; }
+    public partial IBrush? ViewportBorderBrush { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the brush of the area of a viewport.
+    /// </summary>
+    [GeneratedStyledProperty]
+    public partial IBrush? ViewportBrush { get; set; }
 
     /// <summary>
     ///     Gets or sets the brush of the border of the sheet.
@@ -80,7 +82,7 @@ public sealed partial class SheetView : Control
             foreach (var viewport in Viewports ?? [])
             {
                 var top = frame.Bottom - (viewport.Y + viewport.Height) * scale;
-                DrawViewport(context, new Rect(frame.X + viewport.X * scale, top, viewport.Width * scale, viewport.Height * scale));
+                context.DrawRectangle(ViewportBrush, new Pen(ViewportBorderBrush), new Rect(frame.X + viewport.X * scale, top, viewport.Width * scale, viewport.Height * scale));
             }
         }
     }
@@ -89,15 +91,5 @@ public sealed partial class SheetView : Control
     protected override AutomationPeer OnCreateAutomationPeer()
     {
         return new PictureAutomationPeer(this);
-    }
-
-    private void DrawViewport(DrawingContext context, Rect bounds)
-    {
-        using (context.PushOpacity(FillOpacity))
-        {
-            context.DrawRectangle(AccentBrush, pen: null, bounds);
-        }
-
-        context.DrawRectangle(new Pen(AccentBrush), bounds);
     }
 }

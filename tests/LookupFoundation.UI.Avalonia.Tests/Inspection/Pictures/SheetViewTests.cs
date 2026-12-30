@@ -60,7 +60,8 @@ public sealed class SheetViewTests
         {
             SheetSize = new Size(841, 594),
             Viewports = viewports,
-            AccentBrush = Brushes.Red
+            ViewportBorderBrush = Brushes.Red,
+            ViewportBrush = Brushes.Red
         };
     }
 }

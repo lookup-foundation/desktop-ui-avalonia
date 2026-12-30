@@ -10,7 +10,8 @@
     </Design.PreviewWith>
 
     <ControlTheme x:Key="{x:Type inspection:SheetView}" TargetType="inspection:SheetView">
-        <Setter Property="AccentBrush" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+        <Setter Property="ViewportBorderBrush" Value="{DynamicResource SheetViewViewportBorderBrush}" />
+        <Setter Property="ViewportBrush" Value="{DynamicResource SheetViewViewportBrush}" />
         <Setter Property="LineBrush" Value="{DynamicResource TextFillColorPrimaryBrush}" />
     </ControlTheme>
 
