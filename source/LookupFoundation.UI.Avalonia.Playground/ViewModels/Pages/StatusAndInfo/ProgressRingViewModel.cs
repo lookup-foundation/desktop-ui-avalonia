@@ -94,6 +94,13 @@ public sealed partial class ProgressRingViewModel : ObservableObject
         ("Background", HasTrack ? "{DynamicResource ControlStrongStrokeColorDisabledBrush}" : null)
     ]);
 
+    /// <summary>
+    ///     Gets the XAML of the rings with a value.
+    /// </summary>
+    public string VariantsXaml { get; } = string.Join(separator: '\n',
+        XamlSnippet.WriteElement("ui:ProgressRing", [("IsIndeterminate", "False"), ("Value", "60")]),
+        XamlSnippet.WriteElement("ui:ProgressRing", [("IsIndeterminate", "False"), ("Value", "60"), ("Background", "{DynamicResource ControlStrongStrokeColorDisabledBrush}")]));
+
     [RelayCommand]
     private async Task SaveAsync()
     {

@@ -103,4 +103,9 @@ public sealed partial class ToolTipViewModel : ObservableObject
         ("ToolTip.Tip", "The file is shared. Ask the owner to delete it."),
         XamlSnippet.Attribute("ToolTip.ShowOnDisabled", IsShownOnDisabled, defaultValue: false)
     ]);
+
+    /// <summary>
+    ///     Gets the XAML of the button whose tooltip has a long text.
+    /// </summary>
+    public string LongTextXaml { get; } = XamlSnippet.WriteElement("Button", [("Content", "Save"), ("ToolTip.Tip", "Save the document under its current name. Use Save as to make a copy under a new name.")]);
 }

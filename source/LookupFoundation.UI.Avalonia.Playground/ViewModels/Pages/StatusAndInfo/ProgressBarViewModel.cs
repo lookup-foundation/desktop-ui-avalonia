@@ -78,4 +78,11 @@ public sealed partial class ProgressBarViewModel : ObservableObject
         XamlSnippet.Attribute("ShowProgressText", IsProgressTextVisible, defaultValue: false),
         ("ProgressTextFormat", IsProgressTextVisible && TextFormat != DefaultTextFormat ? $"{{}}{TextFormat}" : null)
     ]);
+
+    /// <summary>
+    ///     Gets the XAML of the indeterminate bar and the vertical bar.
+    /// </summary>
+    public string VariantsXaml { get; } = string.Join(separator: '\n',
+        XamlSnippet.WriteElement("ProgressBar", [("IsIndeterminate", "True")]),
+        XamlSnippet.WriteElement("ProgressBar", [("Orientation", "Vertical"), ("Value", "60")]));
 }

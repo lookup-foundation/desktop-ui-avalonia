@@ -65,6 +65,13 @@ public sealed partial class EmptyStateViewModel : ObservableObject
         WriteIcon("Document"),
         XamlSnippet.WriteElement("Button", [("Content", "Open document"), ("Command", "{Binding OpenDocumentCommand}")]));
 
+    /// <summary>
+    ///     Gets the XAML of the empty states with short and long texts.
+    /// </summary>
+    public string VariantsXaml { get; } = string.Join(separator: '\n',
+        XamlSnippet.WriteElement("ui:EmptyState", [("Header", "No comments yet")]),
+        XamlSnippet.WriteElement("ui:EmptyState", [("Header", "No results in the selected folder"), ("Description", "Check the spelling, or clear the filter to search every folder.")]));
+
     [RelayCommand]
     private void OpenDocument()
     {
