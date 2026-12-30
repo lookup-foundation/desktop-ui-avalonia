@@ -85,6 +85,19 @@ public sealed class ValueTemplatesTests
     }
 
     [Test]
+    public async Task Content_ThousandsOfLines_SeparatesTheThousands()
+    {
+        // Arrange
+        var control = CreateControl(new TextValue($"First{new string('\n', 1500)}"));
+
+        // Act
+        using var window = ControlWindow.Show(control);
+
+        // Assert
+        await Assert.That(ReadVisibleText(control)).IsEqualTo($"+{1500:N0} lines First");
+    }
+
+    [Test]
     public async Task Content_MissingValue_HasTheLookOfItsKind()
     {
         // Arrange
