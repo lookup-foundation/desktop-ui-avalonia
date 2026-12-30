@@ -1,0 +1,111 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls">
+
+    <Design.PreviewWith>
+        <Border Width="320" Padding="20">
+            <controls:KeyValueList>
+                <controls:KeyValueItem Key="Name" Value="Meeting room" />
+                <controls:KeyValueItem Key="Area" Value="24.38 m²" />
+                <controls:KeyValueItem IsLoading="True" Key="Temperature" />
+            </controls:KeyValueList>
+        </Border>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="KeyValueItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="KeyValueItemKeyForeground" ResourceKey="TextFillColorSecondaryBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="KeyValueItemForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="KeyValueItemKeyForeground" ResourceKey="TextFillColorSecondaryBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Thickness x:Key="KeyValueItemPadding">0,4</Thickness>
+    <x:Double x:Key="KeyValueItemColumnSpacing">12</x:Double>
+
+    <ControlTheme x:Key="{x:Type controls:KeyValueItem}" TargetType="controls:KeyValueItem">
+        <Setter Property="Foreground" Value="{DynamicResource KeyValueItemForeground}" />
+        <Setter Property="Padding" Value="{DynamicResource KeyValueItemPadding}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Grid
+                        Name="PART_Layout"
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="{DynamicResource KeyValueItemColumnSpacing}"
+                        RowDefinitions="Auto,Auto">
+                        <TextBlock
+                            Name="PART_KeyText"
+                            AutomationProperties.AccessibilityView="Content"
+                            Foreground="{DynamicResource KeyValueItemKeyForeground}"
+                            Text="{TemplateBinding Key}"
+                            TextWrapping="Wrap" />
+                        <Panel Name="ValuePanel" Grid.Column="1">
+                            <SelectableTextBlock
+                                Name="PART_ValueText"
+                                AutomationProperties.AccessibilityView="Content"
+                                AutomationProperties.LabeledBy="{Binding #PART_KeyText}"
+                                Text="{TemplateBinding Value}"
+                                TextWrapping="Wrap" />
+                            <controls:Skeleton Name="ValueSkeleton" IsVisible="False" />
+                        </Panel>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:stacked">
+            <Style Selector="^ /template/ TextBlock#PART_KeyText">
+                <Setter Property="Grid.ColumnSpan" Value="2" />
+            </Style>
+            <Style Selector="^ /template/ Panel#ValuePanel">
+                <Setter Property="Grid.Row" Value="1" />
+                <Setter Property="Grid.Column" Value="0" />
+                <Setter Property="Grid.ColumnSpan" Value="2" />
+            </Style>
+        </Style>
+
+        <!-- The hidden text gives the skeleton the height of a line -->
+        <Style Selector="^:loading">
+            <Style Selector="^ /template/ SelectableTextBlock#PART_ValueText">
+                <Setter Property="AutomationProperties.AccessibilityView" Value="Raw" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="IsHitTestVisible" Value="False" />
+                <Setter Property="Opacity" Value="0" />
+            </Style>
+            <Style Selector="^ /template/ controls|Skeleton#ValueSkeleton">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type controls:KeyValueList}" TargetType="controls:KeyValueList">
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate>
+                <controls:KeyValueListPanel />
+            </ItemsPanelTemplate>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

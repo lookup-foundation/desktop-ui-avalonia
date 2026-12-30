@@ -37,6 +37,18 @@
             </ui:VirtualizingItemsControl.ItemTemplate>
         </ui:VirtualizingItemsControl>
 
+        <ui:KeyValueList x:Name="PlanetFacts">
+            <ui:KeyValueList.ItemContainerTheme>
+                <ControlTheme
+                    x:DataType="sampleData:Planet"
+                    BasedOn="{StaticResource {x:Type ui:KeyValueItem}}"
+                    TargetType="ui:KeyValueItem">
+                    <Setter Property="Key" Value="{Binding Name}" />
+                    <Setter Property="Value" Value="{Binding MoonCount}" />
+                </ControlTheme>
+            </ui:KeyValueList.ItemContainerTheme>
+        </ui:KeyValueList>
+
         <TableView x:Name="PlanetTable" Height="240">
             <TableView.Columns>
                 <TableViewColumn

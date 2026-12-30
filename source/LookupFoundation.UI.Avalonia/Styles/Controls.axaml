@@ -4,6 +4,7 @@
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceInclude Source="/Styles/Controls/Chrome/WindowDrawnDecorations.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Collections/KeyValueList.axaml" />
         <ResourceInclude Source="/Styles/Controls/Dialogs/ContentDialog.axaml" />
         <ResourceInclude Source="/Styles/Controls/Icons/FontIcon.axaml" />
         <ResourceInclude Source="/Styles/Controls/Icons/ImageIcon.axaml" />
