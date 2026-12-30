@@ -21,8 +21,8 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///     </para>
 ///     <para>
 ///         A <see cref="SettingsCard" /> item is its own container.
-///         An item template that builds a <see cref="SettingsCard" /> receives the same look.
-///         The nested look is <see cref="ItemsControl.ItemContainerTheme" />: a card without corners, with a separator above it, indented under the header text.
+///         An item template that builds a <see cref="SettingsCard" /> receives the same style.
+///         The nested style is <see cref="ItemsControl.ItemContainerTheme" />: a card without corners, with a separator above it, indented under the header text.
 ///     </para>
 /// </remarks>
 /// <example>

@@ -76,7 +76,7 @@ public sealed class OutlineViewTests
         await Assert.That(pixels).IsEqualTo(count);
     }
 
-    // Without a brush for the contours, only the arrows are visible
+    // Without a brush for the loops, only the arrows are visible
     private static OutlineView CreateArrows(params OutlineLoop[] loops)
     {
         return new OutlineView { Loops = loops, DirectionBrush = Brushes.Red };

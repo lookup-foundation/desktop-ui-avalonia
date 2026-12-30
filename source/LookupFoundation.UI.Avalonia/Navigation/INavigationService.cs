@@ -10,7 +10,7 @@ namespace LookupFoundation.UI.Avalonia.Navigation;
 ///     The window that owns the <see cref="NavigationPage" /> passes it to <see cref="SetHost" /> once.
 ///     Every member runs on the UI thread.
 ///     If a page fails to build, the operation task fails with the exception.
-///     The visible page, <see cref="CurrentItem" />, and <see cref="Breadcrumbs" /> then stay unchanged.
+///     The visible page, <see cref="CurrentItem" />, and <see cref="Breadcrumbs" /> then don't change.
 ///     The navigation page cancels a navigation when the visible page sets <see cref="NavigatingFromEventArgs.Cancel" /> or when another transition of the navigation page runs.
 ///     A canceled navigation completes its task and changes nothing.
 /// </remarks>

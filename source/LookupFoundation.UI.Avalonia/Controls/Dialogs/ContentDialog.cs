@@ -264,7 +264,7 @@ public partial class ContentDialog : ContentControl
     public partial bool IsSecondaryButtonEnabled { get; set; }
 
     /// <summary>
-    ///     Gets or sets the button that has the accent look and that Enter presses.
+    ///     Gets or sets the button that has the accent style and that Enter presses.
     /// </summary>
     /// <value>Defaults to <see cref="ContentDialogButton.None" />.</value>
     /// <remarks>Enter doesn't press a disabled or a hidden default button.</remarks>

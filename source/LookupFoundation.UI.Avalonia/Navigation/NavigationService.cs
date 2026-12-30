@@ -13,7 +13,7 @@ namespace LookupFoundation.UI.Avalonia.Navigation;
 /// <remarks>
 ///     <para>
 ///         Operations run one at a time: an operation that starts during another waits for it to complete.
-///         The navigation page ignores a request that arrives during a transition.
+///         The navigation page ignores a request during a transition.
 ///         The service runs the waiting request after the transition.
 ///     </para>
 ///     <para>
@@ -361,7 +361,7 @@ public sealed class NavigationService(INavigationPageFactory pageFactory) : INav
 
         if (content is not Page && content.Parent is ContentPage previousPage)
         {
-            // The control can belong to one page at a time.
+            // The control can have only one parent page.
             // A page removed from the stack releases it.
             previousPage.Content = null;
         }

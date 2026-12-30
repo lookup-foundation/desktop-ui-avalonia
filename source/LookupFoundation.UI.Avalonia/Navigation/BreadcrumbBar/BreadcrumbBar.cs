@@ -16,7 +16,7 @@ namespace LookupFoundation.UI.Avalonia.Navigation;
 ///     </para>
 ///     <para>
 ///         When the entries don't fit, the leading entries move into a flyout that an ellipsis entry at the start of the row opens.
-///         The last entry stays visible.
+///         The last entry is always visible.
 ///         The ellipsis appears only when the hidden entries are wider than the ellipsis itself.
 ///     </para>
 ///     <para>

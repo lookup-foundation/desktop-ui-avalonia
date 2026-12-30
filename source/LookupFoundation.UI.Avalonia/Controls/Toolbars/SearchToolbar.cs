@@ -88,7 +88,7 @@ public partial class SearchToolbar : HeaderedContentControl
     public partial string? SearchToolTip { get; set; }
 
     /// <summary>
-    ///     Gets or sets a value indicating whether the search takes the place of the header and the tools.
+    ///     Gets or sets a value indicating whether the search box has the complete width of the toolbar and hides the header and the tools.
     /// </summary>
     [GeneratedStyledProperty(DefaultBindingMode = BindingMode.TwoWay)]
     public partial bool IsSearchOpen { get; set; }

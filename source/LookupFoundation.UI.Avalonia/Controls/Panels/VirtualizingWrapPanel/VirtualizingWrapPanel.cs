@@ -469,7 +469,7 @@ public sealed partial class VirtualizingWrapPanel : VirtualizingPanel
             return null;
         }
 
-        // The element stays out of the realized elements until a measure pass realizes its index and adopts it.
+        // The element is absent from the realized elements until a measure pass realizes its index and adopts it.
         var element = GetOrCreateElement(items, index);
         var upfront = GetUpfrontKnownItemSize();
         element.Measure(upfront ?? Size.Infinity);
@@ -487,7 +487,7 @@ public sealed partial class VirtualizingWrapPanel : VirtualizingPanel
         InvalidateMeasure();
         layoutManager.ExecuteLayoutPass();
 
-        // An element that no measure pass adopted would stay a child at its estimated position, over the realized elements.
+        // An element that no measure pass adopted would remain a child at its estimated position, over the realized elements.
         if (element == _scrollToElement)
         {
             _scrollToElement = null;
@@ -1012,7 +1012,7 @@ public sealed partial class VirtualizingWrapPanel : VirtualizingPanel
     /// </summary>
     /// <remarks>
     ///     The work is proportional to the removed items, not to the list.
-    ///     An equal item that stays in the list loses its cached size too.
+    ///     An equal item that remains in the list loses its cached size too.
     ///     The panel measures it again when it is realized.
     /// </remarks>
     private void RemoveCachedSizes(IList removedItems)

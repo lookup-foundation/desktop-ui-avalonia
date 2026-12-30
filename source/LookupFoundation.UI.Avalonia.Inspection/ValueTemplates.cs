@@ -4,7 +4,7 @@ using Avalonia.Controls.Templates;
 namespace LookupFoundation.UI.Avalonia.Inspection;
 
 /// <summary>
-///     Represents the data template that shows an <see cref="FormattedValue" /> in the look of its type.
+///     Represents the data template that shows a <see cref="FormattedValue" /> in the style of its type.
 /// </summary>
 /// <remarks>
 ///     The data templates of an application contain one instance.

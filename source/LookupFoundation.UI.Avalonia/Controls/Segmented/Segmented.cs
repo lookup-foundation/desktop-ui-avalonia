@@ -89,7 +89,7 @@ public sealed partial class Segmented : SelectingItemsControl
     /// <inheritdoc />
     public override bool UpdateSelectionFromEvent(Control container, RoutedEventArgs eventArgs)
     {
-        // Ctrl or Cmd toggles a segment: a toggle of the selected segment clears the selection and selects the first segment in its place
+        // Ctrl or Cmd toggles a segment: a toggle of the selected segment clears the selection and selects the first segment
         var isToggledOff = IndexFromContainer(container) == SelectedIndex && ItemSelectionEventTriggers.HasToggleSelectionModifier(container, eventArgs);
 
         return !isToggledOff && base.UpdateSelectionFromEvent(container, eventArgs);

@@ -16,7 +16,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 /// <remarks>
 ///     <para>
 ///         The info bar takes no space while <see cref="IsOpen" /> is <see langword="false" /> (the default).
-///         It stays in the layout where it is placed and pushes the content after it down when it opens.
+///         It is a part of the layout and moves the content after it down when it opens.
 ///     </para>
 ///     <para>
 ///         The title, the message, and the action button share a row when they fit the width and stack in a column otherwise.

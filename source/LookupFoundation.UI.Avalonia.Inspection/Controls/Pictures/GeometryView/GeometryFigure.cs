@@ -8,7 +8,7 @@ namespace LookupFoundation.UI.Avalonia.Inspection;
 internal enum GeometryPart
 {
     /// <summary>
-    ///     The sides of a box, a mesh, the faces of a solid, or the tube around a curve.
+    ///     The faces of a box or a solid, a mesh, or the tube around a curve.
     /// </summary>
     Surface,
 
@@ -87,7 +87,7 @@ internal sealed record TubeFigure(IReadOnlyList<Vector3D[]> Lines, double? Diame
 internal sealed record EdgesFigure(GeometryPart Part, IReadOnlyList<Vector3D[]> Lines) : GeometryFigure(Part);
 
 /// <summary>
-///     Represents the sides of the triangles of a surface.
+///     Represents the edges of the triangles of a surface.
 /// </summary>
 /// <param name="Corners">The corners of the triangles, three for each one.</param>
 internal sealed record TrianglesFigure(Vector3D[] Corners) : GeometryFigure(GeometryPart.Mesh);

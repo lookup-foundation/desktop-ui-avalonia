@@ -17,7 +17,7 @@ namespace LookupFoundation.UI.Avalonia.Navigation;
 /// </summary>
 /// <remarks>
 ///     <para>
-///         The menu belongs in the drawer of a <see cref="DrawerPage" />.
+///         The menu is for the drawer of a <see cref="DrawerPage" />.
 ///         While the drawer shows its compact rail, the menu lists only the top-level entries.
 ///         It highlights the category of a selected nested entry.
 ///     </para>

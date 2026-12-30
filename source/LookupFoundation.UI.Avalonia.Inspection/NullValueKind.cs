@@ -1,7 +1,7 @@
 namespace LookupFoundation.UI.Avalonia.Inspection;
 
 /// <summary>
-///     Determines the look of a missing value.
+///     Determines the style of a missing value.
 /// </summary>
 [PublicAPI]
 public enum NullValueKind
@@ -12,7 +12,7 @@ public enum NullValueKind
     Object,
 
     /// <summary>
-    ///     Shows a missing text or a missing number as a quiet text.
+    ///     Shows a missing text or a missing number in the secondary text color.
     /// </summary>
     Text,
 

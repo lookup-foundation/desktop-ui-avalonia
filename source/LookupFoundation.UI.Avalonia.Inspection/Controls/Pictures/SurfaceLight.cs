@@ -4,12 +4,12 @@ using Avalonia.Media;
 namespace LookupFoundation.UI.Avalonia.Inspection;
 
 /// <summary>
-///     Calculates the shades of the sides of a geometry.
+///     Calculates the shades of the faces of a geometry.
 /// </summary>
 internal static class SurfaceLight
 {
     /// <summary>
-    ///     The tone of the darkest visible side of a box in relation to its top.
+    ///     The tone of the darkest visible face of a box in relation to its top.
     /// </summary>
     public const double DarkestTone = 0.675;
 
@@ -25,8 +25,8 @@ internal static class SurfaceLight
     ///     Gets the unit vector to the light.
     /// </summary>
     /// <remarks>
-    ///     With this direction, the tones of the three visible sides of a box have equal steps.
-    ///     The contrast between two neighboring sides of a solid with the default color is at least 1.25:1 in both themes.
+    ///     With this direction, the tones of the three visible faces of a box have equal steps.
+    ///     The contrast between two neighboring faces of a solid with the default color is at least 1.25:1 in both themes.
     /// </remarks>
     private static Vector3D LightDirection { get; } = Vector3D.Normalize(new Vector3D(0, -1, 2));
 

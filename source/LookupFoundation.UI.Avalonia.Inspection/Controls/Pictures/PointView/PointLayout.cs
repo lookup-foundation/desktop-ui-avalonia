@@ -3,7 +3,7 @@ using Avalonia;
 namespace LookupFoundation.UI.Avalonia.Inspection;
 
 /// <summary>
-///     Represents the places of the parts of a <see cref="PointView" />.
+///     Represents the positions of the parts of a <see cref="PointView" />.
 /// </summary>
 internal sealed record PointLayout
 {
@@ -13,22 +13,22 @@ internal sealed record PointLayout
     public required AxonometricProjection Axes { get; init; }
 
     /// <summary>
-    ///     Gets the place of the point.
+    ///     Gets the position of the point.
     /// </summary>
-    public required Point Place { get; init; }
+    public required Point Position { get; init; }
 
     /// <summary>
-    ///     Gets the place of the point on the horizontal plane of the origin.
+    ///     Gets the position of the point on the horizontal plane of the origin.
     /// </summary>
     public required Point Foot { get; init; }
 
     /// <summary>
-    ///     Gets the place of the first coordinate on its axis.
+    ///     Gets the position of the first coordinate on its axis.
     /// </summary>
     public required Point FirstCoordinate { get; init; }
 
     /// <summary>
-    ///     Gets the place of the second coordinate on its axis.
+    ///     Gets the position of the second coordinate on its axis.
     /// </summary>
     public required Point SecondCoordinate { get; init; }
 

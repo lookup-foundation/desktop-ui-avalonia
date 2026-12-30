@@ -3,10 +3,10 @@ using Avalonia;
 namespace LookupFoundation.UI.Avalonia.Inspection;
 
 /// <summary>
-///     Converts the points of the model to the places of an axonometric drawing.
+///     Converts the points of the model to the positions in an axonometric drawing.
 /// </summary>
 /// <param name="Scale">The length of an axis of the model with the length 1.</param>
-/// <param name="Origin">The place of the origin of the model.</param>
+/// <param name="Origin">The position of the origin of the model.</param>
 internal readonly record struct AxonometricProjection(double Scale, Point Origin)
 {
     /// <summary>
@@ -18,7 +18,7 @@ internal readonly record struct AxonometricProjection(double Scale, Point Origin
     ///     Converts a point.
     /// </summary>
     /// <param name="point">The point of the model.</param>
-    /// <returns>The place with its depth. A nearer place has a greater depth.</returns>
+    /// <returns>The position with its depth. A nearer position has a greater depth.</returns>
     /// <remarks>The three axes of the model have equal lengths in the drawing. The depth has the same scale as a vector that is perpendicular to the direction to the viewer.</remarks>
     public Vector3D Project(Vector3D point)
     {
@@ -33,7 +33,7 @@ internal readonly record struct AxonometricProjection(double Scale, Point Origin
     ///     Converts the points of a line.
     /// </summary>
     /// <param name="line">The points of the model.</param>
-    /// <returns>The places with their depths.</returns>
+    /// <returns>The positions with their depths.</returns>
     public Vector3D[] ProjectLine(Vector3D[] line)
     {
         return Array.ConvertAll(line, Project);

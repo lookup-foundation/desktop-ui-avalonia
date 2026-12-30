@@ -6,9 +6,9 @@ using Avalonia.Media;
 namespace LookupFoundation.UI.Avalonia.Inspection;
 
 /// <summary>
-///     Represents a picture of closed contours with the directions of their segments.
+///     Represents a picture of closed loops with the directions of their segments.
 /// </summary>
-/// <remarks>A contour inside another one is an opening.</remarks>
+/// <remarks>A loop inside another one is an opening.</remarks>
 [PublicAPI]
 public sealed partial class OutlineView : Control
 {
@@ -22,18 +22,18 @@ public sealed partial class OutlineView : Control
     }
 
     /// <summary>
-    ///     Gets or sets the contours.
+    ///     Gets or sets the loops.
     /// </summary>
     /// <value>Defaults to <see langword="null" />: the control draws nothing.</value>
     /// <remarks>
-    ///     The scale of the picture depends on the contours.
-    ///     A contour with less than three points has no area, and the picture doesn't contain it.
+    ///     The scale of the picture depends on the loops.
+    ///     A loop with less than three points has no area, and the picture doesn't contain it.
     /// </remarks>
     [GeneratedStyledProperty]
     public partial IReadOnlyList<OutlineLoop>? Loops { get; set; }
 
     /// <summary>
-    ///     Gets or sets the brush of the contours and of the area between them.
+    ///     Gets or sets the brush of the loops and of the area between them.
     /// </summary>
     [GeneratedStyledProperty]
     public partial IBrush? AccentBrush { get; set; }
@@ -96,8 +96,8 @@ public sealed partial class OutlineView : Control
             return;
         }
 
-        var (place, index) = segment.FindPlace(length / 2);
-        context.DrawDirection(DirectionBrush, place, segment[index + 1] - segment[index], ArrowExtensions.VectorThickness, isTowardViewer: false);
+        var (position, index) = segment.FindPosition(length / 2);
+        context.DrawDirection(DirectionBrush, position, segment[index + 1] - segment[index], ArrowExtensions.VectorThickness, isTowardViewer: false);
     }
 
     private Matrix CreateTransform(IReadOnlyList<Point[]> contours)
@@ -110,7 +110,7 @@ public sealed partial class OutlineView : Control
         var area = new Rect(Padding, Padding, Math.Max(Bounds.Width - 2 * Padding, 0), Math.Max(Bounds.Height - 2 * Padding, 0));
         var scale = Math.Min(GetScale(area.Width, bounds.Width), GetScale(area.Height, bounds.Height));
 
-        // The points of a contour can have the same place
+        // The points of a loop can have the same position
         if (double.IsInfinity(scale))
         {
             scale = 1;

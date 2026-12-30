@@ -11,7 +11,7 @@ namespace LookupFoundation.UI.Avalonia.Inspection;
 /// <summary>
 ///     Represents a picture of a cross section through layers of materials.
 /// </summary>
-/// <remarks>The width of a layer is proportional to its thickness. A layer that is too thin for the scale of the picture has a visible width.</remarks>
+/// <remarks>The width of a layer is proportional to its thickness. A thin layer has a minimum width.</remarks>
 [PublicAPI]
 public sealed partial class MaterialLayersView : Control
 {
@@ -26,7 +26,7 @@ public sealed partial class MaterialLayersView : Control
     private const double LayoutTolerance = 0.01;
 
     /// <summary>
-    ///     The width of a layer that is too thin for the scale of the picture.
+    ///     The minimum width of a layer.
     /// </summary>
     private const double MinLayerWidth = 6;
 
@@ -44,20 +44,20 @@ public sealed partial class MaterialLayersView : Control
     }
 
     /// <summary>
-    ///     Gets or sets the layers from the left side to the right side.
+    ///     Gets or sets the layers from left to right.
     /// </summary>
     /// <value>Defaults to <see langword="null" />: the control draws nothing.</value>
     [GeneratedStyledProperty]
     public partial IReadOnlyList<MaterialLayer>? Layers { get; set; }
 
     /// <summary>
-    ///     Gets or sets the text below the first layer, for example the name of its side.
+    ///     Gets or sets the text below the first layer, for example the name of its outer face.
     /// </summary>
     [GeneratedStyledProperty]
     public partial string? StartText { get; set; }
 
     /// <summary>
-    ///     Gets or sets the text below the last layer, for example the name of its side.
+    ///     Gets or sets the text below the last layer, for example the name of its outer face.
     /// </summary>
     [GeneratedStyledProperty]
     public partial string? EndText { get; set; }
@@ -119,7 +119,7 @@ public sealed partial class MaterialLayersView : Control
     /// </summary>
     /// <param name="layers">The layers.</param>
     /// <param name="size">The size of the picture.</param>
-    /// <returns>The label of the first side, the total thickness, and the label of the last side.</returns>
+    /// <returns>The label of the first face, the total thickness, and the label of the last face.</returns>
     internal IReadOnlyList<PictureLabel> CreateLabels(IReadOnlyList<MaterialLayer> layers, Size size)
     {
         var area = GetArea(size);

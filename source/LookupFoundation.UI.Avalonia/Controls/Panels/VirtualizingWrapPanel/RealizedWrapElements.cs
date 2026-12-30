@@ -353,7 +353,7 @@ internal sealed class RealizedWrapElements
     /// <summary>
     ///     Recycles the realized elements before the specified source-collection index.
     /// </summary>
-    /// <param name="index">The index of the first item that stays realized.</param>
+    /// <param name="index">The index of the first item that remains realized.</param>
     /// <param name="recycleElement">The action that recycles an element at its source-collection index.</param>
     public void RecycleElementsBefore(int index, Action<Control, int> recycleElement)
     {
@@ -388,7 +388,7 @@ internal sealed class RealizedWrapElements
     /// <summary>
     ///     Recycles the realized elements after the specified source-collection index.
     /// </summary>
-    /// <param name="index">The index of the last item that stays realized.</param>
+    /// <param name="index">The index of the last item that remains realized.</param>
     /// <param name="recycleElement">The action that recycles an element at its source-collection index.</param>
     public void RecycleElementsAfter(int index, Action<Control, int> recycleElement)
     {

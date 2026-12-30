@@ -20,7 +20,7 @@ namespace ProCharts.Avalonia;
 ///     <para>
 ///         A chart whose only series is a <see cref="ChartSeriesKind.Column" /> or a <see cref="ChartSeriesKind.Bar" /> series has an item for each number.
 ///         The axis of the numbers starts at zero.
-///         An item takes the pointer over its full slot: a click above a low column clicks that column.
+///         The hit area of an item is its complete slot: a click above a low column clicks that column.
 ///     </para>
 ///     <para>
 ///         If <see cref="IsItemClickEnabled" /> is <see langword="true" />, a click, Enter, and Space on an item raise <see cref="ItemClicked" />.

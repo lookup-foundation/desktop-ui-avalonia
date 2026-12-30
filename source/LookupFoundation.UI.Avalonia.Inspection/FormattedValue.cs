@@ -6,7 +6,7 @@ namespace LookupFoundation.UI.Avalonia.Inspection;
 /// <remarks>
 ///     A value is immutable.
 ///     Two values of one type with equal members are equal.
-///     <see cref="ValueTemplates" /> selects the look of a value by its type.
+///     <see cref="ValueTemplates" /> selects the data template of a value by its type.
 /// </remarks>
 [PublicAPI]
 public abstract record FormattedValue
