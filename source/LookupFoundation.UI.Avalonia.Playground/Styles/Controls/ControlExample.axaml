@@ -119,7 +119,7 @@
                                 BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
                                 BorderThickness="1,0,0,0"
                                 IsVisible="{TemplateBinding Options, Converter={x:Static ObjectConverters.IsNotNull}}">
-                                <ContentPresenter VerticalAlignment="Center" Content="{TemplateBinding Options}" />
+                                <ContentPresenter VerticalAlignment="Top" Content="{TemplateBinding Options}" />
                             </Border>
 
                             <DockPanel
