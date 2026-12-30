@@ -170,6 +170,8 @@ public sealed partial class Segmented : SelectingItemsControl
 
         if (change.Property == SelectedIndexProperty)
         {
+            MarkSegmentWithoutContainer(change.GetOldValue<int>(), isSelected: false);
+            MarkSegmentWithoutContainer(change.GetNewValue<int>(), isSelected: true);
             InvalidateArrange();
         }
         else if (change.Property == OrientationProperty)
@@ -181,6 +183,23 @@ public sealed partial class Segmented : SelectingItemsControl
                     segmentedItem.UpdateOrientation(Orientation);
                 }
             }
+        }
+    }
+
+    /// <summary>
+    ///     Marks an inline segment while the control has no containers, for example in a closed flyout.
+    /// </summary>
+    /// <remarks>
+    ///     The base class marks only a segment with a container.
+    ///     When it creates the containers again, <see cref="SelectingItemsControl.IsSelectedProperty" /> of an inline segment replaces the selection of the control.
+    /// </remarks>
+    /// <param name="index">The index of the segment, or -1.</param>
+    /// <param name="isSelected"><see langword="true" /> to mark the segment as selected; otherwise, <see langword="false" />.</param>
+    private void MarkSegmentWithoutContainer(int index, bool isSelected)
+    {
+        if (index >= 0 && index < ItemCount && ContainerFromIndex(index) is null && ItemsView[index] is SegmentedItem segment)
+        {
+            segment.SetCurrentValue(IsSelectedProperty, isSelected);
         }
     }
 
