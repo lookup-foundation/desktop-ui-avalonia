@@ -143,8 +143,9 @@ Upstream code is third-party source that the repository changes in place:
   A page of a control with visual states has an **Examples** tab and a **States** tab, written by hand in XAML.
   A page without a **States** tab shows its examples without tabs.
 * A **States** tab shows a state that the theme draws through another pseudo-class or on a template part with a `StateMatrixPseudoClass`, never with a style of the page.
-* A page has a **States** tab only if the control looks different in at least two states.
-  A control with one state, such as `GeometryView`, shows its variants beside each other in an example.
+* A page has a **States** tab only if the theme of the control, its items, or its parts has a style for an interaction state, for example `:pointerover`, `:pressed`, `:focus`, or `:disabled`.
+* A pseudo-class that a property of the control sets is a variant, for example `:horizontal` or `:icon`.
+  The page shows the variants in an example.
 * A category of the menu is a short noun phrase in sentence case, such as "Basic input" or "Dialogs and flyouts".
   It takes the name of the WinUI Gallery where that gallery has the category.
 * The menu names a page by the type of its control, such as `SettingsCard`.
