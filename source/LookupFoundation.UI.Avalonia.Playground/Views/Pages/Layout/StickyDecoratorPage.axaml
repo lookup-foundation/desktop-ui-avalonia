@@ -35,7 +35,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Sticky decorator"
-                Description="Scroll the list: the name of a continent moves with you until its last city scrolls away. Stretch the decorator over the height of its section to give the name this space. Set Padding to change the distance from the top."
+                Description="Scroll the list: the name of a continent is at the top of the list until its last city scrolls out of view. Stretch the decorator over the height of its section. Set Padding to change the distance from the top."
                 XamlCode="{Binding BesideXaml}">
                 <ScrollViewer Height="240">
                     <ItemsControl ItemsSource="{Binding Continents}">

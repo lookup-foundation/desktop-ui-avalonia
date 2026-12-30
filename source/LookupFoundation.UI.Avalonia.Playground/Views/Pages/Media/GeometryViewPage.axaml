@@ -84,7 +84,7 @@
 
             <controls:ControlExample
                 Header="Kinds of geometry"
-                Description="An open mesh has an arrow with the direction of its surface. A curve has an arrow with its direction. The lines of a point show the three axes."
+                Description="Arrows show the normal of an open mesh and the direction of a curve. Three lines through a point show the axes."
                 XamlCode="{Binding GeometriesXaml}">
                 <ItemsControl ItemsSource="{Binding Geometries}">
                     <ItemsControl.ItemsPanel>

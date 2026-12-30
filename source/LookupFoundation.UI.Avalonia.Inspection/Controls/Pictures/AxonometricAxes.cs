@@ -4,7 +4,7 @@ using Avalonia.Media;
 namespace LookupFoundation.UI.Avalonia.Inspection;
 
 /// <summary>
-///     Contains the places of the axes X, Y, and Z around a value.
+///     Contains the positions of the axes X, Y, and Z around a value.
 /// </summary>
 internal static class AxonometricAxes
 {
@@ -64,7 +64,7 @@ internal static class AxonometricAxes
     /// </summary>
     /// <param name="projection">The projection.</param>
     /// <param name="direction">The direction of the axis.</param>
-    /// <returns>The place behind the end of the axis.</returns>
+    /// <returns>The position behind the end of the axis.</returns>
     public static Point GetLabelCenter(AxonometricProjection projection, Vector3D direction)
     {
         return (projection with { Scale = projection.Scale + LabelDistance }).Project(direction).ToPoint();

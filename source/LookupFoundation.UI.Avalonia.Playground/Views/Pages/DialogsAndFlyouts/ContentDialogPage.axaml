@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Content dialog"
-                Description="A content dialog covers the window until you pick one of its buttons, and ShowAsync returns the result of that button. Here, Add turns on when you write a comment: bind IsPrimaryButtonEnabled to the state of your form. Set DefaultButton to give a button the accent look, and press Esc to cancel."
+                Description="A content dialog covers the window until you pick one of its buttons, and ShowAsync returns the result of that button. Here, Add turns on when you write a comment: bind IsPrimaryButtonEnabled to the state of your form. Set DefaultButton to show a button in the accent style, and press Esc to cancel."
                 XamlCode="{Binding CommentXaml}"
                 CSharpCode="{Binding CommentCode}"
                 Output="{Binding CommentOutput}">

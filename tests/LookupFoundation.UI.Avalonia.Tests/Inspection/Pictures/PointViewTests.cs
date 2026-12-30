@@ -41,14 +41,14 @@ public sealed class PointViewTests
 
             // Assert
             var origin = layout.Axes.Origin;
-            var height = layout.Foot.Y - layout.Place.Y;
+            var height = layout.Foot.Y - layout.Position.Y;
             using (Assert.Multiple())
             {
                 await Assert.That(GetSign(layout.FirstCoordinate.X - origin.X)).IsEqualTo(Math.Sign(point.X)).Because($"{point} has the first axis to the right");
                 await Assert.That(GetSign(layout.SecondCoordinate.X - origin.X)).IsEqualTo(Math.Sign(point.Y)).Because($"{point} has the second axis to the right");
                 await Assert.That(GetSign(height)).IsEqualTo(Math.Sign(point.Z)).Because($"{point} has the third axis to the top");
                 await Assert.That(Point.Distance(layout.Foot - layout.FirstCoordinate, layout.SecondCoordinate - origin)).IsLessThan(Tolerance).Because($"{point} has parallel lines to its coordinates");
-                await Assert.That(layout.Place.X).IsEqualTo(layout.Foot.X).Within(Tolerance);
+                await Assert.That(layout.Position.X).IsEqualTo(layout.Foot.X).Within(Tolerance);
             }
         }
 
@@ -69,7 +69,7 @@ public sealed class PointViewTests
             [
                 (Math.Abs(point.X), Point.Distance(origin, layout.FirstCoordinate)),
                 (Math.Abs(point.Y), Point.Distance(origin, layout.SecondCoordinate)),
-                (Math.Abs(point.Z), Point.Distance(layout.Foot, layout.Place))
+                (Math.Abs(point.Z), Point.Distance(layout.Foot, layout.Position))
             ];
             using (Assert.Multiple())
             {
@@ -93,7 +93,7 @@ public sealed class PointViewTests
             // Assert
             var labels = layout.Labels.Select(static label => label.Bounds).ToArray();
             var frame = new Rect(0, 0, width, Height);
-            var place = new Rect(layout.Place - new Point(PointRadius, PointRadius), new Size(2 * PointRadius, 2 * PointRadius));
+            var place = new Rect(layout.Position - new Point(PointRadius, PointRadius), new Size(2 * PointRadius, 2 * PointRadius));
             using (Assert.Multiple())
             {
                 await Assert.That(labels).Count().IsEqualTo(6);
@@ -210,7 +210,7 @@ public sealed class PointViewTests
         var origin = layout.Axes.Origin;
         using (Assert.Multiple())
         {
-            await Assert.That(new[] { Point.Distance(origin, layout.FirstCoordinate), Point.Distance(origin, layout.SecondCoordinate), Point.Distance(layout.Foot, layout.Place) }).All(static length => length > PointRadius);
+            await Assert.That(new[] { Point.Distance(origin, layout.FirstCoordinate), Point.Distance(origin, layout.SecondCoordinate), Point.Distance(layout.Foot, layout.Position) }).All(static length => length > PointRadius);
             await Assert.That(layout.Labels).All(static label => label.Bounds.X >= 0 && label.Bounds.Right <= NarrowWidth);
         }
     }
@@ -228,7 +228,7 @@ public sealed class PointViewTests
         var layout = CreateView(point, FormatMillimeters).CreateLayout(point, new Size(width, height));
 
         // Assert
-        await Assert.That(double.IsFinite(layout.Place.X) && double.IsFinite(layout.Place.Y)).IsTrue();
+        await Assert.That(double.IsFinite(layout.Position.X) && double.IsFinite(layout.Position.Y)).IsTrue();
     }
 
     [Test]
@@ -242,7 +242,7 @@ public sealed class PointViewTests
         var points = pixels.Index().Where(static pixel => pixel.Item == Colors.Red).Select(static pixel => new Point(pixel.Index % DefaultWidth + 0.5, pixel.Index / DefaultWidth + 0.5)).ToArray();
         using (Assert.Multiple())
         {
-            await Assert.That(layout.Place).IsEqualTo(layout.Axes.Origin);
+            await Assert.That(layout.Position).IsEqualTo(layout.Axes.Origin);
             await Assert.That(points).IsNotEmpty();
             await Assert.That(points).All(point => Point.Distance(point, layout.Axes.Origin) <= PointRadius);
         }

@@ -19,7 +19,7 @@ Controls, icons, and navigation for Avalonia desktop applications based on the F
 - A tree with columns built on TreeDataGrid, for thousands of rows
 - Column and bar charts built on ProCharts, in the colors of the theme
 - A view that renders a Markdown text in the style of GitHub, built on ProMarkdown
-- One look for the numbers, colors, links, errors, and missing values of an inspected object
+- Data templates for the numbers, colors, links, errors, and missing values of an inspected object
 - Native AOT and trimming support for the packages an application ships
 
 ## Installation
@@ -155,7 +155,7 @@ Value = new QuantityValue("5000", "mm");
 <ContentControl Content="{Binding Value}" />
 ```
 
-The package also draws a point, a direction, a geometry, a contour, a sheet, and layers of materials.
+The package also draws a point, a direction, a geometry, an outline, a sheet, and layers of materials.
 To use a drawing, include the styles of the package:
 
 ```xml

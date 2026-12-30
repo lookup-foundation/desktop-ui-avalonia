@@ -65,7 +65,7 @@
 
                     <controls:ControlExample
                         Header="Sections at the bottom"
-                        Description="Add a section like the settings to FooterItemsSource. It is at the bottom of the menu, and the other sections scroll above it."
+                        Description="Add a section to FooterItemsSource to show it at the bottom of the menu, for example the settings. The other sections scroll above it."
                         XamlCode="{x:Static navigation:NavigationMenuViewModel.FooterXaml}">
                         <Border Classes="frame" Height="240">
                             <DrawerPage

@@ -12,7 +12,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///     The window that owns the host passes it to <see cref="SetHost" /> once.
 ///     The host shows one dialog at a time.
 ///     A call to <see cref="ShowAsync" /> while another dialog is open throws.
-///     The open dialog stays open.
+///     The open dialog remains open.
 ///     Call every member on the UI thread.
 /// </remarks>
 /// <example>
@@ -57,7 +57,7 @@ public interface IContentDialogService
     ///     The task result contains the result of the button that closed the dialog, or <see cref="ContentDialogResult.None" /> when no primary or secondary button closed it.
     /// </returns>
     /// <exception cref="ArgumentNullException"><paramref name="dialog" /> is <see langword="null" />.</exception>
-    /// <exception cref="InvalidOperationException">No host was set, the dialog belongs to another host, the dialog is already open, or the host already shows a dialog.</exception>
+    /// <exception cref="InvalidOperationException">No host was set, the dialog has another host, the dialog is already open, or the host already shows a dialog.</exception>
     /// <exception cref="OperationCanceledException"><paramref name="cancellationToken" /> is canceled.</exception>
     /// <remarks>
     ///     The task completes when the dialog closes.

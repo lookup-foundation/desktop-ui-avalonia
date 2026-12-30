@@ -81,7 +81,7 @@
 
                     <controls:ControlExample
                         Header="Files that load in the background"
-                        Description="Expand a folder to load its files: a gray bar shows until they arrive. You can select and expand other folders in the meantime."
+                        Description="Expand a folder to load its files. A skeleton shows while the files load. You can select and expand other folders in the meantime."
                         XamlCode="{Binding LoadingFoldersXaml}"
                         CSharpCode="{Binding LoadingFoldersCode}">
                         <TreeDataGrid

@@ -79,7 +79,7 @@ public sealed partial class SkeletonViewModel : ObservableObject
     public partial Comment Comment { get; private set; }
 
     /// <summary>
-    ///     Gets or sets a value indicating whether the comment arrives before the bars appear.
+    ///     Gets or sets a value indicating whether the comment loads before the skeletons appear.
     /// </summary>
     [ObservableProperty]
     public partial bool IsFastLoad { get; set; }

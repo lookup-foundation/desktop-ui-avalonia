@@ -74,12 +74,12 @@ public sealed partial class ContentDialogViewModel : ObservableObject
     public IReadOnlyList<string> DialogHeights { get; } = [AutoSize, "240", "360"];
 
     /// <summary>
-    ///     Gets the horizontal places of the dialog box the comment dialog offers.
+    ///     Gets the horizontal alignments of the dialog box the comment dialog offers.
     /// </summary>
     public IReadOnlyList<HorizontalAlignment> HorizontalAlignments { get; } = Enum.GetValues<HorizontalAlignment>();
 
     /// <summary>
-    ///     Gets the vertical places of the dialog box the comment dialog offers.
+    ///     Gets the vertical alignments of the dialog box the comment dialog offers.
     /// </summary>
     public IReadOnlyList<VerticalAlignment> VerticalAlignments { get; } = Enum.GetValues<VerticalAlignment>();
 
@@ -144,14 +144,14 @@ public sealed partial class ContentDialogViewModel : ObservableObject
     public partial string DialogHeight { get; set; } = AutoSize;
 
     /// <summary>
-    ///     Gets or sets the horizontal place of the box of the comment dialog.
+    ///     Gets or sets the horizontal alignment of the box of the comment dialog.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CommentXaml))]
     public partial HorizontalAlignment HorizontalContentAlignment { get; set; } = HorizontalAlignment.Center;
 
     /// <summary>
-    ///     Gets or sets the vertical place of the box of the comment dialog.
+    ///     Gets or sets the vertical alignment of the box of the comment dialog.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CommentXaml))]

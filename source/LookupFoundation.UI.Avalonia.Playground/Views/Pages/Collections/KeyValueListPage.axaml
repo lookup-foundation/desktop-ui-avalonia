@@ -49,7 +49,7 @@
             </controls:ControlExample>
 
             <controls:ControlExample
-                Header="Value that loads"
+                Header="Loading value"
                 Description="Set IsLoading to show a skeleton while the value loads. Clear the check box to show the loaded value. The layout of the other items doesn't change."
                 XamlCode="{Binding LoadingXaml}">
                 <ui:KeyValueList>

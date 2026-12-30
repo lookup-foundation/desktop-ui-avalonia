@@ -70,7 +70,7 @@ public sealed partial class SheetViewViewModel : ObservableObject
     public Size SheetSize { get; } = PaperSize;
 
     /// <summary>
-    ///     Gets the places of the viewports in the first example in millimeters.
+    ///     Gets the positions and the sizes of the viewports in the first example in millimeters.
     /// </summary>
     public IReadOnlyList<Rect> Viewports => [.. Enumerable.Range(start: 0, ViewportCount).Select(CreateViewport)];
 

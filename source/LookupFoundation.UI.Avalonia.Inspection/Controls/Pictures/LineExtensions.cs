@@ -30,8 +30,8 @@ internal static class LineExtensions
         ///     Finds the segment at a distance from the start of the line.
         /// </summary>
         /// <param name="distance">The distance along the line.</param>
-        /// <returns>The place and the index of the start of its segment.</returns>
-        public (Point Place, int Index) FindPlace(double distance)
+        /// <returns>The position and the index of the start of its segment.</returns>
+        public (Point Position, int Index) FindPosition(double distance)
         {
             for (var index = 0; index < line.Count - 1; index++)
             {
@@ -59,8 +59,8 @@ internal static class LineExtensions
 
             for (var number = 0; number < count; number++)
             {
-                var (start, startIndex) = line.FindPlace(number * (dash + GapLength));
-                var (end, endIndex) = line.FindPlace(number * (dash + GapLength) + dash);
+                var (start, startIndex) = line.FindPosition(number * (dash + GapLength));
+                var (end, endIndex) = line.FindPosition(number * (dash + GapLength) + dash);
 
                 yield return [start, .. line.Skip(startIndex + 1).Take(endIndex - startIndex), end];
             }

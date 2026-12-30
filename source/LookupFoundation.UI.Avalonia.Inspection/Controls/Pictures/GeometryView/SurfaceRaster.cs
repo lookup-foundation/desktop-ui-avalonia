@@ -8,7 +8,7 @@ using Avalonia.Platform;
 namespace LookupFoundation.UI.Avalonia.Inspection;
 
 /// <summary>
-///     Represents the triangles of a drawing with the depth of the nearest one at each place.
+///     Represents the triangles of a drawing with the depth of the nearest one at each position.
 /// </summary>
 /// <remarks>The order of the triangles has no effect on the drawing.</remarks>
 internal sealed class SurfaceRaster : IDisposable
@@ -68,7 +68,7 @@ internal sealed class SurfaceRaster : IDisposable
             area = -area;
         }
 
-        // A triangle that the viewer sees from its side has no area
+        // A triangle that is parallel to the view direction has no area
         if (area == 0)
         {
             return;
@@ -111,11 +111,11 @@ internal sealed class SurfaceRaster : IDisposable
     }
 
     /// <summary>
-    ///     Gets the depth of the nearest triangle at a place.
+    ///     Gets the depth of the nearest triangle at a position.
     /// </summary>
     /// <param name="x">The horizontal coordinate in the units of the drawing.</param>
     /// <param name="y">The vertical coordinate in the units of the drawing.</param>
-    /// <returns>The depth, or <see cref="double.NegativeInfinity" /> at a place without triangles.</returns>
+    /// <returns>The depth, or <see cref="double.NegativeInfinity" /> at a position without triangles.</returns>
     public double GetDepth(double x, double y)
     {
         var column = (int)Math.Floor(x * _scale);
@@ -125,7 +125,7 @@ internal sealed class SurfaceRaster : IDisposable
     }
 
     /// <summary>
-    ///     Gets the distance from a place to the raster.
+    ///     Gets the distance from a position to the raster.
     /// </summary>
     /// <param name="x">The horizontal coordinate in the units of the drawing.</param>
     /// <param name="y">The vertical coordinate in the units of the drawing.</param>

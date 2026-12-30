@@ -19,7 +19,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Material layers view"
-                Description="Each layer has the color and the thickness of its material. A layer that is too thin for the scale of the picture still has a visible width. Set StartText and EndText to name the two sides."
+                Description="Each layer has the color and the thickness of its material. A thin layer has a minimum width. Set StartText and EndText to name the outer faces."
                 XamlCode="{Binding Xaml}"
                 CSharpCode="{Binding Code}">
                 <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
@@ -59,7 +59,7 @@
 
             <controls:ControlExample
                 Header="Thin and thick layers"
-                Description="One layer fills the picture, and many layers share it. Without TotalText, the label shows the sum of the thicknesses."
+                Description="The layers fill the width of the picture in proportion to their thickness. If you don't set TotalText, the label shows the sum of the thicknesses."
                 XamlCode="{Binding StructuresXaml}">
                 <ItemsControl ItemsSource="{Binding Structures}">
                     <ItemsControl.ItemsPanel>

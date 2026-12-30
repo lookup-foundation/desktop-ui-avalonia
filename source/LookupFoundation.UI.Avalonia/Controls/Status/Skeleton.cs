@@ -10,7 +10,7 @@ using Avalonia.Rendering.Composition.Animations;
 namespace LookupFoundation.UI.Avalonia.Controls;
 
 /// <summary>
-///     Represents a pulsing gray bar that shows the place of a value while the value loads.
+///     Represents a gray bar that pulses while a value loads.
 /// </summary>
 /// <remarks>
 ///     <para>

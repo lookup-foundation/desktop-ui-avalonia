@@ -7,7 +7,7 @@ using Avalonia.Media;
 namespace LookupFoundation.UI.Avalonia.Inspection;
 
 /// <summary>
-///     Represents a text and its place in a picture.
+///     Represents a text and its position in a picture.
 /// </summary>
 /// <param name="Text">The text with its size.</param>
 /// <param name="Position">The top left corner of the text.</param>

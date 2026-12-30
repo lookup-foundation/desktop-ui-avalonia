@@ -35,7 +35,7 @@
 
             <controls:ControlExample
                 Header="In a list of labels"
-                Description="Put a swatch before a name to make the items of a list easy to tell apart. Here, the last label has no color yet."
+                Description="Put a swatch before a name to distinguish the items of a list. Here, the last label has no color yet."
                 XamlCode="{Binding ListXaml}">
                 <ItemsControl ItemsSource="{Binding Labels}">
                     <ItemsControl.ItemsPanel>

@@ -8,14 +8,14 @@ using Avalonia.Media;
 namespace LookupFoundation.UI.Avalonia.Inspection;
 
 /// <summary>
-///     Represents a picture of a point between the axes X, Y, and Z.
+///     Represents a picture of a point in the coordinate system of the axes X, Y, and Z.
 /// </summary>
 /// <remarks>
 ///     Dashed lines connect the point with its coordinates, and each axis has the text of its coordinate.
 ///     The origin of the axes is in the center of the control if the texts have their space beside it.
 ///     In a narrower control, the axes are shorter in proportion to the width, and the origin moves by the rest of the missing space.
 ///     The axes have one scale: with a scale for each axis, the points (30, 12, 0.1) and (5, 5, 3) have the same picture.
-///     A coordinate that is too short for the scale has a visible length, as a bar with <c>minBarLength</c> in Chart.js: https://github.com/chartjs/Chart.js/blob/66e2ac84bcaa228c17adf8f797021012e63faec6/src/controllers/controller.bar.ts#L750
+///     The line of a small coordinate has a minimum length, as a bar with <c>minBarLength</c> in Chart.js: https://github.com/chartjs/Chart.js/blob/66e2ac84bcaa228c17adf8f797021012e63faec6/src/controllers/controller.bar.ts#L750
 /// </remarks>
 [PublicAPI]
 public sealed partial class PointView : Control
@@ -112,8 +112,8 @@ public sealed partial class PointView : Control
 
         AxonometricAxes.DrawDashes(context, AccentBrush, layout.FirstCoordinate, layout.Foot);
         AxonometricAxes.DrawDashes(context, AccentBrush, layout.SecondCoordinate, layout.Foot);
-        AxonometricAxes.DrawDashes(context, AccentBrush, layout.Foot, layout.Place);
-        context.DrawEllipse(AccentBrush, pen: null, layout.Place, PointRadius, PointRadius);
+        AxonometricAxes.DrawDashes(context, AccentBrush, layout.Foot, layout.Position);
+        context.DrawEllipse(AccentBrush, pen: null, layout.Position, PointRadius, PointRadius);
     }
 
     /// <inheritdoc />
@@ -123,11 +123,11 @@ public sealed partial class PointView : Control
     }
 
     /// <summary>
-    ///     Calculates the places of the point, its coordinates, and the labels.
+    ///     Calculates the positions of the point, its coordinates, and the labels.
     /// </summary>
     /// <param name="point">The coordinates of the point.</param>
     /// <param name="size">The size of the picture.</param>
-    /// <returns>The places. The point is nearer to the origin than the ends of the axes, and the labels are farther.</returns>
+    /// <returns>The positions. The point is nearer to the origin than the ends of the axes, and the labels are farther.</returns>
     internal PointLayout CreateLayout(Vector3D point, Size size)
     {
         var names = AxonometricAxes.All.Select(axis => PictureLabel.CreateText(this, axis.Name, LabelBrush)).ToArray();
@@ -162,7 +162,7 @@ public sealed partial class PointView : Control
         return new PointLayout
         {
             Axes = axes,
-            Place = projection.Project(vector).ToPoint(),
+            Position = projection.Project(vector).ToPoint(),
             Foot = projection.Project(new Vector3D(vector.X, vector.Y, 0)).ToPoint(),
             FirstCoordinate = projection.Project(new Vector3D(vector.X, 0, 0)).ToPoint(),
             SecondCoordinate = projection.Project(new Vector3D(0, vector.Y, 0)).ToPoint(),

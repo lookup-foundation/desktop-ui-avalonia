@@ -20,7 +20,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Search toolbar"
-                        Description="Move the slider: a narrow toolbar shows a button in place of the text box, and an even narrower one hides its header. Click the button to search over the complete width. Escape closes the search and preserves the text."
+                        Description="Move the slider: a narrow toolbar shows a button in place of the text box, and an even narrower one hides its header. Click the button to expand the search box to the width of the toolbar. Escape closes the search and preserves the text."
                         XamlCode="{Binding ToolbarXaml}"
                         Output="{Binding FileOutput}">
                         <ui:SearchToolbar

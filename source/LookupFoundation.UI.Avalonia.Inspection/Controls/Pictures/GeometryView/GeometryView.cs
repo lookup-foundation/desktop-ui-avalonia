@@ -33,13 +33,13 @@ public sealed partial class GeometryView : Control
     private const double TubeThickness = 4 * CurveThickness;
 
     /// <summary>
-    ///     The thickness of the sides of the triangles inside a surface.
+    ///     The thickness of the edges of the triangles inside a surface.
     /// </summary>
-    /// <remarks>These lines are paler than the edges because they cover a half of a pixel.</remarks>
+    /// <remarks>These lines are paler than the other edges because they cover a half of a pixel.</remarks>
     private const double TriangleThickness = NarrowThickness / 2;
 
     /// <summary>
-    ///     The smallest height of a triangle whose sides are visible inside a surface.
+    ///     The smallest height of a triangle whose edges are visible inside a surface.
     /// </summary>
     /// <remarks>ISO 128-2:2022, 6.1: the space between parallel lines is at least 0.7 mm, which is 2.65 units of 1/96 inch.</remarks>
     private const double MinTriangleHeight = 0.7 / 25.4 * 96;
@@ -96,7 +96,7 @@ public sealed partial class GeometryView : Control
     public partial Geometry3D? Frame { get; set; }
 
     /// <summary>
-    ///     Gets or sets the color of the sides of a box, a mesh, the faces of a solid, or the tube around a curve, or <see langword="null" /> to hide them.
+    ///     Gets or sets the color of the faces of a box or a solid, of a mesh, or of the tube around a curve, or <see langword="null" /> to hide them.
     /// </summary>
     /// <remarks>
     ///     The lightest triangle has exactly this color, and the others are darker.
@@ -121,7 +121,7 @@ public sealed partial class GeometryView : Control
     public partial Color? EdgeColor { get; set; }
 
     /// <summary>
-    ///     Gets or sets the color of the sides of the triangles of a mesh, or <see langword="null" /> to hide them.
+    ///     Gets or sets the color of the edges of the triangles of a mesh, or <see langword="null" /> to hide them.
     /// </summary>
     [GeneratedStyledProperty]
     public partial Color? MeshColor { get; set; }
@@ -178,7 +178,7 @@ public sealed partial class GeometryView : Control
     public partial bool ArePlanesVisible { get; set; }
 
     /// <summary>
-    ///     Gets or sets the brush of the dot in the place of a point.
+    ///     Gets or sets the brush of the dot at the position of a point.
     /// </summary>
     [GeneratedStyledProperty]
     public partial IBrush? LineBrush { get; set; }
@@ -261,9 +261,9 @@ public sealed partial class GeometryView : Control
         {
             foreach (var point in GetPoints(figure))
             {
-                var place = AxonometricProjection.Unit.Project(point);
-                (left, top) = (Math.Min(left, place.X), Math.Min(top, place.Y));
-                (right, bottom) = (Math.Max(right, place.X), Math.Max(bottom, place.Y));
+                var position = AxonometricProjection.Unit.Project(point);
+                (left, top) = (Math.Min(left, position.X), Math.Min(top, position.Y));
+                (right, bottom) = (Math.Max(right, position.X), Math.Max(bottom, position.Y));
             }
         }
 
@@ -467,15 +467,15 @@ public sealed partial class GeometryView : Control
     // Each straight part that is longer than two heads has a head in its middle. A curve of short parts has one head.
     private static void DrawDirections(DrawingContext context, IBrush brush, Vector3D[] line)
     {
-        var points = Array.ConvertAll(line, static place => place.ToPoint());
+        var points = Array.ConvertAll(line, static position => position.ToPoint());
         var minLength = ArrowExtensions.GetMinLineLength(ArrowExtensions.VectorThickness);
         var segments = points.Zip(points.Skip(1)).Where(segment => Point.Distance(segment.First, segment.Second) >= minLength).ToArray();
 
         if (segments.Length == 0)
         {
-            var (place, index) = points.FindPlace(points.GetLength() / 2);
+            var (position, index) = points.FindPosition(points.GetLength() / 2);
             var direction = line[index + 1] - line[index];
-            context.DrawDirection(brush, place, direction.ToPoint(), ArrowExtensions.VectorThickness, direction.Z > 0);
+            context.DrawDirection(brush, position, direction.ToPoint(), ArrowExtensions.VectorThickness, direction.Z > 0);
             return;
         }
 
@@ -513,7 +513,7 @@ public sealed partial class GeometryView : Control
 
     private static IEnumerable<IReadOnlyList<Point>> ProjectLines(IEnumerable<Vector3D[]> lines, AxonometricProjection projection)
     {
-        return lines.Select(line => Array.ConvertAll(projection.ProjectLine(line), static place => place.ToPoint()));
+        return lines.Select(line => Array.ConvertAll(projection.ProjectLine(line), static position => position.ToPoint()));
     }
 
     private static StreamGeometry CreateGeometry(IEnumerable<IReadOnlyList<Point>> lines)

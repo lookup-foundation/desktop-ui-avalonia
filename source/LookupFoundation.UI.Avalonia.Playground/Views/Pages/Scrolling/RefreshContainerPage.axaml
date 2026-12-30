@@ -16,7 +16,7 @@
     <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
         <controls:ControlExample
             Header="Refresh container"
-            Description="Pull the list down on a touch screen to load new items, and the refresh icon spins until they arrive. Set PullDirection to pull from another edge. Set IsMouseEnabled to drag the list with the mouse in the same way."
+            Description="Pull the list down on a touch screen to load new items. The refresh icon spins while the items load. Set PullDirection to pull from another edge. Set IsMouseEnabled to drag the list with the mouse in the same way."
             XamlCode="{Binding RefreshXaml}"
             Output="{Binding RefreshOutput}">
             <RefreshContainer

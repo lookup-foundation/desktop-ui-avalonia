@@ -20,7 +20,7 @@ internal static class VectorExtensions
         }
 
         /// <summary>
-        ///     Converts a place of a drawing with a depth to a point.
+        ///     Converts a position in a drawing with a depth to a point.
         /// </summary>
         /// <returns>The point without the depth.</returns>
         public Point ToPoint()

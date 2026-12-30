@@ -114,7 +114,7 @@ internal static class GeometryFigures
             // Lines connect the border of the moved surface with the border of the mesh
             var border = GetBorder(corners);
 
-            yield return new EdgesFigure(GeometryPart.Mesh, [.. border, .. border.Select(side => new[] { side[0], Move(side[0]) })]);
+            yield return new EdgesFigure(GeometryPart.Mesh, [.. border, .. border.Select(edge => new[] { edge[0], Move(edge[0]) })]);
         }
 
         Vector3D Move(Vector3D corner) => normals is null ? corner : corner + normals[corner] * extrusion;
@@ -158,17 +158,17 @@ internal static class GeometryFigures
         return normals.ToDictionary(static pair => pair.Key, static pair => Vector3D.Normalize(pair.Value));
     }
 
-    // Two triangles have a common side in opposite directions, and a side of the border belongs to one triangle
+    // Two triangles have a common edge in opposite directions, and an edge of the border is in one triangle
     private static Vector3D[][] GetBorder(Vector3D[] corners)
     {
-        var sides = new HashSet<(Vector3D Start, Vector3D End)>();
+        var edges = new HashSet<(Vector3D Start, Vector3D End)>();
 
         for (var index = 0; index < corners.Length; index++)
         {
-            sides.Add((corners[index], corners[index % 3 == 2 ? index - 2 : index + 1]));
+            edges.Add((corners[index], corners[index % 3 == 2 ? index - 2 : index + 1]));
         }
 
-        return [.. sides.Where(side => !sides.Contains((side.End, side.Start))).Select(static side => new[] { side.Start, side.End })];
+        return [.. edges.Where(edge => !edges.Contains((edge.End, edge.Start))).Select(static edge => new[] { edge.Start, edge.End })];
     }
 
     private static GeometryFigure[] CreateSolid(Vector3D[] corners, Vector3D[][] edges, double scale)

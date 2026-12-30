@@ -46,7 +46,7 @@
 
                     <controls:ControlExample
                         Header="Bar chart"
-                        Description="Bars suit values with long names: each name has a full line above its bar. The chart grows with the number of bars."
+                        Description="Use bars for values with long names: each name has a full line above its bar. The chart grows with the number of bars."
                         XamlCode="{x:Static collections:ProChartViewViewModel.BarXaml}"
                         CSharpCode="{x:Static collections:ProChartViewViewModel.BarCode}">
                         <ui:ProChartView MaxWidth="400" ChartModel="{Binding CitiesByContinent}" />
@@ -54,7 +54,7 @@
 
                     <controls:ControlExample
                         Header="Clickable columns"
-                        Description="Set IsItemClickEnabled to True to react to a click on a column. The space above a low column belongs to it too. From the keyboard, press Tab, move with the arrow keys, and press Enter."
+                        Description="Set IsItemClickEnabled to True to react to a click on a column. The hit area of each column has the full height of the chart. From the keyboard, press Tab, move with the arrow keys, and press Enter."
                         XamlCode="{x:Static collections:ProChartViewViewModel.ClickXaml}"
                         CSharpCode="{x:Static collections:ProChartViewViewModel.ClickCode}"
                         Output="{Binding ClickOutput}">

@@ -6,7 +6,7 @@ using Avalonia.Media;
 namespace LookupFoundation.UI.Avalonia.Inspection;
 
 /// <summary>
-///     Represents a picture of a sheet with the places of its viewports.
+///     Represents a picture of a sheet and its viewports to scale.
 /// </summary>
 [PublicAPI]
 public sealed partial class SheetView : Control
@@ -28,12 +28,12 @@ public sealed partial class SheetView : Control
     public partial Size SheetSize { get; set; }
 
     /// <summary>
-    ///     Gets or sets the places of the viewports in the units of <see cref="SheetSize" />.
+    ///     Gets or sets the positions and the sizes of the viewports in the units of <see cref="SheetSize" />.
     /// </summary>
     /// <remarks>
     ///     The origin is the bottom left corner of the sheet, and the vertical axis points up.
     ///     The position of a rectangle is the bottom left corner of its viewport.
-    ///     The picture contains only the part of a viewport that is inside the sheet.
+    ///     The picture clips a viewport at the edge of the sheet.
     /// </remarks>
     [GeneratedStyledProperty]
     public partial IReadOnlyList<Rect>? Viewports { get; set; }

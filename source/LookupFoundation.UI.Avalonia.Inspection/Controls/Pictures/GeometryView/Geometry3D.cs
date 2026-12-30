@@ -10,7 +10,7 @@ namespace LookupFoundation.UI.Avalonia.Inspection;
 public closed record Geometry3D;
 
 /// <summary>
-///     Represents a box with its sides parallel to the axes.
+///     Represents a box whose edges are parallel to the axes.
 /// </summary>
 /// <param name="Minimum">The corner with the smallest coordinates.</param>
 /// <param name="Maximum">The corner with the largest coordinates.</param>

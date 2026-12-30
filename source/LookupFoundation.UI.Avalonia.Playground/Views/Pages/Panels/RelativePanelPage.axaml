@@ -17,7 +17,7 @@
         <StackPanel Spacing="16">
             <controls:ControlExample
                 Header="Relative panel"
-                Description="Each item of a relative panel takes its place from another item or from an edge of the panel. Move item 1, and items 2 and 3 follow it."
+                Description="Each item of a relative panel has a position relative to another item or to an edge of the panel. Move item 1, and items 2 and 3 follow it."
                 XamlCode="{Binding NeighborsXaml}">
                 <RelativePanel Height="200">
                     <controls:NumberedTile

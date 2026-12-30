@@ -13,12 +13,12 @@ internal enum LineVisibility
     Hidden,
 
     /// <summary>
-    ///     The line is in front of the surfaces, and both its sides are surfaces.
+    ///     The line is in front of the surfaces, with a surface on both sides.
     /// </summary>
     Inner,
 
     /// <summary>
-    ///     The line is in front of the surfaces, and one of its sides is the background.
+    ///     The line is in front of the surfaces, with the background on one side.
     /// </summary>
     Outer
 }
@@ -37,14 +37,14 @@ internal sealed record LinePart(LineVisibility Visibility, List<Point> Points);
 internal sealed class LineSplitter(SurfaceRaster raster)
 {
     /// <summary>
-    ///     The distance between the line and the places beside it.
+    ///     The distance between the line and the positions beside it.
     /// </summary>
     private const double SideDistance = 1;
 
     /// <summary>
     ///     The depth by which a surface at a line can be nearer than the line.
     /// </summary>
-    /// <remarks>A side of a box is nearer by the square root of 2 at a distance of 1, and a sample of the raster adds its size.</remarks>
+    /// <remarks>A face of a box is nearer by the square root of 2 at a distance of 1, and a sample of the raster adds its size.</remarks>
     private const double DepthTolerance = 2;
 
     /// <summary>
@@ -66,22 +66,22 @@ internal sealed class LineSplitter(SurfaceRaster raster)
 
             while (number < stepCount)
             {
-                var place = start + step * number;
-                var center = place + step * 0.5;
+                var position = start + step * number;
+                var center = position + step * 0.5;
                 var visibility = GetVisibility(center, step);
 
                 if (parts is not [.., var part])
                 {
-                    parts.Add(new LinePart(visibility, [place.ToPoint()]));
+                    parts.Add(new LinePart(visibility, [position.ToPoint()]));
                 }
                 else if (part.Visibility != visibility)
                 {
                     if (number > 0)
                     {
-                        part.Points.Add(place.ToPoint());
+                        part.Points.Add(position.ToPoint());
                     }
 
-                    parts.Add(new LinePart(visibility, [place.ToPoint()]));
+                    parts.Add(new LinePart(visibility, [position.ToPoint()]));
                 }
 
                 // Each step outside the raster has the same visibility
@@ -96,19 +96,19 @@ internal sealed class LineSplitter(SurfaceRaster raster)
     }
 
     /// <summary>
-    ///     Gets the visibility of a line at a place.
+    ///     Gets the visibility of a line at a position.
     /// </summary>
-    /// <param name="place">The place with its depth.</param>
+    /// <param name="position">The position with its depth.</param>
     /// <param name="direction">The direction of the line.</param>
     /// <returns>The visibility.</returns>
-    public LineVisibility GetVisibility(Vector3D place, Vector3D direction)
+    public LineVisibility GetVisibility(Vector3D position, Vector3D direction)
     {
         var length = Point.Distance(default, direction.ToPoint());
         var (sideX, sideY) = length > 0 ? (-direction.Y / length * SideDistance, direction.X / length * SideDistance) : (SideDistance, 0);
-        var left = raster.GetDepth(place.X - sideX, place.Y - sideY);
-        var right = raster.GetDepth(place.X + sideX, place.Y + sideY);
+        var left = raster.GetDepth(position.X - sideX, position.Y - sideY);
+        var right = raster.GetDepth(position.X + sideX, position.Y + sideY);
 
-        if (Math.Min(raster.GetDepth(place.X, place.Y), Math.Min(left, right)) > place.Z + DepthTolerance)
+        if (Math.Min(raster.GetDepth(position.X, position.Y), Math.Min(left, right)) > position.Z + DepthTolerance)
         {
             return LineVisibility.Hidden;
         }

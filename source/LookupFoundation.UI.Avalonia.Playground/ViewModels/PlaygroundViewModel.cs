@@ -563,7 +563,7 @@ public partial class PlaygroundViewModel : ObservableObject
                     new NavigationItem
                     {
                         Header = "OutlineView",
-                        Description = "Draws flat contours, their openings, and the direction of their sides.",
+                        Description = "Draws an outline with its openings and the direction of each segment.",
                         PageType = typeof(OutlineViewPage)
                     },
                     new NavigationItem
@@ -575,7 +575,7 @@ public partial class PlaygroundViewModel : ObservableObject
                     new NavigationItem
                     {
                         Header = "SheetView",
-                        Description = "Draws a sheet with the places of its viewports.",
+                        Description = "Draws a sheet and its viewports to scale.",
                         PageType = typeof(SheetViewPage)
                     }
                 ]
@@ -835,7 +835,7 @@ public partial class PlaygroundViewModel : ObservableObject
                     new NavigationItem
                     {
                         Header = "Skeleton",
-                        Description = "A gray bar that shows the place of a value while the value loads.",
+                        Description = "A gray bar that pulses while a value loads.",
                         PageType = typeof(SkeletonPage)
                     },
                     new NavigationItem
@@ -847,7 +847,7 @@ public partial class PlaygroundViewModel : ObservableObject
                     new NavigationItem
                     {
                         Header = "ValueTemplates",
-                        Description = "The looks of a number, a color, a link, a missing value, and an error in a list of properties.",
+                        Description = "Data templates for a number, a color, a link, a missing value, and an error in a list of properties.",
                         PageType = typeof(ValueTemplatesPage)
                     }
                 ]

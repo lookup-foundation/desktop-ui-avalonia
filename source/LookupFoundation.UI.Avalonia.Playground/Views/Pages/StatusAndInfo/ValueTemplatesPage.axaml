@@ -19,7 +19,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Value templates"
-                        Description="Bind a ContentControl to a value, and the type of the value selects its look. Choose another type to see a unit in a quieter color, a color sample, or a link that opens an object."
+                        Description="Bind a ContentControl to a value, and the type of the value selects its data template. Choose another type to see a unit in the secondary text color, a color sample, or a link that opens an object."
                         CSharpCode="{Binding ValueCode}"
                         Output="{Binding ValueOutput}">
                         <ContentControl Content="{Binding SelectedType.Value}" />
@@ -38,7 +38,7 @@
 
                     <controls:ControlExample
                         Header="In a list of properties"
-                        Description="In a list with values of different types, a missing value, an empty text, and an error look different at a glance. Hover over the error or the description to read the whole text."
+                        Description="In a list with values of different types, a missing value, an empty text, and an error have different styles. Hover over the error or the description to read the whole text."
                         XamlCode="{Binding PropertiesXaml}">
                         <TableView ItemsSource="{Binding Properties}">
                             <TableView.Columns>

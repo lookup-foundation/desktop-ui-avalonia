@@ -60,7 +60,7 @@
 
             <controls:ControlExample
                 Header="In a list of properties"
-                Description="Put a badge next to the name of each property to show its value. Here, an icon before Yes and No makes the answer easy to spot at a glance."
+                Description="Put a badge next to the name of each property to show its value. Here, an icon distinguishes the answers Yes and No."
                 XamlCode="{Binding PropertiesXaml}">
                 <Grid
                     HorizontalAlignment="Left"

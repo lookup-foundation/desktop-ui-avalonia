@@ -4,7 +4,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///     Determines which button of a <see cref="ContentDialog" /> is the default button.
 /// </summary>
 /// <remarks>
-///     The default button has the accent look.
+///     The default button has the accent style.
 ///     Enter presses the default button.
 /// </remarks>
 [PublicAPI]

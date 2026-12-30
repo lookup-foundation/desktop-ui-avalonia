@@ -118,7 +118,7 @@
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{TemplateBinding CornerRadius}">
                     <Panel>
-                        <!-- The control gives the selected fill the bounds of the selected segment: a canvas keeps these bounds out of the size of the control -->
+                        <!-- The control gives the selected fill the bounds of the selected segment: a canvas excludes these bounds from the size of the control -->
                         <Canvas>
                             <Border
                                 Name="PART_SelectionIndicator"
