@@ -87,6 +87,13 @@ internal sealed record TubeFigure(IReadOnlyList<Vector3D[]> Lines, double? Diame
 internal sealed record EdgesFigure(GeometryPart Part, IReadOnlyList<Vector3D[]> Lines) : GeometryFigure(Part);
 
 /// <summary>
+///     Represents the lines where a curved surface turns away from the viewer.
+/// </summary>
+/// <param name="Lines">The points of each line.</param>
+/// <remarks>The picture contains only the visible parts, because the edges already show the hidden form.</remarks>
+internal sealed record SilhouetteFigure(IReadOnlyList<Vector3D[]> Lines) : GeometryFigure(GeometryPart.Edges);
+
+/// <summary>
 ///     Represents the edges of the triangles of a surface.
 /// </summary>
 /// <param name="Corners">The corners of the triangles, three for each one.</param>

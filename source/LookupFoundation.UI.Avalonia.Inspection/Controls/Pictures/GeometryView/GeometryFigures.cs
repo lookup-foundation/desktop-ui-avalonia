@@ -14,7 +14,7 @@ internal static class GeometryFigures
     private const double PlaneShare = 1 / 1.8;
 
     /// <summary>
-    ///     The largest distance between two connected curves in relation to the size of the geometry.
+    ///     The largest distance between two points with one position in relation to the size of the geometry.
     /// </summary>
     /// <remarks>The rounding error of a coordinate is smaller, and this distance is invisible in a picture.</remarks>
     private const double ConnectionTolerance = 1e-9;
@@ -183,10 +183,12 @@ internal static class GeometryFigures
         var minimum = points.Aggregate(Vector3D.Min);
         var maximum = points.Aggregate(Vector3D.Max);
         var center = (minimum + maximum) * 0.5;
+        var silhouette = SilhouetteEdges.Find(corners, edges, GetTolerance(minimum, maximum));
 
         return
         [
             new SurfaceFigure(GeometryPart.Surface, Array.ConvertAll(corners, Move)),
+            new SilhouetteFigure(Array.ConvertAll(silhouette, side => Array.ConvertAll(side, Move))),
             new EdgesFigure(GeometryPart.Edges, Array.ConvertAll(edges, edge => Array.ConvertAll(edge, Move)))
         ];
 
@@ -202,7 +204,7 @@ internal static class GeometryFigures
     private static Vector3D[][] ConnectLines(Vector3D[][] lines)
     {
         var points = lines.SelectMany(static line => line).ToArray();
-        var tolerance = Vector3D.Distance(points.Aggregate(Vector3D.Min), points.Aggregate(Vector3D.Max)) * ConnectionTolerance;
+        var tolerance = GetTolerance(points.Aggregate(Vector3D.Min), points.Aggregate(Vector3D.Max));
         var chains = new List<List<Vector3D>>();
 
         foreach (var line in lines)
@@ -227,6 +229,11 @@ internal static class GeometryFigures
         bool IsClosed(List<Vector3D> chain) => AreConnected(chain[^1], chain[0]);
 
         bool AreConnected(Vector3D end, Vector3D start) => Vector3D.Distance(end, start) <= tolerance;
+    }
+
+    private static double GetTolerance(Vector3D minimum, Vector3D maximum)
+    {
+        return Vector3D.Distance(minimum, maximum) * ConnectionTolerance;
     }
 
     private static GeometryFigure[] CreatePoint(double axisLength)

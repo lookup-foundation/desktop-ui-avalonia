@@ -8,4 +8,4 @@ using LookupFoundation.UI.Avalonia.Benchmarks.Markdown;
 var configuration = ManualConfig.Create(DefaultConfig.Instance)
     .AddDiagnoser(MemoryDiagnoser.Default);
 
-BenchmarkRunner.Run([typeof(EqualPanelBenchmark), typeof(MeshPictureBenchmark), typeof(PictureBenchmark), typeof(MarkdownViewBenchmark)], configuration, args);
+BenchmarkRunner.Run([typeof(EqualPanelBenchmark), typeof(MeshPictureBenchmark), typeof(PictureBenchmark), typeof(SolidPictureBenchmark), typeof(MarkdownViewBenchmark)], configuration, args);

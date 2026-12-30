@@ -9,6 +9,11 @@ namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 internal static class GeometrySamples
 {
     /// <summary>
+    ///     The height of <see cref="Cylinder" />.
+    /// </summary>
+    public const double CylinderHeight = 1200;
+
+    /// <summary>
     ///     A box of 4 × 3 × 2 m.
     /// </summary>
     public static readonly BoxGeometry3D Box = new(new Vector3D(0, 0, 0), new Vector3D(4000, 3000, 2000));
@@ -24,6 +29,11 @@ internal static class GeometrySamples
     public static readonly SolidGeometry3D Step = CreateStep();
 
     /// <summary>
+    ///     A vertical cylinder with a radius of 300 mm. Its edges are the two circles.
+    /// </summary>
+    public static readonly SolidGeometry3D Cylinder = CreateCylinder();
+
+    /// <summary>
     ///     A curve of three segments with a length of 2.6 m.
     /// </summary>
     public static readonly CurveGeometry3D Curve = new([[new(0, 0, 0), new(750, 250, 0), new(1000, 1000, 0), new(2000, 1000, 0)]]) { Diameter = 50 };
@@ -37,6 +47,23 @@ internal static class GeometrySamples
     ///     A point with axes of 270 mm.
     /// </summary>
     public static readonly PointGeometry3D Point = new() { AxisLength = 270 };
+
+    private static SolidGeometry3D CreateCylinder()
+    {
+        const int count = 24;
+        const double radius = 300;
+
+        var circle = Enumerable.Range(0, count).Select(static index => Math.SinCos(index * Math.Tau / count)).Select(static angle => new Vector3D(angle.Cos * radius, angle.Sin * radius, 0)).ToArray();
+        Vector3D[] positions = [.. circle, .. circle.Select(static point => point + new Vector3D(0, 0, CylinderHeight))];
+        var triangleIndices = Enumerable.Range(0, count).SelectMany(static index =>
+        {
+            var next = (index + 1) % count;
+
+            return new[] { index, next, next + count, index, next + count, index + count, 0, next, index, count, index + count, next + count };
+        });
+
+        return new SolidGeometry3D(positions, triangleIndices.ToArray(), [[.. positions[..count], positions[0]], [.. positions[count..], positions[count]]]);
+    }
 
     private static SolidGeometry3D CreateStep()
     {
