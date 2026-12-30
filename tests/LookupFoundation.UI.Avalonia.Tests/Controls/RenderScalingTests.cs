@@ -157,6 +157,53 @@ public sealed class RenderScalingTests
 
     [Test]
     [MatrixDataSource]
+    public async Task EqualPanel_ChildrenNeedMoreThanThePanel_ArrangesEachShortenedChildInItsMeasuredLength(
+        [Matrix(Orientation.Horizontal, Orientation.Vertical)] Orientation orientation,
+        [Matrix(HorizontalAlignment.Stretch, HorizontalAlignment.Left)] HorizontalAlignment alignment,
+        [Matrix(1d, 1.25, 1.5, 1.75, 2d)] double scaling)
+    {
+        // Arrange
+        double[] neededLengths = [81, 57, 58, 92];
+        var isHorizontal = orientation == Orientation.Horizontal;
+        var panel = new EqualPanel
+        {
+            Orientation = orientation,
+            HorizontalAlignment = alignment,
+            VerticalAlignment = alignment == HorizontalAlignment.Stretch ? VerticalAlignment.Stretch : VerticalAlignment.Top,
+            Spacing = 3
+        };
+        panel.Children.AddRange(neededLengths.Select(length => new MeasuredChild(length)));
+        panel.Children.Insert(index: 1, new MeasuredChild(200) { IsVisible = false });
+
+        var host = new Border { Child = panel };
+        using var window = ShowScaled(host, scaling);
+
+        // Act
+        var layouts = Enumerable.Range(start: 20, count: 280).Select(step => step * 1.1).SelectMany(ArrangeChildren).ToArray();
+
+        // Assert
+        var shortenedChildren = layouts.Where(child => child.Arranged < child.Needed - ArithmeticTolerance).ToArray();
+        using (Assert.Multiple())
+        {
+            await Assert.That(shortenedChildren).IsNotEmpty();
+            await Assert.That(shortenedChildren.Where(child => Math.Abs(child.Arranged - child.Measured) > ArithmeticTolerance)).IsEmpty();
+        }
+
+        IEnumerable<(double Host, double Needed, double Measured, double Arranged)> ArrangeChildren(double hostLength)
+        {
+            host.SetValue(isHorizontal ? Layoutable.WidthProperty : Layoutable.HeightProperty, hostLength);
+            window.Window.UpdateLayout();
+            return panel.Children.Cast<MeasuredChild>().Where(child => child.IsVisible).Zip(neededLengths, (child, needed) => (hostLength, needed, GetLength(child.AvailableSizes[^1]), GetLength(child.Bounds.Size)));
+        }
+
+        double GetLength(Size size)
+        {
+            return isHorizontal ? size.Width : size.Height;
+        }
+    }
+
+    [Test]
+    [MatrixDataSource]
     public async Task EqualPanel_PanelGrowsByADevicePixel_LengthensOneChildByThePixel([Matrix(Orientation.Horizontal, Orientation.Vertical)] Orientation orientation, [Matrix(1d, 1.25, 1.5, 2d)] double scaling, [Matrix(2, 3, 4, 5, 6)] int childCount)
     {
         // Arrange
@@ -351,7 +398,7 @@ public sealed class RenderScalingTests
 
     [Test]
     [MatrixDataSource]
-    public async Task Segmented_EqualPanelGrowsByADevicePixel_MovesTheTextsInOneDirection([Matrix(1d, 1.25, 1.5, 2d)] double scaling, [Matrix(false, true)] bool hasIcons, [Matrix(2, 3, 4, 5, 6)] int segmentCount)
+    public async Task Segmented_EqualPanelWithWholeTextsGrowsByADevicePixel_MovesTheTextsInOneDirection([Matrix(1d, 1.25, 1.5, 2d)] double scaling, [Matrix(false, true)] bool hasIcons, [Matrix(2, 3, 4, 5, 6)] int segmentCount)
     {
         // Arrange
         string[] texts = ["Documents", "Music", "Videos", "Downloads", "Games", "Pictures"];
@@ -364,7 +411,8 @@ public sealed class RenderScalingTests
         using var window = ShowScaled(segmented, scaling);
         var textBlocks = texts.Take(segmentCount).Select(text => segmented.GetVisualDescendants().OfType<TextBlock>().Single(textBlock => textBlock.Text == text)).ToArray();
 
-        var controlWidths = Enumerable.Range((int)(100 * scaling), (int)(600 * scaling)).ToArray();
+        var textWidths = textBlocks.Select(textBlock => textBlock.Bounds.Width).ToArray();
+        var controlWidths = Enumerable.Range((int)(100 * scaling), (int)(600 * scaling)).SkipWhile(IsAnyTextTrimmed).ToArray();
 
         // Act
         var textOffsets = controlWidths.Select(MeasureTextOffsets).ToArray();
@@ -377,11 +425,60 @@ public sealed class RenderScalingTests
             await Assert.That(steps.Where(step => step.Moves.Zip(step.Moves.Skip(1)).Any(pair => pair.Second < pair.First)).Select(step => step.ControlWidth)).IsEmpty().Because("two texts don't approach each other while the control grows");
         }
 
-        int[] MeasureTextOffsets(int controlWidth)
+        bool IsAnyTextTrimmed(int controlWidth)
+        {
+            SetControlWidth(controlWidth);
+            return textBlocks.Zip(textWidths, (textBlock, textWidth) => textBlock.Bounds.Width < textWidth - ArithmeticTolerance).Any(isTrimmed => isTrimmed);
+        }
+
+        void SetControlWidth(int controlWidth)
         {
             segmented.Width = controlWidth / scaling;
             window.Window.UpdateLayout();
+        }
+
+        int[] MeasureTextOffsets(int controlWidth)
+        {
+            SetControlWidth(controlWidth);
             return textBlocks.Select(textBlock => (int)Math.Round(textBlock.TranslatePoint(point: default, segmented)!.Value.X * scaling)).ToArray();
+        }
+    }
+
+    [Test]
+    [Arguments(1d)]
+    [Arguments(1.25)]
+    [Arguments(1.5)]
+    [Arguments(1.75)]
+    [Arguments(2d)]
+    public async Task Segmented_EqualPanelWithTrimmedTexts_CentersTheTextsInTheirSegments(double scaling)
+    {
+        // Arrange
+        var segmented = new Segmented
+        {
+            Width = 170,
+            ItemsPanel = new FuncTemplate<Panel?>(() => new EqualPanel { Spacing = 2 }),
+            Items = { new SegmentedItem { Content = "Documents" }, new SegmentedItem { Content = "Downloads" }, new SegmentedItem { Content = "Pictures" } }
+        };
+
+        // Act
+        using var window = ShowScaled(segmented, scaling);
+
+        // Assert
+        // The width of a text and its position each round to a device pixel
+        var tolerance = 2 / scaling + ArithmeticTolerance;
+        var segments = segmented.GetVisualDescendants().OfType<SegmentedItem>().ToArray();
+        var textBlocks = segments.Select(segment => segment.GetVisualDescendants().OfType<TextBlock>().Single()).ToArray();
+        using (Assert.Multiple())
+        {
+            await Assert.That(textBlocks.Select(textBlock => textBlock.TextLayout.TextLines[0].HasCollapsed)).All(isTrimmed => isTrimmed);
+            await Assert.That(segments.Zip(textBlocks, GetSpaceDifference)).All().Satisfy(difference => difference.IsEqualTo(0d).Within(tolerance));
+        }
+
+        static double GetSpaceDifference(SegmentedItem segment, TextBlock textBlock)
+        {
+            var spaceBefore = textBlock.TranslatePoint(point: default, segment)!.Value.X;
+            var spaceAfter = segment.Bounds.Width - spaceBefore - textBlock.TextLayout.TextLines[0].WidthIncludingTrailingWhitespace;
+            return spaceAfter - spaceBefore;
         }
     }
 
