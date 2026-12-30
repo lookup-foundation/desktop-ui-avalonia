@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives.Converters;
 using Avalonia.Data;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
@@ -13,11 +14,6 @@ namespace LookupFoundation.UI.Avalonia.ColorPicker;
 /// <remarks>The tooltip and the automation name are the code of the shade.</remarks>
 internal sealed partial class ColorShadeButton : Button
 {
-    /// <summary>
-    ///     The difference of the brightness between two adjacent shades.
-    /// </summary>
-    private const double ShadeStep = 0.15;
-
     /// <summary>
     ///     Initializes a new instance of the <see cref="ColorShadeButton" /> class.
     /// </summary>
@@ -74,7 +70,7 @@ internal sealed partial class ColorShadeButton : Button
     private Color GetShade()
     {
         var components = Color.ToHsv();
-        var value = components.V + Steps * ShadeStep;
+        var value = components.V + Steps * AccentColorConverter.ValueDelta;
         var saturation = value > 1 ? components.S * (2 - value) : components.S;
 
         return HsvColor.ToRgb(components.H, saturation, Math.Clamp(value, min: 0, max: 1), components.A);

@@ -18,11 +18,11 @@ public sealed class ColorPickerShadesTests
     private const string DodgerBlue = "#1E90FF";
 
     [Test]
-    [Arguments(DodgerBlue, DodgerBlue, new[] { "#62B1FF", "#40A1FF", "#197AD9", "#1565B2" })]
-    [Arguments("#808080", "#808080", new[] { "#CCCCCC", "#A6A6A6", "#5A5A5A", "#343434" })]
-    [Arguments("#000000", "#000000", new[] { "#4C4C4C", "#262626", "#000000", "#000000" })]
-    [Arguments("#FFFFFF", "#FFFFFF", new[] { "#FFFFFF", "#FFFFFF", "#D9D9D9", "#B2B2B2" })]
-    [Arguments("#801E90FF", "#1E90FF80", new[] { "#62B1FF80", "#40A1FF80", "#197AD980", "#1565B280" })]
+    [Arguments(DodgerBlue, DodgerBlue, new[] { "#4BA6FF", "#359BFF", "#1B82E6", "#1873CC" })]
+    [Arguments("#808080", "#808080", new[] { "#B3B3B3", "#9A9A9A", "#666666", "#4D4D4D" })]
+    [Arguments("#000000", "#000000", new[] { "#333333", "#1A1A1A", "#000000", "#000000" })]
+    [Arguments("#FFFFFF", "#FFFFFF", new[] { "#FFFFFF", "#FFFFFF", "#E6E6E6", "#CCCCCC" })]
+    [Arguments("#801E90FF", "#1E90FF80", new[] { "#4BA6FF80", "#359BFF80", "#1B82E680", "#1873CC80" })]
     public async Task Shades_Color_AreLighterOnTheLeftAndDarkerOnTheRight(string color, string code, string[] expectedShades)
     {
         // Arrange
@@ -79,7 +79,7 @@ public sealed class ColorPickerShadesTests
         window.Click(FindShades(picker)[^1]);
 
         // Assert
-        await Assert.That(picker.Color).IsEqualTo(Color.Parse("#801565B2"));
+        await Assert.That(picker.Color).IsEqualTo(Color.Parse("#801873CC"));
     }
 
     [Test]
