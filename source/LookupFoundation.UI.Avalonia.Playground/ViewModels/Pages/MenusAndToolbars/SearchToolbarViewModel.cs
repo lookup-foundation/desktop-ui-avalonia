@@ -47,7 +47,7 @@ public sealed partial class SearchToolbarViewModel : ObservableObject
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ListXaml))]
-    public partial bool IsSearchOpenWithText { get; set; } = true;
+    public partial bool IsSearchSticky { get; set; } = true;
 
     /// <summary>
     ///     Gets or sets the text of the search of the list example.
@@ -72,7 +72,7 @@ public sealed partial class SearchToolbarViewModel : ObservableObject
     /// <summary>
     ///     Gets the XAML of the first example with the current options.
     /// </summary>
-    public string ToolbarXaml => XamlSnippet.WriteElement("ui:SearchToolbar", [XamlSnippet.Attribute("Width", ToolbarWidth, double.NaN), ("Header", "Files"), ("SearchTip", "Search files")],
+    public string ToolbarXaml => XamlSnippet.WriteElement("ui:SearchToolbar", [XamlSnippet.Attribute("Width", ToolbarWidth, double.NaN), ("Header", "Files"), ("SearchToolTip", "Search files")],
         WriteSearchBox("Search files"),
         XamlSnippet.WriteElement("ui:SearchToolbar.EndTools", [], WriteButton("ArrowSort")),
         XamlSnippet.WriteElement("StackPanel", [("Orientation", "Horizontal"), ("Spacing", "4")], WriteButton("Add"), WriteButton("Share")));
@@ -84,9 +84,9 @@ public sealed partial class SearchToolbarViewModel : ObservableObject
         [
             ("Header", "Cities"),
             ("HorizontalContentAlignment", "Right"),
-            ("SearchTip", "Search cities"),
+            ("SearchToolTip", "Search cities"),
             XamlSnippet.Attribute("IsSearchAlwaysCollapsed", IsSearchAlwaysCollapsed, defaultValue: false),
-            XamlSnippet.Attribute("IsSearchOpenWithText", IsSearchOpenWithText, defaultValue: false)
+            XamlSnippet.Attribute("IsSearchSticky", IsSearchSticky, defaultValue: false)
         ],
         WriteSearchBox("Search cities"),
         WriteButton("Add"));

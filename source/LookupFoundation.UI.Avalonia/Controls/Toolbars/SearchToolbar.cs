@@ -33,7 +33,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 /// <example>
 ///     The following toolbar has a title, a button before the search, and a button after it:
 ///     <code lang="xml">
-///         &lt;ui:SearchToolbar Header="Documents" SearchTip="Search (Ctrl+F)"&gt;
+///         &lt;ui:SearchToolbar Header="Documents" SearchToolTip="Search (Ctrl+F)"&gt;
 ///             &lt;ui:SearchToolbar.SearchBox&gt;
 ///                 &lt;TextBox PlaceholderText="Search documents" Text="{Binding SearchText}" /&gt;
 ///             &lt;/ui:SearchToolbar.SearchBox&gt;
@@ -78,7 +78,7 @@ public partial class SearchToolbar : HeaderedContentControl
     /// <value>Defaults to <c>Search</c>.</value>
     /// <remarks>The tooltip also shows the text of the closed search.</remarks>
     [GeneratedStyledProperty]
-    public partial string? SearchTip { get; set; }
+    public partial string? SearchToolTip { get; set; }
 
     /// <summary>
     ///     Gets or sets a value indicating whether the search takes the place of the header and the tools.
@@ -96,7 +96,7 @@ public partial class SearchToolbar : HeaderedContentControl
     ///     Gets or sets a value indicating whether the open search remains open without the focus while it has a text.
     /// </summary>
     [GeneratedStyledProperty]
-    public partial bool IsSearchOpenWithText { get; set; }
+    public partial bool IsSearchSticky { get; set; }
 
     /// <summary>
     ///     Gets a value indicating whether the closed search is a button.
@@ -184,7 +184,7 @@ public partial class SearchToolbar : HeaderedContentControl
         {
             _panel?.InvalidateMeasure();
         }
-        else if (change.Property == SearchTipProperty)
+        else if (change.Property == SearchToolTipProperty)
         {
             UpdateSearchText();
         }
@@ -223,7 +223,7 @@ public partial class SearchToolbar : HeaderedContentControl
         PseudoClasses.Set(HasSearchTextPseudoClass, hasText);
         if (_searchButton is not null)
         {
-            ToolTip.SetTip(_searchButton, hasText ? $"{SearchTip}: {text}" : SearchTip);
+            ToolTip.SetTip(_searchButton, hasText ? $"{SearchToolTip}: {text}" : SearchToolTip);
         }
     }
 
@@ -250,7 +250,7 @@ public partial class SearchToolbar : HeaderedContentControl
             return;
         }
 
-        if (!IsSearchOpenWithText || string.IsNullOrEmpty(searchBox.Text))
+        if (!IsSearchSticky || string.IsNullOrEmpty(searchBox.Text))
         {
             SetCurrentValue(IsSearchOpenProperty, value: false);
         }

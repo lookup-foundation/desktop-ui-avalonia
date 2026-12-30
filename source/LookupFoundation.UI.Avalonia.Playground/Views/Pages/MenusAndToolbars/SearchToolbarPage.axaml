@@ -27,7 +27,7 @@
                             Width="{Binding ToolbarWidth}"
                             HorizontalAlignment="Left"
                             Header="Files"
-                            SearchTip="Search files">
+                            SearchToolTip="Search files">
                             <ui:SearchToolbar.SearchBox>
                                 <TextBox PlaceholderText="Search files" Text="{Binding FileSearchText}" />
                             </ui:SearchToolbar.SearchBox>
@@ -67,7 +67,7 @@
 
                     <controls:ControlExample
                         Header="Search above a list"
-                        Description="Click the search button and type to filter the list. With IsSearchOpenWithText, the search is open while it filters the list, also after a click on a city."
+                        Description="Click the search button and type to filter the list. With IsSearchSticky, the search is open while it filters the list, also after a click on a city."
                         XamlCode="{Binding ListXaml}">
                         <DockPanel
                             Width="280"
@@ -78,9 +78,9 @@
                                 DockPanel.Dock="Top"
                                 HorizontalContentAlignment="Right"
                                 Header="Cities"
-                                SearchTip="Search cities"
+                                SearchToolTip="Search cities"
                                 IsSearchAlwaysCollapsed="{Binding IsSearchAlwaysCollapsed}"
-                                IsSearchOpenWithText="{Binding IsSearchOpenWithText}">
+                                IsSearchSticky="{Binding IsSearchSticky}">
                                 <ui:SearchToolbar.SearchBox>
                                     <TextBox PlaceholderText="Search cities" Text="{Binding CitySearchText}" />
                                 </ui:SearchToolbar.SearchBox>
@@ -102,7 +102,7 @@
                         <controls:ControlExample.Options>
                             <StackPanel Spacing="12">
                                 <CheckBox Content="IsSearchAlwaysCollapsed" IsChecked="{Binding IsSearchAlwaysCollapsed}" />
-                                <CheckBox Content="IsSearchOpenWithText" IsChecked="{Binding IsSearchOpenWithText}" />
+                                <CheckBox Content="IsSearchSticky" IsChecked="{Binding IsSearchSticky}" />
                             </StackPanel>
                         </controls:ControlExample.Options>
                     </controls:ControlExample>

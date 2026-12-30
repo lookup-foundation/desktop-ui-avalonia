@@ -168,7 +168,7 @@ public sealed class SearchToolbarTests
     {
         // Arrange
         var toolbar = CreateToolbar(NarrowWidth);
-        toolbar.SearchTip = "Search (Ctrl+F)";
+        toolbar.SearchToolTip = "Search (Ctrl+F)";
         using var window = ControlWindow.Show(toolbar);
         var button = FindSearchButton(toolbar);
         var tipWithoutText = ToolTip.GetTip(button);
@@ -226,7 +226,7 @@ public sealed class SearchToolbarTests
     }
 
     [Test]
-    public async Task SearchTip_Default_NamesTheSearch()
+    public async Task SearchToolTip_Default_NamesTheSearch()
     {
         // Arrange
         var toolbar = CreateToolbar(NarrowWidth);
@@ -242,11 +242,11 @@ public sealed class SearchToolbarTests
     [Arguments(false, "Lisbon", false)]
     [Arguments(true, "Lisbon", true)]
     [Arguments(true, "", false)]
-    public async Task IsSearchOpen_LostFocus_DependsOnTheText(bool isOpenWithText, string text, bool isOpen)
+    public async Task IsSearchOpen_LostFocus_DependsOnTheText(bool isSticky, string text, bool isOpen)
     {
         // Arrange
         var toolbar = CreateToolbar(NarrowWidth);
-        toolbar.IsSearchOpenWithText = isOpenWithText;
+        toolbar.IsSearchSticky = isSticky;
         toolbar.SearchBox!.Text = text;
         var otherButton = new Button();
         using var window = ControlWindow.Show(new StackPanel { Children = { toolbar, otherButton } });

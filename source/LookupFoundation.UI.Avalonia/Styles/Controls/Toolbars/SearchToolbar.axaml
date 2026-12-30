@@ -34,7 +34,7 @@
     <x:String x:Key="SearchToolbarSearchButtonToolTip">Search</x:String>
 
     <ControlTheme x:Key="{x:Type controls:SearchToolbar}" TargetType="controls:SearchToolbar">
-        <Setter Property="SearchTip" Value="{DynamicResource SearchToolbarSearchButtonToolTip}" />
+        <Setter Property="SearchToolTip" Value="{DynamicResource SearchToolbarSearchButtonToolTip}" />
         <Setter Property="Template">
             <ControlTemplate>
                 <controls:SearchToolbarPanel
