@@ -61,6 +61,23 @@ public sealed class ControlExampleTests
     }
 
     [Test]
+    public async Task Options_ExampleHigherThanTheOptions_PlacesTheOptionsAtTheTop()
+    {
+        // Arrange
+        var options = new Button();
+        var example = new ControlExample { Width = ControlExample.NarrowWidth, ExampleContent = new Border { Height = 600 }, Options = options };
+        var window = Show(example);
+
+        // Act
+        var pane = FindPart<Border>(example, "PART_OptionsPane");
+
+        // Assert
+        await Assert.That(options.TranslatePoint(point: default, pane)!.Value.Y).IsEqualTo(pane.Padding.Top);
+
+        window.Close();
+    }
+
+    [Test]
     public async Task CopyButton_Click_PutsTheXamlOnTheClipboard()
     {
         // Arrange
