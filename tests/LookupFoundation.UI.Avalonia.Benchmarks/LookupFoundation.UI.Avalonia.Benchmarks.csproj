@@ -16,6 +16,7 @@
     <ItemGroup>
         <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia\LookupFoundation.UI.Avalonia.csproj"/>
         <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.Inspection\LookupFoundation.UI.Avalonia.Inspection.csproj"/>
+        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.Markdown\LookupFoundation.UI.Avalonia.Markdown.csproj"/>
     </ItemGroup>
 
 </Project>

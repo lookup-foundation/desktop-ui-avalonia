@@ -101,6 +101,7 @@ public static partial class XamlFormatter
             Projects.LookupFoundation_UI_Avalonia_Charts,
             Projects.LookupFoundation_UI_Avalonia_DataGrid,
             Projects.LookupFoundation_UI_Avalonia_ColorPicker,
+            Projects.LookupFoundation_UI_Avalonia_Markdown,
             Projects.LookupFoundation_UI_Avalonia_TreeDataGrid,
             Projects.LookupFoundation_UI_Avalonia_Inspection,
             Projects.LookupFoundation_UI_Avalonia_Playground,

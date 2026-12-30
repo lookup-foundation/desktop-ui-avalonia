@@ -752,6 +752,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "MarkdownView",
+                        Description = "Renders a Markdown text in the style of GitHub.",
+                        PageType = typeof(MarkdownViewPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "NumericUpDown",
                         Description = "A box for a number, with buttons to step it up or down.",
                         PageType = typeof(NumericUpDownPage)

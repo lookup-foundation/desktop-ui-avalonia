@@ -42,6 +42,7 @@
         <ProjectReference Include="..\LookupFoundation.UI.Avalonia.ColorPicker\LookupFoundation.UI.Avalonia.ColorPicker.csproj"/>
         <ProjectReference Include="..\LookupFoundation.UI.Avalonia.TreeDataGrid\LookupFoundation.UI.Avalonia.TreeDataGrid.csproj"/>
         <ProjectReference Include="..\LookupFoundation.UI.Avalonia.Inspection\LookupFoundation.UI.Avalonia.Inspection.csproj"/>
+        <ProjectReference Include="..\LookupFoundation.UI.Avalonia.Markdown\LookupFoundation.UI.Avalonia.Markdown.csproj"/>
     </ItemGroup>
 
 </Project>

@@ -14,6 +14,7 @@ public sealed class HeadlessApplication : Application
         new("avares://LookupFoundation.UI.Avalonia/Styles/Styles.axaml"),
         new("avares://LookupFoundation.UI.Avalonia.DataGrid/Styles/Styles.axaml"),
         new("avares://LookupFoundation.UI.Avalonia.ColorPicker/Styles/Styles.axaml"),
+        new("avares://LookupFoundation.UI.Avalonia.Markdown/Styles/Styles.axaml"),
         new("avares://LookupFoundation.UI.Avalonia.TreeDataGrid/Styles/Styles.axaml"),
         new("avares://LookupFoundation.UI.Avalonia.Playground/Styles/Styles.axaml")
     ];

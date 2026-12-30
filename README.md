@@ -18,6 +18,7 @@ Controls, icons, and navigation for Avalonia desktop applications based on the F
 - A sortable, groupable data grid built on ProDataGrid
 - A tree with columns built on TreeDataGrid, for thousands of rows
 - Column and bar charts built on ProCharts, in the colors of the theme
+- A view that renders a Markdown text in the style of GitHub, built on ProMarkdown
 - One look for the numbers, colors, links, errors, and missing values of an inspected object
 - Native AOT and trimming support for the packages an application ships
 
@@ -107,6 +108,28 @@ dotnet add package LookupFoundation.UI.Avalonia.TreeDataGrid
 ```xml
 <StyleInclude Source="avares://LookupFoundation.UI.Avalonia.TreeDataGrid/Styles/Styles.axaml" />
 ```
+
+### Markdown
+
+If your application shows release notes, a description, or another Markdown text, add the view and include its styles next to the styles of the library:
+
+```shell
+dotnet add package LookupFoundation.UI.Avalonia.Markdown
+```
+
+```xml
+<StyleInclude Source="avares://LookupFoundation.UI.Avalonia.Markdown/Styles/Styles.axaml" />
+```
+
+Bind the text to the view, and put a long text into a scroll viewer:
+
+```xml
+<ScrollViewer>
+    <markdown:MarkdownView xmlns:markdown="using:LookupFoundation.UI.Avalonia.Markdown" Markdown="{Binding Description}" />
+</ScrollViewer>
+```
+
+The view loads the pictures of the text from the network.
 
 ### Inspection
 
