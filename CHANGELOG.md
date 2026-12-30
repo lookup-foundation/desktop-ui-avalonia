@@ -23,7 +23,10 @@
   A curved surface of a solid, for example of a cylinder, has an outline where it turns away from the viewer.
 - `OutlineView` of `LookupFoundation.UI.Avalonia.Inspection` draws an outline with its openings and the direction of each segment.
 - `SheetView` of `LookupFoundation.UI.Avalonia.Inspection` draws a sheet and its viewports to scale.
-- The pictures of a direction, a point, a geometry, an outline, and a sheet have fixed shades of blue in the light and in the dark theme.
+- The pictures of a direction, a point, a geometry, an outline, and a sheet have fixed colors in the light and in the dark theme.
+  The shapes are blue.
+  The arrows of `GeometryView` and `OutlineView` are orange.
+  The X axis of a point in `GeometryView` is red, the Y axis is green, and the Z axis is blue.
   An application can replace each color with a resource, for example `GeometryViewSurfaceColor`.
 - `MaterialLayersView` of `LookupFoundation.UI.Avalonia.Inspection` draws a cross section through layers of materials.
 - `SearchToolbar` is a toolbar with a header, tools, and a search.
