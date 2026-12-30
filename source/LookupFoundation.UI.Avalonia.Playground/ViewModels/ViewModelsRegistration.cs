@@ -73,6 +73,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<GridSplitterViewModel>();
             builder.Services.TryAddScoped<GroupBoxViewModel>();
             builder.Services.TryAddScoped<SplitViewViewModel>();
+            builder.Services.TryAddScoped<StickyDecoratorViewModel>();
             builder.Services.TryAddScoped<ViewboxViewModel>();
             builder.Services.TryAddScoped<AdaptiveGridViewModel>();
             builder.Services.TryAddScoped<AlternatingPanelViewModel>();

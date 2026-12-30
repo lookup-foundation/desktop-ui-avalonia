@@ -74,6 +74,7 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<GridSplitterPage>();
             builder.Services.TryAddScoped<GroupBoxPage>();
             builder.Services.TryAddScoped<SplitViewPage>();
+            builder.Services.TryAddScoped<StickyDecoratorPage>();
             builder.Services.TryAddScoped<ViewboxPage>();
             builder.Services.TryAddScoped<AdaptiveGridPage>();
             builder.Services.TryAddScoped<AlternatingPanelPage>();

@@ -63,7 +63,7 @@ public sealed partial class TextBlockViewModel : ObservableObject
     public string FileDetails { get; }
 
     /// <summary>
-    ///     Gets the address the selectable text example shows.
+    ///     Gets the address that the trimmed text example and the selectable text example show.
     /// </summary>
     public string Address { get; }
 
@@ -142,6 +142,20 @@ public sealed partial class TextBlockViewModel : ObservableObject
     public partial int MaxLines { get; set; }
 
     /// <summary>
+    ///     Gets or sets the width of the trimmed text example.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TrimmedXaml))]
+    public partial double TrimmedWidth { get; set; } = 160;
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether the trimmed text example has a tooltip.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TrimmedXaml))]
+    public partial bool HasTrimmedToolTip { get; set; } = true;
+
+    /// <summary>
     ///     Gets or sets the index of the first selected character of the selectable text example.
     /// </summary>
     [ObservableProperty]
@@ -207,6 +221,17 @@ public sealed partial class TextBlockViewModel : ObservableObject
             ]);
         }
     }
+
+    /// <summary>
+    ///     Gets the XAML of the trimmed text example with the current options.
+    /// </summary>
+    public string TrimmedXaml => XamlSnippet.WriteElement("TextBlock",
+    [
+        ("Width", $"{TrimmedWidth}"),
+        ("Text", Address),
+        ("TextTrimming", "CharacterEllipsis"),
+        XamlSnippet.Attribute("ui:TrimmedText.HasToolTip", HasTrimmedToolTip, defaultValue: false)
+    ]);
 
     /// <summary>
     ///     Gets the XAML of the inline formatting example.

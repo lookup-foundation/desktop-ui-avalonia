@@ -6,6 +6,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
     xmlns:text="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Text"
+    xmlns:ui="https://github.com/lookup-foundation"
     x:DataType="text:TextBlockViewModel"
     d:DesignHeight="1200"
     d:DesignWidth="800"
@@ -95,6 +96,30 @@
                                 FormatString="0"
                                 Value="{Binding MaxLines}" />
                         </StackPanel>
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Tooltip of a trimmed text"
+                Description="Set TrimmedText.HasToolTip to True and hover over the text: a tooltip shows all of it. The tooltip opens only when the text ends with an ellipsis. Make the text block wide enough to read the whole address, and try again."
+                XamlCode="{Binding TrimmedXaml}">
+                <TextBlock
+                    Width="{Binding TrimmedWidth}"
+                    HorizontalAlignment="Left"
+                    Text="{Binding Address}"
+                    TextTrimming="CharacterEllipsis"
+                    ui:TrimmedText.HasToolTip="{Binding HasTrimmedToolTip}" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <controls:OptionSlider
+                            Header="Width"
+                            Minimum="40"
+                            Maximum="300"
+                            SmallChange="2"
+                            TickFrequency="20"
+                            Value="{Binding TrimmedWidth}" />
+                        <CheckBox Content="TrimmedText.HasToolTip" IsChecked="{Binding HasTrimmedToolTip}" />
                     </StackPanel>
                 </controls:ControlExample.Options>
             </controls:ControlExample>
