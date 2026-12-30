@@ -22,10 +22,10 @@
         <Setter Property="SurfaceColor" Value="{DynamicResource GeometryViewSurfaceColor}" />
         <Setter Property="EdgeColor" Value="{DynamicResource GeometryViewLineColor}" />
         <Setter Property="MeshColor" Value="{DynamicResource GeometryViewLineColor}" />
-        <Setter Property="NormalColor" Value="{DynamicResource TextFillColorPrimary}" />
-        <Setter Property="AxisColor" Value="{DynamicResource TextFillColorPrimary}" />
+        <Setter Property="NormalColor" Value="{DynamicResource GeometryViewArrowColor}" />
+        <Setter Property="AxisColor" Value="{DynamicResource GeometryViewArrowColor}" />
         <Setter Property="CurveColor" Value="{DynamicResource GeometryViewLineColor}" />
-        <Setter Property="DirectionColor" Value="{DynamicResource TextFillColorPrimary}" />
+        <Setter Property="DirectionColor" Value="{DynamicResource GeometryViewArrowColor}" />
         <Setter Property="XAxisColor" Value="{DynamicResource GeometryViewXAxisColor}" />
         <Setter Property="YAxisColor" Value="{DynamicResource GeometryViewYAxisColor}" />
         <Setter Property="ZAxisColor" Value="{DynamicResource GeometryViewZAxisColor}" />

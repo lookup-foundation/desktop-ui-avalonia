@@ -6,6 +6,7 @@ using Avalonia.Threading;
 using LookupFoundation.UI.Avalonia.Inspection;
 using LookupFoundation.UI.Avalonia.Tests.Theme;
 using LookupFoundation.UI.Avalonia.Theme;
+using TUnit.Assertions.Enums;
 using TUnit.Core.Executors;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
@@ -38,9 +39,38 @@ public sealed class PictureColorsTests
         // Assert
         var sides = GetSides(view.SurfaceColor!.Value);
         Color[] lines = [view.EdgeColor!.Value, view.MeshColor!.Value, view.CurveColor!.Value];
-        Color[] arrows = [view.NormalColor!.Value, view.AxisColor!.Value, view.DirectionColor!.Value];
-        var contrasts = lines.Concat(arrows).SelectMany(color => sides.Append(colors.Page).Select(neighbor => GetContrast(color, neighbor)));
+        var contrasts = lines.SelectMany(color => sides.Append(colors.Page).Select(neighbor => GetContrast(color, neighbor)));
         await Assert.That(contrasts).All(static contrast => contrast > MinContrast);
+    }
+
+    /// <summary>
+    ///     An arrow lies on a line and extends beside it: it has enough contrast to the line or to the background.
+    /// </summary>
+    /// <remarks>
+    ///     The orange has this contrast to the line in the light theme and to the background in the dark theme.
+    ///     The contrast to the surface is lower: 2.07:1 in the light theme and 2.27:1 in the dark theme.
+    /// </remarks>
+    [Test]
+    [Arguments("Light")]
+    [Arguments("Dark")]
+    public async Task Arrow_DefaultColors_HasEnoughContrastToLineOrBackground(string variantName)
+    {
+        // Arrange
+        var geometry = new GeometryView();
+        var outline = new OutlineView();
+
+        // Act
+        using var colors = Show(new Panel { Children = { geometry, outline } }, variantName);
+
+        // Assert
+        (Color Arrow, Color Line)[] pairs =
+        [
+            (geometry.AxisColor!.Value, geometry.EdgeColor!.Value),
+            (geometry.NormalColor!.Value, geometry.MeshColor!.Value),
+            (geometry.DirectionColor!.Value, geometry.CurveColor!.Value),
+            (GetColor(outline.DirectionBrush), GetColor(outline.LineBrush))
+        ];
+        await Assert.That(pairs.Select(pair => Math.Max(GetContrast(pair.Arrow, pair.Line), GetContrast(pair.Arrow, colors.Page)))).All(static contrast => contrast > MinContrast);
     }
 
     [Test]
@@ -62,7 +92,7 @@ public sealed class PictureColorsTests
     [Test]
     [Arguments("Light")]
     [Arguments("Dark")]
-    public async Task GeometryView_AxesOfPoint_HaveDifferentColors(string variantName)
+    public async Task GeometryView_AxesOfPoint_AreRedGreenAndBlue(string variantName)
     {
         // Arrange
         var view = new GeometryView();
@@ -74,7 +104,7 @@ public sealed class PictureColorsTests
         Color[] axes = [view.XAxisColor!.Value, view.YAxisColor!.Value, view.ZAxisColor!.Value];
         using (Assert.Multiple())
         {
-            await Assert.That(axes).HasDistinctItems();
+            await Assert.That(axes.Select(GetStrongestChannel)).IsEquivalentTo(["Red", "Green", "Blue"], CollectionOrdering.Matching);
             await Assert.That(axes.Select(axis => GetContrast(axis, colors.Page))).All(static contrast => contrast > MinContrast);
         }
     }
@@ -111,7 +141,6 @@ public sealed class PictureColorsTests
         {
             await Assert.That(GetContrast(GetColor(view.LineBrush), colors.Page)).IsGreaterThan(MinContrast);
             await Assert.That(GetContrast(GetColor(view.LineBrush), GetColor(view.SurfaceBrush))).IsGreaterThan(MinContrast);
-            await Assert.That(GetContrast(GetColor(view.DirectionBrush), GetColor(view.SurfaceBrush))).IsGreaterThan(MinContrast);
         }
     }
 
@@ -187,7 +216,7 @@ public sealed class PictureColorsTests
     {
         // Arrange
         var resources = Application.Current!.Resources;
-        foreach (var key in new[] { "GeometryViewSurfaceColor", "GeometryViewLineColor", "GeometryViewXAxisColor", "GeometryViewYAxisColor", "GeometryViewZAxisColor" })
+        foreach (var key in new[] { "GeometryViewSurfaceColor", "GeometryViewLineColor", "GeometryViewArrowColor", "GeometryViewXAxisColor", "GeometryViewYAxisColor", "GeometryViewZAxisColor" })
         {
             resources[key] = Colors.Green;
         }
@@ -209,14 +238,19 @@ public sealed class PictureColorsTests
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(new[] { geometry.SurfaceColor, geometry.EdgeColor, geometry.MeshColor, geometry.CurveColor, geometry.XAxisColor, geometry.YAxisColor, geometry.ZAxisColor }).All(static color => color == Colors.Green);
-            await Assert.That(new[] { point.PointBrush, direction.DirectionBrush, outline.LineBrush, outline.SurfaceBrush, sheet.ViewportBorderBrush, sheet.ViewportBrush }.Select(GetColor)).All(static color => color == Colors.Green);
+            await Assert.That(new[] { geometry.SurfaceColor, geometry.EdgeColor, geometry.MeshColor, geometry.CurveColor, geometry.NormalColor, geometry.AxisColor, geometry.DirectionColor, geometry.XAxisColor, geometry.YAxisColor, geometry.ZAxisColor }).All(static color => color == Colors.Green);
+            await Assert.That(new[] { point.PointBrush, direction.DirectionBrush, outline.LineBrush, outline.SurfaceBrush, outline.DirectionBrush, sheet.ViewportBorderBrush, sheet.ViewportBrush }.Select(GetColor)).All(static color => color == Colors.Green);
         }
     }
 
     public static IEnumerable<string> GetPictureNames()
     {
         return ["Box", "Curve", "Point", nameof(PointView), nameof(DirectionView), nameof(OutlineView), nameof(SheetView)];
+    }
+
+    private static string GetStrongestChannel(Color color)
+    {
+        return new[] { ("Red", color.R), ("Green", color.G), ("Blue", color.B) }.MaxBy(static channel => channel.Item2).Item1;
     }
 
     private static Control CreatePicture(string name)

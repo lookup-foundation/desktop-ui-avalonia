@@ -9,26 +9,31 @@
         <ResourceDictionary x:Key="Default">
             <Color x:Key="GeometryViewSurfaceColor">#A6D8FF</Color>
             <Color x:Key="GeometryViewLineColor">#002642</Color>
-            <Color x:Key="GeometryViewXAxisColor">#005A9E</Color>
-            <Color x:Key="GeometryViewYAxisColor">#004275</Color>
-            <Color x:Key="GeometryViewZAxisColor">#002642</Color>
+            <Color x:Key="GeometryViewArrowColor">#FF591E</Color>
+            <!-- Shared colors of Fluent 2. X is red, Y is green, and Z is blue, as in 3ds Max -->
+            <Color x:Key="GeometryViewXAxisColor">#D13438</Color>
+            <Color x:Key="GeometryViewYAxisColor">#107C10</Color>
+            <Color x:Key="GeometryViewZAxisColor">#0078D4</Color>
             <SolidColorBrush x:Key="PointViewPointBrush" Color="#005A9E" />
             <SolidColorBrush x:Key="DirectionViewDirectionBrush" Color="#005A9E" />
             <SolidColorBrush x:Key="OutlineViewLineBrush" Color="{DynamicResource GeometryViewLineColor}" />
             <SolidColorBrush x:Key="OutlineViewSurfaceBrush" Color="{DynamicResource GeometryViewSurfaceColor}" />
+            <SolidColorBrush x:Key="OutlineViewDirectionBrush" Color="{DynamicResource GeometryViewArrowColor}" />
             <SolidColorBrush x:Key="SheetViewViewportBorderBrush" Color="{DynamicResource GeometryViewLineColor}" />
             <SolidColorBrush x:Key="SheetViewViewportBrush" Color="{DynamicResource GeometryViewSurfaceColor}" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
             <Color x:Key="GeometryViewSurfaceColor">#005A9E</Color>
             <Color x:Key="GeometryViewLineColor">#A6D8FF</Color>
-            <Color x:Key="GeometryViewXAxisColor">#A6D8FF</Color>
-            <Color x:Key="GeometryViewYAxisColor">#76B9ED</Color>
-            <Color x:Key="GeometryViewZAxisColor">#429CE3</Color>
+            <Color x:Key="GeometryViewArrowColor">#FF591E</Color>
+            <Color x:Key="GeometryViewXAxisColor">#E37D80</Color>
+            <Color x:Key="GeometryViewYAxisColor">#54B054</Color>
+            <Color x:Key="GeometryViewZAxisColor">#5CAAE5</Color>
             <SolidColorBrush x:Key="PointViewPointBrush" Color="#76B9ED" />
             <SolidColorBrush x:Key="DirectionViewDirectionBrush" Color="#76B9ED" />
             <SolidColorBrush x:Key="OutlineViewLineBrush" Color="{DynamicResource GeometryViewLineColor}" />
             <SolidColorBrush x:Key="OutlineViewSurfaceBrush" Color="{DynamicResource GeometryViewSurfaceColor}" />
+            <SolidColorBrush x:Key="OutlineViewDirectionBrush" Color="{DynamicResource GeometryViewArrowColor}" />
             <SolidColorBrush x:Key="SheetViewViewportBorderBrush" Color="{DynamicResource GeometryViewLineColor}" />
             <SolidColorBrush x:Key="SheetViewViewportBrush" Color="{DynamicResource GeometryViewSurfaceColor}" />
         </ResourceDictionary>

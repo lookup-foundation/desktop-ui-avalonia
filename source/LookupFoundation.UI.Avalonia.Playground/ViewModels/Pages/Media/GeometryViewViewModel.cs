@@ -14,19 +14,9 @@ namespace LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media;
 public sealed partial class GeometryViewViewModel : ObservableObject
 {
     /// <summary>
-    ///     The height of the roof in millimeters.
+    ///     The largest diameter of a tube in millimeters.
     /// </summary>
-    private const double RoofHeight = 1_000;
-
-    /// <summary>
-    ///     The radius of the bend of a pipe in millimeters.
-    /// </summary>
-    private const double BendRadius = 500;
-
-    /// <summary>
-    ///     The number of the points on an arc.
-    /// </summary>
-    private const int ArcPointCount = 17;
+    private const double LargestDiameter = 150;
 
     /// <summary>
     ///     Initializes a new instance of the <see cref="GeometryViewViewModel" /> class.
@@ -41,33 +31,35 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     /// </summary>
     /// <remarks>
     ///     The largest height of the box is its length.
-    ///     The largest extrusion of the mesh is the height of the roof.
-    ///     The largest diameter of the tube is two radii of its bend.
     ///     The largest scale of the solid and the largest length of the axes are the defaults of the control.
     /// </remarks>
     public IReadOnlyList<GeometryKind> Kinds { get; } =
     [
-        new("Box", "Height", 4_000, 50, 170, static size => CreateBox(size), static size => $"new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(4000, 3000, {size}))"),
-        new("Mesh", nameof(MeshGeometry3D.Extrusion), RoofHeight, 10, 280, static size => CreateRoof() with { Extrusion = size }, static size => $"new MeshGeometry3D(positions, triangleIndices) {{ Extrusion = {size} }}"),
-        new("Solid", nameof(SolidGeometry3D.Scale), 1, 0.01, 200, static size => CreateStep() with { Scale = size }, static size => $"new SolidGeometry3D(positions, triangleIndices, edges) {{ Scale = {size} }}"),
-        new("Curve", nameof(CurveGeometry3D.Diameter), 2 * BendRadius, 10, 220, static size => CreatePipe() with { Diameter = size }, static size => $"new CurveGeometry3D(lines) {{ Diameter = {size} }}"),
+        new("Box", "Height", 4_000, 50, 180, static size => GeometrySamples.CreateBox(size), static size => $"new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(4000, 3000, {size}))"),
+        new("Face", nameof(MeshGeometry3D.Extrusion), 600, 10, 190, static size => GeometrySamples.Face with { Extrusion = size }, WriteMesh),
+        new("Mesh", nameof(MeshGeometry3D.Extrusion), 150, 5, 310, static size => GeometrySamples.Terrain with { Extrusion = size }, WriteMesh),
+        new("Solid", nameof(SolidGeometry3D.Scale), 1, 0.01, 190, static size => GeometrySamples.Beam with { Scale = size }, static size => $"new SolidGeometry3D(positions, triangleIndices, edges) {{ Scale = {size} }}"),
+        new("Curve", nameof(CurveGeometry3D.Diameter), LargestDiameter, 5, 440, static size => GeometrySamples.Curve with { Diameter = size }, WriteCurve),
+        new("Closed curve", nameof(CurveGeometry3D.Diameter), LargestDiameter, 5, 320, static size => GeometrySamples.ClosedCurve with { Diameter = size }, WriteCurve),
         new("Point", nameof(PointGeometry3D.AxisLength), 1, 0.01, 200, static size => new PointGeometry3D { AxisLength = size }, static size => $"new PointGeometry3D {{ AxisLength = {size} }}")
     ];
 
     /// <summary>
-    ///     Gets the geometries beside each other: boxes of extreme sizes, an open surface, a closed surface, a solid, curves, and a point.
+    ///     Gets the geometries beside each other: boxes of extreme sizes, open surfaces, a closed surface, solids, curves, and a point.
     /// </summary>
     public IReadOnlyList<GeometryPicture> Geometries { get; } =
     [
-        new("Box", CreateBox(height: 2_500)),
+        new("Box", GeometrySamples.CreateBox(height: 2_000)),
         new("Long box", new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(100, 30000, 100))),
-        new("Box without a height", CreateBox(height: 0)),
-        new("Open mesh", CreateRoof()),
-        new("Closed mesh", CreatePyramid()),
-        new("Solid", CreateStep()),
-        new("Solid without a surface", CreateStep()) { IsSurfaceVisible = false },
-        new("Curves", CreatePipe()),
-        new("Closed curve", CreateRing()),
+        new("Box without a height", GeometrySamples.CreateBox(height: 0)),
+        new("Face", GeometrySamples.Face),
+        new("Mesh", GeometrySamples.Terrain),
+        new("Closed mesh", GeometrySamples.Pyramid),
+        new("Solid", GeometrySamples.Beam),
+        new("Solid without a surface", GeometrySamples.Beam) { IsSurfaceVisible = false },
+        new("Cylinder", GeometrySamples.Cylinder),
+        new("Curve", GeometrySamples.Curve),
+        new("Closed curve", GeometrySamples.ClosedCurve),
         new("Point", new PointGeometry3D()),
         new("Point without planes", new PointGeometry3D()) { ArePlanesVisible = false }
     ];
@@ -123,7 +115,7 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     /// <summary>
     ///     Gets the largest width of the first example in pixels.
     /// </summary>
-    /// <remarks>In a wider picture, the height limits the scale of the selected kind.</remarks>
+    /// <remarks>In a wider picture, the height limits the scale of the selected kind. The narrowest example area limits the width of a flat curve.</remarks>
     [ObservableProperty]
     public partial double MaximumWidth { get; private set; }
 
@@ -178,9 +170,9 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     {
         var sizeRatio = Size / MaximumSize;
 
-        // The slider limits and rounds its value: the range and the step change before the size
-        MaximumSize = value.LargestSize;
+        // The slider rounds its value to the step and limits it to the range: the step changes first and the size last
         SizeStep = value.SizeStep;
+        MaximumSize = value.LargestSize;
         Size = sizeRatio * MaximumSize;
 
         MaximumWidth = value.LargestWidth;
@@ -203,62 +195,14 @@ public sealed partial class GeometryViewViewModel : ObservableObject
         ]);
     }
 
-    private static BoxGeometry3D CreateBox(double height)
+    private static string WriteMesh(string size)
     {
-        return new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(4000, 3000, height));
+        return $"new MeshGeometry3D(positions, triangleIndices) {{ Extrusion = {size} }}";
     }
 
-    private static MeshGeometry3D CreateRoof()
+    private static string WriteCurve(string size)
     {
-        return new MeshGeometry3D(
-            [new Vector3D(0, 0, 0), new Vector3D(4000, 0, 0), new Vector3D(0, 1500, RoofHeight), new Vector3D(4000, 1500, RoofHeight), new Vector3D(0, 3000, 0), new Vector3D(4000, 3000, 0)],
-            [0, 1, 3, 0, 3, 2, 2, 3, 5, 2, 5, 4]);
-    }
-
-    private static MeshGeometry3D CreatePyramid()
-    {
-        return new MeshGeometry3D(
-            [new Vector3D(0, 0, 0), new Vector3D(3000, 0, 0), new Vector3D(3000, 3000, 0), new Vector3D(0, 3000, 0), new Vector3D(1500, 1500, 2500)],
-            [0, 1, 4, 1, 2, 4, 2, 3, 4, 3, 0, 4, 0, 2, 1, 0, 3, 2]);
-    }
-
-    private static SolidGeometry3D CreateStep()
-    {
-        const double depth = 2000;
-        Vector3D[] front = [new(0, 0, 0), new(3000, 0, 0), new(3000, 0, 1000), new(1500, 0, 1000), new(1500, 0, 2000), new(0, 0, 2000)];
-        Vector3D[] back = [.. front.Select(static corner => corner with { Y = depth })];
-        var corners = Enumerable.Range(start: 0, front.Length).ToArray();
-
-        // A straight line from the first corner to any other corner is inside the side
-        int[] frontIndices = [.. corners.Skip(1).SkipLast(1).SelectMany(static index => new[] { 0, index, index + 1 })];
-        int[] sideIndices = [.. corners.SelectMany(index => CreateSide(index, (index + 1) % front.Length, front.Length))];
-
-        return new SolidGeometry3D(
-            [.. front, .. back],
-            [.. frontIndices, .. frontIndices.Reverse().Select(index => index + front.Length), .. sideIndices],
-            [[.. front, front[0]], [.. back, back[0]], .. front.Zip(back, static (start, end) => new[] { start, end })]);
-    }
-
-    private static int[] CreateSide(int start, int end, int count)
-    {
-        return [start, start + count, end + count, start, end + count, end];
-    }
-
-    private static CurveGeometry3D CreatePipe()
-    {
-        var bend = Enumerable.Range(start: 0, ArcPointCount)
-            .Select(static index => index * Math.PI / 2 / (ArcPointCount - 1))
-            .Select(static angle => new Vector3D(2500 + BendRadius * Math.Sin(angle), 0, BendRadius * (1 - Math.Cos(angle))))
-            .ToArray();
-
-        return new CurveGeometry3D([[new Vector3D(0, 0, 0), bend[0]], bend, [bend[^1], new Vector3D(3000, 0, 2500)]]);
-    }
-
-    private static CurveGeometry3D CreateRing()
-    {
-        const int pointCount = 2 * ArcPointCount;
-
-        return new CurveGeometry3D([[.. Enumerable.Range(start: 0, pointCount + 1).Select(static index => index * Math.Tau / pointCount).Select(static angle => new Vector3D(1500 * Math.Cos(angle), 1500 * Math.Sin(angle), 0))]]);
+        return $"new CurveGeometry3D(lines) {{ Diameter = {size} }}";
     }
 
     /// <summary>
@@ -268,7 +212,7 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     /// <param name="SizeName">The name of the size.</param>
     /// <param name="LargestSize">The size that fills the picture.</param>
     /// <param name="SizeStep">The step between two sizes.</param>
-    /// <param name="LargestWidth">The width in pixels from which the height of the picture limits the scale, as a multiple of 10.</param>
+    /// <param name="LargestWidth">The width in pixels from which the height of the picture limits the scale, as a multiple of 10 up to the narrowest example area.</param>
     /// <param name="Create">A function that creates the geometry with a size.</param>
     /// <param name="WriteCode">A function that writes the C# of the geometry with a size.</param>
     public sealed record GeometryKind(string Name, string SizeName, double LargestSize, double SizeStep, double LargestWidth, Func<double, Geometry3D> Create, Func<string, string> WriteCode)
