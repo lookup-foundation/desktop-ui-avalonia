@@ -48,6 +48,11 @@ internal sealed partial class StickyRowsPanel : Decorator
     private int _visibleCount;
 
     /// <summary>
+    ///     The top of the viewport.
+    /// </summary>
+    private double _top;
+
+    /// <summary>
     ///     The bottom of the visible sticky rows.
     /// </summary>
     private double _bottom;
@@ -102,6 +107,15 @@ internal sealed partial class StickyRowsPanel : Decorator
 
         var thickness = LayoutHelper.RoundLayoutValue(value: 1, LayoutHelper.GetLayoutScale(this));
         context.FillRectangle(brush, new Rect(x: 0, _bottom - thickness, Bounds.Width, thickness));
+    }
+
+    /// <inheritdoc />
+    protected override void ArrangeCore(Rect finalRect)
+    {
+        // The offset of the scroll viewer can be between two device pixels, but its content is always on one of them
+        _top = -finalRect.Top;
+
+        base.ArrangeCore(finalRect);
     }
 
     /// <inheritdoc />
@@ -266,7 +280,7 @@ internal sealed partial class StickyRowsPanel : Decorator
 
         if (HasStickyRows && _viewport is not null && RowsPresenter is { Items: ITreeDataGridRows rows } presenter)
         {
-            var top = _viewport.Offset.Y;
+            var top = _top;
             var maximumBottom = top + _viewport.Viewport.Height * MaximumHeightRatio;
             var searchPosition = top;
 
@@ -292,13 +306,13 @@ internal sealed partial class StickyRowsPanel : Decorator
                     break;
                 }
 
-                var pushedTop = Math.Min(top, FindBranchBottom(rows, parentIndex, row, top + height) - height);
+                var pushedTop = RoundToPixel(Math.Min(top, FindBranchBottom(rows, parentIndex, row, top + height) - height));
                 stickyRow.Arrange(new Rect(x: 0, pushedTop, size.Width, height));
                 stickyRow.Clip = level > 0 && pushedTop < bottom ? new RectangleGeometry(new Rect(x: 0, bottom - pushedTop, size.Width, height)) : null;
 
-                searchPosition = pushedTop + height;
+                searchPosition = RoundToPixel(pushedTop + height);
                 bottom = Math.Max(bottom, searchPosition);
-                top += height;
+                top = RoundToPixel(top + height);
                 level++;
 
                 row = FindRowAt(searchPosition);
@@ -387,7 +401,30 @@ internal sealed partial class StickyRowsPanel : Decorator
     /// <returns>The row, or <see langword="null" /> if the presenter realizes the row in the next step of the layout pass.</returns>
     private TreeDataGridRow? FindRowAt(double position)
     {
-        return RowsPresenter?.GetRealizedElements().OfType<TreeDataGridRow>().FirstOrDefault(row => row.Bounds.Top <= position && position < row.Bounds.Bottom);
+        TreeDataGridRow? lastRow = null;
+
+        foreach (var row in RowsPresenter!.GetRealizedElements().OfType<TreeDataGridRow>())
+        {
+            if (row.Bounds.Top > position)
+            {
+                return lastRow;
+            }
+
+            lastRow = row;
+        }
+
+        return lastRow?.Bounds.Bottom > position ? lastRow : null;
+    }
+
+    /// <summary>
+    ///     Rounds the sum of a position and a height to the device pixel of the rows.
+    /// </summary>
+    /// <remarks>
+    ///     A row is on a device pixel. At a fractional scale of the display, the sum differs from the position of the next row by the error of the addition.
+    /// </remarks>
+    private double RoundToPixel(double position)
+    {
+        return UseLayoutRounding ? LayoutHelper.RoundLayoutValue(position, LayoutHelper.GetLayoutScale(this)) : position;
     }
 
     /// <summary>
