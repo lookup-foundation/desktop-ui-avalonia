@@ -3,7 +3,10 @@ using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Shapes;
+using Avalonia.Headless;
 using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Controls;
@@ -17,6 +20,14 @@ namespace LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
 public sealed class StickyRowsTests
 {
     private const double RowHeight = 32;
+
+    /// <summary>
+    ///     A step of a scroll whose offsets are between two device pixels at each scale from 1 to 2.
+    /// </summary>
+    /// <remarks>
+    ///     After 320 steps, the border of a row is at the top of the viewport again.
+    /// </remarks>
+    private const double StepBetweenPixels = 6.3;
 
     [Test]
     public async Task Tree_ScrolledToAChildOfTheThirdLevel_ShowsItsParentsFromTheRootDown()
@@ -47,27 +58,90 @@ public sealed class StickyRowsTests
     }
 
     [Test]
-    public async Task Tree_EachOffset_ShowsEachParentOfTheFirstUncoveredRowOnce()
+    [Arguments(5, 1.0)]
+    [Arguments(StepBetweenPixels, 1.0)]
+    [Arguments(StepBetweenPixels, 1.25)]
+    [Arguments(StepBetweenPixels, 1.5)]
+    [Arguments(StepBetweenPixels, 1.75)]
+    public async Task Tree_EachOffset_ShowsEachParentOfTheFirstUncoveredRowOnce(double distance, double scaling)
     {
         // Arrange
         using var window = ShowTree();
+        TopLevel.GetTopLevel(window.Grid)!.SetRenderScaling(scaling);
         var extent = window.Source.Rows.Count * RowHeight - 268;
         var failures = new List<string>();
 
         // Act
-        for (var offset = 0; offset <= extent; offset += 5)
+        for (var offset = 0.0; offset <= extent; offset += distance)
         {
             window.Scroll(offset);
 
             var stickyRows = window.FindStickyRows();
-            var bottom = stickyRows.Select(row => window.FindTop(row) + RowHeight).DefaultIfEmpty(0).Max();
-            var firstRow = FindRows(window).First(row => window.FindTop(row) + RowHeight > bottom);
-            var visibleNames = FindRows(window).Where(row => window.FindTop(row) >= bottom).Select(ReadName).Concat(ReadNames(stickyRows)).ToList();
+            var bottom = stickyRows.Select(row => FindTopPixel(window, row, scaling) + RowHeight * scaling).DefaultIfEmpty(0).Max();
+            var firstRow = FindRows(window).First(row => FindTopPixel(window, row, scaling) + RowHeight * scaling > bottom);
+            var visibleNames = FindRows(window).Where(row => FindTopPixel(window, row, scaling) >= bottom).Select(ReadName).Concat(ReadNames(stickyRows)).ToList();
             var parents = FindParents(ReadName(firstRow)).ToList();
 
             if (!parents.All(visibleNames.Contains) || visibleNames.Distinct().Count() != visibleNames.Count)
             {
                 failures.Add($"{offset}: {ReadName(firstRow)} is below {string.Join(", ", ReadNames(stickyRows))}");
+            }
+        }
+
+        // Assert
+        await Assert.That(failures).IsEmpty();
+    }
+
+    [Test]
+    [Arguments(1.0)]
+    [Arguments(1.25)]
+    [Arguments(1.5)]
+    [Arguments(1.75)]
+    [Arguments(2.0)]
+    public async Task Tree_OffsetBetweenTwoPixels_ShowsTheParentsWithoutAGap(double scaling)
+    {
+        // Arrange
+        using var window = ShowTree([1, 1, 1, 200]);
+        TopLevel.GetTopLevel(window.Grid)!.SetRenderScaling(scaling);
+        var failures = new List<string>();
+
+        // Act
+        for (var step = 1; step <= 320; step++)
+        {
+            window.Scroll(step * StepBetweenPixels);
+
+            var pixels = window.FindStickyRows().Select(row => FindTopPixel(window, row, scaling)).ToList();
+            if (!pixels.SequenceEqual([0, RowHeight * scaling, RowHeight * scaling * 2]))
+            {
+                failures.Add($"{step * StepBetweenPixels}: {string.Join(", ", pixels)}");
+            }
+        }
+
+        // Assert
+        await Assert.That(failures).IsEmpty();
+    }
+
+    [Test]
+    public async Task Tree_RowsWithAFractionalHeight_ShowsNoCompletelyCoveredStickyRow()
+    {
+        // Arrange
+        const double scaling = 1.25;
+        using var window = ShowTree();
+        window.Grid.Styles.Add(new Style(static selector => selector.OfType<TreeDataGridRow>()) { Setters = { new Setter(Layoutable.HeightProperty, 33.6) } });
+        TopLevel.GetTopLevel(window.Grid)!.SetRenderScaling(scaling);
+        Dispatcher.UIThread.RunJobs();
+        var extent = window.Grid.Scroll!.Extent.Height - window.Grid.Scroll.Viewport.Height;
+        var failures = new List<string>();
+
+        // Act
+        for (var offset = 0.0; offset <= extent; offset += StepBetweenPixels)
+        {
+            window.Scroll(offset);
+
+            var coveredRows = window.FindStickyRows().Where(row => row.Clip?.Bounds.Top > row.Bounds.Height - 0.5 / scaling).ToList();
+            if (coveredRows.Count > 0)
+            {
+                failures.Add($"{offset}: {string.Join(", ", ReadNames(coveredRows))}");
             }
         }
 
@@ -516,7 +590,12 @@ public sealed class StickyRowsTests
     /// </summary>
     private static TreeDataGridWindow ShowTree()
     {
-        var window = TreeDataGridWindow.Show(CreateItems(string.Empty, [3, 2, 2, 6]));
+        return ShowTree([3, 2, 2, 6]);
+    }
+
+    private static TreeDataGridWindow ShowTree(int[] counts)
+    {
+        var window = TreeDataGridWindow.Show(CreateItems(string.Empty, counts));
         StickyRows.SetIsEnabled(window.Grid, value: true);
         window.Source.ExpandAll();
         Dispatcher.UIThread.RunJobs();
@@ -545,6 +624,11 @@ public sealed class StickyRowsTests
     private static double FindOffset(TreeDataGridWindow window, string name)
     {
         return FindIndex(window, name) * RowHeight;
+    }
+
+    private static double FindTopPixel(TreeDataGridWindow window, TreeDataGridRow row, double scaling)
+    {
+        return Math.Round(window.FindTop(row) * scaling);
     }
 
     private static List<TreeDataGridRow> FindRows(TreeDataGridWindow window)
