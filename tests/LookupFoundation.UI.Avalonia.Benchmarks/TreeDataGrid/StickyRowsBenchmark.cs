@@ -14,21 +14,21 @@ using TreeDataGrid = global::Avalonia.Controls.TreeDataGrid;
 // ```
 //
 // BenchmarkDotNet v0.16.0-preview.2, Linux CachyOS
-// AMD Ryzen 9 9950X3D 4.02GHz, 1 CPU, 32 logical and 16 physical cores
-// Memory: 91.95 GB Total, 36.81 GB Available
+// AMD Ryzen 9 9950X3D 0.62GHz, 1 CPU, 32 logical and 16 physical cores
+// Memory: 91.95 GB Total, 13.72 GB Available
 // .NET SDK 11.0.101
 //   [Host]     : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v4
 //   DefaultJob : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v4
 //
 // ```
 //
-// | Method            | Distance |      Mean |     Error |    StdDev | Ratio | RatioSD |   Gen0 |   Gen1 | Allocated | Alloc Ratio |
-// |-------------------|---------:|----------:|----------:|----------:|------:|--------:|-------:|-------:|----------:|------------:|
-// | WithoutStickyRows |       50 |  81.85 μs |  1.610 μs |  1.582 μs |  1.00 |    0.00 | 0.3662 | 0.1221 |  19.41 KB |        1.00 |
-// | WithStickyRows    |       50 |  97.74 μs |  1.692 μs |  1.583 μs |  1.19 |    0.03 | 0.4883 | 0.2441 |  24.74 KB |        1.27 |
-// |                   |          |           |           |           |       |         |        |        |           |             |
-// | WithoutStickyRows |  1000000 | 586.39 μs | 11.347 μs | 10.614 μs |  1.00 |    0.00 | 3.9063 | 0.9766 | 214.21 KB |        1.00 |
-// | WithStickyRows    |  1000000 | 712.60 μs |  8.547 μs |  7.576 μs |  1.22 |    0.02 | 4.8828 | 0.9766 | 253.13 KB |        1.18 |
+// | Method            | Distance |      Mean |    Error |   StdDev | Ratio | RatioSD |   Gen0 |   Gen1 | Allocated | Alloc Ratio |
+// |-------------------|---------:|----------:|---------:|---------:|------:|--------:|-------:|-------:|----------:|------------:|
+// | WithoutStickyRows |       50 |  66.96 μs | 0.378 μs | 0.316 μs |  1.00 |    0.00 | 0.3662 | 0.1221 |  19.38 KB |        1.00 |
+// | WithStickyRows    |       50 |  81.39 μs | 1.545 μs | 1.445 μs |  1.22 |    0.02 | 0.4883 | 0.2441 |  24.15 KB |        1.25 |
+// |                   |          |           |          |          |       |         |        |        |           |             |
+// | WithoutStickyRows |  1000000 | 467.55 μs | 3.367 μs | 3.150 μs |  1.00 |    0.00 | 3.9063 | 0.9766 | 214.11 KB |        1.00 |
+// | WithStickyRows    |  1000000 | 595.23 μs | 6.747 μs | 5.981 μs |  1.27 |    0.01 | 4.8828 | 0.9766 | 252.30 KB |        1.18 |
 
 /// <summary>
 ///     Measures the layout of an expanded tree with 300,330 rows in four levels after a scroll.
