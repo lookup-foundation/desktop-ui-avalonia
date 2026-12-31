@@ -16,6 +16,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///     <para>
 ///         The sticky rows take at most 40 % of the height of the tree.
 ///         If the parents require more space, the parents nearest to the root are visible.
+///         <see cref="GetMaxRows" /> also limits their number.
 ///     </para>
 ///     <para>
 ///         A click on a sticky row selects the row and scrolls to it.
@@ -45,4 +46,20 @@ public static partial class StickyRows
     /// <returns><see langword="true" /> if the tree has sticky rows; otherwise, <see langword="false" />.</returns>
     [GeneratedAttachedProperty]
     public static partial bool GetIsEnabled(TreeDataGrid tree);
+
+    /// <summary>
+    ///     Gets the maximum number of sticky rows of the specified tree.
+    /// </summary>
+    /// <param name="tree">The tree.</param>
+    /// <returns>The maximum number, or 0 if only the height of the tree limits the number.</returns>
+    /// <remarks>
+    ///     The limit of 40 % of the height applies together with the number. The smaller limit decides.
+    /// </remarks>
+    [GeneratedAttachedProperty(ValidateMethodName = nameof(IsValidMaxRows))]
+    public static partial int GetMaxRows(TreeDataGrid tree);
+
+    private static bool IsValidMaxRows(int value)
+    {
+        return value >= 0;
+    }
 }

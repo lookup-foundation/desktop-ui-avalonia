@@ -49,7 +49,10 @@
                             Grid.Row="1"
                             HorizontalScrollBarVisibility="Auto"
                             BringIntoViewOnFocusChange="{TemplateBinding (ScrollViewer.BringIntoViewOnFocusChange)}">
-                            <controls:StickyRowsPanel HasStickyRows="{TemplateBinding (controls:StickyRows.IsEnabled)}" SeparatorBrush="{DynamicResource TabularSurfaceGridLine}">
+                            <controls:StickyRowsPanel
+                                HasStickyRows="{TemplateBinding (controls:StickyRows.IsEnabled)}"
+                                MaxRows="{TemplateBinding (controls:StickyRows.MaxRows)}"
+                                SeparatorBrush="{DynamicResource TabularSurfaceGridLine}">
                                 <controls:StickyRowsPresenter
                                     Name="PART_RowsPresenter"
                                     Columns="{TemplateBinding Columns}"
