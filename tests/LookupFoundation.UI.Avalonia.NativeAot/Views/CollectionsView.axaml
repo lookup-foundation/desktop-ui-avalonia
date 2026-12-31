@@ -82,7 +82,10 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <TreeDataGrid x:Name="PlanetTree" Height="240" />
+        <TreeDataGrid
+            x:Name="PlanetTree"
+            Height="240"
+            ui:StickyRows.IsEnabled="True" />
 
         <ui:ProChartView
             x:Name="PlanetColumns"

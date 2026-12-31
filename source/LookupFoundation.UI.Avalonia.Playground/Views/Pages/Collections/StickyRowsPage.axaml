@@ -1,0 +1,69 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Collections.StickyRowsPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:collections="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Collections"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="collections:StickyRowsViewModel"
+    d:DesignHeight="1100"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="FileNameTemplate" x:DataType="sampleData:FileEntry">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <ui:SymbolIcon Symbol="Folder" IsVisible="{Binding IsFolder}" />
+                <ui:SymbolIcon Symbol="Document" IsVisible="{Binding !IsFolder}" />
+                <TextBlock Text="{Binding Name}" />
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Sticky rows"
+                Description="Shows the folders of the visible files at the top of a deep tree. Click a sticky row to return to its folder, or click its chevron to collapse the folder."
+                XamlCode="{Binding FoldersXaml}">
+                <TreeDataGrid
+                    x:Name="FolderTree"
+                    Height="{Binding TreeHeight}"
+                    ui:StickyRows.IsEnabled="{Binding HasStickyRows}"
+                    Model="{Binding Folders}" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="12">
+                        <CheckBox Content="IsEnabled" IsChecked="{Binding HasStickyRows}" />
+                        <controls:OptionSlider
+                            Header="Height"
+                            Minimum="160"
+                            Maximum="480"
+                            TickFrequency="40"
+                            Value="{Binding TreeHeight}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Scrolling to a row"
+                Description="Call BringIntoView to scroll to a row from code. The row appears below its sticky parents, like a row that the arrow keys select."
+                XamlCode="{Binding TargetFoldersXaml}"
+                CSharpCode="{Binding TargetFoldersCode}">
+                <StackPanel Spacing="12">
+                    <Button Content="Go to the next folder" Click="OnNextFileClick" />
+                    <TreeDataGrid
+                        x:Name="TargetTree"
+                        Height="320"
+                        ui:StickyRows.IsEnabled="True"
+                        Model="{Binding TargetFolders}"
+                        ShowColumnHeaders="False" />
+                </StackPanel>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

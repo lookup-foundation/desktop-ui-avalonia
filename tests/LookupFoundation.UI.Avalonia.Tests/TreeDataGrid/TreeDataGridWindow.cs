@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Input;
@@ -61,8 +62,9 @@ internal sealed class TreeDataGridWindow : IDisposable
     /// <param name="items">The items of the first level.</param>
     /// <param name="density">The density of the application.</param>
     /// <param name="variant">The theme variant of the window, or <see langword="null" /> for the variant of the application.</param>
+    /// <param name="isExpanded">A value indicating whether each row is expanded before the window opens.</param>
     /// <returns>The shown window.</returns>
-    public static TreeDataGridWindow Show(IEnumerable<TreeItem> items, DensityStyle density = DensityStyle.Normal, ThemeVariant? variant = null)
+    public static TreeDataGridWindow Show(IEnumerable<TreeItem> items, DensityStyle density = DensityStyle.Normal, ThemeVariant? variant = null, bool isExpanded = false)
     {
         ThemeLookup.FindTheme(Application.Current!).DensityStyle = density;
 
@@ -74,6 +76,11 @@ internal sealed class TreeDataGridWindow : IDisposable
                 new CheckBoxColumn<TreeItem>("Active", item => item.IsActive, (item, isActive) => item.IsActive = isActive, new GridLength(100))
             }
         };
+
+        if (isExpanded)
+        {
+            source.ExpandAll();
+        }
 
         var grid = new TreeDataGrid
         {
@@ -108,6 +115,20 @@ internal sealed class TreeDataGridWindow : IDisposable
     }
 
     /// <summary>
+    ///     Finds the visible sticky rows from the root down.
+    /// </summary>
+    /// <returns>The sticky rows, or an empty list if no parent is at the top of the tree.</returns>
+    public IReadOnlyList<TreeDataGridRow> FindStickyRows()
+    {
+        return
+        [
+            .. Grid.GetVisualDescendants().OfType<TreeDataGridRow>()
+                .Where(row => row.IsVisible && !ReferenceEquals(row.GetVisualParent(), Grid.RowsPresenter))
+                .OrderBy(row => row.RowIndex)
+        ];
+    }
+
+    /// <summary>
     ///     Finds the text of the first column in the row at the specified index.
     /// </summary>
     /// <param name="index">The index among the shown rows.</param>
@@ -128,6 +149,16 @@ internal sealed class TreeDataGridWindow : IDisposable
     }
 
     /// <summary>
+    ///     Scrolls the rows to the specified offset.
+    /// </summary>
+    /// <param name="offset">The distance from the top of the first row to the top of the viewport.</param>
+    public void Scroll(double offset)
+    {
+        Grid.Scroll!.Offset = new Vector(x: 0, offset);
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    /// <summary>
     ///     Clicks the center of the specified control with the left mouse button.
     /// </summary>
     /// <param name="target">A control of the window.</param>
@@ -145,6 +176,20 @@ internal sealed class TreeDataGridWindow : IDisposable
         var center = target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), _window.Window)!.Value;
         _window.Click(center);
         _window.Click(center);
+    }
+
+    /// <summary>
+    ///     Clicks the center of the specified control with the right mouse button.
+    /// </summary>
+    /// <param name="target">A control of the window.</param>
+    public void RightClick(Visual target)
+    {
+        var center = target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), _window.Window)!.Value;
+        _window.Window.MouseMove(center);
+        _window.Window.MouseDown(center, MouseButton.Right);
+        Dispatcher.UIThread.RunJobs();
+        _window.Window.MouseUp(center, MouseButton.Right);
+        Dispatcher.UIThread.RunJobs();
     }
 
     /// <summary>
@@ -173,6 +218,16 @@ internal sealed class TreeDataGridWindow : IDisposable
     public Control? FindFocusedControl()
     {
         return _window.Window.FocusManager.GetFocusedElement() as Control;
+    }
+
+    /// <summary>
+    ///     Finds the vertical position of a row in the viewport.
+    /// </summary>
+    /// <param name="row">The row.</param>
+    /// <returns>The distance from the top of the viewport, negative if the row starts above it.</returns>
+    public double FindTop(TreeDataGridRow row)
+    {
+        return row.TranslatePoint(default, row.FindAncestorOfType<ScrollContentPresenter>()!)!.Value.Y;
     }
 
     /// <summary>
