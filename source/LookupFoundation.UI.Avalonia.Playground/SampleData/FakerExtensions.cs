@@ -247,6 +247,41 @@ public static class FakerExtensions
         }
 
         /// <summary>
+        ///     Creates the folders of a tree with five levels, with drawn files in them.
+        /// </summary>
+        /// <returns>Two folders with the files of each month, grouped by subject, year, and month.</returns>
+        /// <remarks>
+        ///     The names of the folders are fixed.
+        ///     The generator draws only the files.
+        /// </remarks>
+        public List<FileEntry> NestedFolders()
+        {
+            return
+            [
+                Folder("Documents",
+                [
+                    Folder("Invoices", Years("pdf", "xlsx")),
+                    Folder("Reports", Years("docx", "xlsx", "pdf"))
+                ]),
+                Folder("Pictures",
+                [
+                    Folder("Events", Years("jpg", "png")),
+                    Folder("Holidays", Years("jpg"))
+                ])
+            ];
+
+            List<FileEntry> Years(params string[] extensions)
+            {
+                return [.. ((string[])["2025", "2026"]).Select(year => Folder(year, Months(extensions)))];
+            }
+
+            List<FileEntry> Months(string[] extensions)
+            {
+                return [.. ((string[])["January", "February", "March"]).Select(month => Folder(month, [.. Enumerable.Range(start: 0, faker.Random.Int(min: 3, max: 6)).Select(_ => faker.File(faker.PickRandom(extensions)))]))];
+            }
+        }
+
+        /// <summary>
         ///     Draws the opening hours of a shop, one entry for each day, such as <c>9:00 to 18:00</c>.
         /// </summary>
         /// <param name="count">The number of days.</param>

@@ -284,6 +284,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "StickyRows",
+                        Description = "Shows the parents of the visible rows while a tree scrolls",
+                        PageType = typeof(StickyRowsPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "VirtualizingItemsControl",
                         Description = "A long list that creates only the visible items",
                         PageType = typeof(VirtualizingItemsControlPage)
