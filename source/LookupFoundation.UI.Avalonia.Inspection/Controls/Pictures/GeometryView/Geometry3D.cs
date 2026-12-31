@@ -39,6 +39,10 @@ public sealed record MeshGeometry3D(IReadOnlyList<Vector3D> Positions, IReadOnly
 /// <param name="Positions">The corners of the triangles. Several triangles can use one corner.</param>
 /// <param name="TriangleIndices">The indices of <paramref name="Positions" />, three for each triangle. The picture doesn't contain a triangle with an index outside the list.</param>
 /// <param name="Edges">The points of each edge from its start to its end.</param>
+/// <remarks>
+///     The shade changes continuously between two triangles if the angle between their normals is 30 degrees or less.
+///     An edge and a greater angle separate the shades.
+/// </remarks>
 [PublicAPI]
 public sealed record SolidGeometry3D(IReadOnlyList<Vector3D> Positions, IReadOnlyList<int> TriangleIndices, IReadOnlyList<IReadOnlyList<Vector3D>> Edges) : Geometry3D
 {

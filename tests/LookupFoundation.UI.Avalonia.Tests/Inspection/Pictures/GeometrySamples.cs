@@ -31,7 +31,7 @@ internal static class GeometrySamples
     /// <summary>
     ///     A vertical cylinder with a radius of 300 mm. Its edges are the two circles.
     /// </summary>
-    public static readonly SolidGeometry3D Cylinder = CreateCylinder();
+    public static readonly SolidGeometry3D Cylinder = CreateCylinder(sideCount: 24);
 
     /// <summary>
     ///     A curve of three segments with a length of 2.6 m.
@@ -48,21 +48,25 @@ internal static class GeometrySamples
     /// </summary>
     public static readonly PointGeometry3D Point = new() { AxisLength = 270 };
 
-    private static SolidGeometry3D CreateCylinder()
+    /// <summary>
+    ///     Creates a vertical cylinder with a radius of 300 mm. Its edges are the two circles.
+    /// </summary>
+    /// <param name="sideCount">The number of the flat sides that replace the curved surface.</param>
+    /// <returns>The cylinder. The first positions are the ones of the lower circle.</returns>
+    public static SolidGeometry3D CreateCylinder(int sideCount)
     {
-        const int count = 24;
         const double radius = 300;
 
-        var circle = Enumerable.Range(0, count).Select(static index => Math.SinCos(index * Math.Tau / count)).Select(static angle => new Vector3D(angle.Cos * radius, angle.Sin * radius, 0)).ToArray();
+        var circle = Enumerable.Range(0, sideCount).Select(index => Math.SinCos(index * Math.Tau / sideCount)).Select(static angle => new Vector3D(angle.Cos * radius, angle.Sin * radius, 0)).ToArray();
         Vector3D[] positions = [.. circle, .. circle.Select(static point => point + new Vector3D(0, 0, CylinderHeight))];
-        var triangleIndices = Enumerable.Range(0, count).SelectMany(static index =>
+        var triangleIndices = Enumerable.Range(0, sideCount).SelectMany(index =>
         {
-            var next = (index + 1) % count;
+            var next = (index + 1) % sideCount;
 
-            return new[] { index, next, next + count, index, next + count, index + count, 0, next, index, count, index + count, next + count };
+            return new[] { index, next, next + sideCount, index, next + sideCount, index + sideCount, 0, next, index, sideCount, index + sideCount, next + sideCount };
         });
 
-        return new SolidGeometry3D(positions, triangleIndices.ToArray(), [[.. positions[..count], positions[0]], [.. positions[count..], positions[count]]]);
+        return new SolidGeometry3D(positions, triangleIndices.ToArray(), [[.. positions[..sideCount], positions[0]], [.. positions[sideCount..], positions[sideCount]]]);
     }
 
     private static SolidGeometry3D CreateStep()

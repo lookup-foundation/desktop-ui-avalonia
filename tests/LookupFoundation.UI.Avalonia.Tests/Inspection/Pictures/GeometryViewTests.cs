@@ -13,6 +13,12 @@ public sealed class GeometryViewTests
     private const int Width = 256;
     private const int Height = 192;
 
+    /// <summary>
+    ///     The largest difference of two neighboring pixels in the middle of a white cylinder.
+    /// </summary>
+    /// <remarks>The shade of an exact cylinder with a radius of 34 pixels changes there by less than 1.4 levels for each pixel, and the rounding adds up to one level.</remarks>
+    private const int ContinuousStep = 2;
+
     [Test]
     [MethodDataSource(nameof(GetParts))]
     public async Task Render_Part_HasItsColorWhileVisible(Geometry3D geometry, AvaloniaProperty<Color?> property)
@@ -103,6 +109,60 @@ public sealed class GeometryViewTests
         // Assert
         await Assert.That(hiddenCount).IsEqualTo(0);
         await Assert.That(visibleCount).IsGreaterThan(0);
+    }
+
+    [Test]
+    [Arguments(12)]
+    [Arguments(24)]
+    [Arguments(48)]
+    public async Task Render_CurvedSurface_ChangesShadeContinuously(int sideCount)
+    {
+        // Act
+        var levels = ReadLevels(GeometrySamples.CreateCylinder(sideCount));
+
+        // Assert
+        await Assert.That(GetLargestStep(levels)).IsLessThanOrEqualTo(ContinuousStep);
+    }
+
+    [Test]
+    public async Task Render_EdgeOnCurvedSurface_SeparatesShades()
+    {
+        // Arrange
+        const int sideCount = 24;
+        const int nearestSide = 21;
+        var cylinder = GeometrySamples.CreateCylinder(sideCount);
+        var cylinderWithEdge = cylinder with { Edges = [.. cylinder.Edges, [cylinder.Positions[nearestSide], cylinder.Positions[nearestSide + sideCount]]] };
+
+        // Act
+        var levels = ReadLevels(cylinderWithEdge);
+
+        // Assert
+        await Assert.That(GetLargestStep(levels)).IsGreaterThan(ContinuousStep);
+    }
+
+    [Test]
+    public async Task Render_FlatFaces_HaveOneShadeEach()
+    {
+        // Act
+        var levels = ReadLevels(GeometrySamples.Step with { Edges = [] });
+
+        // Assert
+        // The row contains the shades of three directions and two folds with one mixed pixel each
+        await Assert.That(levels.Distinct().Count()).IsLessThanOrEqualTo(5);
+        await Assert.That(GetLargestStep(levels)).IsGreaterThan(ContinuousStep);
+    }
+
+    [Test]
+    public async Task Render_CurvedMesh_HasOneShadeForEachTriangle()
+    {
+        // Arrange
+        var cylinder = GeometrySamples.CreateCylinder(sideCount: 12);
+
+        // Act
+        var levels = ReadLevels(new MeshGeometry3D(cylinder.Positions, cylinder.TriangleIndices));
+
+        // Assert
+        await Assert.That(GetLargestStep(levels)).IsGreaterThan(ContinuousStep);
     }
 
     [Test]
@@ -371,6 +431,24 @@ public sealed class GeometryViewTests
     private static int FindPixel(int column, int row)
     {
         return row * Width + column;
+    }
+
+    /// <summary>
+    ///     Draws a white surface without lines and reads the brightness in the middle of the picture.
+    /// </summary>
+    /// <param name="geometry">The geometry.</param>
+    /// <returns>The levels from 0 to 255 for the middle half of the pixels that the surface covers in the row.</returns>
+    private static int[] ReadLevels(Geometry3D geometry)
+    {
+        var pixels = new GeometryView { Geometry = geometry, SurfaceColor = Colors.White }.ReadPixels(new PixelSize(Width, Height))[FindPixel(0, Height / 2)..FindPixel(0, Height / 2 + 1)];
+        var levels = pixels.Where(static pixel => pixel.A == byte.MaxValue).Select(static pixel => (int)pixel.R).ToArray();
+
+        return levels[(levels.Length / 4)..(levels.Length * 3 / 4)];
+    }
+
+    private static int GetLargestStep(int[] levels)
+    {
+        return levels.Zip(levels.Skip(1), static (level, nextLevel) => Math.Abs(nextLevel - level)).Max();
     }
 
     private static int CountRedPixels(GeometryView view)

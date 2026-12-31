@@ -10,21 +10,24 @@ namespace LookupFoundation.UI.Avalonia.Benchmarks.Inspection;
 // ```
 //
 // BenchmarkDotNet v0.16.0-preview.2, Linux CachyOS
-// AMD Ryzen 9 9950X3D 3.86GHz, 1 CPU, 32 logical and 16 physical cores
-// Memory: 91.95 GB Total, 35.77 GB Available
+// AMD Ryzen 9 9950X3D 0.62GHz, 1 CPU, 32 logical and 16 physical cores
+// Memory: 91.95 GB Total, 51.5 GB Available
 // .NET SDK 11.0.101
 //   [Host]     : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v4
 //   DefaultJob : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v4
 //
 // ```
 //
-// | Method    | Triangles |      Mean |     Error |    StdDev | Ratio | RatioSD |     Gen0 |     Gen1 |     Gen2 |   Allocated | Alloc Ratio |
-// |-----------|-----------|----------:|----------:|----------:|------:|--------:|---------:|---------:|---------:|------------:|------------:|
-// | NewSolid  | 5000      |  3.923 ms | 0.0645 ms | 0.0604 ms |  1.00 |    0.00 |  66.4063 |  54.6875 |  54.6875 |  1677.58 KB |        1.00 |
-// | SameSolid | 5000      |  2.992 ms | 0.0465 ms | 0.0435 ms |  0.76 |    0.02 |  23.4375 |  19.5313 |  19.5313 |    195.9 KB |        0.12 |
-// |           |           |           |           |           |       |         |          |          |          |             |             |
-// | NewSolid  | 100000    | 25.944 ms | 0.2266 ms | 0.2009 ms |  1.00 |    0.00 | 687.5000 | 562.5000 | 562.5000 | 30946.09 KB |        1.00 |
-// | SameSolid | 100000    | 10.754 ms | 0.0830 ms | 0.0776 ms |  0.41 |    0.00 |        - |        - |        - |  2007.59 KB |        0.06 |
+// | Method    | Solid       |      Mean |     Error |    StdDev | Ratio |     Gen0 |     Gen1 |     Gen2 |   Allocated | Alloc Ratio |
+// |-----------|-------------|----------:|----------:|----------:|------:|---------:|---------:|---------:|------------:|------------:|
+// | NewSolid  | Cylinder    |  1.694 ms | 0.0050 ms | 0.0042 ms |  1.00 |  23.4375 |  21.4844 |  21.4844 |   129.61 KB |        1.00 |
+// | SameSolid | Cylinder    |  1.671 ms | 0.0142 ms | 0.0133 ms |  0.99 |  27.3438 |  27.3438 |  27.3438 |    44.85 KB |        0.35 |
+// |           |             |           |           |           |       |          |          |          |             |             |
+// | NewSolid  | CoarseTorus |  4.022 ms | 0.0262 ms | 0.0232 ms |  1.00 | 132.8125 | 125.0000 | 125.0000 |  2149.39 KB |        1.00 |
+// | SameSolid | CoarseTorus |  3.069 ms | 0.0093 ms | 0.0082 ms |  0.76 |  19.5313 |  19.5313 |  19.5313 |   123.27 KB |        0.06 |
+// |           |             |           |           |           |       |          |          |          |             |             |
+// | NewSolid  | FineTorus   | 29.351 ms | 0.1232 ms | 0.1153 ms |  1.00 | 843.7500 | 687.5000 | 687.5000 | 40284.93 KB |        1.00 |
+// | SameSolid | FineTorus   | 10.003 ms | 0.0273 ms | 0.0228 ms |  0.34 |        - |        - |        - |   451.28 KB |        0.01 |
 
 /// <summary>
 ///     Measures the time from a solid with a curved surface to its picture.
@@ -36,32 +39,26 @@ public class SolidPictureBenchmark
 
     private RenderTargetBitmap _bitmap = null!;
     private GeometryView _view = null!;
-    private SolidGeometry3D _solid = null!;
+    private SolidGeometry3D _geometry = null!;
 
     /// <summary>
-    ///     Gets or sets the number of the triangles.
+    ///     Gets or sets the solid of the picture.
     /// </summary>
-    [Params(5_000, 100_000)] public int Triangles { get; set; }
+    [Params(BenchmarkSolid.Cylinder, BenchmarkSolid.CoarseTorus, BenchmarkSolid.FineTorus)] public BenchmarkSolid Solid { get; set; }
 
     [GlobalSetup]
     public void Setup()
     {
         AppBuilder.Configure<Application>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
 
-        var ringLength = (int)Math.Round(Math.Sqrt(Triangles / 4d));
-        var ringCount = 2 * ringLength;
-
         _bitmap = new RenderTargetBitmap(Size);
-        _solid = new SolidGeometry3D(
-            Enumerable.Range(0, ringCount * ringLength).Select(index => CreatePoint(index / ringLength / (double)ringCount, index % ringLength / (double)ringLength)).ToArray(),
-            Enumerable.Range(0, ringCount * ringLength).SelectMany(index =>
-            {
-                var (ring, nextRing) = (index / ringLength * ringLength, (index / ringLength + 1) % ringCount * ringLength);
-                var (point, nextPoint) = (index % ringLength, (index + 1) % ringLength);
-
-                return new[] { ring + point, nextRing + point, nextRing + nextPoint, ring + point, nextRing + nextPoint, ring + nextPoint };
-            }).ToArray(),
-            []);
+        _geometry = Solid switch
+        {
+            BenchmarkSolid.Cylinder => CreateCylinder(sideCount: 48),
+            BenchmarkSolid.CoarseTorus => CreateTorus(triangleCount: 5_000),
+            BenchmarkSolid.FineTorus => CreateTorus(triangleCount: 100_000),
+            _ => throw new ArgumentOutOfRangeException(nameof(Solid), Solid, message: null)
+        };
         _view = new GeometryView
         {
             SurfaceOpacity = 0.8,
@@ -88,10 +85,40 @@ public class SolidPictureBenchmark
 
     private RenderTargetBitmap Draw()
     {
-        _view.Geometry = _solid;
+        _view.Geometry = _geometry;
         _bitmap.Render(_view);
 
         return _bitmap;
+    }
+
+    private static SolidGeometry3D CreateCylinder(int sideCount)
+    {
+        var circle = Enumerable.Range(0, sideCount).Select(index => Math.SinCos(index * Math.Tau / sideCount)).Select(static angle => new Vector3D(300 * angle.Cos, 300 * angle.Sin, 0)).ToArray();
+        Vector3D[] positions = [.. circle, .. circle.Select(static point => point with { Z = 1200 })];
+        var triangleIndices = Enumerable.Range(0, sideCount).SelectMany(index =>
+        {
+            var next = (index + 1) % sideCount;
+
+            return new[] { index, next, next + sideCount, index, next + sideCount, index + sideCount, 0, next, index, sideCount, index + sideCount, next + sideCount };
+        });
+
+        return new SolidGeometry3D(positions, triangleIndices.ToArray(), [[.. positions[..sideCount], positions[0]], [.. positions[sideCount..], positions[sideCount]]]);
+    }
+
+    private static SolidGeometry3D CreateTorus(int triangleCount)
+    {
+        var ringLength = (int)Math.Round(Math.Sqrt(triangleCount / 4d));
+        var ringCount = 2 * ringLength;
+        var positions = Enumerable.Range(0, ringCount * ringLength).Select(index => CreatePoint(index / ringLength / (double)ringCount, index % ringLength / (double)ringLength));
+        var triangleIndices = Enumerable.Range(0, ringCount * ringLength).SelectMany(index =>
+        {
+            var (ring, nextRing) = (index / ringLength * ringLength, (index / ringLength + 1) % ringCount * ringLength);
+            var (point, nextPoint) = (index % ringLength, (index + 1) % ringLength);
+
+            return new[] { ring + point, nextRing + point, nextRing + nextPoint, ring + point, nextRing + nextPoint, ring + nextPoint };
+        });
+
+        return new SolidGeometry3D(positions.ToArray(), triangleIndices.ToArray(), []);
     }
 
     /// <summary>
@@ -108,4 +135,25 @@ public class SolidPictureBenchmark
 
         return new Vector3D(distance * ringCosine, distance * ringSine, 200 * circleSine);
     }
+}
+
+/// <summary>
+///     Determines the solid of <see cref="SolidPictureBenchmark" />.
+/// </summary>
+public enum BenchmarkSolid
+{
+    /// <summary>
+    ///     A cylinder with 48 sides and 192 triangles.
+    /// </summary>
+    Cylinder,
+
+    /// <summary>
+    ///     A torus with 5,000 triangles.
+    /// </summary>
+    CoarseTorus,
+
+    /// <summary>
+    ///     A torus with 100,000 triangles.
+    /// </summary>
+    FineTorus
 }
