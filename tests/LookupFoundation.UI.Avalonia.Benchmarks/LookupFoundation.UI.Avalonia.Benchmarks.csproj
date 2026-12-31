@@ -17,6 +17,7 @@
         <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia\LookupFoundation.UI.Avalonia.csproj"/>
         <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.Inspection\LookupFoundation.UI.Avalonia.Inspection.csproj"/>
         <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.Markdown\LookupFoundation.UI.Avalonia.Markdown.csproj"/>
+        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.TreeDataGrid\LookupFoundation.UI.Avalonia.TreeDataGrid.csproj"/>
     </ItemGroup>
 
 </Project>
