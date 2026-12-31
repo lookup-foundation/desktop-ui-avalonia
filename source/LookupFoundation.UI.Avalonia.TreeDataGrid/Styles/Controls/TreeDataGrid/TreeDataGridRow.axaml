@@ -73,6 +73,11 @@
             </Style>
         </Style>
 
+        <!-- A selected row that becomes sticky has the indicator at once: without the setter, the indicator disappears and grows again -->
+        <Style Selector="^:sticky /template/ Rectangle#SelectionIndicator">
+            <Setter Property="Transitions" Value="{x:Null}" />
+        </Style>
+
         <Style Selector="^:disabled">
             <Setter Property="Background" Value="{DynamicResource TreeViewItemBackgroundDisabled}" />
             <Setter Property="Foreground" Value="{DynamicResource TreeViewItemForegroundDisabled}" />

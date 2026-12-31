@@ -4,7 +4,8 @@
 -->
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls">
 
     <!-- No designer preview: the rows and the columns of a tree data grid come from a source that the code creates -->
 
@@ -48,11 +49,13 @@
                             Grid.Row="1"
                             HorizontalScrollBarVisibility="Auto"
                             BringIntoViewOnFocusChange="{TemplateBinding (ScrollViewer.BringIntoViewOnFocusChange)}">
-                            <TreeDataGridRowsPresenter
-                                Name="PART_RowsPresenter"
-                                Columns="{TemplateBinding Columns}"
-                                ElementFactory="{TemplateBinding ElementFactory}"
-                                Items="{TemplateBinding Rows}" />
+                            <controls:StickyRowsPanel HasStickyRows="{TemplateBinding (controls:StickyRows.IsEnabled)}" SeparatorBrush="{DynamicResource TabularSurfaceGridLine}">
+                                <controls:StickyRowsPresenter
+                                    Name="PART_RowsPresenter"
+                                    Columns="{TemplateBinding Columns}"
+                                    ElementFactory="{TemplateBinding ElementFactory}"
+                                    Items="{TemplateBinding Rows}" />
+                            </controls:StickyRowsPanel>
                         </ScrollViewer>
                     </Grid>
                 </Border>

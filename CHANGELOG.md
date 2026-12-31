@@ -7,6 +7,9 @@
   A screen reader announces the header and the description when the state appears and when they change.
 - `IncrementalLoading` loads the next items with a command while a list or a scroll viewer scrolls to its end.
 - `StickyDecorator` shows the heading of a long section at the top of the visible area while the section scrolls.
+- `StickyRows.IsEnabled` of `LookupFoundation.UI.Avalonia.TreeDataGrid` shows the parents of the first visible row at the top of a scrolled `TreeDataGrid`.
+  A click on a sticky row scrolls to the row.
+  The sticky rows take at most 40 % of the height of the tree.
 - `KeyValueList` shows keys and their values in two columns.
   In a narrow list, each value is below its key.
   A `KeyValueItem` shows a skeleton while its value loads, and a person can select and copy the value.
