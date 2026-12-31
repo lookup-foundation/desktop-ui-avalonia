@@ -9,7 +9,7 @@
 - `StickyDecorator` shows the heading of a long section at the top of the visible area while the section scrolls.
 - `StickyRows.IsEnabled` of `LookupFoundation.UI.Avalonia.TreeDataGrid` shows the parents of the first visible row at the top of a scrolled `TreeDataGrid`.
   A click on a sticky row scrolls to the row.
-  The sticky rows take at most 40 % of the height of the tree.
+  The sticky rows take at most 40 % of the height of the tree, and `StickyRows.MaxRows` limits their number.
 - `KeyValueList` shows keys and their values in two columns.
   In a narrow list, each value is below its key.
   A `KeyValueItem` shows a skeleton while its value loads, and a person can select and copy the value.

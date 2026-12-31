@@ -356,6 +356,60 @@ public sealed class StickyRowsTests
     }
 
     [Test]
+    public async Task MaxRows_LessThanTheParents_ShowsTheParentsNearestToTheRoot()
+    {
+        // Arrange
+        using var window = ShowTree();
+        window.Scroll(FindOffset(window, "1.1.1.3"));
+
+        // Act
+        StickyRows.SetMaxRows(window.Grid, value: 2);
+        Dispatcher.UIThread.RunJobs();
+        var limitedNames = ReadNames(window.FindStickyRows());
+
+        StickyRows.SetMaxRows(window.Grid, value: 0);
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(limitedNames).IsEquivalentTo(["1", "1.1"], CollectionOrdering.Matching);
+            await Assert.That(ReadNames(window.FindStickyRows())).IsEquivalentTo(["1", "1.1", "1.1.1"], CollectionOrdering.Matching);
+        }
+    }
+
+    [Test]
+    public async Task MaxRows_ScrollUpToARow_PutsTheRowDirectlyBelowTheStickyRows()
+    {
+        // Arrange
+        using var window = ShowTree();
+        StickyRows.SetMaxRows(window.Grid, value: 1);
+        window.Scroll(double.MaxValue);
+        var index = FindIndex(window, "1.1.1.3");
+
+        // Act
+        window.Grid.RowsPresenter!.BringIntoView(index);
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(ReadNames(window.FindStickyRows())).IsEquivalentTo(["1"]);
+            await Assert.That(window.FindTop(window.FindRow(index))).IsEqualTo(RowHeight);
+        }
+    }
+
+    [Test]
+    public async Task MaxRows_NegativeValue_ThrowsArgumentException()
+    {
+        // Arrange
+        using var window = ShowTree();
+
+        // Act & Assert
+        await Assert.That(() => StickyRows.SetMaxRows(window.Grid, value: -1)).Throws<ArgumentException>();
+    }
+
+    [Test]
     [Arguments("1.1.1.1")]
     [Arguments("1.1.1.6")]
     [Arguments("1.1")]

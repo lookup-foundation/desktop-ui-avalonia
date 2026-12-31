@@ -62,7 +62,7 @@ internal sealed partial class StickyRowsPanel : Decorator
 
     static StickyRowsPanel()
     {
-        AffectsArrange<StickyRowsPanel>(HasStickyRowsProperty);
+        AffectsArrange<StickyRowsPanel>(HasStickyRowsProperty, MaxRowsProperty);
         AffectsRender<StickyRowsPanel>(SeparatorBrushProperty);
 
         // The tree receives the key after the handlers of its class
@@ -85,6 +85,12 @@ internal sealed partial class StickyRowsPanel : Decorator
     /// </summary>
     [GeneratedStyledProperty]
     public partial bool HasStickyRows { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the maximum number of sticky rows, or 0 if only the height of the viewport limits the number.
+    /// </summary>
+    [GeneratedStyledProperty]
+    public partial int MaxRows { get; set; }
 
     /// <summary>
     ///     Gets or sets the brush of the line at the bottom of the sticky rows.
@@ -285,7 +291,7 @@ internal sealed partial class StickyRowsPanel : Decorator
             var searchPosition = top;
 
             var row = FindRowAt(searchPosition);
-            while (row is not null && (level == 0 || rows.IsInBranch(_stickyRows[level - 1].Control.RowIndex, row.RowIndex)))
+            while (row is not null && !IsLimit(level) && (level == 0 || rows.IsInBranch(_stickyRows[level - 1].Control.RowIndex, row.RowIndex)))
             {
                 var parentIndex = rows.FindBranch(row.RowIndex, level);
                 if (parentIndex == row.RowIndex && (row.Bounds.Top >= searchPosition || !rows.IsInBranch(parentIndex, parentIndex + 1)))
@@ -356,6 +362,11 @@ internal sealed partial class StickyRowsPanel : Decorator
 
         control.Measure(LayoutInformation.GetPreviousMeasureConstraint(presenter) ?? Size.Infinity);
         return control;
+    }
+
+    private bool IsLimit(int rowCount)
+    {
+        return MaxRows > 0 && rowCount == MaxRows;
     }
 
     private void HideStickyRows(int firstLevel)
@@ -471,7 +482,7 @@ internal sealed partial class StickyRowsPanel : Decorator
         var height = 0.0;
         var depth = rows.GetDepth(row.RowIndex);
 
-        for (var level = 0; level < depth; level++)
+        for (var level = 0; level < depth && !IsLimit(level); level++)
         {
             var parentHeight = FindHeight(rows.FindBranch(row.RowIndex, level)) ?? row.DesiredSize.Height;
             if (height + parentHeight > _viewport.Viewport.Height * MaximumHeightRatio)

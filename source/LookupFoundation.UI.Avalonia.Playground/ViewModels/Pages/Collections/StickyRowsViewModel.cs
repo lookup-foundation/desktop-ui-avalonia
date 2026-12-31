@@ -48,6 +48,13 @@ public sealed partial class StickyRowsViewModel : ObservableObject
     public partial bool HasStickyRows { get; set; } = true;
 
     /// <summary>
+    ///     Gets or sets the maximum number of sticky rows of the first example.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(FoldersXaml))]
+    public partial int MaxRows { get; set; }
+
+    /// <summary>
     ///     Gets or sets the height of the tree of the first example.
     /// </summary>
     [ObservableProperty]
@@ -56,7 +63,7 @@ public sealed partial class StickyRowsViewModel : ObservableObject
     /// <summary>
     ///     Gets the XAML of the first example with the current options.
     /// </summary>
-    public string FoldersXaml => XamlSnippet.WriteElement("TreeDataGrid", [("Model", "{Binding Folders}"), XamlSnippet.Attribute("ui:StickyRows.IsEnabled", HasStickyRows, defaultValue: false)]);
+    public string FoldersXaml => XamlSnippet.WriteElement("TreeDataGrid", [("Model", "{Binding Folders}"), XamlSnippet.Attribute("ui:StickyRows.IsEnabled", HasStickyRows, defaultValue: false), XamlSnippet.Attribute("ui:StickyRows.MaxRows", MaxRows, defaultValue: 0)]);
 
     /// <summary>
     ///     Gets the XAML of the example that scrolls to a file.

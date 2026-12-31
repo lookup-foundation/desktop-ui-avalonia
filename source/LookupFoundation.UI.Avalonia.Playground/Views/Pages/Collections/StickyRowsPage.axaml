@@ -34,10 +34,17 @@
                     x:Name="FolderTree"
                     Height="{Binding TreeHeight}"
                     ui:StickyRows.IsEnabled="{Binding HasStickyRows}"
+                    ui:StickyRows.MaxRows="{Binding MaxRows}"
                     Model="{Binding Folders}" />
                 <controls:ControlExample.Options>
                     <StackPanel Spacing="12">
                         <CheckBox Content="IsEnabled" IsChecked="{Binding HasStickyRows}" />
+                        <controls:OptionSlider
+                            Header="MaxRows"
+                            Minimum="0"
+                            Maximum="4"
+                            TickFrequency="1"
+                            Value="{Binding MaxRows}" />
                         <controls:OptionSlider
                             Header="Height"
                             Minimum="160"
