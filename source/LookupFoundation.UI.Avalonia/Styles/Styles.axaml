@@ -24,6 +24,7 @@
                 </ToggleButton>
             </StackPanel>
             <!-- ReSharper restore Xaml.StyleClassNotFound -->
+            <TextBox Classes="search" PlaceholderText="Search" />
             <TextBlock Classes="monospace" Text="Monospace text" />
         </StackPanel>
     </Design.PreviewWith>
@@ -362,6 +363,14 @@
 
     <Style Selector="TextBox /template/ ContentPresenter[(Grid.Column)=2] > :is(IconElement)">
         <Setter Property="Margin" Value="0,0,10,0" />
+    </Style>
+
+    <Style Selector="TextBox.search, AutoCompleteBox.search">
+        <Setter Property="TextBox.InnerLeftContent">
+            <Template>
+                <icons:SymbolIcon Symbol="Search" />
+            </Template>
+        </Setter>
     </Style>
 
     <Style Selector="NumericUpDown:error /template/ ButtonSpinner#PART_Spinner:focus-within /template/ Border#BorderElement">
