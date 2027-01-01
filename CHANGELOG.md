@@ -63,6 +63,9 @@
 - `BooleanConverters.ToIndex` binds a `bool` to the selected index of a control with two options, for example a `Segmented`.
 - The keys `ListViewItemBackgroundSelected` and `ListViewItemBackgroundSelectedPointerOver` set the fill of a selected row of a `ListBox`.
   The key `GridSplitterBackgroundPointerOver` sets the fill of a `GridSplitter` under the pointer.
+- The tooltip and the automation name of the button in a `DrawerPage` are "Open Navigation" or "Close Navigation".
+  They were "Toggle navigation drawer" in both states.
+  The keys `NavigationButtonClosedName` and `NavigationButtonOpenName` set the two texts.
 - The `icon` class of a `Button` and a `ToggleButton` makes the button a square of 32 pixels, or of 28 pixels in the compact density.
 - A placeholder that is longer than its `TextBox`, `AutoCompleteBox`, `NumericUpDown`, or editable `ComboBox` ends with an ellipsis.
   Its last visible letter was cut.

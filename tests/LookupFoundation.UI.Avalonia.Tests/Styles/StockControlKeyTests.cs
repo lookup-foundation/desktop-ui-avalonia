@@ -1,6 +1,8 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Media;
 using Avalonia.Styling;
@@ -81,6 +83,32 @@ public sealed class StockControlKeyTests
         {
             await Assert.That(restFill).IsEqualTo(Brushes.Transparent);
             await Assert.That(splitter.Background).IsEqualTo(Brushes.Green);
+        }
+    }
+
+    [Test]
+    [Arguments(SplitViewDisplayMode.CompactInline, "PART_CompactPaneToggle")]
+    [Arguments(SplitViewDisplayMode.Overlay, "PART_PaneButton")]
+    public async Task DrawerPage_OpenedAndClosed_NamesTheButtonByItsEffect(SplitViewDisplayMode displayMode, string buttonName)
+    {
+        // Arrange
+        var page = new DrawerPage { Width = 400, Height = 300, DisplayMode = displayMode };
+        using var window = ControlWindow.Show(page);
+        var button = page.GetVisualDescendants().OfType<ToggleButton>().Single(part => part.Name == buttonName);
+
+        // Act
+        page.IsOpen = false;
+        Dispatcher.UIThread.RunJobs();
+        var closedTexts = (AutomationProperties.GetName(button), ToolTip.GetTip(button));
+        page.IsOpen = true;
+        Dispatcher.UIThread.RunJobs();
+        var openTexts = (AutomationProperties.GetName(button), ToolTip.GetTip(button));
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(closedTexts).IsEqualTo(("Open Navigation", "Open Navigation"));
+            await Assert.That(openTexts).IsEqualTo(("Close Navigation", "Close Navigation"));
         }
     }
 

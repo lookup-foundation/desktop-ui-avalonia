@@ -534,6 +534,24 @@
                 </Style>
             </ControlTheme>
 
+            <!-- The theme has one name for the button of an open and of a closed pane -->
+            <x:String x:Key="NavigationButtonClosedName">Open Navigation</x:String>
+            <x:String x:Key="NavigationButtonOpenName">Close Navigation</x:String>
+
+            <ControlTheme
+                x:Key="{x:Type DrawerPage}"
+                TargetType="DrawerPage"
+                BasedOn="{StaticResource DefaultDrawerPageTheme}">
+                <Style Selector="^ /template/ ToggleButton:unchecked">
+                    <Setter Property="AutomationProperties.Name" Value="{DynamicResource NavigationButtonClosedName}" />
+                    <Setter Property="ToolTip.Tip" Value="{DynamicResource NavigationButtonClosedName}" />
+                </Style>
+                <Style Selector="^ /template/ ToggleButton:checked">
+                    <Setter Property="AutomationProperties.Name" Value="{DynamicResource NavigationButtonOpenName}" />
+                    <Setter Property="ToolTip.Tip" Value="{DynamicResource NavigationButtonOpenName}" />
+                </Style>
+            </ControlTheme>
+
             <ControlTheme
                 x:Key="{x:Type NavigationPage}"
                 TargetType="NavigationPage"
