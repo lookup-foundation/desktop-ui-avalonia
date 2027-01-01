@@ -8,6 +8,7 @@ using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 using TreeDataGrid.Controls.A;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
@@ -263,11 +264,16 @@ internal sealed partial class StickyRowsPanel : Decorator
     private void ScrollToRow(TreeDataGridRow stickyRow, object? source)
     {
         var columnIndex = _tree?.TryGetCell(source as Control, out var stickyCell) == true ? stickyCell.ColumnIndex : 0;
+        var rowIndex = stickyRow.RowIndex;
 
-        if (RowsPresenter?.BringIntoView(stickyRow.RowIndex) is TreeDataGridRow row)
+        // The scroll recycles the clicked row, and the other handlers of the click still read it
+        Dispatcher.UIThread.Post(() =>
         {
-            row.TryGetCell(columnIndex)?.Focus(NavigationMethod.Pointer);
-        }
+            if (RowsPresenter?.BringIntoView(rowIndex) is TreeDataGridRow row)
+            {
+                row.TryGetCell(columnIndex)?.Focus(NavigationMethod.Pointer);
+            }
+        }, DispatcherPriority.Send);
     }
 
     /// <summary>

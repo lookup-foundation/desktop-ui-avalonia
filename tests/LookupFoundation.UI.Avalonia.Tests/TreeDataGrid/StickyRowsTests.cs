@@ -286,6 +286,30 @@ public sealed class StickyRowsTests
     }
 
     [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task StickyRow_Clicked_TheHandlerOfTheApplicationFindsTheRow(bool isSelected)
+    {
+        // Arrange
+        using var window = ShowTree();
+        window.Scroll(FindOffset(window, "1.2.2.3"));
+        if (isSelected)
+        {
+            window.Source.RowSelection!.SelectedIndex = new IndexPath(0, 1);
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        string? clickedName = null;
+        window.Grid.Tapped += (_, eventArgs) => clickedName = window.Grid.TryGetRowModel<TreeItem>((Control)eventArgs.Source!, out var item) ? item.Name : null;
+
+        // Act
+        window.Click(FindName(window.FindStickyRows()[1]));
+
+        // Assert
+        await Assert.That(clickedName).IsEqualTo("1.2");
+    }
+
+    [Test]
     public async Task StickyRow_RightClicked_SelectsTheRowAndRequestsItsContextMenuInPlace()
     {
         // Arrange
