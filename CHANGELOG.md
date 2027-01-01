@@ -55,6 +55,8 @@
   A disabled text or icon with one of the classes has the disabled color.
 - `CaptionSelectableTextBlockStyle`, `BodySelectableTextBlockStyle`, `BodyLargeStrongSelectableTextBlockStyle`, and `TitleSelectableTextBlockStyle` are the steps of the type ramp for a `SelectableTextBlock`.
 - The `caution` and `critical` classes of a `Badge` mark a warning and an error.
+- The `subtle` class of a `SettingsGroup` removes the fill and the border around the rows, for a group whose content has its own surface.
+  The key `SettingsGroupBackground` sets the fill of every `SettingsGroup`.
 - The `icon` class of a `Button` and a `ToggleButton` makes the button a square of 32 pixels, or of 28 pixels in the compact density.
 - A placeholder that is longer than its `TextBox`, `AutoCompleteBox`, `NumericUpDown`, or editable `ComboBox` ends with an ellipsis.
   Its last visible letter was cut.
