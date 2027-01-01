@@ -1,0 +1,39 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Layout.WindowPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:layout="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Layout"
+    x:DataType="layout:WindowViewModel"
+    d:DesignHeight="400"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+            <controls:ControlExample
+                Header="Mica, acrylic, and blur"
+                Description="Shows the desktop behind the content, tinted or blurred. Set TransparencyLevelHint to the effect. A system without the effect shows the solid background of the theme, and ActualTransparencyLevel returns the applied level."
+                XamlCode="{Binding BackdropXaml}">
+                <Button
+                    HorizontalAlignment="Left"
+                    Content="Show window"
+                    Click="OnShowBackdropWindowClick" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="4">
+                        <Label Content="TransparencyLevelHint" Target="TransparencyLevelHintBox" />
+                        <ComboBox
+                            x:Name="TransparencyLevelHintBox"
+                            HorizontalAlignment="Stretch"
+                            ItemsSource="{Binding TransparencyLevels}"
+                            SelectedItem="{Binding TransparencyLevel}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>
