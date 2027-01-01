@@ -186,6 +186,52 @@ public sealed class PropertySizerTests
     }
 
     [Test]
+    public async Task DoubleTapped_PointerMovesBeforeTheRelease_PreservesTheNumberOfTheApplication()
+    {
+        // Arrange
+        var (content, pane, sizer) = CreatePane(Orientation.Vertical);
+        sizer.DoubleTapped += (_, _) => pane.Width = 80;
+        using var window = ControlWindow.Show(content);
+
+        // Act
+        window.Click(sizer);
+        Drag(window, sizer, new Vector(1, 0));
+
+        // Assert
+        await Assert.That(pane.Width).IsEqualTo(80d);
+    }
+
+    [Test]
+    public async Task Drag_ApplicationLimitsTheNumber_FollowsThePointerBack()
+    {
+        // Arrange
+        var (content, pane, sizer) = CreatePane(Orientation.Vertical);
+        pane.PropertyChanged += (_, change) =>
+        {
+            if (change.Property == Layoutable.WidthProperty && pane.Width > 130)
+            {
+                pane.Width = 130;
+            }
+        };
+        using var window = ControlWindow.Show(content);
+        var start = Center(window.Window, sizer);
+
+        // Act
+        window.Window.MouseDown(start, MouseButton.Left);
+        window.Window.MouseMove(start + new Vector(50, 0));
+        var limitedWidth = pane.Width;
+        window.Window.MouseMove(start + new Vector(5, 0));
+        window.Window.MouseUp(start + new Vector(5, 0), MouseButton.Left);
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(limitedWidth).IsEqualTo(130d);
+            await Assert.That(pane.Width).IsEqualTo(InitialLength + 5);
+        }
+    }
+
+    [Test]
     [Arguments(Orientation.Vertical, FlowDirection.LeftToRight, Key.Left, -5)]
     [Arguments(Orientation.Vertical, FlowDirection.LeftToRight, Key.Right, 5)]
     [Arguments(Orientation.Vertical, FlowDirection.RightToLeft, Key.Left, 5)]

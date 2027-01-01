@@ -20,6 +20,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///         For two neighboring rows or columns of a grid, use <see cref="GridSplitter" />.
 ///     </para>
 ///     <para>When <see cref="Thumb.DragDelta" /> is raised, <see cref="Binding" /> contains the changed number.</para>
+///     <para>If the application sets a number during a drag, for example in <see cref="InputElement.DoubleTapped" />, the splitter ignores the rest of the drag.</para>
 /// </remarks>
 [PublicAPI]
 public partial class PropertySizer : Thumb
@@ -28,6 +29,8 @@ public partial class PropertySizer : Thumb
     ///     The position of the pointer in the window and the number at the start of the current drag.
     /// </summary>
     private (Point Position, double Number)? _dragStart;
+
+    private bool _isChangingNumber;
 
     /// <summary>
     ///     Gets or sets the number that the splitter changes.
@@ -75,6 +78,17 @@ public partial class PropertySizer : Thumb
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(PropertySizer);
+
+    /// <inheritdoc />
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+
+        if (change.Property == BindingProperty && !_isChangingNumber)
+        {
+            _dragStart = null;
+        }
+    }
 
     /// <inheritdoc />
     protected override void OnPointerPressed(PointerPressedEventArgs eventArgs)
@@ -139,6 +153,8 @@ public partial class PropertySizer : Thumb
         var isMirrored = Orientation is Orientation.Vertical && FlowDirection is FlowDirection.RightToLeft;
         var number = isMirrored ? start - movement : start + movement;
 
+        _isChangingNumber = true;
         SetCurrentValue(BindingProperty, Math.Max(Minimum, Math.Min(Maximum, number)));
+        _isChangingNumber = false;
     }
 }
