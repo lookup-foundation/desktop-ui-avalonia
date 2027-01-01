@@ -75,6 +75,15 @@
                 Margin="0,0,8,0"
                 Content="Transparent toggle button"
                 IsChecked="True" />
+            <ComboBox
+                Classes="subtle"
+                Margin="0,0,8,0"
+                PlaceholderText="Subtle combo box" />
+            <DropDownButton
+                Classes="subtle"
+                Margin="0,0,8,0"
+                Content="Subtle drop-down button" />
+            <SplitButton Classes="subtle" Content="Subtle split button" />
         </WrapPanel>
 
         <ButtonSpinner Content="Button spinner" />

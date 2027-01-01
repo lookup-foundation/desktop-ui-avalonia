@@ -45,6 +45,7 @@
 - `TrimmedText.HasToolTip` shows the complete text of a trimmed `TextBlock` in a tooltip.
 - The `subtle` class of a `ToggleButton` removes the fill and the border of a button that is switched off.
   A button that is switched on has the fill of a selected item in the navigation menu and draws its icon and its text in the accent text color.
+- The `subtle` class of a `ComboBox`, a `DropDownButton`, a `SplitButton`, and a `ToggleSplitButton` removes the fill and the border of the control at rest.
 - The `transparent` class of a `Button` and a `ToggleButton` removes the fill and the border in every state.
   Under the pointer and while the button is pressed, the text has the accent color.
 - The `search` class of a `TextBox` and an `AutoCompleteBox` shows a search icon before the text.
