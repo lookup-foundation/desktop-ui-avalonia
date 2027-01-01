@@ -42,6 +42,15 @@
     <Thickness x:Key="KeyVisualGlyphPadding">4</Thickness>
     <x:Double x:Key="KeyVisualGlyphSize">16</x:Double>
 
+    <x:String x:Key="KeyVisualLeftArrowName">Left arrow</x:String>
+    <x:String x:Key="KeyVisualRightArrowName">Right arrow</x:String>
+    <x:String x:Key="KeyVisualUpArrowName">Up arrow</x:String>
+    <x:String x:Key="KeyVisualDownArrowName">Down arrow</x:String>
+    <x:String x:Key="KeyVisualEnterName">Enter</x:String>
+    <x:String x:Key="KeyVisualBackspaceName">Backspace</x:String>
+    <x:String x:Key="KeyVisualShiftName">Shift</x:String>
+    <x:String x:Key="KeyVisualWindowsName">Windows</x:String>
+
     <ControlTheme x:Key="{x:Type controls:KeyVisual}" TargetType="controls:KeyVisual">
         <Setter Property="Background" Value="{DynamicResource KeyVisualBackground}" />
         <Setter Property="Foreground" Value="{DynamicResource KeyVisualForeground}" />
@@ -85,7 +94,7 @@
                         <icons:SymbolIcon
                             FontSize="{DynamicResource KeyVisualGlyphSize}"
                             Symbol="ArrowLeft"
-                            AutomationProperties.Name="Left arrow" />
+                            AutomationProperties.Name="{DynamicResource KeyVisualLeftArrowName}" />
                     </DataTemplate>
                 </Setter>
             </Style>
@@ -97,7 +106,7 @@
                         <icons:SymbolIcon
                             FontSize="{DynamicResource KeyVisualGlyphSize}"
                             Symbol="ArrowRight"
-                            AutomationProperties.Name="Right arrow" />
+                            AutomationProperties.Name="{DynamicResource KeyVisualRightArrowName}" />
                     </DataTemplate>
                 </Setter>
             </Style>
@@ -109,7 +118,7 @@
                         <icons:SymbolIcon
                             FontSize="{DynamicResource KeyVisualGlyphSize}"
                             Symbol="ArrowUp"
-                            AutomationProperties.Name="Up arrow" />
+                            AutomationProperties.Name="{DynamicResource KeyVisualUpArrowName}" />
                     </DataTemplate>
                 </Setter>
             </Style>
@@ -121,7 +130,7 @@
                         <icons:SymbolIcon
                             FontSize="{DynamicResource KeyVisualGlyphSize}"
                             Symbol="ArrowDown"
-                            AutomationProperties.Name="Down arrow" />
+                            AutomationProperties.Name="{DynamicResource KeyVisualDownArrowName}" />
                     </DataTemplate>
                 </Setter>
             </Style>
@@ -133,7 +142,7 @@
                         <icons:SymbolIcon
                             FontSize="{DynamicResource KeyVisualGlyphSize}"
                             Symbol="ArrowEnterLeft"
-                            AutomationProperties.Name="Enter" />
+                            AutomationProperties.Name="{DynamicResource KeyVisualEnterName}" />
                     </DataTemplate>
                 </Setter>
             </Style>
@@ -145,7 +154,7 @@
                         <icons:SymbolIcon
                             FontSize="{DynamicResource KeyVisualGlyphSize}"
                             Symbol="Backspace"
-                            AutomationProperties.Name="Backspace" />
+                            AutomationProperties.Name="{DynamicResource KeyVisualBackspaceName}" />
                     </DataTemplate>
                 </Setter>
             </Style>
@@ -157,7 +166,7 @@
                         <icons:SymbolIcon
                             FontSize="{DynamicResource KeyVisualGlyphSize}"
                             Symbol="KeyboardShift"
-                            AutomationProperties.Name="Shift" />
+                            AutomationProperties.Name="{DynamicResource KeyVisualShiftName}" />
                     </DataTemplate>
                 </Setter>
             </Style>
@@ -171,7 +180,7 @@
                             Height="{DynamicResource KeyVisualGlyphSize}"
                             Padding="2"
                             Data="M9 20H0V11H9V20ZM20 20H11V11H20V20ZM9 9H0V0H9V9ZM20 9H11V0H20V9Z"
-                            AutomationProperties.Name="Windows" />
+                            AutomationProperties.Name="{DynamicResource KeyVisualWindowsName}" />
                     </DataTemplate>
                 </Setter>
             </Style>
