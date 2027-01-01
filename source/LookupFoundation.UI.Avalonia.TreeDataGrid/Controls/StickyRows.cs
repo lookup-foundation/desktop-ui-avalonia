@@ -1,6 +1,5 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using TreeDataGrid.Controls.A.Primitives;
 
 namespace LookupFoundation.UI.Avalonia.Controls;

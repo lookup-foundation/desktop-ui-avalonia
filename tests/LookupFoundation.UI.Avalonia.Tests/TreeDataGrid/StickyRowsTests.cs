@@ -300,7 +300,8 @@ internal sealed class StickyRowsTests
         }
 
         string? clickedName = null;
-        window.Grid.Tapped += (_, eventArgs) => clickedName = window.Grid.TryGetRowModel<TreeItem>((Control)eventArgs.Source!, out var item) ? item.Name : null;
+        var grid = window.Grid;
+        grid.Tapped += (_, eventArgs) => clickedName = grid.TryGetRowModel<TreeItem>((Control)eventArgs.Source!, out var item) ? item.Name : null;
 
         // Act
         window.Click(FindName(window.FindStickyRows()[1]));

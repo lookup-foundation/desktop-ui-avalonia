@@ -319,7 +319,7 @@ internal sealed class TreeDataGridThemeTests
         Dispatcher.UIThread.RunJobs();
 
         // Assert
-        var filledRows = Enumerable.Range(start: 0, count: 3).Where(index => ThemeColors.GetColor(window.FindRow(index).GetVisualDescendants().OfType<Panel>().First().Background).A > 0);
+        var filledRows = Enumerable.Range(start: 0, count: 3).Where(index => ThemeColors.GetColor(window.FindRow(index).GetVisualDescendants().OfType<Panel>().First().Background).A > 0).ToArray();
         await Assert.That(filledRows).IsEquivalentTo([1]);
     }
 
