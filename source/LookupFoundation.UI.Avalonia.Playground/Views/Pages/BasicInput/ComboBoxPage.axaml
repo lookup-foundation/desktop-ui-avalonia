@@ -44,6 +44,7 @@
                                 IsVisible="{Binding IsHeaderVisible}" />
                             <ComboBox
                                 x:Name="ColorBox"
+                                Classes.subtle="{Binding IsSubtle}"
                                 MinWidth="200"
                                 PlaceholderText="{Binding PlaceholderText}"
                                 WrapSelection="{Binding IsSelectionWrapped}"
@@ -61,6 +62,7 @@
                                     <Label Content="PlaceholderText" Target="PlaceholderBox" />
                                     <TextBox x:Name="PlaceholderBox" Text="{Binding PlaceholderText}" />
                                 </StackPanel>
+                                <CheckBox Content="Subtle class" IsChecked="{Binding IsSubtle}" />
                                 <CheckBox Content="WrapSelection" IsChecked="{Binding IsSelectionWrapped}" />
                                 <CheckBox Content="IsEnabled" IsChecked="{Binding IsHeaderExampleEnabled}" />
                                 <Button Content="Clear selection" Command="{Binding ClearColorCommand}" />
@@ -122,6 +124,16 @@
                     <controls:StateMatrixRow Header="Selected item">
                         <DataTemplate>
                             <ComboBox Width="120" SelectedIndex="0">
+                                <ComboBoxItem Content="Blue" />
+                            </ComboBox>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Selected item, subtle">
+                        <DataTemplate>
+                            <ComboBox
+                                Classes="subtle"
+                                Width="120"
+                                SelectedIndex="0">
                                 <ComboBoxItem Content="Blue" />
                             </ComboBox>
                         </DataTemplate>

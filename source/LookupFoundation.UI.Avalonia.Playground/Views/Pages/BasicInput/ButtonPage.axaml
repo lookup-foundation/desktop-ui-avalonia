@@ -25,6 +25,7 @@
                         <Button
                             Classes.accent="{Binding IsStandardAccent}"
                             Classes.subtle="{Binding IsStandardSubtle}"
+                            Classes.transparent="{Binding IsStandardTransparent}"
                             Classes.danger="{Binding IsStandardDanger}"
                             Content="{Binding StandardContent}"
                             ClickMode="{Binding StandardClickMode}"
@@ -161,6 +162,11 @@
                     <controls:StateMatrixRow Header="Button, subtle">
                         <DataTemplate>
                             <Button Classes="subtle" Content="Button" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Button, transparent">
+                        <DataTemplate>
+                            <Button Classes="transparent" Content="Button" />
                         </DataTemplate>
                     </controls:StateMatrixRow>
                     <controls:StateMatrixRow Header="Button, danger">

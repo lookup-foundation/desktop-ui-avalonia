@@ -78,6 +78,13 @@ public sealed partial class ComboBoxViewModel : ObservableObject
     public partial string PlaceholderText { get; set; } = "Pick a color";
 
     /// <summary>
+    ///     Gets or sets a value indicating whether the combo box with a header has the subtle class of a toolbar.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HeaderXaml))]
+    public partial bool IsSubtle { get; set; }
+
+    /// <summary>
     ///     Gets or sets a value indicating whether the arrow keys step from the last color to the first and back.
     /// </summary>
     [ObservableProperty]
@@ -147,6 +154,7 @@ public sealed partial class ComboBoxViewModel : ObservableObject
             var comboBox = XamlSnippet.WriteElement("ComboBox",
             [
                 ("x:Name", IsHeaderVisible ? "ColorBox" : null),
+                ("Classes", IsSubtle ? "subtle" : null),
                 ("PlaceholderText", string.IsNullOrEmpty(PlaceholderText) ? null : PlaceholderText),
                 XamlSnippet.Attribute("WrapSelection", IsSelectionWrapped, defaultValue: false),
                 XamlSnippet.Attribute("IsEnabled", IsHeaderExampleEnabled, defaultValue: true),

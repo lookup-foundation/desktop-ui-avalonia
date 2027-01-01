@@ -41,7 +41,7 @@ public sealed partial class ButtonViewModel : ObservableObject
     /// <summary>
     ///     Gets the styles the first example offers: the default style and the style classes of the button.
     /// </summary>
-    public IReadOnlyList<string> Styles { get; } = [DefaultStyle, "accent", "subtle", "danger"];
+    public IReadOnlyList<string> Styles { get; } = [DefaultStyle, "accent", "subtle", "transparent", "danger"];
 
     /// <summary>
     ///     Gets the click modes the first example offers.
@@ -64,7 +64,7 @@ public sealed partial class ButtonViewModel : ObservableObject
     ///     Gets or sets the style of the button of the first example: <see cref="DefaultStyle" />, or the name of a style class.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(StandardXaml), nameof(IsStandardAccent), nameof(IsStandardSubtle), nameof(IsStandardDanger))]
+    [NotifyPropertyChangedFor(nameof(StandardXaml), nameof(IsStandardAccent), nameof(IsStandardSubtle), nameof(IsStandardTransparent), nameof(IsStandardDanger))]
     public partial string StandardStyle { get; set; } = DefaultStyle;
 
     /// <summary>
@@ -153,6 +153,11 @@ public sealed partial class ButtonViewModel : ObservableObject
     ///     Gets a value indicating whether the button of the first example has the subtle class of an action without a fill.
     /// </summary>
     public bool IsStandardSubtle => StandardStyle == "subtle";
+
+    /// <summary>
+    ///     Gets a value indicating whether the button of the first example has the transparent class of an action that looks like a text.
+    /// </summary>
+    public bool IsStandardTransparent => StandardStyle == "transparent";
 
     /// <summary>
     ///     Gets a value indicating whether the button of the first example has the danger class of a destructive action.

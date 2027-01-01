@@ -10,6 +10,11 @@ namespace LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.BasicInput;
 public sealed partial class ToggleButtonViewModel : ObservableObject
 {
     /// <summary>
+    ///     The style of a toggle button without a style class.
+    /// </summary>
+    public const string DefaultStyle = "Default";
+
+    /// <summary>
     ///     The toggle buttons of the toolbar example: the name of the format, its symbol, and whether the button is checked at start.
     /// </summary>
     private static readonly (string Name, string Symbol, bool IsChecked)[] Formats =
@@ -34,6 +39,11 @@ public sealed partial class ToggleButtonViewModel : ObservableObject
             XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", format.Symbol)]))));
 
     /// <summary>
+    ///     Gets the styles that the first example offers: the default style and the style classes of the toggle button.
+    /// </summary>
+    public IReadOnlyList<string> Styles { get; } = [DefaultStyle, "subtle", "transparent"];
+
+    /// <summary>
     ///     Gets or sets the content of the standard toggle button.
     /// </summary>
     [ObservableProperty]
@@ -41,11 +51,11 @@ public sealed partial class ToggleButtonViewModel : ObservableObject
     public partial string StandardContent { get; set; } = "Mute";
 
     /// <summary>
-    ///     Gets or sets a value indicating whether the standard toggle button has the subtle class of a button without a frame.
+    ///     Gets or sets the style of the standard toggle button: <see cref="DefaultStyle" />, or the name of a style class.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(StandardXaml))]
-    public partial bool IsStandardSubtle { get; set; }
+    [NotifyPropertyChangedFor(nameof(StandardXaml), nameof(IsStandardSubtle), nameof(IsStandardTransparent))]
+    public partial string StandardStyle { get; set; } = DefaultStyle;
 
     /// <summary>
     ///     Gets or sets a value indicating whether the standard toggle button cycles through the indeterminate state.
@@ -62,11 +72,22 @@ public sealed partial class ToggleButtonViewModel : ObservableObject
     public partial bool IsStandardEnabled { get; set; } = true;
 
     /// <summary>
+    ///     Gets a value indicating whether the standard toggle button has the subtle class of a button without a frame.
+    /// </summary>
+    public bool IsStandardSubtle => StandardStyle == "subtle";
+
+    /// <summary>
+    ///     Gets a value indicating whether the standard toggle button has the transparent class of a button that looks like a text.
+    /// </summary>
+    public bool IsStandardTransparent => StandardStyle == "transparent";
+
+    /// <summary>
     ///     Gets the XAML of the standard toggle button with the current options.
     /// </summary>
+    /// <remarks>The XAML omits the class of the <see cref="DefaultStyle" />.</remarks>
     public string StandardXaml => XamlSnippet.WriteElement("ToggleButton",
     [
-        ("Classes", IsStandardSubtle ? "subtle" : null),
+        ("Classes", StandardStyle == DefaultStyle ? null : StandardStyle),
         ("Content", StandardContent),
         XamlSnippet.Attribute("IsThreeState", IsStandardThreeState, defaultValue: false),
         XamlSnippet.Attribute("IsEnabled", IsStandardEnabled, defaultValue: true)
