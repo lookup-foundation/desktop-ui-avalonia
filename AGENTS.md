@@ -4,7 +4,7 @@ Lookup Foundation UI Avalonia is the Avalonia component library from which every
 
 ## What belongs here
 
-* A type belongs here only when every desktop application would use it.
+* A type belongs here when another desktop application could use it.
 * A type that one application shapes belongs to that application: an empty state written for one screen, a card that renders the records of one product, a settings type that names the files of one application, a client of one backend, or a page that only one application navigates to.
   A control that three applications copy still belongs to them when it renders the data of one product.
 * This repository names no consumer.
