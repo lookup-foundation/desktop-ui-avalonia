@@ -764,6 +764,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "KeyVisual",
+                        Description = "A key of a shortcut, drawn as on a keyboard",
+                        PageType = typeof(KeyVisualPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "Label",
                         Description = "A caption for a control, with an access key that focuses it",
                         PageType = typeof(LabelPage)
