@@ -59,6 +59,7 @@
     <Thickness x:Key="NavigationMenuItemTitleMargin">4,-1,8,-1</Thickness>
     <Thickness x:Key="NavigationMenuItemContentMargin">0,0,14,0</Thickness>
     <Thickness x:Key="NavigationMenuChevronMargin">0,0,-14,0</Thickness>
+    <Thickness x:Key="NavigationMenuCompactInfoBadgeMargin">0,2,2,0</Thickness>
     <Thickness x:Key="NavigationMenuItemsPadding">0,3</Thickness>
 
     <!-- The list box item theme of Fluent 2 has the 3×16 selection indicator of a navigation item -->
@@ -73,6 +74,14 @@
         <Setter Property="MinHeight" Value="{DynamicResource NavigationMenuItemMinHeight}" />
         <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="AutomationProperties.ItemStatus">
+            <MultiBinding Converter="{x:Static navigation:InfoBadgeConverters.ToItemStatus}">
+                <Binding Path="InfoBadge?.IsVisible" />
+                <Binding Path="InfoBadge?.(AutomationProperties.Name)" />
+                <Binding Path="InfoBadge?.Value" />
+            </MultiBinding>
+        </Setter>
         <Setter Property="ToolTip.Tip" Value="{Binding Header}" />
 
         <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
@@ -108,8 +117,9 @@
 
     <DataTemplate x:Key="NavigationMenuItemTemplate" DataType="navigation:NavigationItem">
         <Grid
+            x:Name="EntryGrid"
             Margin="{DynamicResource NavigationMenuItemContentMargin}"
-            ColumnDefinitions="Auto,*,Auto"
+            ColumnDefinitions="Auto,*,Auto,Auto"
             Background="Transparent">
             <ContentControl
                 Grid.Column="0"
@@ -132,8 +142,24 @@
                 TextTrimming="CharacterEllipsis"
                 Text="{Binding Header}"
                 IsVisible="{Binding !$parent[navigation:NavigationMenu].IsCompact}" />
+            <!-- An entry is not an element of the window: the badge has the data context of the menu -->
+            <Panel x:Name="InfoBadgePanel" DataContext="{Binding $parent[navigation:NavigationMenu].DataContext}">
+                <Panel.Styles>
+                    <Style Selector="Panel#InfoBadgePanel">
+                        <Setter Property="Grid.Column" Value="2" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                    </Style>
+                    <Style Selector="navigation|NavigationMenu:compact Panel#InfoBadgePanel">
+                        <Setter Property="Grid.Column" Value="0" />
+                        <Setter Property="Margin" Value="{DynamicResource NavigationMenuCompactInfoBadgeMargin}" />
+                        <Setter Property="HorizontalAlignment" Value="Right" />
+                        <Setter Property="VerticalAlignment" Value="Top" />
+                    </Style>
+                </Panel.Styles>
+                <ContentPresenter Content="{Binding #EntryGrid.((navigation:NavigationItem)DataContext).InfoBadge}" />
+            </Panel>
             <Panel
-                Grid.Column="2"
+                Grid.Column="3"
                 Width="{DynamicResource NavigationMenuChevronColumnWidth}"
                 Margin="{DynamicResource NavigationMenuChevronMargin}"
                 Background="Transparent">

@@ -1,12 +1,16 @@
 using System.Collections.ObjectModel;
 using System.Reflection;
 using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
+using Avalonia.Data;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using CommunityToolkit.Mvvm.ComponentModel;
+using LookupFoundation.UI.Avalonia.Controls;
 using LookupFoundation.UI.Avalonia.Navigation;
 using TUnit.Assertions.Enums;
 using TUnit.Core.Executors;
@@ -14,7 +18,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Navigation;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class NavigationMenuTests
+public sealed partial class NavigationMenuTests
 {
     [Test]
     public async Task ItemsSource_ExpandedCategory_ListsItsChildren()
@@ -487,6 +491,119 @@ public sealed class NavigationMenuTests
         return handlers?.GetInvocationList().Any(handler => handler.Target?.GetType().DeclaringType == typeof(NavigationMenu)) == true;
     }
 
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task InfoBadge_ExpandedMenu_IsAtTheRightEdge(bool isCategory)
+    {
+        // Arrange
+        var badge = new InfoBadge { Value = 3 };
+        var entry = new NavigationItem { Header = "Inbox", InfoBadge = badge, Children = isCategory ? [new NavigationItem { Header = "Drafts" }] : [] };
+
+        // Act
+        using var menuWindow = NavigationMenuWindow.Show([entry], DrawerLayoutBehavior.CompactInline, isOpen: true);
+
+        // Assert
+        var row = menuWindow.FindBounds(entry);
+        var bounds = menuWindow.FindBounds(badge);
+        using (Assert.Multiple())
+        {
+            await Assert.That(bounds.Center.Y).IsEqualTo(row.Center.Y);
+            await Assert.That(row.Right - bounds.Right).IsEqualTo(isCategory ? 44 : 18).Because("the arrow of a category is 40 pixels wide, and the fill of an entry has a margin of 4 pixels");
+        }
+    }
+
+    [Test]
+    public async Task InfoBadge_MenuBecomesCompactAndOpens_MovesToTheCornerAndReturns()
+    {
+        // Arrange
+        var badge = new InfoBadge { Value = 3 };
+        var entry = new NavigationItem { Header = "Inbox", InfoBadge = badge };
+        using var menuWindow = NavigationMenuWindow.Show([entry], DrawerLayoutBehavior.CompactInline, isOpen: true);
+        var expandedBounds = menuWindow.FindBounds(badge);
+
+        // Act
+        menuWindow.Drawer.IsOpen = false;
+        Dispatcher.UIThread.RunJobs();
+        var compactBounds = menuWindow.FindBounds(badge);
+        var compactRow = menuWindow.FindBounds(entry);
+        menuWindow.Drawer.IsOpen = true;
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(menuWindow.Drawer.CompactDrawerLength - compactBounds.Right).IsEqualTo(6).Because("the fill of an entry has a margin of 4 pixels");
+            await Assert.That(compactBounds.Top - compactRow.Top).IsEqualTo(4).Because("the fill of an entry has a margin of 2 pixels");
+            await Assert.That(menuWindow.FindBounds(badge)).IsEqualTo(expandedBounds);
+        }
+    }
+
+    [Test]
+    public async Task InfoBadge_BindingOfTheBadge_ReadsTheDataContextOfTheMenu()
+    {
+        // Arrange
+        var badge = new InfoBadge();
+        badge.Bind(InfoBadge.ValueProperty, new Binding(nameof(InboxViewModel.UnreadCount)));
+        using var menuWindow = NavigationMenuWindow.Show([new NavigationItem { Header = "Inbox", InfoBadge = badge }], DrawerLayoutBehavior.CompactInline, isOpen: true);
+        var inbox = new InboxViewModel { UnreadCount = 3 };
+
+        // Act
+        menuWindow.Menu.DataContext = inbox;
+        var firstValue = badge.Value;
+        inbox.UnreadCount = 4;
+
+        // Assert
+        await Assert.That((firstValue, badge.Value)).IsEqualTo((3, 4));
+    }
+
+    [Test]
+    public async Task InfoBadge_CategoryCollapsesAndExpands_IsShownAgain()
+    {
+        // Arrange
+        var badge = new InfoBadge();
+        var category = new NavigationItem { Header = "Mail", Children = [new NavigationItem { Header = "Inbox", InfoBadge = badge }, new NavigationItem { Header = "Drafts" }] };
+        using var menuWindow = NavigationMenuWindow.Show([category], DrawerLayoutBehavior.CompactInline, isOpen: true);
+        category.IsExpanded = true;
+        Dispatcher.UIThread.RunJobs();
+
+        // Act
+        category.IsExpanded = false;
+        Dispatcher.UIThread.RunJobs();
+        var isShownInACollapsedCategory = badge.IsAttachedToVisualTree();
+        category.IsExpanded = true;
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(isShownInACollapsedCategory).IsFalse();
+            await Assert.That(badge.FindAncestorOfType<ListBoxItem>()?.DataContext).IsSameReferenceAs(category.Children[0]);
+        }
+    }
+
+    [Test]
+    [Arguments("Three unread messages", 3, true, "Three unread messages")]
+    [Arguments(null, 3, true, "3")]
+    [Arguments("Update available", InfoBadge.NoValue, true, "Update available")]
+    [Arguments(null, InfoBadge.NoValue, true, null)]
+    [Arguments("Update available", InfoBadge.NoValue, false, null)]
+    public async Task InfoBadge_ScreenReader_ReadsTheBadgeAsTheStatusOfTheEntry(string? name, int value, bool isVisible, string? expectedStatus)
+    {
+        // Arrange
+        var badge = new InfoBadge { Value = value };
+        AutomationProperties.SetName(badge, name);
+        var entry = new NavigationItem { Header = "Inbox", InfoBadge = badge };
+        using var menuWindow = NavigationMenuWindow.Show([entry], DrawerLayoutBehavior.CompactInline, isOpen: true);
+
+        // Act
+        badge.IsVisible = isVisible;
+
+        // Assert
+        var peer = ControlAutomationPeer.CreatePeerForElement(menuWindow.FindContainer(entry));
+        await Assert.That(peer.GetItemStatus()).IsEqualTo(expectedStatus);
+    }
+
     private sealed record MenuTree(NavigationItem Home, NavigationItem Category, NavigationItem SecondChild)
     {
         public IReadOnlyList<NavigationItem> Items => [Home, Category];
@@ -500,6 +617,12 @@ public sealed class NavigationMenuTests
 
             return new MenuTree(home, category, secondChild);
         }
+    }
+
+    private sealed partial class InboxViewModel : ObservableObject
+    {
+        [ObservableProperty]
+        public partial int UnreadCount { get; set; }
     }
 
     private sealed class NavigationMenuWindow : IDisposable
@@ -568,6 +691,11 @@ public sealed class NavigationMenuTests
             var container = FindContainer(item);
 
             return new Rect(container.TranslatePoint(default, Drawer)!.Value, container.Bounds.Size);
+        }
+
+        public Rect FindBounds(InfoBadge badge)
+        {
+            return new Rect(badge.TranslatePoint(default, Drawer)!.Value, badge.Bounds.Size);
         }
 
         public void Click(NavigationItem item, RawInputModifiers modifiers = RawInputModifiers.None)
