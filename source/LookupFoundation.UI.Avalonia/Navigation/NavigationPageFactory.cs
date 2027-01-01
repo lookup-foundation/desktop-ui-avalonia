@@ -8,6 +8,7 @@ namespace LookupFoundation.UI.Avalonia.Navigation;
 /// </summary>
 /// <param name="serviceProvider">The container that resolves the pages.</param>
 /// <remarks>An application registers each page type in the container explicitly, with the lifetime of the window that shows it.</remarks>
+[PublicAPI]
 public sealed class NavigationPageFactory(IServiceProvider serviceProvider) : INavigationPageFactory
 {
     /// <inheritdoc />

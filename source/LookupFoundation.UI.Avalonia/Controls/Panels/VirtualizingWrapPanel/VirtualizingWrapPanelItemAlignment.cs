@@ -6,6 +6,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 /// <remarks>
 ///     The alignment applies only while <see cref="VirtualizingWrapPanel.IsVariableItemSizeEnabled" /> is <see langword="true" />, because items of one size fill the cross axis of the line.
 /// </remarks>
+[PublicAPI]
 public enum VirtualizingWrapPanelItemAlignment
 {
     /// <summary>

@@ -37,6 +37,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///         Right and Down move it to the next one.
 ///     </para>
 /// </remarks>
+[PublicAPI]
 public sealed partial class EqualPanel : Panel, INavigableContainer
 {
     /// <summary>

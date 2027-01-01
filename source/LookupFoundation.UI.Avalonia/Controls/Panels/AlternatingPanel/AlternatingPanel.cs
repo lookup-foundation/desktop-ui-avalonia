@@ -7,6 +7,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 /// <summary>
 ///     Represents a <see cref="StackPanel" /> that gives its visible child panels alternating background brushes.
 /// </summary>
+[PublicAPI]
 public sealed partial class AlternatingPanel : StackPanel
 {
     /// <summary>

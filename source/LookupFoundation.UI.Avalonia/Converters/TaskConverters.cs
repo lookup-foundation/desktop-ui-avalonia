@@ -5,6 +5,7 @@ namespace LookupFoundation.UI.Avalonia.Converters;
 /// <summary>
 ///     Provides value converters that report the state of a <see cref="Task" />.
 /// </summary>
+[PublicAPI]
 public static class TaskConverters
 {
     /// <summary>

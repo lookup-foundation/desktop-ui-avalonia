@@ -35,6 +35,7 @@ namespace LookupFoundation.UI.Avalonia.Navigation;
 ///         The task of the navigation completes after the transition.
 ///     </para>
 /// </remarks>
+[PublicAPI]
 public sealed class NavigationService(INavigationPageFactory pageFactory) : INavigationService, IDisposable
 {
     /// <summary>

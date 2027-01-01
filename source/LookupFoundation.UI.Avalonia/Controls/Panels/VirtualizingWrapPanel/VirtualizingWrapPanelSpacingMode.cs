@@ -3,6 +3,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 /// <summary>
 ///     Determines how a <see cref="VirtualizingWrapPanel" /> distributes the free space of a line.
 /// </summary>
+[PublicAPI]
 public enum VirtualizingWrapPanelSpacingMode
 {
     /// <summary>

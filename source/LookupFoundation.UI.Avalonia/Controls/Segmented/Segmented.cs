@@ -50,6 +50,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///     </para>
 /// </remarks>
 [TemplatePart(SelectionIndicatorPartName, typeof(Control))]
+[PublicAPI]
 public sealed partial class Segmented : SelectingItemsControl
 {
     /// <summary>

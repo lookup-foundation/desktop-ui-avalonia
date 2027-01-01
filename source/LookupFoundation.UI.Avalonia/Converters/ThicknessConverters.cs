@@ -7,6 +7,7 @@ namespace LookupFoundation.UI.Avalonia.Converters;
 /// <summary>
 ///     Provides multi-value converters that operate on <see cref="Thickness" /> values.
 /// </summary>
+[PublicAPI]
 public static class ThicknessConverters
 {
     /// <summary>
