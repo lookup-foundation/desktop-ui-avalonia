@@ -37,6 +37,10 @@
             <Border Classes="island" Padding="12">
                 <TextBlock Text="Island" />
             </Border>
+            <ListBox Classes="tiles" SelectedIndex="0">
+                <ListBoxItem Content="First" />
+                <ListBoxItem Content="Second" />
+            </ListBox>
             <!-- ReSharper restore Xaml.StyleClassNotFound -->
             <TextBox Classes="search" PlaceholderText="Search" />
             <TextBlock Classes="monospace" Text="Monospace text" />
@@ -664,6 +668,51 @@
     <!-- A style with a class adds about 500 bytes to each text of a window: one style sets the disabled color of every class -->
     <Style Selector=":is(TextBlock).secondary:disabled, :is(IconElement).secondary:disabled, :is(TextBlock).accent:disabled, :is(IconElement).accent:disabled, :is(TextBlock).success:disabled, :is(IconElement).success:disabled, :is(TextBlock).caution:disabled, :is(IconElement).caution:disabled, :is(TextBlock).critical:disabled, :is(IconElement).critical:disabled">
         <Setter Property="TextElement.Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+    </Style>
+
+    <Style Selector="ListBox.tiles">
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate>
+                <controls:EqualPanel Spacing="8" />
+            </ItemsPanelTemplate>
+        </Setter>
+        <Setter Property="ItemContainerTheme">
+            <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                <Setter Property="Padding" Value="4" />
+                <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                <Setter Property="Template">
+                    <ControlTemplate>
+                        <ContentPresenter
+                            x:Name="PART_ContentPresenter"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            TemplatedControl.IsTemplateFocusTarget="True"
+                            TextTrimming="CharacterEllipsis" />
+                    </ControlTemplate>
+                </Setter>
+
+                <Style Selector="^:selected">
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                </Style>
+                <!-- A picture has no disabled color -->
+                <Style Selector="^:disabled">
+                    <Setter Property="Opacity" Value="0.4" />
+                    <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Foreground" Value="{DynamicResource ListBoxItemForeground}" />
+                    </Style>
+                </Style>
+            </ControlTheme>
+        </Setter>
     </Style>
 
     <Style Selector="Border.island">
