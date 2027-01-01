@@ -15,7 +15,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.ColorPicker;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ColorPreviewerThemeTests
+internal sealed class ColorPreviewerThemeTests
 {
     private const double StripWidth = 200;
     private const double ShadeWidth = 24;

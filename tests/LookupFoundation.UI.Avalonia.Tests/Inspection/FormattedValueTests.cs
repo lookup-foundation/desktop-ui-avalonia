@@ -4,7 +4,7 @@ using LookupFoundation.UI.Avalonia.Inspection;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 
-public sealed class FormattedValueTests
+internal sealed class FormattedValueTests
 {
     [Test]
     [MethodDataSource(nameof(GetTexts))]

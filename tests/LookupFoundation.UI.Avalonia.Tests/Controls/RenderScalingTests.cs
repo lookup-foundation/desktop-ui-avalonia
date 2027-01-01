@@ -25,7 +25,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 ///     The widths of the tests divide into fractions of a device pixel.
 /// </remarks>
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class RenderScalingTests
+internal sealed class RenderScalingTests
 {
     /// <summary>
     ///     The error of the floating-point arithmetic of the layout.

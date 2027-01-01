@@ -18,7 +18,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ItemsStackPanelTests
+internal sealed class ItemsStackPanelTests
 {
     private const double ListHeight = 200;
     private const double HeaderHeight = 30;

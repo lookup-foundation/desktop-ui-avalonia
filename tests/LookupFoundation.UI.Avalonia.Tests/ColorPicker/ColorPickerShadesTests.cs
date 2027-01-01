@@ -14,7 +14,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.ColorPicker;
 using ColorPicker = global::Avalonia.Controls.ColorPicker;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ColorPickerShadesTests
+internal sealed class ColorPickerShadesTests
 {
     private const string DodgerBlue = "#1E90FF";
 

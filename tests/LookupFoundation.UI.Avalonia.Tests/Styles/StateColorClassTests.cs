@@ -13,7 +13,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 ///     Tests the style classes that set the color of a text and of an icon.
 /// </summary>
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class StateColorClassTests
+internal sealed class StateColorClassTests
 {
     private static readonly Dictionary<string, string> ClassBrushes = new()
     {

@@ -24,7 +24,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class SegmentedTests
+internal sealed class SegmentedTests
 {
     [Test]
     public async Task SelectedIndex_BoundToABooleanProperty_FollowsTheValueAndTheClick()

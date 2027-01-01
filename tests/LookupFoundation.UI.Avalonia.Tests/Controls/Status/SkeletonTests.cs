@@ -14,7 +14,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class SkeletonTests
+internal sealed class SkeletonTests
 {
     /// <summary>
     ///     The time between the skeleton and its bar in milliseconds.

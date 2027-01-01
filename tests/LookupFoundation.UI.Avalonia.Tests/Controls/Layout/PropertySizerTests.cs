@@ -13,7 +13,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class PropertySizerTests
+internal sealed class PropertySizerTests
 {
     private const double InitialLength = 120;
 

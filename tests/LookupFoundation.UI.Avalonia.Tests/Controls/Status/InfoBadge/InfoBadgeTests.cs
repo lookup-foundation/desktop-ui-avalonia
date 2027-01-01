@@ -14,7 +14,7 @@ using TextBlock = Avalonia.Controls.TextBlock;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class InfoBadgeTests
+internal sealed class InfoBadgeTests
 {
     /// <summary>
     ///     The scale at which a test renders a badge to find the pixels of its value.

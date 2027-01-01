@@ -10,7 +10,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace LookupFoundation.UI.Avalonia.Playground.Tests.Hosting;
 
-public sealed class PlaygroundHostTests
+internal sealed class PlaygroundHostTests
 {
     [Test]
     public async Task CreateBuilder_DefaultRegistrations_ResolvesSharedServices()

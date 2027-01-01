@@ -17,7 +17,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 ///     Tests the resource keys that the library adds to the themes of the stock controls.
 /// </summary>
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class StockControlKeyTests
+internal sealed class StockControlKeyTests
 {
     [Test]
     [MatrixDataSource]

@@ -8,7 +8,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class TrimmedTextTests
+internal sealed class TrimmedTextTests
 {
     private const string Text = "Conference room on the second floor";
     private const double NarrowWidth = 80;

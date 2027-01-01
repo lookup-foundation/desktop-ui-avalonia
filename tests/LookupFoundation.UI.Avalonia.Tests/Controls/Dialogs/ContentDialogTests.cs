@@ -14,7 +14,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ContentDialogTests
+internal sealed class ContentDialogTests
 {
     [Test]
     public async Task Hide_OpenDialog_ReturnsNoneAndEmptiesTheHost()

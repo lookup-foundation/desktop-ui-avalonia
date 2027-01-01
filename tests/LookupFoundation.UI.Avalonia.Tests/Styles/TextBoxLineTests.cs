@@ -12,7 +12,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class TextBoxLineTests
+internal sealed class TextBoxLineTests
 {
     /// <summary>
     ///     The height of a row that is taller than each of its controls.

@@ -14,7 +14,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.Icons;
 ///     The filled glyphs fill the same squares.
 /// </remarks>
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class SymbolIconTests
+internal sealed class SymbolIconTests
 {
     [Test]
     public async Task FontSize_ParentWithAnotherFontSize_TakesTheDefaultIconSize()

@@ -14,7 +14,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class BadgeTests
+internal sealed class BadgeTests
 {
     [Test]
     [Arguments("Light")]

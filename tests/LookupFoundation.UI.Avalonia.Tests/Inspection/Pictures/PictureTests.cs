@@ -16,7 +16,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 ///     Tests the behavior that every picture has.
 /// </summary>
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class PictureTests
+internal sealed class PictureTests
 {
     private static readonly PixelSize Size = new(256, 160);
 

@@ -4,7 +4,7 @@ using TUnit.Assertions.Enums;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 
-public sealed class LineSplitterTests
+internal sealed class LineSplitterTests
 {
     private const double SurfaceDepth = 10;
 

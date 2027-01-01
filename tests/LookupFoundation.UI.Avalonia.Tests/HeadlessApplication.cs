@@ -8,7 +8,7 @@ namespace LookupFoundation.UI.Avalonia.Tests;
 /// <summary>
 ///     Represents the test application that runs the styles of the library on the headless platform with Skia rendering.
 /// </summary>
-public sealed class HeadlessApplication : Application
+internal sealed class HeadlessApplication : Application
 {
     /// <summary>
     ///     The styles entry point an application includes.

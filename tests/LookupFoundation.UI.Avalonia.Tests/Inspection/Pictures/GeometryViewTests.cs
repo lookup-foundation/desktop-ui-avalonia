@@ -8,7 +8,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class GeometryViewTests
+internal sealed class GeometryViewTests
 {
     private const int Width = 256;
     private const int Height = 192;

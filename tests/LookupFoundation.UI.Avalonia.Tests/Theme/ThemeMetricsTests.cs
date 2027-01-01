@@ -9,7 +9,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ThemeMetricsTests
+internal sealed class ThemeMetricsTests
 {
     /// <summary>
     ///     The height of a capital letter of the test font, as a part of the font size.

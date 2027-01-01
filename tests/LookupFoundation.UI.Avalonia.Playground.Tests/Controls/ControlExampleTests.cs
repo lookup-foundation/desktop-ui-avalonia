@@ -10,7 +10,7 @@ using LookupFoundation.UI.Avalonia.Playground.Controls;
 
 namespace LookupFoundation.UI.Avalonia.Playground.Tests.Controls;
 
-public sealed class ControlExampleTests
+internal sealed class ControlExampleTests
 {
     [Test]
     [Arguments(ControlExample.NarrowWidth - 1)]

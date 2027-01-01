@@ -13,7 +13,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class IncrementalLoadingTests
+internal sealed class IncrementalLoadingTests
 {
     private const double ListHeight = 200;
     private const int LongListCount = 50;

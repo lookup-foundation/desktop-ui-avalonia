@@ -6,7 +6,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace LookupFoundation.UI.Avalonia.Playground.Tests.Hosting;
 
-public sealed class PlaygroundApplicationTests
+internal sealed class PlaygroundApplicationTests
 {
     [Test]
     [SuppressMessage("ReSharper", "AccessToDisposedClosure", Justification = "PlaygroundHost.Start runs the configuration callback before the lifetime is disposed.")]

@@ -13,7 +13,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 /// </summary>
 /// <remarks>A transparent pixel of the frame shows the effect.</remarks>
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class WindowThemeTests
+internal sealed class WindowThemeTests
 {
     private static readonly Color Transparent = default;
 

@@ -8,7 +8,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class IslandClassTests
+internal sealed class IslandClassTests
 {
     [Test]
     [Arguments("Light")]

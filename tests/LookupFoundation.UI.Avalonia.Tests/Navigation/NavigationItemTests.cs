@@ -2,7 +2,7 @@ using LookupFoundation.UI.Avalonia.Navigation;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Navigation;
 
-public sealed class NavigationItemTests
+internal sealed class NavigationItemTests
 {
     [Test]
     public async Task Children_NestedEntries_SetsTheParentOfEachEntry()

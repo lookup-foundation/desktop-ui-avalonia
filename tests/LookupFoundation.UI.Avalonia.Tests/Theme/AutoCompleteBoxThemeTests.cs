@@ -9,7 +9,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class AutoCompleteBoxThemeTests
+internal sealed class AutoCompleteBoxThemeTests
 {
     [Test]
     public async Task OpenDropDown_SelectedSuggestion_FillStaysInsideTheBorderOfTheDropDown()

@@ -4,7 +4,7 @@ using TUnit.Assertions.Enums;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 
-public sealed class GeometryFiguresTests
+internal sealed class GeometryFiguresTests
 {
     private const double Tolerance = 0.001;
 

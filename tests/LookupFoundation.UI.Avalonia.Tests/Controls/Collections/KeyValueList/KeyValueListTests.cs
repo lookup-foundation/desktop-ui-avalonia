@@ -16,7 +16,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class KeyValueListTests
+internal sealed class KeyValueListTests
 {
     private const double ListWidth = 300;
     private const string LongKey = "Date of the last inspection";

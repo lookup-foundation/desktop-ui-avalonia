@@ -10,7 +10,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class EqualPanelTests
+internal sealed class EqualPanelTests
 {
     [Test]
     [Arguments(Orientation.Horizontal)]

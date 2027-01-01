@@ -3,7 +3,7 @@ using LookupFoundation.UI.Avalonia.Inspection;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 
-public sealed class LineExtensionsTests
+internal sealed class LineExtensionsTests
 {
     [Test]
     [Arguments(42, new[] { "0-12", "15-27", "30-42" })]

@@ -12,7 +12,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ColorSwatchTests
+internal sealed class ColorSwatchTests
 {
     private const string Translucent = "#801E90FF";
 

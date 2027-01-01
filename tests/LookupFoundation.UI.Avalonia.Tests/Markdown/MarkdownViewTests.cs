@@ -15,7 +15,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Markdown;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class MarkdownViewTests
+internal sealed class MarkdownViewTests
 {
     private const string EachElement = """
                                        # First level

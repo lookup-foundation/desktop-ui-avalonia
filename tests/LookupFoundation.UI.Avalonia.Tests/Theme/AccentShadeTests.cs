@@ -8,7 +8,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class AccentShadeTests
+internal sealed class AccentShadeTests
 {
     private static readonly string[] ShadeKeys =
     [

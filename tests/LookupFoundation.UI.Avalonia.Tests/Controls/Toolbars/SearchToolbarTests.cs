@@ -15,7 +15,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class SearchToolbarTests
+internal sealed class SearchToolbarTests
 {
     private const double ToolsWidth = 60;
     private const double EndToolsWidth = 32;

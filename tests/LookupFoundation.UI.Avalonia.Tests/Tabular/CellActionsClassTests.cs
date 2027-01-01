@@ -21,7 +21,7 @@ using TreeDataGrid = global::Avalonia.Controls.TreeDataGrid;
 ///     Tests the class that shows the buttons of a table row only while a person works with the row.
 /// </summary>
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class CellActionsClassTests
+internal sealed class CellActionsClassTests
 {
     private static readonly Point OutsideTheTable = new(x: 590, y: 390);
 

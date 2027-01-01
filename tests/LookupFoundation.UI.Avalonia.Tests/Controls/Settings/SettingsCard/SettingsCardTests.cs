@@ -19,7 +19,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class SettingsCardTests
+internal sealed class SettingsCardTests
 {
     private const double CardWidth = 520;
     private const double WrappedCardWidth = 400;

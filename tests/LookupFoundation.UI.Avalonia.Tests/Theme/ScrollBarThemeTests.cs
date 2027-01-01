@@ -13,7 +13,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ScrollBarThemeTests
+internal sealed class ScrollBarThemeTests
 {
     private const double DragDistance = 40;
 

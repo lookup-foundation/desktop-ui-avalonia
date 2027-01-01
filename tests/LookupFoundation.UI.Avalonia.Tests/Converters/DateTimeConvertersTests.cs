@@ -4,7 +4,7 @@ using Microsoft.Extensions.Time.Testing;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Converters;
 
-public sealed class DateTimeConvertersTests
+internal sealed class DateTimeConvertersTests
 {
     [Test]
     public async Task ToRelativeTime_TimeOfTwoHoursAgo_ReadsTheSystemClock()

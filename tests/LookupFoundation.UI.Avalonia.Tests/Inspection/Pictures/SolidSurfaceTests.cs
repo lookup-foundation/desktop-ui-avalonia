@@ -3,7 +3,7 @@ using LookupFoundation.UI.Avalonia.Inspection;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 
-public sealed class SolidSurfaceTests
+internal sealed class SolidSurfaceTests
 {
     private const double Tolerance = 1e-6;
 

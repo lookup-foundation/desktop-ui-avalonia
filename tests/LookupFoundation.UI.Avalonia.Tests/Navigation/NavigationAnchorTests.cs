@@ -15,7 +15,7 @@ using TextBlock = Avalonia.Controls.TextBlock;
 namespace LookupFoundation.UI.Avalonia.Tests.Navigation;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class NavigationAnchorTests
+internal sealed class NavigationAnchorTests
 {
     [Test]
     public async Task Command_AnchorClicked_RunsTheCommandWithTheParameter()

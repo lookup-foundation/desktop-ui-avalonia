@@ -15,7 +15,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class EmptyStateTests
+internal sealed class EmptyStateTests
 {
     private const double PageWidth = 400;
     private const double PageHeight = 300;

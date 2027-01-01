@@ -18,7 +18,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Navigation;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed partial class NavigationMenuTests
+internal sealed partial class NavigationMenuTests
 {
     [Test]
     public async Task ItemsSource_ExpandedCategory_ListsItsChildren()

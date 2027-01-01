@@ -13,7 +13,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class TextBoxInnerContentTests
+internal sealed class TextBoxInnerContentTests
 {
     [Test]
     [Arguments(nameof(TextBox), "Left", DensityStyle.Normal, 32d)]

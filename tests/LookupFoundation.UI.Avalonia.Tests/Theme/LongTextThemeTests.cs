@@ -11,7 +11,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class LongTextThemeTests
+internal sealed class LongTextThemeTests
 {
     private const string LongText = "Download the quarterly report of the design team";
     private const string PlaceholderPartName = "PART_Placeholder";

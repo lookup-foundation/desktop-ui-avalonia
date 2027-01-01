@@ -14,7 +14,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class TilesClassTests
+internal sealed class TilesClassTests
 {
     [Test]
     public async Task Tiles_ListWithAWidth_HaveEqualWidthsInOneRow()

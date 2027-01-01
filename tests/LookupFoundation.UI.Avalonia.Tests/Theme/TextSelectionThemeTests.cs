@@ -9,7 +9,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class TextSelectionThemeTests
+internal sealed class TextSelectionThemeTests
 {
     /// <summary>
     ///     A font size whose strokes are wider than the blended pixels at their edges.

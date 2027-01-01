@@ -4,7 +4,7 @@ using LookupFoundation.UI.Avalonia.Converters;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Converters;
 
-public sealed class Int32ConvertersTests
+internal sealed class Int32ConvertersTests
 {
     [Test]
     [Arguments(-1, false, false)]

@@ -9,7 +9,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Icons;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ImageIconTests
+internal sealed class ImageIconTests
 {
     [Test]
     public async Task Render_ImageLargerThanTheIcon_ScalesTheImageIntoTheDefaultIconSize()

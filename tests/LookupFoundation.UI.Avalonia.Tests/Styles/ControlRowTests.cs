@@ -13,7 +13,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ControlRowTests
+internal sealed class ControlRowTests
 {
     /// <summary>
     ///     The largest difference of two sizes that the renderer draws on the same pixels.

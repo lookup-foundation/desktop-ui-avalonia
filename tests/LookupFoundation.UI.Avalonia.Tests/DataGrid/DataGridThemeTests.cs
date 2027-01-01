@@ -20,7 +20,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.DataGrid;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class DataGridThemeTests
+internal sealed class DataGridThemeTests
 {
     [Test]
     [Arguments(DensityStyle.Normal, 32d)]

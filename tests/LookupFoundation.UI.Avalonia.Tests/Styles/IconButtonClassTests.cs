@@ -15,7 +15,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class IconButtonClassTests
+internal sealed class IconButtonClassTests
 {
     [Test]
     [MatrixDataSource]

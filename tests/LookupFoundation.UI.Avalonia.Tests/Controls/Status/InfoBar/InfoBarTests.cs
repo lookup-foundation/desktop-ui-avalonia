@@ -19,7 +19,7 @@ using TextBlock = Avalonia.Controls.TextBlock;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class InfoBarTests
+internal sealed class InfoBarTests
 {
     private const double BarWidth = 480;
 

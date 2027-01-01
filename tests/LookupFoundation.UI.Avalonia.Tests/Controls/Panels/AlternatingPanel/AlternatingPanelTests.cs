@@ -8,7 +8,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class AlternatingPanelTests
+internal sealed class AlternatingPanelTests
 {
     [Test]
     public async Task AlternationBrushes_RowHidden_AlternatesOverTheVisibleRowsOnly()

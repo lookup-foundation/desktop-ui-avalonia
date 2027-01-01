@@ -16,7 +16,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class KeyVisualTests
+internal sealed class KeyVisualTests
 {
     [Test]
     public async Task Content_TextAndSymbols_HaveOneHeight()

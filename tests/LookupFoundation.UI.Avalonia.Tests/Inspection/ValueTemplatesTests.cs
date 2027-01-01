@@ -18,7 +18,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ValueTemplatesTests
+internal sealed class ValueTemplatesTests
 {
     /// <summary>
     ///     The height of a table row in the compact density.

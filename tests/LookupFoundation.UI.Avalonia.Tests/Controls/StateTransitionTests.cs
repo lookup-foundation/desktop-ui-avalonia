@@ -10,7 +10,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class StateTransitionTests
+internal sealed class StateTransitionTests
 {
     /// <summary>
     ///     The progress of each frame that the test samples between the two ends.

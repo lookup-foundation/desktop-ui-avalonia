@@ -20,7 +20,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 ///     Tests the style classes that remove the fill and the border of a control.
 /// </summary>
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class FramelessClassTests
+internal sealed class FramelessClassTests
 {
     [Test]
     [MatrixDataSource]

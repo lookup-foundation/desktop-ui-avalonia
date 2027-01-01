@@ -8,7 +8,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ContentDialogServiceTests
+internal sealed class ContentDialogServiceTests
 {
     [Test]
     public async Task ShowAsync_DialogClosed_CompletesAndShowsTheDialogInTheHost()

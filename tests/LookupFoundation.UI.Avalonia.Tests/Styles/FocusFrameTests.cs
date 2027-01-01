@@ -13,7 +13,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class FocusFrameTests
+internal sealed class FocusFrameTests
 {
     /// <summary>
     ///     The number of pixels outside the edge of a control that a test reads. The frame of a button takes the 2 nearest ones.

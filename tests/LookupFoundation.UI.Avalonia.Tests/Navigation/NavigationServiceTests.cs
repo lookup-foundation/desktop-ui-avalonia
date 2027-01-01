@@ -13,7 +13,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Navigation;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class NavigationServiceTests
+internal sealed class NavigationServiceTests
 {
     [Test]
     [Arguments(true)]

@@ -8,7 +8,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class NavigationPageThemeTests
+internal sealed class NavigationPageThemeTests
 {
     [Test]
     public async Task PageTransition_Default_IsADrillIn()

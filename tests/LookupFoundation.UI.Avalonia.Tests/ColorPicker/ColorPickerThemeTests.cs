@@ -17,7 +17,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.ColorPicker;
 using ColorPicker = global::Avalonia.Controls.ColorPicker;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ColorPickerThemeTests
+internal sealed class ColorPickerThemeTests
 {
     private static readonly Color DodgerBlue = Color.Parse("#C01E90FF");
 

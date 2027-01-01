@@ -9,7 +9,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.DataGrid;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class DataGridLayoutTests
+internal sealed class DataGridLayoutTests
 {
     [Test]
     [Arguments(double.PositiveInfinity)]

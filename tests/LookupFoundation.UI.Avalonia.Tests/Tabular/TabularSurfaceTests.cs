@@ -13,7 +13,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Tabular;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class TabularSurfaceTests
+internal sealed class TabularSurfaceTests
 {
     [Test]
     [Arguments(DensityStyle.Normal, 32d)]

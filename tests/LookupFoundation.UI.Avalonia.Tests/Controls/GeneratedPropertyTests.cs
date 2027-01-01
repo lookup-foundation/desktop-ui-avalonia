@@ -6,7 +6,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class GeneratedPropertyTests
+internal sealed class GeneratedPropertyTests
 {
     [Test]
     public async Task Register_PropertyWithoutAPublicSetter_IsReadOnly()

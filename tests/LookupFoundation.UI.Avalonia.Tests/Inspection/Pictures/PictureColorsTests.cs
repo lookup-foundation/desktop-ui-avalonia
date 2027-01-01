@@ -15,7 +15,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 ///     Tests the default colors of the pictures in both themes.
 /// </summary>
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class PictureColorsTests
+internal sealed class PictureColorsTests
 {
     /// <summary>
     ///     The smallest contrast between two neighboring parts of a picture.

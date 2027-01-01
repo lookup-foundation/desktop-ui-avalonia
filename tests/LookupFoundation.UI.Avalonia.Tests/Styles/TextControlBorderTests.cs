@@ -11,7 +11,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class TextControlBorderTests
+internal sealed class TextControlBorderTests
 {
     /// <summary>
     ///     The width of a control, with the text at the left edge and the buttons at the right edge.

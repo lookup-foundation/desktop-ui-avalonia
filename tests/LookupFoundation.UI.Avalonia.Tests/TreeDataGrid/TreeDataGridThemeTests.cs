@@ -20,7 +20,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
 using TreeDataGrid = global::Avalonia.Controls.TreeDataGrid;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class TreeDataGridThemeTests
+internal sealed class TreeDataGridThemeTests
 {
     [Test]
     public async Task Theme_ControlsOfTheTreeDataGridAssembly_HaveATheme()

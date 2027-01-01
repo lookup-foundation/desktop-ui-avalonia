@@ -5,7 +5,7 @@ using LookupFoundation.UI.Avalonia.Playground.Views.Pages;
 
 namespace LookupFoundation.UI.Avalonia.Playground.Tests.ViewModels;
 
-public sealed class PlaygroundViewModelTests
+internal sealed class PlaygroundViewModelTests
 {
     [Test]
     public async Task ShowHomePage_OpensTheHomePage()

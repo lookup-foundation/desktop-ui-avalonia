@@ -14,7 +14,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ProgressRingTests
+internal sealed class ProgressRingTests
 {
     private const double RingSize = 160;
 

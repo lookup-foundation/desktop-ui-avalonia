@@ -15,7 +15,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.DataGrid;
 using DataGrid = global::Avalonia.Controls.DataGrid;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class DataGridSubtleClassTests
+internal sealed class DataGridSubtleClassTests
 {
     private const int PaneWidth = 240;
     private const int PaneHeight = 200;

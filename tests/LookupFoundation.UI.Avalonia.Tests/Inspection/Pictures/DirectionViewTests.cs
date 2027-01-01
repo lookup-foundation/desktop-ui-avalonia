@@ -6,7 +6,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class DirectionViewTests
+internal sealed class DirectionViewTests
 {
     private static readonly PixelSize Size = new(256, 190);
 

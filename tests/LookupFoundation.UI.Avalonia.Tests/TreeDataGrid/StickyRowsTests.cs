@@ -17,7 +17,7 @@ using IndexPath = TreeDataGridCore.IndexPath;
 namespace LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class StickyRowsTests
+internal sealed class StickyRowsTests
 {
     private const double RowHeight = 32;
 

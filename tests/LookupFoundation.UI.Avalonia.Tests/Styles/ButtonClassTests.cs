@@ -9,7 +9,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ButtonClassTests
+internal sealed class ButtonClassTests
 {
     private const double TextContrast = 4.5;
     private const string DefaultClass = "";

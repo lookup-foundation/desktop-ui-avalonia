@@ -4,7 +4,7 @@ using LookupFoundation.UI.Avalonia.Inspection;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 
-public sealed class SurfaceRasterTests
+internal sealed class SurfaceRasterTests
 {
     private const double Tolerance = 0.001;
 

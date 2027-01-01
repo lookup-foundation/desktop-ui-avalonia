@@ -15,7 +15,7 @@ using TextBlock = Avalonia.Controls.TextBlock;
 namespace LookupFoundation.UI.Avalonia.Tests.Notifications;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class NotificationServiceTests
+internal sealed class NotificationServiceTests
 {
     private const double WindowWidth = 800;
     private const double WindowHeight = 600;

@@ -15,7 +15,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ToggleButtonClassTests
+internal sealed class ToggleButtonClassTests
 {
     private const double TextContrast = 4.5;
 
