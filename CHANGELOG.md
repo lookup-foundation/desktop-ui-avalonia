@@ -96,6 +96,9 @@
   The control drew a frame of its own and cut it off.
 - The back button of a `NavigationPage` and a tab of a `TabbedPage` with the keyboard focus have only the frame of a button.
   A second border was inside the frame.
+- A `DataGrid` with the keyboard focus has one frame, around the current cell or the current group header.
+  The frame has the corners and the side margins of the frame in a `TreeDataGrid`.
+  Without a current cell, the frame is around the grid.
 - An editable `ComboBox` with the focus has the background of a focused text box.
 - A focused numeric up-down with a validation error has the border color of the error.
 - A child of an `EqualPanel` that needs more than the equal share takes the length that it needs if all children fit together.

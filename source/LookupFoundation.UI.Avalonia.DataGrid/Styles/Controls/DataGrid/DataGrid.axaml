@@ -5,6 +5,7 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls"
     xmlns:density="using:LookupFoundation.UI.Avalonia.Density">
 
     <Design.PreviewWith>
@@ -62,6 +63,11 @@
         <Setter Property="CanUserAddRows" Value="False" />
         <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource TabularSurfaceGridLine}" />
         <Setter Property="VerticalGridLinesBrush" Value="{DynamicResource TabularSurfaceGridLine}" />
+        <Setter Property="FocusAdorner">
+            <FocusAdornerTemplate>
+                <controls:DataGridFocusAdorner AdornerLayer.IsClipEnabled="False" />
+            </FocusAdornerTemplate>
+        </Setter>
         <Setter Property="DropLocationIndicatorTemplate">
             <Template>
                 <Rectangle Width="2" Fill="{DynamicResource AccentFillColorDefaultBrush}" />
