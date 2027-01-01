@@ -61,7 +61,7 @@ internal sealed partial class ColorShadeButton : Button
     private void UpdateShade()
     {
         var shade = GetShade();
-        var code = ColorShades.FormatCode(shade, AlphaPosition);
+        var code = ColorShadesConverters.FormatCode(shade, AlphaPosition);
 
         Background = new ImmutableSolidColorBrush(shade);
         ToolTip.SetTip(this, code);
