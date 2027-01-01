@@ -1,0 +1,44 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel
+                Height="80"
+                Orientation="Horizontal"
+                Spacing="4">
+                <TextBlock Text="Name" />
+                <controls:PropertySizer />
+                <TextBlock Text="Value" />
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <ControlTheme x:Key="{x:Type controls:PropertySizer}" TargetType="controls:PropertySizer">
+        <Setter Property="MinWidth" Value="6" />
+        <Setter Property="MinHeight" Value="6" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="Cursor" Value="SizeWestEast" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}" />
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^[Orientation=Horizontal]">
+            <Setter Property="Cursor" Value="SizeNorthSouth" />
+        </Style>
+
+        <Style Selector="^:pointerover, ^:pressed">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

@@ -33,6 +33,9 @@
   The X axis of a point in `GeometryView` is red, the Y axis is green, and the Z axis is blue.
   An application can replace each color with a resource, for example `GeometryViewSurfaceColor`.
 - `MaterialLayersView` of `LookupFoundation.UI.Avalonia.Inspection` draws a cross section through layers of materials.
+- `PropertySizer` is a splitter that changes a number, for example the width of the names in a list, with the pointer and the arrow keys.
+  `Minimum` and `Maximum` limit the number, and `KeyboardIncrement` sets the step of the arrow keys.
+  For the rows and the columns of a grid, use `GridSplitter`.
 - `SearchToolbar` is a toolbar with a header, tools, and a search.
   A narrow toolbar shows a button in place of the text box.
   The button opens the search over the complete width of the toolbar.
