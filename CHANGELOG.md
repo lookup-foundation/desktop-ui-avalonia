@@ -100,6 +100,8 @@
 - `FooterItemsSource` of a `NavigationMenu` lists the sections at the bottom of the menu.
   The other sections scroll above them.
 - The arrow keys move the focus in a `NavigationMenu`.
+- New `AlternationBrushes` of an `AlternatingPanel` change the backgrounds of its child panels immediately.
+  The previous backgrounds were visible until a child changed.
 - `Title` of `PlaygroundViewModel` is the title of a gallery.
   The window, the taskbar, and the home page show it.
 - `OptionSlider` of `LookupFoundation.UI.Avalonia.Playground` is a slider for the options of a `ControlExample`.

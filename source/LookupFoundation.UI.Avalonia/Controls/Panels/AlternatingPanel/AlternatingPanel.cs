@@ -36,6 +36,22 @@ public sealed partial class AlternatingPanel : StackPanel
         UpdateChildBrushes();
     }
 
+    /// <inheritdoc />
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+
+        if (change.Property == AlternationBrushesProperty && IsInitialized)
+        {
+            if (change.OldValue is BrushCollection { Count: > 0 })
+            {
+                ClearChildBrushes();
+            }
+
+            UpdateChildBrushes();
+        }
+    }
+
     private void OnChildrenCollectionChanged(object? sender, NotifyCollectionChangedEventArgs eventArgs)
     {
         if (eventArgs.NewItems is not null)
@@ -89,6 +105,17 @@ public sealed partial class AlternatingPanel : StackPanel
     private void OnChildRemoved()
     {
         UpdateChildBrushes();
+    }
+
+    private void ClearChildBrushes()
+    {
+        foreach (var child in Children)
+        {
+            if (child is Panel)
+            {
+                child.ClearValue(BackgroundProperty);
+            }
+        }
     }
 
     private void UpdateChildBrushes()

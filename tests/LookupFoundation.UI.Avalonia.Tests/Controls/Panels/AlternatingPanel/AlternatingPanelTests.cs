@@ -40,6 +40,34 @@ internal sealed class AlternatingPanelTests
         await Assert.That(ReadBackgrounds(panel, 0, 1)).IsEquivalentTo(new IBrush?[] { Brushes.White, Brushes.Gray }, CollectionOrdering.Matching);
     }
 
+    [Test]
+    public async Task AlternationBrushes_Replaced_AlternatesTheNewBrushes()
+    {
+        // Arrange
+        var panel = CreatePanel(rowCount: 3);
+        using var window = ControlWindow.Show(panel);
+
+        // Act
+        panel.AlternationBrushes = [Brushes.Red, Brushes.Blue];
+
+        // Assert
+        await Assert.That(ReadBackgrounds(panel, 0, 1, 2)).IsEquivalentTo(new IBrush?[] { Brushes.Red, Brushes.Blue, Brushes.Red }, CollectionOrdering.Matching);
+    }
+
+    [Test]
+    public async Task AlternationBrushes_SetToNull_RemovesTheBackgrounds()
+    {
+        // Arrange
+        var panel = CreatePanel(rowCount: 2);
+        using var window = ControlWindow.Show(panel);
+
+        // Act
+        panel.AlternationBrushes = null;
+
+        // Assert
+        await Assert.That(ReadBackgrounds(panel, 0, 1)).IsEquivalentTo(new IBrush?[] { null, null }, CollectionOrdering.Matching);
+    }
+
     private static AlternatingPanel CreatePanel(int rowCount)
     {
         var panel = new AlternatingPanel { AlternationBrushes = [Brushes.White, Brushes.Gray] };
