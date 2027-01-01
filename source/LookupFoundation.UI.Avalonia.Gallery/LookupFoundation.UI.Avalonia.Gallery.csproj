@@ -2,10 +2,10 @@
 
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
-        <IsAotCompatible>false</IsAotCompatible>
         <TargetFramework>net11.0</TargetFramework>
-        <ApplicationManifest>app.manifest</ApplicationManifest>
+        <IsAotCompatible>false</IsAotCompatible>
         <ApplicationIcon>Assets/TitleBarIcon.ico</ApplicationIcon>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
     </PropertyGroup>
 
     <ItemGroup>
