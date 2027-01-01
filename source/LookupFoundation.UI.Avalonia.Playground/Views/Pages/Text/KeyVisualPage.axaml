@@ -1,0 +1,105 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Text.KeyVisualPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:text="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Text"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="text:KeyVisualViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Key visual"
+                        Description="Shows one key of a shortcut. Set RenderKeyAsGlyph to show the symbol of an arrow, Enter, Backspace, Shift, or the Windows key in place of its name. A screen reader reads the symbol as words, for example &quot;Left arrow&quot;."
+                        XamlCode="{Binding KeyXaml}">
+                        <ui:KeyVisual Content="{Binding Key}" RenderKeyAsGlyph="{Binding RenderKeyAsGlyph}" />
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="4">
+                                    <Label Content="Content" Target="ContentBox" />
+                                    <ComboBox
+                                        x:Name="ContentBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Keys}"
+                                        SelectedItem="{Binding Key}" />
+                                </StackPanel>
+                                <CheckBox Content="RenderKeyAsGlyph" IsChecked="{Binding RenderKeyAsGlyph}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Shortcut with several keys"
+                        Description="Put a key visual for each key in a horizontal panel"
+                        XamlCode="{Binding ShortcutXaml}">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <ui:KeyVisual Content="Ctrl" />
+                            <ui:KeyVisual Content="Shift" />
+                            <ui:KeyVisual Content="Right" RenderKeyAsGlyph="True" />
+                        </StackPanel>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="In settings cards"
+                        Description="Put the keys in a settings card to show the shortcut of each command"
+                        XamlCode="{Binding SettingsXaml}">
+                        <ui:SettingsGroup Header="Shortcuts">
+                            <ui:SettingsCard Header="Save all files">
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <ui:KeyVisual Content="Ctrl" />
+                                    <ui:KeyVisual Content="Shift" />
+                                    <ui:KeyVisual Content="S" />
+                                </StackPanel>
+                            </ui:SettingsCard>
+                            <ui:SettingsCard Header="Previous page">
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <ui:KeyVisual Content="Alt" />
+                                    <ui:KeyVisual Content="Left" RenderKeyAsGlyph="True" />
+                                </StackPanel>
+                            </ui:SettingsCard>
+                            <ui:SettingsCard Header="Full screen">
+                                <ui:KeyVisual Content="F11" />
+                            </ui:SettingsCard>
+                        </ui:SettingsGroup>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix States="Rest,Disabled">
+                    <controls:StateMatrixRow Header="Name">
+                        <DataTemplate>
+                            <ui:KeyVisual Content="Ctrl" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="One letter">
+                        <DataTemplate>
+                            <ui:KeyVisual Content="K" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Symbol">
+                        <DataTemplate>
+                            <ui:KeyVisual Content="Left" RenderKeyAsGlyph="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Windows key">
+                        <DataTemplate>
+                            <ui:KeyVisual Content="Win" RenderKeyAsGlyph="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>
