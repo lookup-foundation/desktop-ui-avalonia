@@ -19,6 +19,10 @@
                 Margin="0,0,8,8"
                 Content="Subtle button" />
             <Button
+                Classes="transparent"
+                Margin="0,0,8,8"
+                Content="Transparent button" />
+            <Button
                 Classes="danger"
                 Margin="0,0,8,8"
                 Content="Danger button" />
@@ -64,6 +68,14 @@
                 </MenuFlyout>
             </ToggleSplitButton.Flyout>
         </ToggleSplitButton>
+
+        <WrapPanel>
+            <ToggleButton
+                Classes="transparent"
+                Margin="0,0,8,0"
+                Content="Transparent toggle button"
+                IsChecked="True" />
+        </WrapPanel>
 
         <ButtonSpinner Content="Button spinner" />
 
