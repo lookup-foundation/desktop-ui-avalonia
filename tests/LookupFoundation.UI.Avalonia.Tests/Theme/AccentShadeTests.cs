@@ -41,7 +41,7 @@ internal sealed class AccentShadeTests
         var linkColor = ThemeColors.GetColor(link.Foreground);
         using (Assert.Multiple())
         {
-            await Assert.That(ThemeColors.ContrastRatio(linkColor, colors.Page)).IsGreaterThanOrEqualTo(4.5).Because($"{linkColor} is a text on the page");
+            await Assert.That(ThemeColors.GetContrastRatio(linkColor, colors.Page)).IsGreaterThanOrEqualTo(4.5).Because($"{linkColor} is a text on the page");
             await Assert.That(linkColor.ToHsl().H).IsEqualTo(accent.ToHsl().H).Within(2).Because($"{linkColor} has the hue of the accent color");
             await Assert.That(linkColor.ToHsl().S).IsGreaterThan(0.3).Because($"{linkColor} isn't a shade of gray");
         }

@@ -22,11 +22,11 @@ internal sealed class FocusFrameTests
 
     [Test]
     [MatrixDataSource]
-    public async Task KeyboardFocus_ControlWithAFrame_DrawsTheFrameOfAButton([Matrix("Light", "Dark")] string variantName, [Matrix("Button transparent", "ToggleButton", "ToggleButton transparent", "ComboBox", "ComboBox subtle", "DropDownButton", "DropDownButton subtle", "SplitButton", "SplitButton subtle", "ToggleSplitButton subtle")] string look)
+    public async Task KeyboardFocus_ControlWithAFrame_DrawsTheFrameOfAButton([Matrix("Light", "Dark")] string variantName, [Matrix("Button transparent", "ToggleButton", "ToggleButton transparent", "ComboBox", "ComboBox subtle", "DropDownButton", "DropDownButton subtle", "SplitButton", "SplitButton subtle", "ToggleSplitButton subtle")] string controlName)
     {
         // Act
         var buttonEdges = ReadFocusedEdges(CreateControl("Button"), variantName);
-        var edges = ReadFocusedEdges(CreateControl(look), variantName);
+        var edges = ReadFocusedEdges(CreateControl(controlName), variantName);
 
         // Assert
         await Assert.That(edges).IsEqualTo(buttonEdges);
@@ -172,9 +172,9 @@ internal sealed class FocusFrameTests
         }
     }
 
-    private static Control CreateControl(string look)
+    private static Control CreateControl(string controlName)
     {
-        var names = look.Split(' ');
+        var names = controlName.Split(' ');
         Control control = names[0] switch
         {
             "Button" => new Button { Content = "Text" },
@@ -183,7 +183,7 @@ internal sealed class FocusFrameTests
             "DropDownButton" => new DropDownButton { Content = "Text" },
             "SplitButton" => new SplitButton { Content = "Text" },
             "ToggleSplitButton" => new ToggleSplitButton { Content = "Text" },
-            _ => throw new ArgumentOutOfRangeException(nameof(look), look, message: null)
+            _ => throw new ArgumentOutOfRangeException(nameof(controlName), controlName, message: null)
         };
 
         control.Classes.AddRange(names.Skip(1));

@@ -57,7 +57,7 @@ internal sealed class BadgeTests
         using (Assert.Multiple())
         {
             await Assert.That(fill).IsEqualTo(colors.Resolve(className == "caution" ? "SystemFillColorCautionBackgroundBrush" : "SystemFillColorCriticalBackgroundBrush").Color);
-            await Assert.That(ThemeColors.ContrastRatio(ThemeColors.Paint(badge.Foreground, fill), fill)).IsGreaterThanOrEqualTo(textContrast);
+            await Assert.That(ThemeColors.GetContrastRatio(ThemeColors.Paint(badge.Foreground, fill), fill)).IsGreaterThanOrEqualTo(textContrast);
         }
     }
 

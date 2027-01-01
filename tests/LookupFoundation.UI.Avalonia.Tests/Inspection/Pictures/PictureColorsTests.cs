@@ -89,7 +89,7 @@ internal sealed class PictureColorsTests
 
         // Assert
         var sides = GetSides(view.SurfaceColor!.Value);
-        await Assert.That(sides.Zip(sides.Skip(1), ThemeColors.ContrastRatio)).All(static contrast => contrast > 1.24);
+        await Assert.That(sides.Zip(sides.Skip(1), ThemeColors.GetContrastRatio)).All(static contrast => contrast > 1.24);
     }
 
     [Test]
@@ -286,7 +286,7 @@ internal sealed class PictureColorsTests
 
     private static double GetContrast(Color color, Color background)
     {
-        return ThemeColors.ContrastRatio(Paint(color, color.A / 255d, background), background);
+        return ThemeColors.GetContrastRatio(Paint(color, color.A / 255d, background), background);
     }
 
     private static Color Paint(Color color, double opacity, Color background)

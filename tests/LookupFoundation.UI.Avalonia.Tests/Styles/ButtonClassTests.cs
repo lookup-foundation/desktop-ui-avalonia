@@ -15,7 +15,7 @@ internal sealed class ButtonClassTests
     private const string DefaultClass = "";
 
     [Test]
-    [MethodDataSource(nameof(NeutralInteractiveStates))]
+    [MethodDataSource(nameof(GetNeutralStates))]
     public async Task NeutralButton_EachInteractiveState_PaintsTextAboveTheTextContrast(string variantName, string buttonClass, string state)
     {
         // Arrange
@@ -28,7 +28,7 @@ internal sealed class ButtonClassTests
         var foreground = ThemeColors.Paint(presenter.Foreground, background);
 
         // Assert
-        await Assert.That(ThemeColors.ContrastRatio(foreground, background)).IsGreaterThanOrEqualTo(TextContrast);
+        await Assert.That(ThemeColors.GetContrastRatio(foreground, background)).IsGreaterThanOrEqualTo(TextContrast);
     }
 
     [Test]
@@ -48,12 +48,12 @@ internal sealed class ButtonClassTests
         using (Assert.Multiple())
         {
             await Assert.That(ThemeColors.GetColor(presenter.Background)).IsEqualTo(colors.Resolve("SystemFillColorCriticalBrush").Color);
-            await Assert.That(ThemeColors.ContrastRatio(foreground, background)).IsGreaterThanOrEqualTo(TextContrast);
+            await Assert.That(ThemeColors.GetContrastRatio(foreground, background)).IsGreaterThanOrEqualTo(TextContrast);
         }
     }
 
     [Test]
-    [MethodDataSource(nameof(VariantsAndClasses))]
+    [MethodDataSource(nameof(GetVariantsAndClasses))]
     public async Task Button_PointerOverAndPressed_EachChangeTheFill(string variantName, string buttonClass)
     {
         // Arrange
@@ -144,15 +144,15 @@ internal sealed class ButtonClassTests
 
         // Act
         var accent = ShowButton(colors, "accent", "Disabled");
-        var accentLook = (Background: ThemeColors.Paint(accent.Background, page), Foreground: ThemeColors.GetColor(accent.Foreground), Border: ThemeColors.GetColor(accent.BorderBrush));
+        var accentBrushes = (Background: ThemeColors.Paint(accent.Background, page), Foreground: ThemeColors.GetColor(accent.Foreground), Border: ThemeColors.GetColor(accent.BorderBrush));
         var danger = ShowButton(colors, "danger", "Disabled");
-        var dangerLook = (Background: ThemeColors.Paint(danger.Background, page), Foreground: ThemeColors.GetColor(danger.Foreground), Border: ThemeColors.GetColor(danger.BorderBrush));
+        var dangerBrushes = (Background: ThemeColors.Paint(danger.Background, page), Foreground: ThemeColors.GetColor(danger.Foreground), Border: ThemeColors.GetColor(danger.BorderBrush));
 
         // Assert
-        await Assert.That(dangerLook).IsEqualTo(accentLook);
+        await Assert.That(dangerBrushes).IsEqualTo(accentBrushes);
     }
 
-    public static IEnumerable<Func<(string VariantName, string ButtonClass, string State)>> NeutralInteractiveStates()
+    public static IEnumerable<Func<(string VariantName, string ButtonClass, string State)>> GetNeutralStates()
     {
         foreach (var variantName in new[] { "Light", "Dark" })
         {
@@ -166,7 +166,7 @@ internal sealed class ButtonClassTests
         }
     }
 
-    public static IEnumerable<Func<(string VariantName, string ButtonClass)>> VariantsAndClasses()
+    public static IEnumerable<Func<(string VariantName, string ButtonClass)>> GetVariantsAndClasses()
     {
         foreach (var variantName in new[] { "Light", "Dark" })
         {

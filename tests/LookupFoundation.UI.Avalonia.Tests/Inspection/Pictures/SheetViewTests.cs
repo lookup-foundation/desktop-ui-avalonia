@@ -27,12 +27,12 @@ internal sealed class SheetViewTests
         var pixels = CreateView(new Rect(0, 0, 300, 200)).ReadPixels(Size);
 
         // Assert
-        var places = FindPlaces(pixels);
+        var coloredPixels = FindColoredPixels(pixels);
 
         using (Assert.Multiple())
         {
-            await Assert.That(places.Max(static place => place.X)).IsLessThan(Size.Width / 2);
-            await Assert.That(places.Min(static place => place.Y)).IsGreaterThan(Size.Height / 2);
+            await Assert.That(coloredPixels.Max(static pixel => pixel.X)).IsLessThan(Size.Width / 2);
+            await Assert.That(coloredPixels.Min(static pixel => pixel.Y)).IsGreaterThan(Size.Height / 2);
         }
     }
 
@@ -40,15 +40,15 @@ internal sealed class SheetViewTests
     public async Task Render_ViewportOutsideSheet_IsCutAtItsBorder()
     {
         // Act
-        var complete = FindPlaces(CreateView(new Rect(0, 0, 841, 594)).ReadPixels(Size));
-        var larger = FindPlaces(CreateView(new Rect(-500, -500, 2000, 2000)).ReadPixels(Size));
+        var complete = FindColoredPixels(CreateView(new Rect(0, 0, 841, 594)).ReadPixels(Size));
+        var larger = FindColoredPixels(CreateView(new Rect(-500, -500, 2000, 2000)).ReadPixels(Size));
 
         // Assert
-        await Assert.That(larger).All(place => place.X >= complete.Min(static other => other.X) && place.X <= complete.Max(static other => other.X));
-        await Assert.That(larger).All(place => place.Y >= complete.Min(static other => other.Y) && place.Y <= complete.Max(static other => other.Y));
+        await Assert.That(larger).All(pixel => pixel.X >= complete.Min(static other => other.X) && pixel.X <= complete.Max(static other => other.X));
+        await Assert.That(larger).All(pixel => pixel.Y >= complete.Min(static other => other.Y) && pixel.Y <= complete.Max(static other => other.Y));
     }
 
-    private static (int X, int Y)[] FindPlaces(Color[] pixels)
+    private static (int X, int Y)[] FindColoredPixels(Color[] pixels)
     {
         return [.. Enumerable.Range(0, pixels.Length).Where(index => pixels[index].A > 0).Select(static index => (index % Size.Width, index / Size.Width))];
     }

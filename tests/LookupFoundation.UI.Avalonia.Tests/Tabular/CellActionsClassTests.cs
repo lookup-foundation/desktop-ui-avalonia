@@ -23,7 +23,7 @@ using TreeDataGrid = global::TreeDataGrid.Controls.A.TreeDataGrid;
 [TestExecutor<HeadlessTestExecutor>]
 internal sealed class CellActionsClassTests
 {
-    private static readonly Point OutsideTheTable = new(x: 590, y: 390);
+    private static readonly Point PointOutsideTable = new(x: 590, y: 390);
 
     [Test]
     [MatrixDataSource]
@@ -52,7 +52,7 @@ internal sealed class CellActionsClassTests
         window.Window.MouseMove(FindActions(table, rowIndex: 1).GetBoundsIn(window.Window).Center);
         Dispatcher.UIThread.RunJobs();
         var shownRows = ReadShownRows(table);
-        window.Window.MouseMove(OutsideTheTable);
+        window.Window.MouseMove(PointOutsideTable);
         Dispatcher.UIThread.RunJobs();
 
         // Assert

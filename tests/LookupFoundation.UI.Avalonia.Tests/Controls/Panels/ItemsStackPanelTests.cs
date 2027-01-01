@@ -75,11 +75,11 @@ internal sealed class ItemsStackPanelTests
             var rows = list.FindRows();
             var firstRow = rows.First(row => list.FindTop(row) + row.Bounds.Height > Tolerance);
             var nextHeaderTop = rows.Where(row => row.Content is Group && list.FindTop(row) > Tolerance).Select(list.FindTop).DefaultIfEmpty(ListHeight).Min();
-            var isHeaderInPlace = firstRow.Content is Group && Math.Abs(list.FindTop(firstRow)) < Tolerance;
+            var isHeaderAtTop = firstRow.Content is Group && Math.Abs(list.FindTop(firstRow)) < Tolerance;
 
             var header = list.FindStickyHeader();
             var name = header is null ? null : ReadName(header);
-            var expectedName = isHeaderInPlace ? null : ReadName(firstRow)[..1];
+            var expectedName = isHeaderAtTop ? null : ReadName(firstRow)[..1];
             var bottom = list.FindHeaderBottom();
             var expectedBottom = header is null ? 0 : Math.Min(header.Bounds.Height, nextHeaderTop);
 

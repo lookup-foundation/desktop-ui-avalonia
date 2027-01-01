@@ -39,7 +39,7 @@ internal sealed class TabularContrastTests
         var text = colors.Paint(textKey, fill);
 
         // Assert
-        await Assert.That(ThemeColors.ContrastRatio(text, fill)).IsGreaterThanOrEqualTo(TextContrast);
+        await Assert.That(ThemeColors.GetContrastRatio(text, fill)).IsGreaterThanOrEqualTo(TextContrast);
     }
 
     [Test]
@@ -58,7 +58,7 @@ internal sealed class TabularContrastTests
         var indicator = colors.Paint("TabularSurfaceSelectionIndicatorFill", fill);
 
         // Assert
-        await Assert.That(ThemeColors.ContrastRatio(indicator, fill)).IsGreaterThanOrEqualTo(NonTextContrast)
+        await Assert.That(ThemeColors.GetContrastRatio(indicator, fill)).IsGreaterThanOrEqualTo(NonTextContrast)
             .Because("the pill is the only part of a selection that differs from a row under the pointer");
     }
 }

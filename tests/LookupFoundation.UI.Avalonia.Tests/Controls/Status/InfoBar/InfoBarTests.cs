@@ -74,8 +74,8 @@ internal sealed class InfoBarTests
         var message = ThemeColors.Paint((ISolidColorBrush)FindPart<TextBlock>(infoBar, "Message").Foreground!, fill);
         using (Assert.Multiple())
         {
-            await Assert.That(ThemeColors.ContrastRatio(title, fill)).IsGreaterThanOrEqualTo(4.5);
-            await Assert.That(ThemeColors.ContrastRatio(message, fill)).IsGreaterThanOrEqualTo(4.5);
+            await Assert.That(ThemeColors.GetContrastRatio(title, fill)).IsGreaterThanOrEqualTo(4.5);
+            await Assert.That(ThemeColors.GetContrastRatio(message, fill)).IsGreaterThanOrEqualTo(4.5);
         }
     }
 
@@ -371,8 +371,8 @@ internal sealed class InfoBarTests
 
         // Act
         using var window = ControlWindow.Show(new StackPanel { Children = { buttonBar, linkBar } }, width: 600, height: 400);
-        var buttonText = TextOrigin(buttonBar, buttonBar.ActionButton);
-        var linkText = TextOrigin(linkBar, linkBar.ActionButton);
+        var buttonText = GetTextOrigin(buttonBar, buttonBar.ActionButton);
+        var linkText = GetTextOrigin(linkBar, linkBar.ActionButton);
         var message = FindPart<TextBlock>(linkBar, "Message").TranslatePoint(new Point(0, 0), linkBar)!.Value;
 
         // Assert
@@ -482,7 +482,7 @@ internal sealed class InfoBarTests
         return infoBar.GetTemplateDescendants().OfType<T>().Single(part => part.Name == name);
     }
 
-    private static Point TextOrigin(InfoBar infoBar, Button actionButton)
+    private static Point GetTextOrigin(InfoBar infoBar, Button actionButton)
     {
         return actionButton.GetVisualDescendants().OfType<TextBlock>().Single().TranslatePoint(new Point(0, 0), infoBar)!.Value;
     }

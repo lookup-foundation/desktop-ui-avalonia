@@ -22,17 +22,17 @@ internal sealed class ProgressRingTests
     [Arguments(0d, 0d)]
     [Arguments(40d, 0.4d)]
     [Arguments(100d, 1d)]
-    public async Task Value_DeterminateRing_FillsTheShareOfTheRing(double value, double expectedShare)
+    public async Task Value_DeterminateRing_FillsTheShareOfTheRing(double value, double expectedProgress)
     {
         // Arrange
         var ring = CreateDeterminateRing(value);
         using var window = ControlWindow.Show(ring);
 
         // Act
-        var filledShare = MeasureFilledShare(window);
+        var progress = MeasureProgress(window);
 
         // Assert
-        await Assert.That(filledShare).IsEqualTo(expectedShare).Within(0.04)
+        await Assert.That(progress).IsEqualTo(expectedProgress).Within(0.04)
             .Because("the round caps extend the arc by half its stroke at each end");
     }
 
@@ -46,13 +46,13 @@ internal sealed class ProgressRingTests
 
         // Act
         using var window = ControlWindow.Show(ring);
-        var filledShare = MeasureFilledShare(window);
+        var progress = MeasureProgress(window);
 
         // Assert
         using (Assert.Multiple())
         {
             await Assert.That(ring.Percentage).IsEqualTo(40d);
-            await Assert.That(filledShare).IsEqualTo(0.4).Within(0.04);
+            await Assert.That(progress).IsEqualTo(0.4).Within(0.04);
         }
     }
 
@@ -113,7 +113,7 @@ internal sealed class ProgressRingTests
         using (Assert.Multiple())
         {
             await Assert.That(arc.SweepAngle).IsEqualTo(72d).Because("a decrease stops the running animation and draws no animation of its own");
-            await Assert.That(MeasureFilledShare(window)).IsEqualTo(0.2).Within(0.04);
+            await Assert.That(MeasureProgress(window)).IsEqualTo(0.2).Within(0.04);
         }
     }
 
@@ -165,12 +165,12 @@ internal sealed class ProgressRingTests
 
         // Act
         using var window = ControlWindow.Show(ring);
-        var filledShare = MeasureFilledShare(window);
+        var progress = MeasureProgress(window);
 
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(filledShare).IsEqualTo(0d);
+            await Assert.That(progress).IsEqualTo(0d);
             await Assert.That(ring.Bounds.Width).IsEqualTo(RingSize);
         }
     }
@@ -280,7 +280,7 @@ internal sealed class ProgressRingTests
     /// <summary>
     ///     Samples the ring along its center line at one point per degree and returns the share of dark points.
     /// </summary>
-    private static double MeasureFilledShare(ControlWindow window)
+    private static double MeasureProgress(ControlWindow window)
     {
         const double centerLineRadius = RingSize * 0.4425;
 

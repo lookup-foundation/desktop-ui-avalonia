@@ -53,14 +53,14 @@ internal sealed class VirtualizingWrapPanelTests
 
         scrollViewer.Offset = new Vector(x: 0, ItemLength * 100);
         Dispatcher.UIThread.RunJobs();
-        var unbufferedCount = RealizedCount(panel);
+        var unbufferedCount = CountRealizedItems(panel);
 
         // Act
         panel.CacheLength = cacheLength;
         Dispatcher.UIThread.RunJobs();
 
         // Assert
-        await Assert.That(RealizedCount(panel) - unbufferedCount).IsEqualTo(expectedBufferedCount).Because("a viewport shows four rows of four items with a buffer of the cache length of a viewport on each side");
+        await Assert.That(CountRealizedItems(panel) - unbufferedCount).IsEqualTo(expectedBufferedCount).Because("a viewport shows four rows of four items with a buffer of the cache length of a viewport on each side");
     }
 
     [Test]
@@ -80,7 +80,7 @@ internal sealed class VirtualizingWrapPanelTests
         Dispatcher.UIThread.RunJobs();
 
         // Assert
-        await Assert.That(items.ReadCount).IsLessThanOrEqualTo(RealizedCount(panel) * 4).Because("a list of uniform items computes its extent from the item size and reads only the items of the viewport");
+        await Assert.That(items.ReadCount).IsLessThanOrEqualTo(CountRealizedItems(panel) * 4).Because("a list of uniform items computes its extent from the item size and reads only the items of the viewport");
     }
 
     [Test]
@@ -413,8 +413,8 @@ internal sealed class VirtualizingWrapPanelTests
         using var window = ControlWindow.Show(scrollViewer);
         var lastOffset = scrollViewer.Extent.Height - ListLength;
         var offsetsWithMissingItems = new List<double>();
-        var largestHiddenCount = 0;
-        var largestChildCount = 0;
+        var maximumHiddenCount = 0;
+        var maximumChildCount = 0;
 
         // Act
         for (var offset = 0d; offset <= lastOffset; offset += scrollStep)
@@ -430,20 +430,20 @@ internal sealed class VirtualizingWrapPanelTests
             }
 
             var visibleCount = lastVisibleIndex - firstVisibleIndex + 1;
-            largestHiddenCount = Math.Max(largestHiddenCount, RealizedCount(panel) - visibleCount);
-            largestChildCount = Math.Max(largestChildCount, panel.Children.Count);
+            maximumHiddenCount = Math.Max(maximumHiddenCount, CountRealizedItems(panel) - visibleCount);
+            maximumChildCount = Math.Max(maximumChildCount, panel.Children.Count);
         }
 
         // Assert
         using (Assert.Multiple())
         {
             await Assert.That(offsetsWithMissingItems).IsEmpty();
-            await Assert.That(largestHiddenCount).IsLessThanOrEqualTo(itemsPerLine + 1).Because("the panel stops at the first item past the line that touches the edge of the viewport");
-            await Assert.That(largestChildCount).IsLessThanOrEqualTo(itemsPerLine * 10).Because("the panel reuses the elements of the items that left the viewport");
+            await Assert.That(maximumHiddenCount).IsLessThanOrEqualTo(itemsPerLine + 1).Because("the panel stops at the first item past the line that touches the edge of the viewport");
+            await Assert.That(maximumChildCount).IsLessThanOrEqualTo(itemsPerLine * 10).Because("the panel reuses the elements of the items that left the viewport");
         }
     }
 
-    private static int RealizedCount(VirtualizingWrapPanel panel)
+    private static int CountRealizedItems(VirtualizingWrapPanel panel)
     {
         return panel.LastRealizedIndex - panel.FirstRealizedIndex + 1;
     }

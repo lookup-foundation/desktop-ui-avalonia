@@ -97,14 +97,14 @@ internal sealed class PointViewTests
             // Assert
             var labels = layout.Labels.Select(static label => label.Bounds).ToArray();
             var frame = new Rect(0, 0, width, Height);
-            var place = new Rect(layout.Position - new Point(PointRadius, PointRadius), new Size(2 * PointRadius, 2 * PointRadius));
+            var pointBounds = new Rect(layout.Position - new Point(PointRadius, PointRadius), new Size(2 * PointRadius, 2 * PointRadius));
             using (Assert.Multiple())
             {
                 await Assert.That(labels).Count().IsEqualTo(6);
                 await Assert.That(labels).All(label => frame.Contains(label.TopLeft) && frame.Contains(label.BottomRight)).Because($"{point} has its labels inside {width}");
-                await Assert.That(labels).All(label => !label.Intersects(place)).Because($"{point} is beside its labels at {width}");
+                await Assert.That(labels).All(label => !label.Intersects(pointBounds)).Because($"{point} is beside its labels at {width}");
                 await Assert.That(labels.Index().All(label => labels.Skip(label.Index + 1).All(next => !next.Intersects(label.Item)))).IsTrue().Because($"{point} has separate labels at {width}");
-                await Assert.That(frame.Contains(place.TopLeft) && frame.Contains(place.BottomRight)).IsTrue();
+                await Assert.That(frame.Contains(pointBounds.TopLeft) && frame.Contains(pointBounds.BottomRight)).IsTrue();
             }
         }
     }
@@ -287,9 +287,9 @@ internal sealed class PointViewTests
         {
             // Act
             var layout = CreateLayout(-direction * 10, FormatMillimeters, DefaultWidth);
-            var place = layout.Axes.Project(-direction * 0.95).ToPoint();
-            var negativePixel = ReadPixels(-direction * 10)[(int)place.Y * DefaultWidth + (int)place.X];
-            var positivePixel = ReadPixels(direction * 10)[(int)place.Y * DefaultWidth + (int)place.X];
+            var position = layout.Axes.Project(-direction * 0.95).ToPoint();
+            var negativePixel = ReadPixels(-direction * 10)[(int)position.Y * DefaultWidth + (int)position.X];
+            var positivePixel = ReadPixels(direction * 10)[(int)position.Y * DefaultWidth + (int)position.X];
 
             // Assert
             await Assert.That((negativePixel.A > 0, positivePixel.A > 0)).IsEqualTo((true, false)).Because($"only {-direction} requires the other side");

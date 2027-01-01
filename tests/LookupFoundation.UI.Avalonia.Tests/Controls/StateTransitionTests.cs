@@ -18,7 +18,7 @@ internal sealed class StateTransitionTests
     private static readonly double[] FrameProgress = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
 
     [Test]
-    [MethodDataSource(nameof(StatePairs))]
+    [MethodDataSource(nameof(GetStatePairs))]
     public async Task BrushTransition_StateChange_StaysBetweenTheTwoEndsOverTheSurface(string variantName, string fromKey, string toKey)
     {
         // Arrange
@@ -77,7 +77,7 @@ internal sealed class StateTransitionTests
         }
     }
 
-    public static IEnumerable<Func<(string VariantName, string FromKey, string ToKey)>> StatePairs()
+    public static IEnumerable<Func<(string VariantName, string FromKey, string ToKey)>> GetStatePairs()
     {
         (string From, string To)[] pairs =
         [

@@ -80,7 +80,7 @@ internal sealed class TextControlBorderTests
         {
             await Assert.That(ReadBorder(window).IsEvenlyDrawnIn(expectedColor)).IsTrue();
             await Assert.That(frame.GetPixel(EmptyColumn, ControlHeight - 2)).IsEqualTo(frame.GetPixel(EmptyColumn, ControlHeight - 4)).Because("the pixel over the bottom border belongs to the fill");
-            await Assert.That(ThemeColors.ContrastRatio(expectedColor, colors.Page)).IsGreaterThanOrEqualTo(MinimumContrast);
+            await Assert.That(ThemeColors.GetContrastRatio(expectedColor, colors.Page)).IsGreaterThanOrEqualTo(MinimumContrast);
         }
     }
 
@@ -102,10 +102,10 @@ internal sealed class TextControlBorderTests
         var focused = ReadBorder(window);
         using (Assert.Multiple())
         {
-            await Assert.That(ThemeColors.ContrastRatio(focused.Left, colors.Page)).IsGreaterThan(ThemeColors.ContrastRatio(rest.Left, colors.Page));
-            await Assert.That(ThemeColors.ContrastRatio(focused.Top, colors.Page)).IsGreaterThan(ThemeColors.ContrastRatio(rest.Top, colors.Page));
-            await Assert.That(ThemeColors.ContrastRatio(focused.Right, colors.Page)).IsGreaterThan(ThemeColors.ContrastRatio(rest.Right, colors.Page));
-            await Assert.That(ThemeColors.ContrastRatio(focused.Bottom, colors.Page)).IsGreaterThan(ThemeColors.ContrastRatio(rest.Bottom, colors.Page));
+            await Assert.That(ThemeColors.GetContrastRatio(focused.Left, colors.Page)).IsGreaterThan(ThemeColors.GetContrastRatio(rest.Left, colors.Page));
+            await Assert.That(ThemeColors.GetContrastRatio(focused.Top, colors.Page)).IsGreaterThan(ThemeColors.GetContrastRatio(rest.Top, colors.Page));
+            await Assert.That(ThemeColors.GetContrastRatio(focused.Right, colors.Page)).IsGreaterThan(ThemeColors.GetContrastRatio(rest.Right, colors.Page));
+            await Assert.That(ThemeColors.GetContrastRatio(focused.Bottom, colors.Page)).IsGreaterThan(ThemeColors.GetContrastRatio(rest.Bottom, colors.Page));
         }
     }
 

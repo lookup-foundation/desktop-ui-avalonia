@@ -29,9 +29,9 @@ internal sealed class ScrollBarThemeTests
         using var window = ControlWindow.Show(scrollViewer);
         var scrollBar = FindScrollBar(scrollViewer, orientation);
         var thumb = FindThumb(scrollBar);
-        var press = ThumbPoint(thumb, window.Window, orientation, crossFraction);
+        var press = GetThumbPoint(thumb, window.Window, orientation, crossFraction);
         var release = orientation == Orientation.Vertical ? press + new Point(x: 0, DragDistance) : press + new Point(DragDistance, y: 0);
-        var thumbStart = MainPosition(thumb.Bounds, orientation);
+        var thumbStart = GetPositionAlongTrack(thumb.Bounds, orientation);
 
         // Act
         window.Window.MouseMove(press);
@@ -45,7 +45,7 @@ internal sealed class ScrollBarThemeTests
         using (Assert.Multiple())
         {
             await Assert.That(isExpandedAtPress).IsFalse().Because("the press comes before the show delay of the scroll bar ends");
-            await Assert.That(MainPosition(thumb.Bounds, orientation) - thumbStart).IsEqualTo(DragDistance).Within(0.5).Because("the collapsed thumb takes a press in the area of the expanded thumb, away from its drawn line");
+            await Assert.That(GetPositionAlongTrack(thumb.Bounds, orientation) - thumbStart).IsEqualTo(DragDistance).Within(0.5).Because("the collapsed thumb takes a press in the area of the expanded thumb, away from its drawn line");
             await Assert.That(orientation == Orientation.Vertical ? scrollViewer.Offset.Y : scrollViewer.Offset.X).IsGreaterThan(0).Because("the content scrolls with the thumb");
         }
     }
@@ -110,7 +110,7 @@ internal sealed class ScrollBarThemeTests
     /// <param name="window">The window that shows the scroll bar.</param>
     /// <param name="orientation">The orientation of the scroll bar.</param>
     /// <param name="crossFraction">The position across the thumb, from 0 at the edge away from the drawn line of the collapsed thumb to 1 at the line.</param>
-    private static Point ThumbPoint(Thumb thumb, Window window, Orientation orientation, double crossFraction)
+    private static Point GetThumbPoint(Thumb thumb, Window window, Orientation orientation, double crossFraction)
     {
         // The track has no transform: its point and the layout bounds of the thumb give the area of the expanded thumb.
         var origin = thumb.GetVisualParent()!.TranslatePoint(default, window)!.Value + thumb.Bounds.Position;
@@ -120,7 +120,7 @@ internal sealed class ScrollBarThemeTests
             : origin + new Point(thumb.Bounds.Width / 2, thumb.Bounds.Height * crossFraction);
     }
 
-    private static double MainPosition(Rect bounds, Orientation orientation)
+    private static double GetPositionAlongTrack(Rect bounds, Orientation orientation)
     {
         return orientation == Orientation.Vertical ? bounds.Y : bounds.X;
     }
@@ -133,7 +133,7 @@ internal sealed class ScrollBarThemeTests
     {
         var frame = window.Capture();
         var thickness = (int)(orientation == Orientation.Vertical ? thumb.Bounds.Width : thumb.Bounds.Height);
-        var start = ThumbPoint(thumb, window.Window, orientation, crossFraction: 0);
+        var start = GetThumbPoint(thumb, window.Window, orientation, crossFraction: 0);
 
         return Enumerable.Range(start: 0, thickness)
             .Where(offset =>
