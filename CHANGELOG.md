@@ -107,6 +107,8 @@
   The description of a `SettingsGroup` has the size of `CaptionTextBlockFontSize`.
 - New `AlternationBrushes` of an `AlternatingPanel` change the backgrounds of its child panels immediately.
   The previous backgrounds were visible until a child changed.
+- A window with 200 controls of the library opens in 39 milliseconds.
+  It took 48 milliseconds.
 - `Title` of `PlaygroundViewModel` is the title of a gallery.
   The window, the taskbar, and the home page show it.
 - `OptionSlider` of `LookupFoundation.UI.Avalonia.Playground` is a slider for the options of a `ControlExample`.

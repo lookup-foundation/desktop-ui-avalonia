@@ -41,8 +41,8 @@
     <Styles.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceInclude Source="/Styles/Typography.axaml" />
-                <ResourceInclude Source="/Styles/Controls.axaml" />
+                <MergeResourceInclude Source="/Styles/Typography.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Styles.Resources>
