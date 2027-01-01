@@ -108,8 +108,8 @@ Upstream code is third-party source that the repository changes in place:
 * A control exposes its state through `StyledProperty`.
   A style in `Styles/Controls` templates the control, never markup inside a view.
 * `Styles/Styles.axaml` is the only file an application includes.
-  It merges `Styles/Typography.axaml` (the type ramp) and `Styles/Controls.axaml` (the styles of the library controls).
-  `Styles/Styles.axaml` contains the additions to the stock Avalonia controls.
+  It merges `Styles/Typography.axaml` (the type ramp) and `Styles/Controls.axaml` (the styles of the library controls and the additions to the themes of the stock Avalonia controls, one file for each control).
+  `Styles/Styles.axaml` contains the additions that need a selector.
 * A style or a page takes its colors from theme resources.
   A comment beside a color literal states why no theme resource fits, as the code palette of `CodeBlock` and the shadow of `ContentDialog` do.
 * A value outside the theme that changes with the density is an entry of `DensityResources` with a normal and a compact value.

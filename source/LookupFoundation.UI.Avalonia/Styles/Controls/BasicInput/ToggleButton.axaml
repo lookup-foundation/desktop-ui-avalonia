@@ -1,0 +1,132 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <StackPanel Margin="20" Spacing="8">
+            <!-- ReSharper disable Xaml.StyleClassNotFound -->
+            <ToggleButton
+                Classes="subtle"
+                Content="Subtle"
+                IsChecked="True" />
+            <ToggleButton
+                Classes="transparent"
+                Content="Transparent"
+                IsChecked="True" />
+            <!-- ReSharper restore Xaml.StyleClassNotFound -->
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="SubtleToggleButtonBackgroundChecked" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="SubtleToggleButtonBackgroundCheckedPointerOver" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="SubtleToggleButtonBackgroundCheckedPressed" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="SubtleToggleButtonBackgroundCheckedDisabled" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="SubtleToggleButtonForegroundChecked" ResourceKey="AccentTextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SubtleToggleButtonForegroundCheckedPointerOver" ResourceKey="AccentTextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SubtleToggleButtonForegroundCheckedPressed" ResourceKey="AccentTextFillColorTertiaryBrush" />
+            <StaticResource x:Key="SubtleToggleButtonForegroundCheckedDisabled" ResourceKey="AccentTextFillColorDisabledBrush" />
+
+            <StaticResource x:Key="TransparentToggleButtonForegroundChecked" ResourceKey="AccentTextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TransparentToggleButtonForegroundCheckedPointerOver" ResourceKey="AccentTextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TransparentToggleButtonForegroundCheckedPressed" ResourceKey="AccentTextFillColorTertiaryBrush" />
+            <StaticResource x:Key="TransparentToggleButtonForegroundCheckedDisabled" ResourceKey="AccentTextFillColorDisabledBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="SubtleToggleButtonBackgroundChecked" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="SubtleToggleButtonBackgroundCheckedPointerOver" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="SubtleToggleButtonBackgroundCheckedPressed" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="SubtleToggleButtonBackgroundCheckedDisabled" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="SubtleToggleButtonForegroundChecked" ResourceKey="AccentTextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SubtleToggleButtonForegroundCheckedPointerOver" ResourceKey="AccentTextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SubtleToggleButtonForegroundCheckedPressed" ResourceKey="AccentTextFillColorTertiaryBrush" />
+            <StaticResource x:Key="SubtleToggleButtonForegroundCheckedDisabled" ResourceKey="AccentTextFillColorDisabledBrush" />
+
+            <StaticResource x:Key="TransparentToggleButtonForegroundChecked" ResourceKey="AccentTextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TransparentToggleButtonForegroundCheckedPointerOver" ResourceKey="AccentTextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TransparentToggleButtonForegroundCheckedPressed" ResourceKey="AccentTextFillColorTertiaryBrush" />
+            <StaticResource x:Key="TransparentToggleButtonForegroundCheckedDisabled" ResourceKey="AccentTextFillColorDisabledBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <ControlTheme
+        x:Key="{x:Type ToggleButton}"
+        TargetType="ToggleButton"
+        BasedOn="{StaticResource DefaultToggleButtonTheme}">
+        <Style Selector="^.subtle">
+            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource SubtleButtonForeground}" />
+            </Style>
+            <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundPointerOver}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrushPointerOver}" />
+                <Setter Property="Foreground" Value="{DynamicResource SubtleButtonForegroundPointerOver}" />
+            </Style>
+            <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundPressed}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrushPressed}" />
+                <Setter Property="Foreground" Value="{DynamicResource SubtleButtonForegroundPressed}" />
+            </Style>
+            <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundDisabled}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrushDisabled}" />
+                <Setter Property="Foreground" Value="{DynamicResource SubtleButtonForegroundDisabled}" />
+            </Style>
+            <Style Selector="^:checked">
+                <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Background" Value="{DynamicResource SubtleToggleButtonBackgroundChecked}" />
+                    <Setter Property="BackgroundSizing" Value="OuterBorderEdge" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrush}" />
+                    <Setter Property="Foreground" Value="{DynamicResource SubtleToggleButtonForegroundChecked}" />
+                </Style>
+                <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Background" Value="{DynamicResource SubtleToggleButtonBackgroundCheckedPointerOver}" />
+                    <Setter Property="Foreground" Value="{DynamicResource SubtleToggleButtonForegroundCheckedPointerOver}" />
+                </Style>
+                <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Background" Value="{DynamicResource SubtleToggleButtonBackgroundCheckedPressed}" />
+                    <Setter Property="Foreground" Value="{DynamicResource SubtleToggleButtonForegroundCheckedPressed}" />
+                </Style>
+                <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Background" Value="{DynamicResource SubtleToggleButtonBackgroundCheckedDisabled}" />
+                    <Setter Property="Foreground" Value="{DynamicResource SubtleToggleButtonForegroundCheckedDisabled}" />
+                </Style>
+            </Style>
+        </Style>
+
+        <Style Selector="^.transparent">
+            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource TransparentButtonBackground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource TransparentButtonBorderBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource TransparentButtonForeground}" />
+            </Style>
+            <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource TransparentButtonForegroundPointerOver}" />
+            </Style>
+            <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource TransparentButtonForegroundPressed}" />
+            </Style>
+            <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource TransparentButtonForegroundDisabled}" />
+            </Style>
+            <Style Selector="^:checked">
+                <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Foreground" Value="{DynamicResource TransparentToggleButtonForegroundChecked}" />
+                </Style>
+                <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Foreground" Value="{DynamicResource TransparentToggleButtonForegroundCheckedPointerOver}" />
+                </Style>
+                <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Foreground" Value="{DynamicResource TransparentToggleButtonForegroundCheckedPressed}" />
+                </Style>
+                <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Foreground" Value="{DynamicResource TransparentToggleButtonForegroundCheckedDisabled}" />
+                </Style>
+            </Style>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

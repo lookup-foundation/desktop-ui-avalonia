@@ -1,0 +1,55 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:density="using:LookupFoundation.UI.Avalonia.Density">
+
+    <Design.PreviewWith>
+        <StackPanel Margin="20" Spacing="8">
+            <!-- ReSharper disable Xaml.StyleClassNotFound -->
+            <ComboBox PlaceholderText="Default" />
+            <ComboBox Classes="subtle" PlaceholderText="Subtle" />
+            <!-- ReSharper restore Xaml.StyleClassNotFound -->
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.MergedDictionaries>
+        <density:DensityResources>
+            <density:DensityResources.Compact>
+                <ResourceDictionary>
+                    <x:Double x:Key="ComboBoxMinHeight">28</x:Double>
+                    <Thickness x:Key="ComboBoxPadding">12,4,0,4</Thickness>
+                </ResourceDictionary>
+            </density:DensityResources.Compact>
+        </density:DensityResources>
+    </ResourceDictionary.MergedDictionaries>
+
+    <ControlTheme
+        x:Key="{x:Type ComboBox}"
+        TargetType="ComboBox"
+        BasedOn="{StaticResource DefaultComboBoxTheme}">
+        <Setter Property="VerticalAlignment" Value="Center" />
+
+        <Style Selector="^.subtle">
+            <Style Selector="^ /template/ Border#Background">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrush}" />
+            </Style>
+            <Style Selector="^:pointerover /template/ Border#Background">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundPointerOver}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrushPointerOver}" />
+            </Style>
+            <Style Selector="^:pressed /template/ Border#Background">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundPressed}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrushPressed}" />
+            </Style>
+            <Style Selector="^:error /template/ Border#Background">
+                <Setter Property="BorderBrush" Value="{DynamicResource SystemControlErrorTextForegroundBrush}" />
+            </Style>
+            <Style Selector="^:disabled /template/ Border#Background">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundDisabled}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrushDisabled}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

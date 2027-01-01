@@ -1,0 +1,36 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:density="using:LookupFoundation.UI.Avalonia.Density">
+
+    <Design.PreviewWith>
+        <DatePicker Margin="20" />
+    </Design.PreviewWith>
+
+    <ResourceDictionary.MergedDictionaries>
+        <density:DensityResources>
+            <density:DensityResources.Normal>
+                <ResourceDictionary>
+                    <x:Double x:Key="DatePickerThemeMinHeight">32</x:Double>
+                    <Thickness x:Key="DatePickerHostPadding">0,6,0,6</Thickness>
+                    <Thickness x:Key="DatePickerHostMonthPadding">9,6,0,6</Thickness>
+                </ResourceDictionary>
+            </density:DensityResources.Normal>
+            <density:DensityResources.Compact>
+                <ResourceDictionary>
+                    <x:Double x:Key="DatePickerThemeMinHeight">28</x:Double>
+                    <Thickness x:Key="DatePickerHostPadding">0,4,0,4</Thickness>
+                    <Thickness x:Key="DatePickerHostMonthPadding">9,4,0,4</Thickness>
+                </ResourceDictionary>
+            </density:DensityResources.Compact>
+        </density:DensityResources>
+    </ResourceDictionary.MergedDictionaries>
+
+    <ControlTheme
+        x:Key="{x:Type DatePicker}"
+        TargetType="DatePicker"
+        BasedOn="{StaticResource DefaultDatePickerTheme}">
+        <Setter Property="MinHeight" Value="{DynamicResource DatePickerThemeMinHeight}" />
+    </ControlTheme>
+
+</ResourceDictionary>

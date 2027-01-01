@@ -1,0 +1,72 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <StackPanel Margin="20" Spacing="8">
+            <!-- ReSharper disable Xaml.StyleClassNotFound -->
+            <SplitButton Classes="subtle" Content="Subtle" />
+            <!-- ReSharper restore Xaml.StyleClassNotFound -->
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <!-- The theme colors the two parts of a split button by their own states -->
+    <ControlTheme
+        x:Key="SubtleSplitButtonPartTheme"
+        TargetType="Button"
+        BasedOn="{StaticResource FluentSplitButtonComponent}">
+        <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundPointerOver}" />
+        </Style>
+        <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundPressed}" />
+        </Style>
+        <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundDisabled}" />
+        </Style>
+        <Style Selector="^[Tag=flyout-open] /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundPressed}" />
+        </Style>
+        <Style Selector="^[Tag=checked]">
+            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource SubtleToggleButtonBackgroundChecked}" />
+                <Setter Property="Foreground" Value="{DynamicResource SubtleToggleButtonForegroundChecked}" />
+            </Style>
+            <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource SubtleToggleButtonBackgroundCheckedPointerOver}" />
+                <Setter Property="Foreground" Value="{DynamicResource SubtleToggleButtonForegroundCheckedPointerOver}" />
+            </Style>
+            <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource SubtleToggleButtonBackgroundCheckedPressed}" />
+                <Setter Property="Foreground" Value="{DynamicResource SubtleToggleButtonForegroundCheckedPressed}" />
+            </Style>
+            <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource SubtleToggleButtonBackgroundCheckedDisabled}" />
+                <Setter Property="Foreground" Value="{DynamicResource SubtleToggleButtonForegroundCheckedDisabled}" />
+            </Style>
+        </Style>
+        <Style Selector="^[Tag=checked-flyout-open] /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SubtleToggleButtonBackgroundCheckedPressed}" />
+            <Setter Property="Foreground" Value="{DynamicResource SubtleToggleButtonForegroundCheckedPressed}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="{x:Type SplitButton}"
+        TargetType="SplitButton"
+        BasedOn="{StaticResource DefaultSplitButtonTheme}">
+        <Style Selector="^.subtle">
+            <Setter Property="Background" Value="{DynamicResource SubtleButtonBackground}" />
+            <Style Selector="^ /template/ Button">
+                <Setter Property="Theme" Value="{StaticResource SubtleSplitButtonPartTheme}" />
+            </Style>
+            <Style Selector="^ /template/ Border#SplitButtonBorder">
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrush}" />
+            </Style>
+            <Style Selector="^ /template/ Border#SeparatorBorder">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBorderBrush}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

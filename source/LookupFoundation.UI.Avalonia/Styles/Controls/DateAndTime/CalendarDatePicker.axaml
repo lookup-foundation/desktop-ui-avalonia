@@ -1,0 +1,21 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:density="using:LookupFoundation.UI.Avalonia.Density">
+
+    <Design.PreviewWith>
+        <CalendarDatePicker Margin="20" />
+    </Design.PreviewWith>
+
+    <ResourceDictionary.MergedDictionaries>
+        <density:DensityResources>
+            <density:DensityResources.Compact>
+                <ResourceDictionary>
+                    <x:Double x:Key="CalendarDatePickerMinHeight">28</x:Double>
+                    <Thickness x:Key="CalendarDatePickerPadding">4,4,4,4</Thickness>
+                </ResourceDictionary>
+            </density:DensityResources.Compact>
+        </density:DensityResources>
+    </ResourceDictionary.MergedDictionaries>
+
+</ResourceDictionary>

@@ -1,0 +1,16 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <AutoCompleteBox Margin="20" PlaceholderText="AutoCompleteBox" />
+    </Design.PreviewWith>
+
+    <ControlTheme
+        x:Key="{x:Type AutoCompleteBox}"
+        TargetType="AutoCompleteBox"
+        BasedOn="{StaticResource DefaultAutoCompleteBoxTheme}">
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </ControlTheme>
+
+</ResourceDictionary>
