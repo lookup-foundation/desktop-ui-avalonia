@@ -28,7 +28,7 @@ public sealed partial class RadioButtonViewModel : ObservableObject
     /// <summary>
     ///     Gets the XAML of the example whose radio buttons show a description under their text.
     /// </summary>
-    public static string DescriptionXaml { get; } = XamlSnippet.WriteElement("StackPanel", [], Frequencies.Select(FrequencyXaml));
+    public static string DescriptionXaml { get; } = XamlSnippet.WriteElement("StackPanel", [], Frequencies.Select(WriteFrequency));
 
     /// <summary>
     ///     Gets the orientations the group example offers.
@@ -78,7 +78,7 @@ public sealed partial class RadioButtonViewModel : ObservableObject
         }
     }
 
-    private static string FrequencyXaml((string Text, string Description, bool IsChecked) frequency)
+    private static string WriteFrequency((string Text, string Description, bool IsChecked) frequency)
     {
         var text = XamlSnippet.WriteElement("TextBlock", [("Text", frequency.Text)]);
         var description = XamlSnippet.WriteElement("TextBlock",

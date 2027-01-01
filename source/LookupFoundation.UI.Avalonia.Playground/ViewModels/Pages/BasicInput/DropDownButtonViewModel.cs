@@ -32,13 +32,13 @@ public sealed partial class DropDownButtonViewModel : ObservableObject
     ///     The XAML of the menu flyout of the standard drop-down button, with an item for each sort order.
     /// </summary>
     private static readonly string SortMenu = WriteFlyoutProperty(XamlSnippet.WriteElement("MenuFlyout", [],
-        SortOrders.Select(order => MenuItemXaml(order, "SortCommand"))));
+        SortOrders.Select(order => WriteMenuItem(order, "SortCommand"))));
 
     /// <summary>
     ///     The XAML of the menu flyout of the icon drop-down button, with the commands that create a document or a folder.
     /// </summary>
     private static readonly string NewMenu = WriteFlyoutProperty(XamlSnippet.WriteElement("MenuFlyout", [],
-        $"{MenuItemXaml("Document", "CreateCommand", "Document")}\n{MenuItemXaml("Folder", "CreateCommand", "Folder")}"));
+        $"{WriteMenuItem("Document", "CreateCommand", "Document")}\n{WriteMenuItem("Folder", "CreateCommand", "Folder")}"));
 
     /// <summary>
     ///     Gets the placements the flyout example offers.
@@ -238,7 +238,7 @@ public sealed partial class DropDownButtonViewModel : ObservableObject
         return XamlSnippet.WriteElement("DropDownButton.Flyout", [], flyout);
     }
 
-    private static string MenuItemXaml(string header, string command, string? symbol = null)
+    private static string WriteMenuItem(string header, string command, string? symbol = null)
     {
         var icon = symbol is null
             ? null

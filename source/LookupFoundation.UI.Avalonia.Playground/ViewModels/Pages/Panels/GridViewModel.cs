@@ -121,7 +121,7 @@ public sealed partial class GridViewModel : ObservableObject
             ("RowSpacing", TileSnippet.FormatNumber(RowSpacing)),
             XamlSnippet.Attribute("ShowGridLines", ShouldShowGridLines, defaultValue: false)
         ],
-        TileSnippet.WriteTiles(count: 6, number => CellAttributes((number - 1) / 3, (number - 1) % 3)));
+        TileSnippet.WriteTiles(count: 6, number => GetCellAttributes((number - 1) / 3, (number - 1) % 3)));
 
     /// <summary>
     ///     Gets the XAML of the placement example with the current cell and spans of the tile.
@@ -142,7 +142,7 @@ public sealed partial class GridViewModel : ObservableObject
             XamlSnippet.Attribute("Grid.ColumnSpan", TileColumnSpan, defaultValue: 1)
         ]));
 
-    private static (string Name, string? Value)[] CellAttributes(int row, int column)
+    private static (string Name, string? Value)[] GetCellAttributes(int row, int column)
     {
         return
         [

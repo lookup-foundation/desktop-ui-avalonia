@@ -16,7 +16,7 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     /// <summary>
     ///     The largest diameter of a tube in millimeters.
     /// </summary>
-    private const double LargestDiameter = 150;
+    private const double MaximumDiameter = 150;
 
     /// <summary>
     ///     Initializes a new instance of the <see cref="GeometryViewViewModel" /> class.
@@ -39,8 +39,8 @@ public sealed partial class GeometryViewViewModel : ObservableObject
         new("Face", nameof(MeshGeometry3D.Extrusion), 600, 10, 190, static size => GeometrySamples.Face with { Extrusion = size }, WriteMesh),
         new("Mesh", nameof(MeshGeometry3D.Extrusion), 150, 5, 310, static size => GeometrySamples.Terrain with { Extrusion = size }, WriteMesh),
         new("Solid", nameof(SolidGeometry3D.Scale), 1, 0.01, 190, static size => GeometrySamples.Beam with { Scale = size }, static size => $"new SolidGeometry3D(positions, triangleIndices, edges) {{ Scale = {size} }}"),
-        new("Curve", nameof(CurveGeometry3D.Diameter), LargestDiameter, 5, 440, static size => GeometrySamples.Curve with { Diameter = size }, WriteCurve),
-        new("Closed curve", nameof(CurveGeometry3D.Diameter), LargestDiameter, 5, 320, static size => GeometrySamples.ClosedCurve with { Diameter = size }, WriteCurve),
+        new("Curve", nameof(CurveGeometry3D.Diameter), MaximumDiameter, 5, 440, static size => GeometrySamples.Curve with { Diameter = size }, WriteCurve),
+        new("Closed curve", nameof(CurveGeometry3D.Diameter), MaximumDiameter, 5, 320, static size => GeometrySamples.ClosedCurve with { Diameter = size }, WriteCurve),
         new("Point", nameof(PointGeometry3D.AxisLength), 1, 0.01, 200, static size => new PointGeometry3D { AxisLength = size }, static size => $"new PointGeometry3D {{ AxisLength = {size} }}")
     ];
 

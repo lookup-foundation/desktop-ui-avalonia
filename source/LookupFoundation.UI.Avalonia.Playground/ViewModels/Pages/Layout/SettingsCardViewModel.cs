@@ -177,7 +177,7 @@ public sealed partial class SettingsCardViewModel : ObservableObject
             XamlSnippet.Attribute("IsEnabled", IsEnabled, defaultValue: true),
             ("Command", IsClickEnabled ? "{Binding ClickCommand}" : null)
         ],
-        HasHeaderIcon ? HeaderIconXaml("Color") : null,
+        HasHeaderIcon ? WriteHeaderIcon("Color") : null,
         XamlSnippet.WriteElement("ComboBox", [("SelectedIndex", "0")],
             Themes.Select(theme => XamlSnippet.WriteElement("ComboBoxItem", [("Content", theme)]))));
 
@@ -193,7 +193,7 @@ public sealed partial class SettingsCardViewModel : ObservableObject
                 ("Command", "{Binding OpenCommand}"),
                 ("CommandParameter", "Notifications")
             ],
-            HeaderIconXaml("Alert")),
+            WriteHeaderIcon("Alert")),
         XamlSnippet.WriteElement("ui:SettingsCard",
             [
                 ("Header", "Online help"),
@@ -202,7 +202,7 @@ public sealed partial class SettingsCardViewModel : ObservableObject
                 ("Command", "{Binding OpenCommand}"),
                 ("CommandParameter", "Online help")
             ],
-            HeaderIconXaml("QuestionCircle"),
+            WriteHeaderIcon("QuestionCircle"),
             XamlSnippet.WriteElement("ui:SettingsCard.ActionIcon", [], XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", "Open")]))),
         XamlSnippet.WriteElement("ui:SettingsCard",
             [
@@ -213,7 +213,7 @@ public sealed partial class SettingsCardViewModel : ObservableObject
                 ("Command", "{Binding OpenCommand}"),
                 ("CommandParameter", "Storage")
             ],
-            HeaderIconXaml("Storage"),
+            WriteHeaderIcon("Storage"),
             XamlSnippet.WriteElement("TextBlock", [("Foreground", "{DynamicResource TextFillColorSecondaryBrush}"), ("Text", FreeSpace)])));
 
     /// <summary>
@@ -227,7 +227,7 @@ public sealed partial class SettingsCardViewModel : ObservableObject
                 ("Description", "Added to the end of every message"),
                 ("ContentAlignment", "Vertical")
             ],
-            HeaderIconXaml("Signature"),
+            WriteHeaderIcon("Signature"),
             XamlSnippet.WriteElement("TextBox", [("Height", "64"), ("AcceptsReturn", "True"), ("Text", SignatureName)])),
         XamlSnippet.WriteElement("ui:SettingsCard", [("ContentAlignment", "Left")],
             XamlSnippet.WriteElement("CheckBox", [("Content", "Show the tips on startup"), ("IsChecked", "True")])));
@@ -236,24 +236,24 @@ public sealed partial class SettingsCardViewModel : ObservableObject
     ///     Gets the XAML of the settings page example.
     /// </summary>
     public string PageXaml => XamlSnippet.WriteElement("StackPanel", [("Spacing", "4")],
-        SectionXaml("Appearance", "1,0,0,6"),
+        WriteSection("Appearance", "1,0,0,6"),
         XamlSnippet.WriteElement("ui:SettingsCard", [("Header", $"Font size: {RoundedFontSize}"), ("Description", "Text size in the editor")],
-            HeaderIconXaml("TextFont"),
+            WriteHeaderIcon("TextFont"),
             XamlSnippet.WriteElement("Slider", [("Minimum", "10"), ("Maximum", "20"), ("TickFrequency", "1"), ("TickPlacement", "BottomRight"), XamlSnippet.Attribute("Value", RoundedFontSize, double.NaN)])),
         XamlSnippet.WriteElement("ui:SettingsCard", [("Header", "Compact mode"), ("Description", "Show more content on the screen")],
-            HeaderIconXaml("ArrowMinimize"),
+            WriteHeaderIcon("ArrowMinimize"),
             XamlSnippet.WriteElement("ToggleSwitch", [])),
-        SectionXaml("About", "1,30,0,6"),
+        WriteSection("About", "1,30,0,6"),
         XamlSnippet.WriteElement("ui:SettingsCard", [("Header", "Version"), ("Description", "Include the version in a support request")],
-            HeaderIconXaml("Info"),
+            WriteHeaderIcon("Info"),
             XamlSnippet.WriteElement("TextBlock", [("Foreground", "{DynamicResource TextFillColorSecondaryBrush}"), ("Text", AppVersion)])));
 
-    private static string HeaderIconXaml(string symbol)
+    private static string WriteHeaderIcon(string symbol)
     {
         return XamlSnippet.WriteElement("ui:SettingsCard.HeaderIcon", [], XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", symbol)]));
     }
 
-    private static string SectionXaml(string text, string margin)
+    private static string WriteSection(string text, string margin)
     {
         return XamlSnippet.WriteElement("TextBlock", [("Theme", "{StaticResource BodyStrongTextBlockStyle}"), ("Margin", margin), ("Text", text)]);
     }

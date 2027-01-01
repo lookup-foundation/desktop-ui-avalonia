@@ -56,12 +56,12 @@ public sealed partial class CanvasViewModel : ObservableObject
         [
             ("Canvas.Left", TileSnippet.FormatNumber(TileLeft)),
             ("Canvas.Top", TileSnippet.FormatNumber(TileTop)),
-            .. SizeAttributes(),
+            .. GetSizeAttributes(),
             XamlSnippet.Attribute("ZIndex", TileZIndex, defaultValue: 0)
         ]),
-        StackedTile(2),
-        StackedTile(3),
-        StackedTile(4));
+        WriteStackedTile(2),
+        WriteStackedTile(3),
+        WriteStackedTile(4));
 
     /// <summary>
     ///     Gets the XAML of the corners example with the current distance from the edges.
@@ -73,21 +73,21 @@ public sealed partial class CanvasViewModel : ObservableObject
             var inset = TileSnippet.FormatNumber(Inset);
 
             return XamlSnippet.WriteElement("Canvas", [("Height", "160")],
-                TileSnippet.WriteTile(number: 1, [("Canvas.Left", inset), ("Canvas.Top", inset), .. SizeAttributes()]),
-                TileSnippet.WriteTile(number: 2, [("Canvas.Top", inset), ("Canvas.Right", inset), .. SizeAttributes()]),
-                TileSnippet.WriteTile(number: 3, [("Canvas.Left", inset), ("Canvas.Bottom", inset), .. SizeAttributes()]),
-                TileSnippet.WriteTile(number: 4, [("Canvas.Right", inset), ("Canvas.Bottom", inset), .. SizeAttributes()]));
+                TileSnippet.WriteTile(number: 1, [("Canvas.Left", inset), ("Canvas.Top", inset), .. GetSizeAttributes()]),
+                TileSnippet.WriteTile(number: 2, [("Canvas.Top", inset), ("Canvas.Right", inset), .. GetSizeAttributes()]),
+                TileSnippet.WriteTile(number: 3, [("Canvas.Left", inset), ("Canvas.Bottom", inset), .. GetSizeAttributes()]),
+                TileSnippet.WriteTile(number: 4, [("Canvas.Right", inset), ("Canvas.Bottom", inset), .. GetSizeAttributes()]));
         }
     }
 
-    private static string StackedTile(int number)
+    private static string WriteStackedTile(int number)
     {
         var offset = TileSnippet.FormatNumber((number - 1) * TileStep);
 
-        return TileSnippet.WriteTile(number, [("Canvas.Left", offset), ("Canvas.Top", offset), .. SizeAttributes(), ("ZIndex", TileSnippet.FormatNumber(number - 1))]);
+        return TileSnippet.WriteTile(number, [("Canvas.Left", offset), ("Canvas.Top", offset), .. GetSizeAttributes(), ("ZIndex", TileSnippet.FormatNumber(number - 1))]);
     }
 
-    private static (string Name, string? Value)[] SizeAttributes()
+    private static (string Name, string? Value)[] GetSizeAttributes()
     {
         return [("Width", TileSize), ("Height", TileSize)];
     }

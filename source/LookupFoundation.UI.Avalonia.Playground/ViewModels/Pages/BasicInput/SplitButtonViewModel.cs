@@ -96,7 +96,7 @@ public sealed partial class SplitButtonViewModel : ObservableObject
         get
         {
             var menu = XamlSnippet.WriteElement("MenuFlyout", [],
-                $"{MenuItemXaml("Save as", "SaveAsCommand")}\n{MenuItemXaml("Save a copy", "SaveCopyCommand")}");
+                $"{WriteMenuItem("Save as", "SaveAsCommand")}\n{WriteMenuItem("Save a copy", "SaveCopyCommand")}");
 
             return XamlSnippet.WriteElement("SplitButton",
                 [
@@ -132,7 +132,7 @@ public sealed partial class SplitButtonViewModel : ObservableObject
         ],
         XamlSnippet.WriteElement("SplitButton.Flyout", [],
             XamlSnippet.WriteElement("MenuFlyout", [],
-                ExportFormats.Select(format => MenuItemXaml(format, "ExportCommand", format)))));
+                ExportFormats.Select(format => WriteMenuItem(format, "ExportCommand", format)))));
 
     /// <summary>
     ///     Gets the icon that shows the style of the list on the toggle split button.
@@ -152,8 +152,8 @@ public sealed partial class SplitButtonViewModel : ObservableObject
         XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", "{Binding ListSymbol}")]),
         XamlSnippet.WriteElement("ToggleSplitButton.Flyout", [],
             XamlSnippet.WriteElement("MenuFlyout", [],
-                ListStyleItemXaml(BulletStyle, nameof(Symbol.TextBulletListLtr)),
-                ListStyleItemXaml(NumberStyle, nameof(Symbol.TextNumberListLtr)))));
+                WriteListStyleItem(BulletStyle, nameof(Symbol.TextBulletListLtr)),
+                WriteListStyleItem(NumberStyle, nameof(Symbol.TextNumberListLtr)))));
 
     [RelayCommand]
     private void Save()
@@ -187,7 +187,7 @@ public sealed partial class SplitButtonViewModel : ObservableObject
         IsListOn = true;
     }
 
-    private static string ListStyleItemXaml(string style, string symbol)
+    private static string WriteListStyleItem(string style, string symbol)
     {
         return XamlSnippet.WriteElement("MenuItem",
             [
@@ -198,7 +198,7 @@ public sealed partial class SplitButtonViewModel : ObservableObject
             XamlSnippet.WriteElement("MenuItem.Icon", [], XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", symbol)])));
     }
 
-    private static string MenuItemXaml(string header, string command, string? parameter = null)
+    private static string WriteMenuItem(string header, string command, string? parameter = null)
     {
         return XamlSnippet.WriteElement("MenuItem",
         [

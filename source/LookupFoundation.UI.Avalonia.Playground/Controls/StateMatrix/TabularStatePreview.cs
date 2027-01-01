@@ -139,7 +139,7 @@ public static partial class TabularStatePreview
             targetPseudoClasses.Add(pseudoClass);
         }
 
-        if (IsUnderThePointer(control) && FindTreeViewItemHeader(target) is { } header)
+        if (IsPointerOver(control) && FindTreeViewItemHeader(target) is { } header)
         {
             IPseudoClasses headerPseudoClasses = header.Classes;
             headerPseudoClasses.Add(":pointerover");
@@ -157,7 +157,7 @@ public static partial class TabularStatePreview
         }
     }
 
-    private static bool IsUnderThePointer(Control control)
+    private static bool IsPointerOver(Control control)
     {
         return control.Classes.Contains(":pointerover") || control.Classes.Contains(":pressed");
     }

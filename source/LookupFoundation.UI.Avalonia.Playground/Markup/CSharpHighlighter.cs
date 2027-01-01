@@ -19,24 +19,24 @@ internal static partial class CSharpHighlighter
     /// <param name="code">The C# to split.</param>
     /// <returns>The tokens in their order in the code.</returns>
     /// <remarks>The joined texts of the tokens reproduce the code.</remarks>
-    public static List<XamlToken> Tokenize(string code)
+    public static List<CodeToken> Tokenize(string code)
     {
-        return CodeTokenizer.Tokenize(code, CSharpTokenPattern(), match => [new XamlToken(GetKind(match), match.Value)]);
+        return CodeTokenizer.Tokenize(code, CSharpTokenPattern(), match => [new CodeToken(GetKind(match), match.Value)]);
     }
 
-    private static XamlTokenKind GetKind(Match match)
+    private static CodeTokenKind GetKind(Match match)
     {
         if (match.Groups["comment"].Success)
         {
-            return XamlTokenKind.Comment;
+            return CodeTokenKind.Comment;
         }
 
         if (match.Groups["string"].Success)
         {
-            return XamlTokenKind.Value;
+            return CodeTokenKind.Value;
         }
 
-        return match.Groups["keyword"].Success ? XamlTokenKind.Element : XamlTokenKind.Attribute;
+        return match.Groups["keyword"].Success ? CodeTokenKind.Element : CodeTokenKind.Attribute;
     }
 
     [GeneratedRegex(pattern: """"(?<comment>//[^\n]*)|(?<string>"""[\s\S]*?"""|\$?"(?:[^"\\\n]|\\.)*")|(?<keyword>\b(?:async|await|bool|false|foreach|in|int|new|null|private|public|return|string|this|true|var|void)\b)|(?<type>\b[A-Z]\w*\b)"""")]
