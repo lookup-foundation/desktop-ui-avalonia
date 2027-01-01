@@ -1,5 +1,5 @@
 using System.Collections.ObjectModel;
-using System.Reflection;
+using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
@@ -227,49 +227,45 @@ public sealed partial class NavigationMenuTests
     }
 
     [Test]
-    public async Task ItemsSource_Replaced_StopsObservingEveryOldItem()
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task ItemsSource_MenuIsRemoved_ReleasesTheMenu(bool isReplaced)
     {
         // Arrange
-        var nestedPage = new NavigationItem { Header = "Nested page", PageType = typeof(Border) };
-        var nestedCategory = new NavigationItem { Header = "Nested category", Children = [nestedPage] };
-        var oldCategory = new NavigationItem { Header = "Old category", Children = [nestedCategory] };
-        var newMenu = MenuTree.Create();
-        using var menuWindow = NavigationMenuWindow.Show([oldCategory], DrawerLayoutBehavior.CompactInline, isOpen: true);
-        var menu = menuWindow.Menu;
-        var isObservedBeforeTheReplacement = IsObservedByAMenu(nestedCategory);
+        NavigationItem[] items = [new NavigationItem { Header = "Category", Children = [new NavigationItem { Header = "Page" }] }];
+        NavigationItem[] footerItems = [new NavigationItem { Header = "Settings" }];
+        var drawer = new DrawerPage { Content = new Panel() };
+        using var window = ControlWindow.Show(drawer);
+        var menu = AddMenu(drawer, items, footerItems, isReplaced);
+        window.Capture();
 
         // Act
-        menu.ItemsSource = newMenu.Items;
-        Dispatcher.UIThread.RunJobs();
+        drawer.Drawer = null;
+        window.Capture();
+        window.Capture();
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+        GC.Collect();
 
         // Assert
-        using (Assert.Multiple())
+        await Assert.That(menu.IsAlive).IsFalse().Because("the application uses the same entries in the next menu");
+        GC.KeepAlive(items);
+        GC.KeepAlive(footerItems);
+        return;
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static WeakReference AddMenu(DrawerPage drawer, NavigationItem[] items, NavigationItem[] footerItems, bool isReplaced)
         {
-            await Assert.That(isObservedBeforeTheReplacement).IsTrue();
-            await Assert.That(oldCategory.EnumerateTree().Where(IsObservedByAMenu)).IsEmpty();
-            await Assert.That(newMenu.Category.EnumerateTree().All(IsObservedByAMenu)).IsTrue();
-        }
-    }
+            var menu = new NavigationMenu { ItemsSource = items, FooterItemsSource = footerItems };
+            drawer.Drawer = menu;
+            Dispatcher.UIThread.RunJobs();
+            if (isReplaced)
+            {
+                menu.ItemsSource = null;
+                menu.FooterItemsSource = null;
+            }
 
-    [Test]
-    public async Task ItemsSource_MenuLeavesTheWindow_StopsObservingEveryItem()
-    {
-        // Arrange
-        var menu = MenuTree.Create();
-        var settings = new NavigationItem { Header = "Settings", PageType = typeof(Button) };
-        using var menuWindow = NavigationMenuWindow.Show(menu.Items, DrawerLayoutBehavior.CompactInline, isOpen: true, footerItems: [settings]);
-        NavigationItem[] items = [.. menu.Category.EnumerateTree(), settings];
-        var isObservedInTheWindow = items.All(IsObservedByAMenu);
-
-        // Act
-        menuWindow.Drawer.Drawer = null;
-        Dispatcher.UIThread.RunJobs();
-
-        // Assert
-        using (Assert.Multiple())
-        {
-            await Assert.That(isObservedInTheWindow).IsTrue();
-            await Assert.That(items.Where(IsObservedByAMenu)).IsEmpty().Because("the menu of a closed window observes no entry");
+            return new WeakReference(menu);
         }
     }
 
@@ -478,17 +474,6 @@ public sealed partial class NavigationMenuTests
             await Assert.That(ToolTip.GetIsOpen(container)).IsTrue();
             await Assert.That(ToolTip.GetTip(container)).IsEqualTo("Settings");
         }
-    }
-
-    /// <summary>
-    ///     Reads the handlers of the change event of an entry.
-    /// </summary>
-    /// <remarks>The menu adds a handler for every entry of its trees.</remarks>
-    private static bool IsObservedByAMenu(NavigationItem item)
-    {
-        var handlers = typeof(ObservableObject).GetField(nameof(ObservableObject.PropertyChanged), BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(item) as Delegate;
-
-        return handlers?.GetInvocationList().Any(handler => handler.Target?.GetType().DeclaringType == typeof(NavigationMenu)) == true;
     }
 
     [Test]
