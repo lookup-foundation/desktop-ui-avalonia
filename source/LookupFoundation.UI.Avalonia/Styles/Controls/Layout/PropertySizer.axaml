@@ -37,7 +37,7 @@
         </Style>
 
         <Style Selector="^:pointerover, ^:pressed">
-            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+            <Setter Property="Background" Value="{DynamicResource GridSplitterBackgroundPointerOver}" />
         </Style>
     </ControlTheme>
 

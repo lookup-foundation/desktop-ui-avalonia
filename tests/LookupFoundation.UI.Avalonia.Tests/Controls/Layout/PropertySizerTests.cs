@@ -302,6 +302,32 @@ public sealed class PropertySizerTests
     }
 
     [Test]
+    public async Task PointerOver_ReplacedKey_ChangesTheFillOfBothSplitters()
+    {
+        // Arrange
+        Application.Current!.Resources["GridSplitterBackgroundPointerOver"] = Brushes.Green;
+        var sizer = new PropertySizer { Height = 40 };
+        var splitter = new GridSplitter { Height = 40 };
+        using var window = ControlWindow.Show(new StackPanel { Orientation = Orientation.Horizontal, Children = { sizer, splitter } });
+
+        // Act
+        window.Window.MouseMove(Center(window.Window, sizer));
+        Dispatcher.UIThread.RunJobs();
+        var fill = sizer.Background;
+
+        window.Window.MouseMove(Center(window.Window, splitter));
+        Dispatcher.UIThread.RunJobs();
+        var splitterFill = splitter.Background;
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(fill).IsEqualTo(Brushes.Green);
+            await Assert.That(splitterFill).IsEqualTo(Brushes.Green);
+        }
+    }
+
+    [Test]
     public async Task Focus_Keyboard_ShowsTheFrameOfAGridSplitter()
     {
         // Arrange
