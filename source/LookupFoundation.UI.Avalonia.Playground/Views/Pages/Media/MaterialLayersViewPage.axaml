@@ -24,7 +24,7 @@
                 CSharpCode="{Binding Code}">
                 <inspection:MaterialLayersView
                     Width="{Binding Width}"
-                    Height="{x:Static media:PictureOptions.LowHeight}"
+                    Height="{x:Static media:PictureSizes.LowHeight}"
                     UseLayoutRounding="False"
                     Layers="{Binding Layers}"
                     StartText="Outside"
@@ -64,7 +64,7 @@
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <ui:AdaptiveGrid
-                                MinItemWidth="{x:Static media:PictureOptions.MinimumWidth}"
+                                MinItemWidth="{x:Static media:PictureSizes.MinimumWidth}"
                                 ColumnSpacing="16"
                                 RowSpacing="16" />
                         </ItemsPanelTemplate>
@@ -72,7 +72,7 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="sampleData:MaterialLayersPicture">
                             <StackPanel Spacing="8">
-                                <inspection:MaterialLayersView Height="{x:Static media:PictureOptions.LowHeight}" Layers="{Binding Layers}" />
+                                <inspection:MaterialLayersView Height="{x:Static media:PictureSizes.LowHeight}" Layers="{Binding Layers}" />
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     Text="{Binding Name}"

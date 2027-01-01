@@ -145,7 +145,7 @@ internal static class GeometryFigures
             area += length;
         }
 
-        return normal.Length > area / 2 ? new NormalFigure(center * (1 / area), Vector3D.Normalize(normal)) : null;
+        return normal.Length > area / 2 ? new NormalFigure { Origin = center * (1 / area), Direction = Vector3D.Normalize(normal) } : null;
     }
 
     private static Dictionary<Vector3D, Vector3D> GetNormals(Vector3D[] corners)

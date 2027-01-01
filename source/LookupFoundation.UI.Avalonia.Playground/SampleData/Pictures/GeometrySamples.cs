@@ -54,7 +54,7 @@ internal static class GeometrySamples
     /// <returns>The box.</returns>
     public static BoxGeometry3D CreateBox(double height)
     {
-        return new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(4000, 3000, height));
+        return new BoxGeometry3D { Minimum = new Vector3D(0, 0, 0), Maximum = new Vector3D(4000, 3000, height) };
     }
 
     private static MeshGeometry3D CreateTerrain()

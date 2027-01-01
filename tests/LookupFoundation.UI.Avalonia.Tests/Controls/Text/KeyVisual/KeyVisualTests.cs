@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
@@ -167,6 +168,20 @@ internal sealed class KeyVisualTests
             await Assert.That(shownAsSymbol).IsTypeOf<SymbolIcon>();
             await Assert.That(shownAsName).IsTypeOf<TextBlock>();
         }
+    }
+
+    [Test]
+    public async Task AutomationPeer_ApplicationReplacesTheResource_NamesTheSymbolWithItsText()
+    {
+        // Arrange
+        Application.Current!.Resources["KeyVisualLeftArrowName"] = "Flèche gauche";
+        var key = new KeyVisual { Content = "Left", RenderKeyAsGlyph = true };
+
+        // Act
+        using var window = ControlWindow.Show(key);
+
+        // Assert
+        await Assert.That(ControlAutomationPeer.CreatePeerForElement(key).GetName()).IsEqualTo("Flèche gauche");
     }
 
     [Test]

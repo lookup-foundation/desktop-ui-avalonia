@@ -27,7 +27,7 @@ public sealed record TextValue(string Text) : FormattedValue
     /// <summary>
     ///     Gets the number of lines after the first line.
     /// </summary>
-    public int MoreLineCount
+    public int HiddenLineCount
     {
         get
         {
@@ -48,9 +48,9 @@ public sealed record TextValue(string Text) : FormattedValue
     internal string Preview => FirstLineLength <= PreviewLength ? FirstLine : $"{Text.AsSpan(start: 0, char.IsHighSurrogate(Text[PreviewLength - 1]) ? PreviewLength - 1 : PreviewLength)}…";
 
     /// <summary>
-    ///     Gets a value indicating whether the text has a line break.
+    ///     Gets a value indicating whether the text has lines after the first line.
     /// </summary>
-    internal bool HasMoreLines => FirstLineLength < Text.Length;
+    internal bool HasHiddenLines => FirstLineLength < Text.Length;
 
     private int FirstLineLength
     {

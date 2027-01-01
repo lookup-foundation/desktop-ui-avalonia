@@ -203,7 +203,7 @@ internal sealed class PictureTests
             yield return () => () => new OutlineView { Loops = [new OutlineLoop([[new Vector3D(0, 0, 0), new Vector3D(number, 0, 0)], [new Vector3D(number, 0, 0), new Vector3D(1, 1, 0)], [new Vector3D(1, 1, 0), new Vector3D(0, 0, 0)]])], LineBrush = Brushes.Red, SurfaceBrush = Brushes.Red, DirectionBrush = Brushes.Blue };
             yield return () => () => new SheetView { SheetSize = new Size(100, 100), Viewports = [new Rect(number, 0, 10, 10)], ViewportBorderBrush = Brushes.Red, ViewportBrush = Brushes.Red, LineBrush = Brushes.Blue };
             yield return () => () => new MaterialLayersView { Layers = [new MaterialLayer(number, Colors.Red), new MaterialLayer(Thickness: 1, Colors.Blue)], LabelBrush = Brushes.Red, LineBrush = Brushes.Blue };
-            yield return () => () => CreateGeometryView(new BoxGeometry3D(default, new Vector3D(number, 1, 1)));
+            yield return () => () => CreateGeometryView(new BoxGeometry3D { Minimum = default, Maximum = new Vector3D(number, 1, 1) });
             yield return () => () => CreateGeometryView(GeometrySamples.Rectangle with { Extrusion = number });
             yield return () => () => CreateGeometryView(GeometrySamples.Step with { Scale = number });
             yield return () => () => CreateGeometryView(GeometrySamples.Curve with { Diameter = number });

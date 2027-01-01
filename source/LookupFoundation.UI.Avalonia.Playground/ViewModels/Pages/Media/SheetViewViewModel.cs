@@ -80,7 +80,7 @@ public sealed partial class SheetViewViewModel : ObservableObject
     public string Xaml => XamlSnippet.WriteElement("inspection:SheetView",
     [
         XamlSnippet.Attribute("Width", Width, double.NaN),
-        XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN),
+        XamlSnippet.Attribute("Height", PictureSizes.ShapeHeight, double.NaN),
         ("SheetSize", "{Binding SheetSize}"),
         ("Viewports", "{Binding Viewports}")
     ]);
@@ -95,7 +95,7 @@ public sealed partial class SheetViewViewModel : ObservableObject
     /// </summary>
     public string SheetsXaml { get; } = XamlSnippet.WriteElement("inspection:SheetView",
     [
-        XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN),
+        XamlSnippet.Attribute("Height", PictureSizes.ShapeHeight, double.NaN),
         ("SheetSize", "{Binding SheetSize}"),
         ("Viewports", "{Binding Viewports}")
     ]);

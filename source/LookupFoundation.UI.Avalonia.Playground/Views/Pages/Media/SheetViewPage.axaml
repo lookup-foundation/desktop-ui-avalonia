@@ -24,7 +24,7 @@
                 CSharpCode="{Binding Code}">
                 <inspection:SheetView
                     Width="{Binding Width}"
-                    Height="{x:Static media:PictureOptions.ShapeHeight}"
+                    Height="{x:Static media:PictureSizes.ShapeHeight}"
                     UseLayoutRounding="False"
                     SheetSize="{Binding SheetSize}"
                     Viewports="{Binding Viewports}" />
@@ -38,7 +38,7 @@
                             Value="{Binding ViewportCount}" />
                         <controls:OptionSlider
                             Header="Width"
-                            Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                            Minimum="{x:Static media:PictureSizes.MinimumShapeWidth}"
                             Maximum="{x:Static media:SheetViewViewModel.MaximumWidth}"
                             TickFrequency="20"
                             Value="{Binding Width}" />
@@ -54,7 +54,7 @@
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <ui:AdaptiveGrid
-                                MinItemWidth="{x:Static media:PictureOptions.MinimumWidth}"
+                                MinItemWidth="{x:Static media:PictureSizes.MinimumWidth}"
                                 ColumnSpacing="16"
                                 RowSpacing="16" />
                         </ItemsPanelTemplate>
@@ -63,7 +63,7 @@
                         <DataTemplate x:DataType="sampleData:SheetPicture">
                             <StackPanel Spacing="8">
                                 <inspection:SheetView
-                                    Height="{x:Static media:PictureOptions.ShapeHeight}"
+                                    Height="{x:Static media:PictureSizes.ShapeHeight}"
                                     SheetSize="{Binding SheetSize}"
                                     Viewports="{Binding Viewports}" />
                                 <TextBlock

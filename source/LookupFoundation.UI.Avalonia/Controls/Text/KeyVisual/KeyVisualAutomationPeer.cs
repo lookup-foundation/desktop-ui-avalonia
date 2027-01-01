@@ -8,6 +8,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 /// </summary>
 /// <remarks>
 ///     The name of a key with a symbol is the name in words, for example <c>Left arrow</c>.
+///     A theme resource sets each of these names, for example <c>KeyVisualLeftArrowName</c>.
 ///     A name set through <see cref="AutomationProperties.NameProperty" /> takes precedence over the name of the key.
 /// </remarks>
 [PublicAPI]

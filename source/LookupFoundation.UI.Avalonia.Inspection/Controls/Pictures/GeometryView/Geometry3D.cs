@@ -12,10 +12,19 @@ public closed record Geometry3D;
 /// <summary>
 ///     Represents a box whose edges are parallel to the axes.
 /// </summary>
-/// <param name="Minimum">The corner with the smallest coordinates.</param>
-/// <param name="Maximum">The corner with the largest coordinates.</param>
 [PublicAPI]
-public sealed record BoxGeometry3D(Vector3D Minimum, Vector3D Maximum) : Geometry3D;
+public sealed record BoxGeometry3D : Geometry3D
+{
+    /// <summary>
+    ///     Gets or initializes the corner with the smallest coordinates.
+    /// </summary>
+    public required Vector3D Minimum { get; init; }
+
+    /// <summary>
+    ///     Gets or initializes the corner with the largest coordinates.
+    /// </summary>
+    public required Vector3D Maximum { get; init; }
+}
 
 /// <summary>
 ///     Represents a surface of triangles, for example a mesh or a face of a solid.

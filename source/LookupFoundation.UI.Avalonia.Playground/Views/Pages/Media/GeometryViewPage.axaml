@@ -31,7 +31,7 @@
                 <inspection:GeometryView
                     Classes.withoutSurface="{Binding !IsSurfaceVisible}"
                     Width="{Binding Width}"
-                    Height="{x:Static media:PictureOptions.ShapeHeight}"
+                    Height="{x:Static media:PictureSizes.ShapeHeight}"
                     UseLayoutRounding="False"
                     Geometry="{Binding Geometry}"
                     Frame="{Binding Frame}"
@@ -72,7 +72,7 @@
                             IsChecked="{Binding ArePlanesVisible}" />
                         <controls:OptionSlider
                             Header="Width"
-                            Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                            Minimum="{x:Static media:PictureSizes.MinimumShapeWidth}"
                             Maximum="{Binding MaximumWidth}"
                             SmallChange="2"
                             TickFrequency="10"
@@ -89,7 +89,7 @@
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <ui:AdaptiveGrid
-                                MinItemWidth="{x:Static media:PictureOptions.MinimumWidth}"
+                                MinItemWidth="{x:Static media:PictureSizes.MinimumWidth}"
                                 ColumnSpacing="16"
                                 RowSpacing="16" />
                         </ItemsPanelTemplate>
@@ -99,7 +99,7 @@
                             <StackPanel Spacing="8">
                                 <inspection:GeometryView
                                     Classes.withoutSurface="{Binding !IsSurfaceVisible}"
-                                    Height="{x:Static media:PictureOptions.ShapeHeight}"
+                                    Height="{x:Static media:PictureSizes.ShapeHeight}"
                                     Geometry="{Binding Geometry}"
                                     ArePlanesVisible="{Binding ArePlanesVisible}" />
                                 <TextBlock

@@ -73,8 +73,8 @@ internal sealed class ValueTemplatesTests
         var defaultText = ReadVisibleText(control);
 
         // Act
-        Application.Current!.Resources["TextValueOneMoreLineFormat"] = "+{0} Zeile";
-        Application.Current.Resources["TextValueMoreLinesFormat"] = "+{0} Zeilen";
+        Application.Current!.Resources["TextValueOneHiddenLineFormat"] = "+{0} Zeile";
+        Application.Current.Resources["TextValueHiddenLinesFormat"] = "+{0} Zeilen";
         Dispatcher.UIThread.RunJobs();
 
         // Assert
@@ -124,7 +124,7 @@ internal sealed class ValueTemplatesTests
     public async Task Content_Quantity_DrawsTheUnitInTheSecondaryColor(string variantName)
     {
         // Arrange
-        var control = CreateControl(new QuantityValue("5000", "mm"));
+        var control = CreateControl(new QuantityValue { Number = "5000", Unit = "mm" });
 
         // Act
         using var window = ControlWindow.Show(control);
@@ -184,7 +184,7 @@ internal sealed class ValueTemplatesTests
     public async Task Content_Error_ShowsTheMessageInTheTooltip()
     {
         // Arrange
-        var control = CreateControl(new ErrorValue("InvalidOperationException", "The door is open."));
+        var control = CreateControl(new ErrorValue { Type = "InvalidOperationException", Message = "The door is open." });
 
         // Act
         using var window = ControlWindow.Show(control);
@@ -198,7 +198,7 @@ internal sealed class ValueTemplatesTests
     {
         // Arrange
         var openCount = 0;
-        var control = CreateControl(new LinkValue("Entrance door", "Product", new RelayCommand(() => openCount++)));
+        var control = CreateControl(new LinkValue { Name = "Entrance door", Detail = "Product", Command = new RelayCommand(() => openCount++) });
         using var window = ControlWindow.Show(control);
         var link = FindAll<Button>(control).Single();
 
@@ -215,7 +215,7 @@ internal sealed class ValueTemplatesTests
     public async Task Command_PointerOverAndPressed_ChangesTheLink()
     {
         // Arrange
-        var control = CreateControl(new LinkValue("Entrance door", Detail: null, new RelayCommand(() => { })));
+        var control = CreateControl(new LinkValue { Name = "Entrance door", Command = new RelayCommand(() => { }) });
         using var window = ControlWindow.Show(control);
         var link = FindAll<Button>(control).Single();
         var center = link.GetBoundsIn(window.Window).Center;
@@ -241,7 +241,7 @@ internal sealed class ValueTemplatesTests
     public async Task Command_DisabledCommand_DisablesTheLink()
     {
         // Arrange
-        var control = CreateControl(new LinkValue("Entrance door", Detail: null, new RelayCommand(() => { }, () => false)));
+        var control = CreateControl(new LinkValue { Name = "Entrance door", Command = new RelayCommand(() => { }, () => false) });
 
         // Act
         using var window = ControlWindow.Show(control);
@@ -281,15 +281,15 @@ internal sealed class ValueTemplatesTests
     public async Task Content_AnotherTypeAndBack_ReusesTheView()
     {
         // Arrange
-        var control = CreateControl(new QuantityValue("900", "mm"));
+        var control = CreateControl(new QuantityValue { Number = "900", Unit = "mm" });
         using var window = ControlWindow.Show(control);
         var firstView = FindAll<TextBlock>(control)[0];
 
         // Act
-        control.Content = new ErrorValue("InvalidOperationException", "The door is open.");
+        control.Content = new ErrorValue { Type = "InvalidOperationException", Message = "The door is open." };
         Dispatcher.UIThread.RunJobs();
         var errorText = ReadVisibleText(control);
-        control.Content = new QuantityValue("42", "kg");
+        control.Content = new QuantityValue { Number = "42", Unit = "kg" };
         Dispatcher.UIThread.RunJobs();
 
         // Assert
@@ -310,7 +310,7 @@ internal sealed class ValueTemplatesTests
         var openedObject = ShowLink(control);
 
         // Act
-        control.Content = new QuantityValue("900", "mm");
+        control.Content = new QuantityValue { Number = "900", Unit = "mm" };
         Dispatcher.UIThread.RunJobs();
         for (var attempt = 0; attempt < 10 && openedObject.IsAlive; attempt++)
         {
@@ -332,7 +332,7 @@ internal sealed class ValueTemplatesTests
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(templates.Match(new QuantityValue("900", "mm"))).IsTrue();
+            await Assert.That(templates.Match(new QuantityValue { Number = "900", Unit = "mm" })).IsTrue();
             await Assert.That(templates.Match(new ApplicationValue())).IsFalse();
             await Assert.That(templates.Match("900 mm")).IsFalse();
         }
@@ -340,25 +340,25 @@ internal sealed class ValueTemplatesTests
 
     public static IEnumerable<Func<FormattedValue>> GetNumbers()
     {
-        yield return () => new QuantityValue("5000.25", "mm");
-        yield return () => new VectorValue("0.3420201433", "-0.9396926208", "0");
+        yield return () => new QuantityValue { Number = "5000.25", Unit = "mm" };
+        yield return () => new VectorValue { X = "0.3420201433", Y = "-0.9396926208", Z = "0" };
     }
 
     public static IEnumerable<Func<(FormattedValue, string)>> GetVisibleTexts()
     {
-        yield return () => (new QuantityValue("5000", "mm"), "5000 mm");
-        yield return () => (new VectorValue("0", "-1", "0"), "X 0   Y -1   Z 0");
+        yield return () => (new QuantityValue { Number = "5000", Unit = "mm" }, "5000 mm");
+        yield return () => (new VectorValue { X = "0", Y = "-1", Z = "0" }, "X 0   Y -1   Z 0");
         yield return () => (new NullValue(), "null");
         yield return () => (new NullValue(NullValueKind.Text), "null");
         yield return () => (new NullValue(NullValueKind.Color), "null");
-        yield return () => (new ErrorValue("InvalidOperationException", "The door is open."), "InvalidOperationException");
-        yield return () => (new LinkValue("Entrance door", "Product", new RelayCommand(() => { })), "Entrance door Product");
+        yield return () => (new ErrorValue { Type = "InvalidOperationException", Message = "The door is open." }, "InvalidOperationException");
+        yield return () => (new LinkValue { Name = "Entrance door", Detail = "Product", Command = new RelayCommand(() => { }) }, "Entrance door Product");
         yield return () => (new TextValue("The entrance door of the ground floor"), "The entrance door of the ground floor");
         yield return () => (new TextValue(string.Empty), "\"\"");
         yield return () => (new TextValue("The entrance door of the ground floor\nSecond\nThird"), "+2 lines The entrance door of the ground floor");
         yield return () => (new PathValue("/srv/shared/projects/house/door.pdf"), "/srv/shared/projects/house/door.pdf");
         yield return () => (new ColorValue(Colors.DodgerBlue), "#1E90FF");
-        yield return () => (new StateValue("Not evaluated"), "Not evaluated");
+        yield return () => (new StateValue { State = "Not evaluated" }, "Not evaluated");
     }
 
     private static ContentControl CreateControl(FormattedValue? value)
@@ -374,7 +374,7 @@ internal sealed class ValueTemplatesTests
     private static WeakReference ShowLink(ContentControl control)
     {
         var openedObject = new object();
-        control.Content = new LinkValue("Entrance door", Detail: null, new RelayCommand<object>(_ => GC.KeepAlive(openedObject)));
+        control.Content = new LinkValue { Name = "Entrance door", Command = new RelayCommand<object>(_ => GC.KeepAlive(openedObject)) };
         Dispatcher.UIThread.RunJobs();
 
         return new WeakReference(openedObject);

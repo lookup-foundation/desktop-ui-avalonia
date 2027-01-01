@@ -91,6 +91,8 @@ Upstream code is third-party source that the repository changes in place:
   The flyout of `ColorPicker` must show the spectrum, the bars, and the color code in one panel.
 * A control of a single line must be 32 pixels high in the normal density and 28 pixels high in the compact density.
   Its text must be in the vertical center.
+  Controls that stand in one row, for example a text box, a `Segmented`, and a `ComboBox`, have one height.
+  `CheckBox` and `RadioButton` are an exception: they are 24 pixels high in the compact density.
   The rule doesn't apply to a button with an explicit `Height` or `Padding`, to the rows of a list, a tree, a menu, a table view, or a data grid, or to the editor of a data grid cell.
 * A control of the library takes its colors, corner radii, and font sizes from the resources of the theme.
 * A style class of a stock control adds a variant that the theme lacks, as `subtle`, `danger`, and `icon` of `Button` do.

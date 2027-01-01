@@ -25,7 +25,7 @@ internal sealed class FormattedValueTests
     [Arguments("First\r\nSecond\r\nThird", "First", 2)]
     [Arguments("First\rSecond", "First", 1)]
     [Arguments("\nSecond", "", 1)]
-    public async Task FirstLine_TextWithLineBreaks_SeparatesTheOtherLines(string text, string expectedFirstLine, int expectedMoreLineCount)
+    public async Task FirstLine_TextWithLineBreaks_SeparatesTheOtherLines(string text, string expectedFirstLine, int expectedHiddenLineCount)
     {
         // Arrange
         var value = new TextValue(text);
@@ -34,7 +34,7 @@ internal sealed class FormattedValueTests
         using (Assert.Multiple())
         {
             await Assert.That(value.FirstLine).IsEqualTo(expectedFirstLine);
-            await Assert.That(value.MoreLineCount).IsEqualTo(expectedMoreLineCount);
+            await Assert.That(value.HiddenLineCount).IsEqualTo(expectedHiddenLineCount);
         }
     }
 
@@ -60,17 +60,17 @@ internal sealed class FormattedValueTests
 
     public static IEnumerable<Func<(FormattedValue, string)>> GetTexts()
     {
-        yield return () => (new QuantityValue("5000", "mm"), "5000 mm");
-        yield return () => (new QuantityValue("42", string.Empty), "42");
-        yield return () => (new VectorValue("0", "-1", "0"), "0, -1, 0");
+        yield return () => (new QuantityValue { Number = "5000", Unit = "mm" }, "5000 mm");
+        yield return () => (new QuantityValue { Number = "42", Unit = string.Empty }, "42");
+        yield return () => (new VectorValue { X = "0", Y = "-1", Z = "0" }, "0, -1, 0");
         yield return () => (new NullValue(), "null");
         yield return () => (new NullValue(NullValueKind.Color), "null");
-        yield return () => (new ErrorValue("InvalidOperationException", "The door is open."), "InvalidOperationException: The door is open.");
-        yield return () => (new LinkValue("Entrance door", "Product", new RelayCommand(() => { })), "Entrance door");
+        yield return () => (new ErrorValue { Type = "InvalidOperationException", Message = "The door is open." }, "InvalidOperationException: The door is open.");
+        yield return () => (new LinkValue { Name = "Entrance door", Detail = "Product", Command = new RelayCommand(() => { }) }, "Entrance door");
         yield return () => (new TextValue("First\nSecond"), "First\nSecond");
         yield return () => (new PathValue(@"C:\Manuals\Door.pdf"), @"C:\Manuals\Door.pdf");
         yield return () => (new ColorValue(Color.FromRgb(r: 30, g: 144, b: 255)), "#1E90FF");
         yield return () => (new ColorValue(Color.FromArgb(a: 128, r: 30, g: 144, b: 255)), "#801E90FF");
-        yield return () => (new StateValue("Not evaluated", "The call changes the document."), "Not evaluated");
+        yield return () => (new StateValue { State = "Not evaluated", Reason = "The call changes the document." }, "Not evaluated");
     }
 }

@@ -9,13 +9,13 @@
     <Thickness x:Key="ChipPadding">6,2</Thickness>
 
     <!-- An application translates the texts with resources of the same keys -->
-    <x:String x:Key="TextValueOneMoreLineFormat">+{0} line</x:String>
-    <x:String x:Key="TextValueMoreLinesFormat">+{0:N0} lines</x:String>
+    <x:String x:Key="TextValueOneHiddenLineFormat">+{0} line</x:String>
+    <x:String x:Key="TextValueHiddenLinesFormat">+{0:N0} lines</x:String>
 
-    <inspection:MoreLinesConverter
-        x:Key="MoreLinesConverter"
-        OneLineFormat="{StaticResource TextValueOneMoreLineFormat}"
-        LinesFormat="{StaticResource TextValueMoreLinesFormat}" />
+    <inspection:HiddenLineCountConverter
+        x:Key="HiddenLineCountConverter"
+        OneLineFormat="{StaticResource TextValueOneHiddenLineFormat}"
+        LinesFormat="{StaticResource TextValueHiddenLinesFormat}" />
 
     <ControlTheme x:Key="LinkTheme" TargetType="Button">
         <Setter Property="Background" Value="{DynamicResource BadgeBackground}" />
@@ -147,10 +147,10 @@
             ToolTip.Tip="{Binding Text}">
             <TextBlock DockPanel.Dock="Right" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
                 <TextBlock.Text>
-                    <MultiBinding Converter="{StaticResource MoreLinesConverter}">
-                        <Binding Path="MoreLineCount" />
-                        <DynamicResource ResourceKey="TextValueOneMoreLineFormat" />
-                        <DynamicResource ResourceKey="TextValueMoreLinesFormat" />
+                    <MultiBinding Converter="{StaticResource HiddenLineCountConverter}">
+                        <Binding Path="HiddenLineCount" />
+                        <DynamicResource ResourceKey="TextValueOneHiddenLineFormat" />
+                        <DynamicResource ResourceKey="TextValueHiddenLinesFormat" />
                     </MultiBinding>
                 </TextBlock.Text>
             </TextBlock>

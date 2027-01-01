@@ -16,7 +16,7 @@ internal static class GeometrySamples
     /// <summary>
     ///     A box of 4 × 3 × 2 m.
     /// </summary>
-    public static readonly BoxGeometry3D Box = new(new Vector3D(0, 0, 0), new Vector3D(4000, 3000, 2000));
+    public static readonly BoxGeometry3D Box = new() { Minimum = new Vector3D(0, 0, 0), Maximum = new Vector3D(4000, 3000, 2000) };
 
     /// <summary>
     ///     A vertical rectangle of 1200 × 900 mm with two triangles.

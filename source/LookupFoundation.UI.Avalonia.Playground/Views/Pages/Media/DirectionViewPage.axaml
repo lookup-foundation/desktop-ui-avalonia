@@ -23,7 +23,7 @@
                 XamlCode="{Binding Xaml}">
                 <inspection:DirectionView
                     Width="{Binding Width}"
-                    Height="{x:Static media:PictureOptions.LowHeight}"
+                    Height="{x:Static media:PictureSizes.LowHeight}"
                     UseLayoutRounding="False"
                     Direction="{Binding Direction}" />
                 <controls:ControlExample.Options>
@@ -51,7 +51,7 @@
                             Value="{Binding Z}" />
                         <controls:OptionSlider
                             Header="Width"
-                            Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                            Minimum="{x:Static media:PictureSizes.MinimumShapeWidth}"
                             Maximum="{x:Static media:DirectionViewViewModel.MaximumWidth}"
                             TickFrequency="10"
                             Value="{Binding Width}" />
@@ -67,7 +67,7 @@
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <ui:AdaptiveGrid
-                                MinItemWidth="{x:Static media:PictureOptions.MinimumWidth}"
+                                MinItemWidth="{x:Static media:PictureSizes.MinimumWidth}"
                                 ColumnSpacing="16"
                                 RowSpacing="16" />
                         </ItemsPanelTemplate>
@@ -75,7 +75,7 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="sampleData:DirectionPicture">
                             <StackPanel Spacing="8">
-                                <inspection:DirectionView Height="{x:Static media:PictureOptions.LowHeight}" Direction="{Binding Direction}" />
+                                <inspection:DirectionView Height="{x:Static media:PictureSizes.LowHeight}" Direction="{Binding Direction}" />
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     Text="{Binding Name}"

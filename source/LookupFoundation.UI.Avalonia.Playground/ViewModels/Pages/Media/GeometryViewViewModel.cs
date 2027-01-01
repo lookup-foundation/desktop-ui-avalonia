@@ -35,13 +35,76 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     /// </remarks>
     public IReadOnlyList<GeometryKind> Kinds { get; } =
     [
-        new("Box", "Height", 4_000, 50, 180, static size => GeometrySamples.CreateBox(size), static size => $"new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(4000, 3000, {size}))"),
-        new("Face", nameof(MeshGeometry3D.Extrusion), 600, 10, 190, static size => GeometrySamples.Face with { Extrusion = size }, WriteMesh),
-        new("Mesh", nameof(MeshGeometry3D.Extrusion), 150, 5, 310, static size => GeometrySamples.Terrain with { Extrusion = size }, WriteMesh),
-        new("Solid", nameof(SolidGeometry3D.Scale), 1, 0.01, 190, static size => GeometrySamples.Beam with { Scale = size }, static size => $"new SolidGeometry3D(positions, triangleIndices, edges) {{ Scale = {size} }}"),
-        new("Curve", nameof(CurveGeometry3D.Diameter), MaximumDiameter, 5, 440, static size => GeometrySamples.Curve with { Diameter = size }, WriteCurve),
-        new("Closed curve", nameof(CurveGeometry3D.Diameter), MaximumDiameter, 5, 320, static size => GeometrySamples.ClosedCurve with { Diameter = size }, WriteCurve),
-        new("Point", nameof(PointGeometry3D.AxisLength), 1, 0.01, 200, static size => new PointGeometry3D { AxisLength = size }, static size => $"new PointGeometry3D {{ AxisLength = {size} }}")
+        new()
+        {
+            Name = "Box",
+            SizeName = "Height",
+            MaximumSize = 4_000,
+            SizeStep = 50,
+            MaximumWidth = 180,
+            Create = static size => GeometrySamples.CreateBox(size),
+            WriteCode = static size => $"new BoxGeometry3D {{ Minimum = new Vector3D(0, 0, 0), Maximum = new Vector3D(4000, 3000, {size}) }}"
+        },
+        new()
+        {
+            Name = "Face",
+            SizeName = nameof(MeshGeometry3D.Extrusion),
+            MaximumSize = 600,
+            SizeStep = 10,
+            MaximumWidth = 190,
+            Create = static size => GeometrySamples.Face with { Extrusion = size },
+            WriteCode = WriteMesh
+        },
+        new()
+        {
+            Name = "Mesh",
+            SizeName = nameof(MeshGeometry3D.Extrusion),
+            MaximumSize = 150,
+            SizeStep = 5,
+            MaximumWidth = 310,
+            Create = static size => GeometrySamples.Terrain with { Extrusion = size },
+            WriteCode = WriteMesh
+        },
+        new()
+        {
+            Name = "Solid",
+            SizeName = nameof(SolidGeometry3D.Scale),
+            MaximumSize = 1,
+            SizeStep = 0.01,
+            MaximumWidth = 190,
+            Create = static size => GeometrySamples.Beam with { Scale = size },
+            WriteCode = static size => $"new SolidGeometry3D(positions, triangleIndices, edges) {{ Scale = {size} }}"
+        },
+        new()
+        {
+            Name = "Curve",
+            SizeName = nameof(CurveGeometry3D.Diameter),
+            MaximumSize = MaximumDiameter,
+            SizeStep = 5,
+            MaximumWidth = 440,
+            Create = static size => GeometrySamples.Curve with { Diameter = size },
+            WriteCode = WriteCurve
+        },
+        new()
+        {
+            Name = "Closed curve",
+            SizeName = nameof(CurveGeometry3D.Diameter),
+            MaximumSize = MaximumDiameter,
+            SizeStep = 5,
+            MaximumWidth = 320,
+            Create = static size => GeometrySamples.ClosedCurve with { Diameter = size },
+            WriteCode = WriteCurve
+        },
+        new()
+        {
+            Name = "Point",
+            SizeName = nameof(PointGeometry3D.AxisLength),
+            MaximumSize = 1,
+            SizeStep = 0.01,
+            MaximumWidth = 200,
+            Create = static size => new PointGeometry3D { AxisLength = size },
+            WriteCode = static size => $"new PointGeometry3D {{ AxisLength = {size} }}"
+        }
     ];
 
     /// <summary>
@@ -50,7 +113,7 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     public IReadOnlyList<GeometryPicture> Geometries { get; } =
     [
         new("Box", GeometrySamples.CreateBox(height: 2_000)),
-        new("Long box", new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(100, 30000, 100))),
+        new("Long box", new BoxGeometry3D { Minimum = new Vector3D(0, 0, 0), Maximum = new Vector3D(100, 30000, 100) }),
         new("Box without a height", GeometrySamples.CreateBox(height: 0)),
         new("Face", GeometrySamples.Face),
         new("Mesh", GeometrySamples.Terrain),
@@ -148,7 +211,7 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     public string Xaml => XamlSnippet.WriteElement("inspection:GeometryView",
     [
         XamlSnippet.Attribute("Width", Width, double.NaN),
-        XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN),
+        XamlSnippet.Attribute("Height", PictureSizes.ShapeHeight, double.NaN),
         ("Geometry", "{Binding Geometry}"),
         ("Frame", "{Binding Frame}"),
         ("SurfaceColor", IsSurfaceVisible || IsPoint ? null : "{x:Null}"),
@@ -172,10 +235,10 @@ public sealed partial class GeometryViewViewModel : ObservableObject
 
         // The slider rounds its value to the step and limits it to the range: the step changes first and the size last
         SizeStep = value.SizeStep;
-        MaximumSize = value.LargestSize;
+        MaximumSize = value.MaximumSize;
         Size = sizeRatio * MaximumSize;
 
-        MaximumWidth = value.LargestWidth;
+        MaximumWidth = value.MaximumWidth;
         Width = MaximumWidth;
     }
 
@@ -188,7 +251,7 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     {
         return XamlSnippet.WriteElement("inspection:GeometryView",
         [
-            XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN),
+            XamlSnippet.Attribute("Height", PictureSizes.ShapeHeight, double.NaN),
             ("Geometry", "{Binding Geometry}"),
             ("SurfaceColor", picture.IsSurfaceVisible ? null : "{x:Null}"),
             XamlSnippet.Attribute("ArePlanesVisible", picture.ArePlanesVisible, defaultValue: true)
@@ -208,18 +271,46 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     /// <summary>
     ///     Represents a kind of a geometry with one variable size.
     /// </summary>
-    /// <param name="Name">The name in the list of the kinds.</param>
-    /// <param name="SizeName">The name of the size.</param>
-    /// <param name="LargestSize">The size that fills the picture.</param>
-    /// <param name="SizeStep">The step between two sizes.</param>
-    /// <param name="LargestWidth">The width in pixels from which the height of the picture limits the scale, as a multiple of 10 up to the narrowest example area.</param>
-    /// <param name="Create">A function that creates the geometry with a size.</param>
-    /// <param name="WriteCode">A function that writes the C# of the geometry with a size.</param>
-    public sealed record GeometryKind(string Name, string SizeName, double LargestSize, double SizeStep, double LargestWidth, Func<double, Geometry3D> Create, Func<string, string> WriteCode)
+    public sealed record GeometryKind
     {
+        /// <summary>
+        ///     Gets or initializes the name in the list of the kinds.
+        /// </summary>
+        public required string Name { get; init; }
+
+        /// <summary>
+        ///     Gets or initializes the name of the size.
+        /// </summary>
+        public required string SizeName { get; init; }
+
+        /// <summary>
+        ///     Gets or initializes the size that fills the picture.
+        /// </summary>
+        public required double MaximumSize { get; init; }
+
+        /// <summary>
+        ///     Gets or initializes the step between two sizes.
+        /// </summary>
+        public required double SizeStep { get; init; }
+
+        /// <summary>
+        ///     Gets or initializes the width in pixels from which the height of the picture limits the scale, as a multiple of 10 up to the narrowest example area.
+        /// </summary>
+        public required double MaximumWidth { get; init; }
+
+        /// <summary>
+        ///     Gets or initializes a function that creates the geometry with a size.
+        /// </summary>
+        public required Func<double, Geometry3D> Create { get; init; }
+
+        /// <summary>
+        ///     Gets or initializes a function that writes the C# of the geometry with a size.
+        /// </summary>
+        public required Func<string, string> WriteCode { get; init; }
+
         /// <summary>
         ///     Gets the distance between two tick marks of the size: a tenth of the largest size.
         /// </summary>
-        public double TickFrequency => LargestSize / 10;
+        public double TickFrequency => MaximumSize / 10;
     }
 }

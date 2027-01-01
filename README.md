@@ -148,7 +148,7 @@ dotnet add package LookupFoundation.UI.Avalonia.Inspection
 A view model creates a value, and a `ContentControl` shows it:
 
 ```csharp
-Value = new QuantityValue("5000", "mm");
+Value = new QuantityValue { Number = "5000", Unit = "mm" };
 ```
 
 ```xml

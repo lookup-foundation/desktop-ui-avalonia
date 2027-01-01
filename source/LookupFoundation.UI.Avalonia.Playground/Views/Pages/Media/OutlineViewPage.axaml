@@ -24,7 +24,7 @@
                 CSharpCode="{Binding Code}">
                 <inspection:OutlineView
                     Width="{Binding Width}"
-                    Height="{x:Static media:PictureOptions.ShapeHeight}"
+                    Height="{x:Static media:PictureSizes.ShapeHeight}"
                     UseLayoutRounding="False"
                     Loops="{Binding Loops}" />
                 <controls:ControlExample.Options>
@@ -43,7 +43,7 @@
                             Value="{Binding OpeningCount}" />
                         <controls:OptionSlider
                             Header="Width"
-                            Minimum="{x:Static media:PictureOptions.MinimumShapeWidth}"
+                            Minimum="{x:Static media:PictureSizes.MinimumShapeWidth}"
                             Maximum="{x:Static media:OutlineViewViewModel.MaximumWidth}"
                             SmallChange="2"
                             TickFrequency="20"
@@ -60,7 +60,7 @@
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <ui:AdaptiveGrid
-                                MinItemWidth="{x:Static media:PictureOptions.MinimumWidth}"
+                                MinItemWidth="{x:Static media:PictureSizes.MinimumWidth}"
                                 ColumnSpacing="16"
                                 RowSpacing="16" />
                         </ItemsPanelTemplate>
@@ -68,7 +68,7 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="sampleData:OutlinePicture">
                             <StackPanel Spacing="8">
-                                <inspection:OutlineView Height="{x:Static media:PictureOptions.ShapeHeight}" Loops="{Binding Loops}" />
+                                <inspection:OutlineView Height="{x:Static media:PictureSizes.ShapeHeight}" Loops="{Binding Loops}" />
                                 <TextBlock
                                     HorizontalAlignment="Center"
                                     Text="{Binding Name}"

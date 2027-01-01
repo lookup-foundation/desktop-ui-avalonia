@@ -48,7 +48,7 @@ internal sealed class ValueTemplateDictionary : ResourceDictionary
             ErrorValue => ErrorKey,
             LinkValue => LinkKey,
             TextValue { Text.Length: 0 } => EmptyTextKey,
-            TextValue { HasMoreLines: true } => LinesKey,
+            TextValue { HasHiddenLines: true } => LinesKey,
             TextValue => TextKey,
             PathValue => PathKey,
             ColorValue => ColorKey,

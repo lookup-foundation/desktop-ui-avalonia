@@ -4,7 +4,7 @@ namespace LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Media;
 ///     Contains the sizes of the pictures in the examples.
 /// </summary>
 [PublicAPI]
-public static class PictureOptions
+public static class PictureSizes
 {
     /// <summary>
     ///     The smallest width of a picture in pixels.

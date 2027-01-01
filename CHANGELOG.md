@@ -20,6 +20,7 @@
 - `KeyVisual` shows a key of a shortcut, for example `Ctrl` or `F7`.
   `RenderKeyAsGlyph` shows a symbol in place of the name of an arrow, Enter, Backspace, Shift, or the Windows key.
   A screen reader reads the symbol as words, for example "Left arrow".
+  The keys `KeyVisualLeftArrowName`, `KeyVisualRightArrowName`, `KeyVisualUpArrowName`, `KeyVisualDownArrowName`, `KeyVisualEnterName`, `KeyVisualBackspaceName`, `KeyVisualShiftName`, and `KeyVisualWindowsName` set the words.
   The keys `KeyVisualMinWidth`, `KeyVisualMinHeight`, `KeyVisualPadding`, `KeyVisualGlyphPadding`, and `KeyVisualGlyphSize` set its sizes.
 - `LookupFoundation.UI.Avalonia.Charts` draws the columns and the bars of ProCharts 12.2.0.1 in the colors, the font, and the density of the theme.
   A click on a column or a bar, or Enter on the focused one, raises `ItemClicked` of `ProChartView`.
@@ -101,6 +102,8 @@
 - `FooterItemsSource` of a `NavigationMenu` lists the sections at the bottom of the menu.
   The other sections scroll above them.
 - The arrow keys move the focus in a `NavigationMenu`.
+  Enter or Space opens the focused section.
+  An arrow key opened the next section and closed a drawer over the content.
 - The key `NavigationMenuChevronMargin` is removed.
   The key `NavigationMenuItemContentMargin` sets the margin of an entry without a chevron.
 - The key `SettingsGroupDescriptionFontSize` is removed.
@@ -109,12 +112,25 @@
   The previous backgrounds were visible until a child changed.
 - A window with 200 controls of the library opens in 39 milliseconds.
   It took 48 milliseconds.
+- `QuantityValue`, `ErrorValue`, `VectorValue`, `StateValue`, `LinkValue`, and `BoxGeometry3D` of `LookupFoundation.UI.Avalonia.Inspection` have required properties and no constructor with parameters.
+  Replace `new QuantityValue("3000", "mm")` with `new QuantityValue { Number = "3000", Unit = "mm" }`.
+  Replace `new ErrorValue("TimeoutException", "No response")` with `new ErrorValue { Type = "TimeoutException", Message = "No response" }`.
+  Replace `new VectorValue("0", "0", "1")` with `new VectorValue { X = "0", Y = "0", Z = "1" }`.
+  Replace `new StateValue("Not evaluated", "No access")` with `new StateValue { State = "Not evaluated", Reason = "No access" }`.
+  Replace `new LinkValue("Entrance door", "Product", command)` with `new LinkValue { Name = "Entrance door", Detail = "Product", Command = command }`.
+  `Reason` and `Detail` are optional.
+  Replace `new BoxGeometry3D(minimum, maximum)` with `new BoxGeometry3D { Minimum = minimum, Maximum = maximum }`.
+- `MarkdownSample`, `GeometryViewViewModel.GeometryKind`, and `ValueTemplatesViewModel.ValueExample` of `LookupFoundation.UI.Avalonia.Playground` have required properties with the names of the previous constructor parameters.
+- `TextValue.MoreLineCount` of `LookupFoundation.UI.Avalonia.Inspection` is `TextValue.HiddenLineCount`.
+  The key `TextValueOneMoreLineFormat` is `TextValueOneHiddenLineFormat`, and the key `TextValueMoreLinesFormat` is `TextValueHiddenLinesFormat`.
+- The parameter in the constructor of `ContentDialog` has the type `ContentPresenter`.
+  It had the type `ContentPresenter?`, although `null` caused an exception.
+- Public names of `LookupFoundation.UI.Avalonia.Playground` have the same terms as the library:
+  `PictureOptions` is `PictureSizes`, `LargestSize` and `LargestWidth` of `GeometryViewViewModel.GeometryKind` are `MaximumSize` and `MaximumWidth`, and `ChooseListStyleCommand` of `SplitButtonViewModel` is `SelectListStyleCommand`.
 - `Title` of `PlaygroundViewModel` is the title of a gallery.
   The window, the taskbar, and the home page show it.
 - `OptionSlider` of `LookupFoundation.UI.Avalonia.Playground` is a slider for the options of a `ControlExample`.
   It shows the name and the value of the option above the slider and tick marks below it.
-  Enter or Space opens the focused section.
-  An arrow key opened the next section and closed a drawer over the content.
 - A text box has the border of a combo box, without the dark line at the bottom.
 - A focused text box has an even neutral border of 1 pixel, without the line in the accent color.
 - The auto-complete box, the numeric up-down, the button spinner, the calendar date picker, and the editable combo box draw their focus in the same way.

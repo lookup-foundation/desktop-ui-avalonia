@@ -84,7 +84,7 @@ public sealed partial class DirectionViewViewModel : ObservableObject
         return XamlSnippet.WriteElement("inspection:DirectionView",
         [
             XamlSnippet.Attribute("Width", width, double.NaN),
-            XamlSnippet.Attribute("Height", PictureOptions.LowHeight, double.NaN),
+            XamlSnippet.Attribute("Height", PictureSizes.LowHeight, double.NaN),
             ("Direction", string.Create(CultureInfo.InvariantCulture, $"{direction.X}, {direction.Y}, {direction.Z}"))
         ]);
     }

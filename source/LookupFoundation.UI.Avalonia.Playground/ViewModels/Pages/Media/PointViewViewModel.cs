@@ -116,7 +116,7 @@ public sealed partial class PointViewViewModel : ObservableObject
         return XamlSnippet.WriteElement("inspection:PointView",
         [
             XamlSnippet.Attribute("Width", width, double.NaN),
-            XamlSnippet.Attribute("Height", PictureOptions.LowHeight, double.NaN),
+            XamlSnippet.Attribute("Height", PictureSizes.LowHeight, double.NaN),
             ("Point", string.Create(CultureInfo.InvariantCulture, $"{point.X}, {point.Y}, {point.Z}")),
             ("XText", xText),
             ("YText", yText),
