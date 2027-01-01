@@ -31,16 +31,11 @@ public sealed partial class SegmentedViewModel : ObservableObject
     private static readonly (string Name, string Symbol)[] Layouts = [("List", "TextBulletListLtr"), ("Grid", "Grid"), ("Board", "Board")];
 
     /// <summary>
-    ///     Gets the XAML of the example whose segments have an equal width.
+    ///     Gets the XAML of the example whose segments share the whole width.
     /// </summary>
-    public static string EqualWidthXaml { get; } = XamlSnippet.WriteElement("ui:Segmented",
+    public static string StretchedXaml { get; } = XamlSnippet.WriteElement("ui:Segmented",
         [("HorizontalAlignment", "Stretch")],
-        [
-            XamlSnippet.WriteElement("ui:Segmented.ItemsPanel", [],
-                XamlSnippet.WriteElement("ItemsPanelTemplate", [],
-                    XamlSnippet.WriteElement("ui:EqualPanel", [("Spacing", "{DynamicResource SegmentedItemSpacing}")]))),
-            .. Periods.Select(period => XamlSnippet.WriteElement("ui:SegmentedItem", [("Content", period)]))
-        ]);
+        Periods.Select(period => XamlSnippet.WriteElement("ui:SegmentedItem", [("Content", period)])));
 
     /// <summary>
     ///     Gets the XAML of the example whose segments come from a list.

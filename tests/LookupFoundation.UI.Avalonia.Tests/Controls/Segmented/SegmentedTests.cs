@@ -398,11 +398,12 @@ public sealed class SegmentedTests
     [Test]
     [Arguments(HorizontalAlignment.Stretch, 300d)]
     [Arguments(HorizontalAlignment.Left, 0d)]
-    public async Task Arrange_SegmentsOfDifferentLengths_TakeTheWidthsOfTheirLabels(HorizontalAlignment alignment, double width)
+    public async Task Arrange_StackPanelAsTheItemsPanel_GivesEachSegmentTheWidthOfItsLabel(HorizontalAlignment alignment, double width)
     {
         // Arrange
         var segmented = CreateSegmentsOfDifferentLengths();
         segmented.HorizontalAlignment = alignment;
+        segmented.ItemsPanel = CreateStackPanelTemplate();
 
         if (width > 0)
         {
@@ -444,19 +445,31 @@ public sealed class SegmentedTests
     }
 
     [Test]
-    [Arguments(HorizontalAlignment.Stretch, 300d)]
-    [Arguments(HorizontalAlignment.Left, 0d)]
-    public async Task Arrange_EqualPanelAsTheItemsPanel_GivesTheSegmentsEqualWidths(HorizontalAlignment alignment, double width)
+    public async Task Arrange_SegmentsOfDifferentLengths_TakeTheWidthOfTheLongestLabel()
     {
         // Arrange
         var segmented = CreateSegmentsOfDifferentLengths();
-        segmented.HorizontalAlignment = alignment;
-        segmented.ItemsPanel = new FuncTemplate<Panel?>(() => new EqualPanel { HorizontalAlignment = alignment, Spacing = 2 });
 
-        if (width > 0)
+        // Act
+        using var window = ControlWindow.Show(segmented);
+
+        // Assert
+        var first = (SegmentedItem)segmented.ContainerFromIndex(0)!;
+        var second = (SegmentedItem)segmented.ContainerFromIndex(1)!;
+        using (Assert.Multiple())
         {
-            segmented.Width = width;
+            await Assert.That(first.Bounds.Width).IsEqualTo(second.Bounds.Width);
+            await Assert.That(second.Bounds.Width).IsEqualTo(FindLabel(second).Bounds.Width + 24).Because("a segment pads its label with 12 pixels on each side");
+            await Assert.That(second.Bounds.Left - first.Bounds.Right).IsEqualTo(2);
         }
+    }
+
+    [Test]
+    public async Task Arrange_StretchedControl_SharesTheCompleteWidthBetweenTheSegments()
+    {
+        // Arrange
+        var segmented = CreateSegmentsOfDifferentLengths();
+        segmented.HorizontalAlignment = HorizontalAlignment.Stretch;
 
         // Act
         using var window = ControlWindow.Show(segmented);
@@ -464,21 +477,55 @@ public sealed class SegmentedTests
         // Assert
         var first = segmented.ContainerFromIndex(0)!;
         var second = segmented.ContainerFromIndex(1)!;
-        await Assert.That(first.Bounds.Width).IsEqualTo(second.Bounds.Width);
+        using (Assert.Multiple())
+        {
+            await Assert.That(segmented.Bounds.Width).IsEqualTo(window.Window.ClientSize.Width);
+            await Assert.That(first.Bounds.Width).IsEqualTo(second.Bounds.Width);
+            await Assert.That(FindMarginsAround(segmented, first, second).Right).IsEqualTo(FindMarginsAround(segmented, first, second).Left);
+        }
+    }
+
+    [Test]
+    [Arguments(VerticalAlignment.Center, false)]
+    [Arguments(VerticalAlignment.Stretch, true)]
+    public async Task Arrange_VerticalSegmentsOfDifferentHeights_ShareTheHeightOnlyInAStretchedControl(VerticalAlignment alignment, bool isStretched)
+    {
+        // Arrange
+        var segmented = CreateSegmentsOfDifferentLengths();
+        segmented.Orientation = Orientation.Vertical;
+        segmented.VerticalAlignment = alignment;
+        ((SegmentedItem)segmented.Items[1]!).Icon = new SymbolIcon { Symbol = Symbol.Folder };
+
+        // Act
+        using var window = ControlWindow.Show(segmented);
+
+        // Assert
+        var first = segmented.ContainerFromIndex(0)!;
+        var second = segmented.ContainerFromIndex(1)!;
+        var margins = FindMarginsAround(segmented, first, second);
+        using (Assert.Multiple())
+        {
+            await Assert.That(first.Bounds.Height).IsEqualTo(second.Bounds.Height);
+            await Assert.That(second.Bounds.Top - first.Bounds.Bottom).IsEqualTo(2);
+            await Assert.That(margins.Bottom).IsEqualTo(margins.Top);
+            await Assert.That(segmented.Bounds.Height == window.Window.ClientSize.Height).IsEqualTo(isStretched);
+            await Assert.That(second.Bounds.Height > second.DesiredSize.Height).IsEqualTo(isStretched);
+        }
     }
 
     [Test]
     [Arguments(0d)]
     [Arguments(5d)]
-    public async Task Arrange_EqualPanelInAPlaceThatFitsEveryText_ShowsEveryTextInFull(double unusedLength)
+    public async Task Arrange_PlaceThatFitsEveryText_ShowsEveryTextInFull(double unusedLength)
     {
         // Arrange
         var segmented = CreateSegmentsOfDifferentLengths();
+        segmented.ItemsPanel = CreateStackPanelTemplate();
         using var window = ControlWindow.Show(segmented);
         var neededWidth = segmented.Bounds.Width;
 
         // Act
-        segmented.ItemsPanel = new FuncTemplate<Panel?>(() => new EqualPanel { Spacing = 2 });
+        segmented.ClearValue(ItemsControl.ItemsPanelProperty);
         segmented.Width = neededWidth + unusedLength;
         Dispatcher.UIThread.RunJobs();
 
@@ -493,11 +540,10 @@ public sealed class SegmentedTests
     }
 
     [Test]
-    public async Task ArrowKey_EqualPanelWithSegmentsOfDifferentWidths_SelectsTheNeighbor()
+    public async Task ArrowKey_SegmentsOfDifferentWidths_SelectsTheNeighbor()
     {
         // Arrange
         var segmented = CreateSegmentsOfDifferentLengths();
-        segmented.ItemsPanel = new FuncTemplate<Panel?>(() => new EqualPanel { Spacing = 2 });
         segmented.Width = 200;
         segmented.SelectedIndex = 0;
         using var window = ControlWindow.Show(segmented);
@@ -578,17 +624,21 @@ public sealed class SegmentedTests
         // Assert
         var first = segmented.ContainerFromIndex(0)!;
         var second = segmented.ContainerFromIndex(1)!;
+        var paddings = segmented.GetRealizedContainers().Cast<SegmentedItem>().Select(MeasurePadding).ToList();
         using (Assert.Multiple())
         {
             await Assert.That(first.TranslatePoint(point: default, segmented)).IsEqualTo(new Point(2, 2)).Because("the padding places a segment 2 pixels inside the edge of the control");
             await Assert.That(second.Bounds.Left - first.Bounds.Right).IsEqualTo(2);
-            foreach (var segment in segmented.GetRealizedContainers().Cast<SegmentedItem>())
-            {
-                var label = FindLabel(segment);
-                var labelStart = label.TranslatePoint(point: default, segment)!.Value.X;
-                await Assert.That(labelStart).IsEqualTo(12).Because("every segment pads its label with 12 pixels on each side");
-                await Assert.That(segment.Bounds.Width - labelStart - label.Bounds.Width).IsEqualTo(12);
-            }
+            await Assert.That(paddings.Min(padding => padding.Start)).IsEqualTo(12).Because("the segment with the longest label pads it with 12 pixels on each side");
+            await Assert.That(paddings).All(padding => Math.Abs(padding.Start - padding.End) <= 1).Because("a shorter label is in the middle of its segment");
+        }
+
+        static (double Start, double End) MeasurePadding(SegmentedItem segment)
+        {
+            var label = FindLabel(segment);
+            var start = label.TranslatePoint(point: default, segment)!.Value.X;
+
+            return (start, segment.Bounds.Width - start - label.Bounds.Width);
         }
     }
 
@@ -748,6 +798,7 @@ public sealed class SegmentedTests
     {
         // Arrange
         var segmented = CreateSegmentsOfDifferentLengths();
+        segmented.ItemsPanel = CreateStackPanelTemplate();
         var easing = new ControlledEasing();
         var sourceIndex = 1 - targetIndex;
         segmented.SelectedIndex = sourceIndex;
@@ -1133,6 +1184,22 @@ public sealed class SegmentedTests
     ///     Creates a style that sets the panel of each segmented control.
     /// </summary>
     /// <remarks>A control without a logical parent has no styles of the window, and its panel changes to the default panel.</remarks>
+    private static FuncTemplate<Panel?> CreateStackPanelTemplate()
+    {
+        return new FuncTemplate<Panel?>(static () => new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2 });
+    }
+
+    /// <summary>
+    ///     Measures the space between the edges of the control and its first and last segment.
+    /// </summary>
+    private static Thickness FindMarginsAround(Segmented segmented, Control first, Control last)
+    {
+        var start = first.TranslatePoint(point: default, segmented)!.Value;
+        var end = last.TranslatePoint(new Point(last.Bounds.Width, last.Bounds.Height), segmented)!.Value;
+
+        return new Thickness(start.X, start.Y, segmented.Bounds.Width - end.X, segmented.Bounds.Height - end.Y);
+    }
+
     private static Style CreateEqualPanelStyle()
     {
         return new Style(static selector => selector.OfType<Segmented>())

@@ -34,9 +34,13 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///         The first segment is selected until a person or a binding selects another.
 ///     </para>
 ///     <para>
-///         Each segment is as wide as its content.
-///         The default <see cref="ItemsControl.ItemsPanel" /> is a <see cref="StackPanel" /> along <see cref="Orientation" />.
-///         To give every segment the same size in a sufficient space, set <see cref="ItemsControl.ItemsPanel" /> to an <see cref="EqualPanel" />.
+///         Every segment has the length of the longest one.
+///         In a control that stretches along <see cref="Orientation" />, the segments share the complete length.
+///         If the length is too short, the longest segments shrink first.
+///     </para>
+///     <para>
+///         The default <see cref="ItemsControl.ItemsPanel" /> is an <see cref="EqualPanel" /> along <see cref="Orientation" />.
+///         To give each segment the length of its content, set <see cref="ItemsControl.ItemsPanel" /> to a <see cref="StackPanel" />.
 ///         The arrow keys work only with a panel that implements <see cref="INavigableContainer" />.
 ///     </para>
 ///     <para>

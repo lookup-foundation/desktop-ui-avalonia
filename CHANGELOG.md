@@ -36,6 +36,7 @@
   A narrow toolbar shows a button in place of the text box.
   The button opens the search over the complete width of the toolbar.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
+  The segments have equal widths, and a stretched control shares its complete width between them.
 - `Skeleton` is a gray bar that pulses while a value loads.
   The bar appears after 300 milliseconds.
 - `SettingsCard.WrapThreshold` and `SettingsCard.WrapNoIconThreshold` change the widths below which a card moves its content under the header and hides its icon.
