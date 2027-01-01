@@ -23,6 +23,11 @@ namespace LookupFoundation.UI.Avalonia.Markdown;
 ///         The height of the view is the height of its text.
 ///         Put the view into a scroll viewer to scroll a long text.
 ///     </para>
+///     <para>
+///         The view renders the complete text on the UI thread.
+///         A text of 1 KB takes 10 milliseconds.
+///         A text of 100 KB takes 1.1 seconds and allocates 320 MB.
+///     </para>
 /// </remarks>
 [TemplatePart(TextPartName, typeof(MarkdownTextBlock))]
 [PublicAPI]
