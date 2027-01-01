@@ -39,9 +39,9 @@ public sealed partial class GeometryViewViewModel : ObservableObject
         {
             Name = "Box",
             SizeName = "Height",
-            LargestSize = 4_000,
+            MaximumSize = 4_000,
             SizeStep = 50,
-            LargestWidth = 180,
+            MaximumWidth = 180,
             Create = static size => GeometrySamples.CreateBox(size),
             WriteCode = static size => $"new BoxGeometry3D {{ Minimum = new Vector3D(0, 0, 0), Maximum = new Vector3D(4000, 3000, {size}) }}"
         },
@@ -49,9 +49,9 @@ public sealed partial class GeometryViewViewModel : ObservableObject
         {
             Name = "Face",
             SizeName = nameof(MeshGeometry3D.Extrusion),
-            LargestSize = 600,
+            MaximumSize = 600,
             SizeStep = 10,
-            LargestWidth = 190,
+            MaximumWidth = 190,
             Create = static size => GeometrySamples.Face with { Extrusion = size },
             WriteCode = WriteMesh
         },
@@ -59,9 +59,9 @@ public sealed partial class GeometryViewViewModel : ObservableObject
         {
             Name = "Mesh",
             SizeName = nameof(MeshGeometry3D.Extrusion),
-            LargestSize = 150,
+            MaximumSize = 150,
             SizeStep = 5,
-            LargestWidth = 310,
+            MaximumWidth = 310,
             Create = static size => GeometrySamples.Terrain with { Extrusion = size },
             WriteCode = WriteMesh
         },
@@ -69,9 +69,9 @@ public sealed partial class GeometryViewViewModel : ObservableObject
         {
             Name = "Solid",
             SizeName = nameof(SolidGeometry3D.Scale),
-            LargestSize = 1,
+            MaximumSize = 1,
             SizeStep = 0.01,
-            LargestWidth = 190,
+            MaximumWidth = 190,
             Create = static size => GeometrySamples.Beam with { Scale = size },
             WriteCode = static size => $"new SolidGeometry3D(positions, triangleIndices, edges) {{ Scale = {size} }}"
         },
@@ -79,9 +79,9 @@ public sealed partial class GeometryViewViewModel : ObservableObject
         {
             Name = "Curve",
             SizeName = nameof(CurveGeometry3D.Diameter),
-            LargestSize = MaximumDiameter,
+            MaximumSize = MaximumDiameter,
             SizeStep = 5,
-            LargestWidth = 440,
+            MaximumWidth = 440,
             Create = static size => GeometrySamples.Curve with { Diameter = size },
             WriteCode = WriteCurve
         },
@@ -89,9 +89,9 @@ public sealed partial class GeometryViewViewModel : ObservableObject
         {
             Name = "Closed curve",
             SizeName = nameof(CurveGeometry3D.Diameter),
-            LargestSize = MaximumDiameter,
+            MaximumSize = MaximumDiameter,
             SizeStep = 5,
-            LargestWidth = 320,
+            MaximumWidth = 320,
             Create = static size => GeometrySamples.ClosedCurve with { Diameter = size },
             WriteCode = WriteCurve
         },
@@ -99,9 +99,9 @@ public sealed partial class GeometryViewViewModel : ObservableObject
         {
             Name = "Point",
             SizeName = nameof(PointGeometry3D.AxisLength),
-            LargestSize = 1,
+            MaximumSize = 1,
             SizeStep = 0.01,
-            LargestWidth = 200,
+            MaximumWidth = 200,
             Create = static size => new PointGeometry3D { AxisLength = size },
             WriteCode = static size => $"new PointGeometry3D {{ AxisLength = {size} }}"
         }
@@ -211,7 +211,7 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     public string Xaml => XamlSnippet.WriteElement("inspection:GeometryView",
     [
         XamlSnippet.Attribute("Width", Width, double.NaN),
-        XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN),
+        XamlSnippet.Attribute("Height", PictureSizes.ShapeHeight, double.NaN),
         ("Geometry", "{Binding Geometry}"),
         ("Frame", "{Binding Frame}"),
         ("SurfaceColor", IsSurfaceVisible || IsPoint ? null : "{x:Null}"),
@@ -235,10 +235,10 @@ public sealed partial class GeometryViewViewModel : ObservableObject
 
         // The slider rounds its value to the step and limits it to the range: the step changes first and the size last
         SizeStep = value.SizeStep;
-        MaximumSize = value.LargestSize;
+        MaximumSize = value.MaximumSize;
         Size = sizeRatio * MaximumSize;
 
-        MaximumWidth = value.LargestWidth;
+        MaximumWidth = value.MaximumWidth;
         Width = MaximumWidth;
     }
 
@@ -251,7 +251,7 @@ public sealed partial class GeometryViewViewModel : ObservableObject
     {
         return XamlSnippet.WriteElement("inspection:GeometryView",
         [
-            XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN),
+            XamlSnippet.Attribute("Height", PictureSizes.ShapeHeight, double.NaN),
             ("Geometry", "{Binding Geometry}"),
             ("SurfaceColor", picture.IsSurfaceVisible ? null : "{x:Null}"),
             XamlSnippet.Attribute("ArePlanesVisible", picture.ArePlanesVisible, defaultValue: true)
@@ -286,7 +286,7 @@ public sealed partial class GeometryViewViewModel : ObservableObject
         /// <summary>
         ///     Gets or initializes the size that fills the picture.
         /// </summary>
-        public required double LargestSize { get; init; }
+        public required double MaximumSize { get; init; }
 
         /// <summary>
         ///     Gets or initializes the step between two sizes.
@@ -296,7 +296,7 @@ public sealed partial class GeometryViewViewModel : ObservableObject
         /// <summary>
         ///     Gets or initializes the width in pixels from which the height of the picture limits the scale, as a multiple of 10 up to the narrowest example area.
         /// </summary>
-        public required double LargestWidth { get; init; }
+        public required double MaximumWidth { get; init; }
 
         /// <summary>
         ///     Gets or initializes a function that creates the geometry with a size.
@@ -311,6 +311,6 @@ public sealed partial class GeometryViewViewModel : ObservableObject
         /// <summary>
         ///     Gets the distance between two tick marks of the size: a tenth of the largest size.
         /// </summary>
-        public double TickFrequency => LargestSize / 10;
+        public double TickFrequency => MaximumSize / 10;
     }
 }

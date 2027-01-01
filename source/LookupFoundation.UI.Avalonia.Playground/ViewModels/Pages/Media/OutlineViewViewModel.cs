@@ -95,7 +95,7 @@ public sealed partial class OutlineViewViewModel : ObservableObject
     public string Xaml => XamlSnippet.WriteElement("inspection:OutlineView",
     [
         XamlSnippet.Attribute("Width", Width, double.NaN),
-        XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN),
+        XamlSnippet.Attribute("Height", PictureSizes.ShapeHeight, double.NaN),
         ("Loops", "{Binding Loops}")
     ]);
 
@@ -107,7 +107,7 @@ public sealed partial class OutlineViewViewModel : ObservableObject
     /// <summary>
     ///     Gets the XAML of the loops beside each other.
     /// </summary>
-    public string OutlinesXaml { get; } = XamlSnippet.WriteElement("inspection:OutlineView", [XamlSnippet.Attribute("Height", PictureOptions.ShapeHeight, double.NaN), ("Loops", "{Binding Loops}")]);
+    public string OutlinesXaml { get; } = XamlSnippet.WriteElement("inspection:OutlineView", [XamlSnippet.Attribute("Height", PictureSizes.ShapeHeight, double.NaN), ("Loops", "{Binding Loops}")]);
 
     private static OutlineLoop CreatePolygon(int cornerCount)
     {

@@ -87,7 +87,7 @@
                                 <MenuFlyout>
                                     <MenuItem
                                         Header="Bullets"
-                                        Command="{Binding ChooseListStyleCommand}"
+                                        Command="{Binding SelectListStyleCommand}"
                                         CommandParameter="{x:Static basicInput:SplitButtonViewModel.BulletStyle}">
                                         <MenuItem.Icon>
                                             <ui:SymbolIcon Symbol="TextBulletListLtr" />
@@ -95,7 +95,7 @@
                                     </MenuItem>
                                     <MenuItem
                                         Header="Numbers"
-                                        Command="{Binding ChooseListStyleCommand}"
+                                        Command="{Binding SelectListStyleCommand}"
                                         CommandParameter="{x:Static basicInput:SplitButtonViewModel.NumberStyle}">
                                         <MenuItem.Icon>
                                             <ui:SymbolIcon Symbol="TextNumberListLtr" />

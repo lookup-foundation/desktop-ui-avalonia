@@ -119,6 +119,8 @@
 - `TextValue.MoreLineCount` of `LookupFoundation.UI.Avalonia.Inspection` is `TextValue.HiddenLineCount`.
 - The parameter in the constructor of `ContentDialog` has the type `ContentPresenter`.
   It had the type `ContentPresenter?`, although `null` caused an exception.
+- Public names of `LookupFoundation.UI.Avalonia.Playground` have the same terms as the library:
+  `PictureOptions` is `PictureSizes`, `LargestSize` and `LargestWidth` of `GeometryViewViewModel.GeometryKind` are `MaximumSize` and `MaximumWidth`, and `ChooseListStyleCommand` of `SplitButtonViewModel` is `SelectListStyleCommand`.
 - `Title` of `PlaygroundViewModel` is the title of a gallery.
   The window, the taskbar, and the home page show it.
 - `OptionSlider` of `LookupFoundation.UI.Avalonia.Playground` is a slider for the options of a `ControlExample`.

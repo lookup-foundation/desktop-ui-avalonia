@@ -181,7 +181,7 @@ public sealed partial class SplitButtonViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void ChooseListStyle(string style)
+    private void SelectListStyle(string style)
     {
         ListStyle = style;
         IsListOn = true;
@@ -192,7 +192,7 @@ public sealed partial class SplitButtonViewModel : ObservableObject
         return XamlSnippet.WriteElement("MenuItem",
             [
                 ("Header", style),
-                ("Command", "{Binding ChooseListStyleCommand}"),
+                ("Command", "{Binding SelectListStyleCommand}"),
                 ("CommandParameter", style)
             ],
             XamlSnippet.WriteElement("MenuItem.Icon", [], XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", symbol)])));

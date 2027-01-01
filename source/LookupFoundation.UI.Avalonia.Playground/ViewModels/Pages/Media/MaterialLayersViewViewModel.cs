@@ -96,7 +96,7 @@ public sealed partial class MaterialLayersViewViewModel : ObservableObject
     public string Xaml => XamlSnippet.WriteElement("inspection:MaterialLayersView",
     [
         XamlSnippet.Attribute("Width", Width, double.NaN),
-        XamlSnippet.Attribute("Height", PictureOptions.LowHeight, double.NaN),
+        XamlSnippet.Attribute("Height", PictureSizes.LowHeight, double.NaN),
         ("Layers", "{Binding Layers}"),
         ("StartText", "Outside"),
         ("EndText", "Inside"),
@@ -111,7 +111,7 @@ public sealed partial class MaterialLayersViewViewModel : ObservableObject
     /// <summary>
     ///     Gets the XAML of the layers beside each other.
     /// </summary>
-    public string StructuresXaml { get; } = XamlSnippet.WriteElement("inspection:MaterialLayersView", [XamlSnippet.Attribute("Height", PictureOptions.LowHeight, double.NaN), ("Layers", "{Binding Layers}")]);
+    public string StructuresXaml { get; } = XamlSnippet.WriteElement("inspection:MaterialLayersView", [XamlSnippet.Attribute("Height", PictureSizes.LowHeight, double.NaN), ("Layers", "{Binding Layers}")]);
 
     private static MaterialLayer[] CreateLayers(int count)
     {
