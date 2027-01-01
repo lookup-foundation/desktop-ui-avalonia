@@ -115,6 +115,7 @@
   Its margin and the spacing of the panel were visible.
 - The sort icon of a `DataGrid` column is in the place that `VerticalContentAlignment` of its header sets.
   It was always in the vertical center of the header.
+  A header has the same height with and without the icon.
 - A child of an `EqualPanel` that needs more than the equal share takes the length that it needs if all children fit together.
   The panel cut the child, for example the longest text of a `Segmented`.
 - In a narrow `EqualPanel`, a child fits its content into the length that it receives: a picture scales, and a text wraps or ends with an ellipsis.
