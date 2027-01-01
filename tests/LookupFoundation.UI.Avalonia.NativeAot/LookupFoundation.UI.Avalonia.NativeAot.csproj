@@ -8,12 +8,15 @@
     </PropertyGroup>
 
     <!--
-        TreeDataGrid reads the interfaces of an ItemsSource collection with reflection.
-        The application sets the Model property, which doesn't run this code.
+        TreeDataGrid reads the interfaces of an ItemsSource collection and the members of a SortMemberPath with reflection.
+        The application sets the Model property and no path, which doesn't run this code.
+        A warning of any other assembly fails the build.
     -->
-    <PropertyGroup>
-        <WarningsNotAsErrors>$(WarningsNotAsErrors);IL2075</WarningsNotAsErrors>
-    </PropertyGroup>
+    <ItemGroup>
+        <IlcArg Include="--singlewarnassembly:TreeDataGrid.A"/>
+        <IlcArg Include="--singlewarnassembly:TreeDataGrid.Abstractions"/>
+        <IlcArg Include="--nowarn:IL2104,IL3053"/>
+    </ItemGroup>
 
     <ItemGroup>
         <PackageReference Include="Avalonia.Desktop"/>

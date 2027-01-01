@@ -15,7 +15,7 @@
 
     <ItemGroup>
         <PackageReference Include="Avalonia"/>
-        <PackageReference Include="TreeDataGrid.Controls.Avalonia"/>
+        <PackageReference Include="TreeDataGrid.A"/>
     </ItemGroup>
 
     <ItemGroup>

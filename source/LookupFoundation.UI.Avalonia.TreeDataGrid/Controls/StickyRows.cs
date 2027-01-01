@@ -1,8 +1,11 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using TreeDataGrid.Controls.A.Primitives;
 
 namespace LookupFoundation.UI.Avalonia.Controls;
+
+using TreeDataGrid = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 /// <summary>
 ///     Shows the parents of the first visible row at the top of a <see cref="TreeDataGrid" /> while the tree scrolls.

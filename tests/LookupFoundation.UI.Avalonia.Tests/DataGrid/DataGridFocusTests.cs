@@ -8,6 +8,7 @@ using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
+using TreeDataGrid.Controls.A.Primitives;
 using TUnit.Core.Executors;
 
 namespace LookupFoundation.UI.Avalonia.Tests.DataGrid;

@@ -11,13 +11,14 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Icons;
 using LookupFoundation.UI.Avalonia.Theme;
-using TreeDataGridCore;
+using TreeDataGrid.Abstractions;
+using TreeDataGrid.Controls.A.Primitives;
 using TUnit.Assertions.Enums;
 using TUnit.Core.Executors;
 
 namespace LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
 
-using TreeDataGrid = global::Avalonia.Controls.TreeDataGrid;
+using TreeDataGrid = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 [TestExecutor<HeadlessTestExecutor>]
 public sealed class TreeDataGridThemeTests

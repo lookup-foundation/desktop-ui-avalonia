@@ -10,9 +10,10 @@ using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Controls;
+using TreeDataGrid.Controls.A.Primitives;
 using TUnit.Assertions.Enums;
 using TUnit.Core.Executors;
-using IndexPath = TreeDataGridCore.IndexPath;
+using IndexPath = TreeDataGrid.Abstractions.IndexPath;
 
 namespace LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
 

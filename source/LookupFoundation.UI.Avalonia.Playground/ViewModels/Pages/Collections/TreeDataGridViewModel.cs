@@ -5,9 +5,9 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Humanizer;
 using LookupFoundation.UI.Avalonia.Playground.Markup;
 using LookupFoundation.UI.Avalonia.Playground.SampleData;
-using TreeDataGridCore;
-using TreeDataGridCore.Models;
-using TreeDataGridSelectionMode = Avalonia.Controls.TreeDataGridSelectionMode;
+using TreeDataGrid.Abstractions;
+using TreeDataGrid.Abstractions.Models;
+using TreeDataGridSelectionMode = TreeDataGrid.Controls.A.TreeDataGridSelectionMode;
 
 namespace LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Collections;
 
@@ -168,8 +168,8 @@ public sealed partial class TreeDataGridViewModel : ObservableObject
     /// </summary>
     public string FoldersCode { get; } =
         """
-        // using TreeDataGridCore;
-        // using TreeDataGridCore.Models;
+        // using TreeDataGrid.Abstractions;
+        // using TreeDataGrid.Abstractions.Models;
         Folders = new HierarchicalTreeDataGridSource<FileEntry>(entries)
         {
             Columns =
@@ -200,14 +200,14 @@ public sealed partial class TreeDataGridViewModel : ObservableObject
     public string IconFoldersCode { get; } =
         """
         // The view model names the presentation of the column
-        // using TreeDataGridCore.Models;
+        // using TreeDataGrid.Abstractions.Models;
         new HierarchicalExpanderColumn<FileEntry>(
             new TemplateColumn<FileEntry>("Name", "FileName", GridLength.Star),
             entry => entry.Children)
 
         // The view maps the name to a template before it sets the data context
-        // using Avalonia.Controls.Models.TreeDataGrid;
-        // using Avalonia.Controls.Presentation;
+        // using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+        // using TreeDataGrid.Controls.A.Presentation;
         FolderTree.PresentationOptions = new TreeDataGridPresentationOptions<FileEntry>
         {
             Columns =
