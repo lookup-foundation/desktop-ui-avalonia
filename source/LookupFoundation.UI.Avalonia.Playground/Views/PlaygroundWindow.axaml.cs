@@ -88,7 +88,7 @@ public partial class PlaygroundWindow : Window
         ILogger<PlaygroundWindow> logger) : this()
     {
         _logger = logger;
-        windowAppearanceService.Watch(this);
+        windowAppearanceService.Register(this);
         AppearanceBar.DataContext = appearance;
         notificationService.SetHost(this);
         contentDialogService.SetHost(DialogHost);

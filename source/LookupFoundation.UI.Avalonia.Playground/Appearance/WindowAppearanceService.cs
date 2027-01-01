@@ -16,7 +16,7 @@ internal sealed class WindowAppearanceService : IWindowAppearanceService
     /// <summary>
     ///     The open windows whose backdrop the service applies.
     /// </summary>
-    private readonly List<Window> _watchedWindows = [];
+    private readonly List<Window> _registeredWindows = [];
 
     /// <inheritdoc />
     public IReadOnlyList<WindowTransparencyLevel> CurrentTransparencyLevels { get; private set; } = [WindowTransparencyLevel.Mica];
@@ -35,31 +35,31 @@ internal sealed class WindowAppearanceService : IWindowAppearanceService
     {
         CurrentTransparencyLevels = transparencyLevels;
 
-        foreach (var window in _watchedWindows)
+        foreach (var window in _registeredWindows)
         {
             Apply(window);
         }
     }
 
     /// <inheritdoc />
-    public void Watch(Window window)
+    public void Register(Window window)
     {
         ArgumentNullException.ThrowIfNull(window);
 
-        _watchedWindows.Add(window);
+        _registeredWindows.Add(window);
         window.Closed += OnWindowClosed;
         Apply(window);
     }
 
     /// <inheritdoc />
-    public void Unwatch()
+    public void Unregister()
     {
-        foreach (var window in _watchedWindows)
+        foreach (var window in _registeredWindows)
         {
             window.Closed -= OnWindowClosed;
         }
 
-        _watchedWindows.Clear();
+        _registeredWindows.Clear();
     }
 
     private void OnWindowClosed(object? sender, EventArgs eventArgs)
@@ -67,7 +67,7 @@ internal sealed class WindowAppearanceService : IWindowAppearanceService
         var window = (Window)sender!;
 
         window.Closed -= OnWindowClosed;
-        _watchedWindows.Remove(window);
+        _registeredWindows.Remove(window);
     }
 
     private void Apply(Window window)
