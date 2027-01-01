@@ -101,7 +101,7 @@ Upstream code is third-party source that the repository changes in place:
   Only code uses Commit Mono, from `ContentControlMonoThemeFontFamily`: a code block, and the code in a Markdown text.
 * A control takes the corner radius `ControlCornerRadius`.
   A card, a panel, and a flyout surface take `OverlayCornerRadius`.
-* Every list of the button classes reads default, accent, subtle, danger, icon: in the gallery, in the styles, and in the documents.
+* Every list of the button classes reads default, accent, subtle, transparent, danger, icon: in the gallery, in the styles, and in the documents.
 
 ## Controls and styles
 
