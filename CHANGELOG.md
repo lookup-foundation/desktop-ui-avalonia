@@ -102,6 +102,8 @@
 - `FooterItemsSource` of a `NavigationMenu` lists the sections at the bottom of the menu.
   The other sections scroll above them.
 - The arrow keys move the focus in a `NavigationMenu`.
+  Enter or Space opens the focused section.
+  An arrow key opened the next section and closed a drawer over the content.
 - The key `NavigationMenuChevronMargin` is removed.
   The key `NavigationMenuItemContentMargin` sets the margin of an entry without a chevron.
 - The key `SettingsGroupDescriptionFontSize` is removed.
@@ -125,8 +127,6 @@
   The window, the taskbar, and the home page show it.
 - `OptionSlider` of `LookupFoundation.UI.Avalonia.Playground` is a slider for the options of a `ControlExample`.
   It shows the name and the value of the option above the slider and tick marks below it.
-  Enter or Space opens the focused section.
-  An arrow key opened the next section and closed a drawer over the content.
 - A text box has the border of a combo box, without the dark line at the bottom.
 - A focused text box has an even neutral border of 1 pixel, without the line in the accent color.
 - The auto-complete box, the numeric up-down, the button spinner, the calendar date picker, and the editable combo box draw their focus in the same way.
