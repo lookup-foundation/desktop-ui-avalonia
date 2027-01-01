@@ -1,7 +1,9 @@
 using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Shapes;
+using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Headless;
 using Avalonia.Input;
@@ -12,6 +14,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Tests.Theme;
 using LookupFoundation.UI.Avalonia.Theme;
+using TUnit.Assertions.Enums;
 using TUnit.Core.Executors;
 
 namespace LookupFoundation.UI.Avalonia.Tests.DataGrid;
@@ -161,7 +164,7 @@ public sealed class DataGridThemeTests
             var label = header.GetVisualDescendants().OfType<TextBlock>().Single(text => text.Text == longHeader);
             var sortIcon = header.GetVisualDescendants().OfType<Control>().Single(control => control.Name == "SortIcon");
             var labelEnd = label.TranslatePoint(new Point(label.Bounds.Width, 0), header)!.Value.X;
-            var contentGrid = (Grid)sortIcon.GetVisualParent()!;
+            var contentGrid = sortIcon.FindAncestorOfType<Grid>()!;
             var sortColumnStart = contentGrid.TranslatePoint(new Point(contentGrid.ColumnDefinitions[0].ActualWidth, 0), header)!.Value.X;
             using (Assert.Multiple())
             {
@@ -220,6 +223,69 @@ public sealed class DataGridThemeTests
         static double FindCenter(Control control, Visual header)
         {
             return control.TranslatePoint(new Point(0, control.Bounds.Height / 2), header)!.Value.Y;
+        }
+    }
+
+    [Test]
+    [Arguments(VerticalAlignment.Top, 1)]
+    [Arguments(VerticalAlignment.Top, 2)]
+    [Arguments(VerticalAlignment.Center, 1)]
+    [Arguments(VerticalAlignment.Center, 2)]
+    [Arguments(VerticalAlignment.Bottom, 1)]
+    [Arguments(VerticalAlignment.Bottom, 2)]
+    public async Task ColumnHeader_ColumnBecomesSorted_MovesNoTextAndHasTheSameHeight(VerticalAlignment alignment, int lineCount)
+    {
+        // Arrange
+        // A text line of this size is lower than the sort icon in every font.
+        const double fontSize = 11;
+        var dataGrid = DataGridFixtures.CreateDataGrid(DataGridFixtures.CreateItems());
+        dataGrid.Styles.Add(new Style(selector => selector.OfType<DataGridColumnHeader>())
+        {
+            Setters =
+            {
+                new Setter(TemplatedControl.FontSizeProperty, fontSize),
+                new Setter(TemplatedControl.PaddingProperty, new Thickness(12)),
+                new Setter(ContentControl.VerticalContentAlignmentProperty, alignment)
+            }
+        });
+        if (lineCount > 1)
+        {
+            dataGrid.Columns[0].HeaderTemplate = new FuncDataTemplate<string>((name, _) => new StackPanel
+            {
+                Children = { new TextBlock { Text = name }, new TextBlock { Text = "2 offices" } }
+            });
+        }
+
+        var window = DataGridFixtures.Show(dataGrid);
+        var header = dataGrid.GetVisualDescendants().OfType<DataGridColumnHeader>().Single(columnHeader => Equals(columnHeader.Content, "Name"));
+        var sortIcon = DataGridFixtures.FindPart<Control>(header, "SortIcon");
+        var lines = header.GetVisualDescendants().OfType<TextBlock>().Where(text => !sortIcon.IsVisualAncestorOf(text)).ToList();
+        var height = header.Bounds.Height;
+        var offsets = FindOffsets();
+
+        // Act
+        dataGrid.Columns[0].SortDirection = ListSortDirection.Ascending;
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        try
+        {
+            using (Assert.Multiple())
+            {
+                await Assert.That(sortIcon.IsEffectivelyVisible).IsTrue();
+                await Assert.That(lines).Count().IsEqualTo(lineCount);
+                await Assert.That(FindOffsets()).IsEquivalentTo(offsets, CollectionOrdering.Matching);
+                await Assert.That(header.Bounds.Height).IsEqualTo(height);
+            }
+        }
+        finally
+        {
+            window.Close();
+        }
+
+        List<double> FindOffsets()
+        {
+            return lines.Select(line => line.TranslatePoint(default, header)!.Value.Y).ToList();
         }
     }
 

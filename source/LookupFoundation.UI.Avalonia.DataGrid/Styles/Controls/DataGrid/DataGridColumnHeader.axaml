@@ -50,24 +50,29 @@
                                 ContentTemplate="{TemplateBinding ContentTemplate}"
                                 TextTrimming="CharacterEllipsis" />
 
-                            <!-- The height of a text line centers the icon on the first line of a header at the top -->
-                            <icons:SymbolIcon
-                                Name="SortIcon"
+                            <!-- The panel has no height: a sort by the column moves no text and the header has the same height -->
+                            <Panel
                                 Grid.Column="1"
-                                Height="{DynamicResource BodyTextBlockLineHeight}"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                FontSize="12"
-                                Symbol="ArrowUp"
-                                RenderTransformOrigin="50%,50%"
-                                RenderTransform="none"
-                                IsVisible="False">
-                                <icons:SymbolIcon.Transitions>
-                                    <Transitions>
-                                        <TransformOperationsTransition Property="RenderTransform" Duration="{StaticResource ControlNormalAnimationDuration}" />
-                                    </Transitions>
-                                </icons:SymbolIcon.Transitions>
-                            </icons:SymbolIcon>
+                                Height="0"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                                <!-- The height of a text line centers the icon on the first line of a header at the top -->
+                                <icons:SymbolIcon
+                                    Name="SortIcon"
+                                    Height="{DynamicResource BodyTextBlockLineHeight}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    FontSize="12"
+                                    Symbol="ArrowUp"
+                                    RenderTransformOrigin="50%,50%"
+                                    RenderTransform="none"
+                                    IsVisible="False">
+                                    <icons:SymbolIcon.Transitions>
+                                        <Transitions>
+                                            <TransformOperationsTransition Property="RenderTransform" Duration="{StaticResource ControlNormalAnimationDuration}" />
+                                        </Transitions>
+                                    </icons:SymbolIcon.Transitions>
+                                </icons:SymbolIcon>
+                            </Panel>
                         </Grid>
                     </Grid>
                 </Border>
