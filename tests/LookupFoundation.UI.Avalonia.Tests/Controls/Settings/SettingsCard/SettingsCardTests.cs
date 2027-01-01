@@ -7,6 +7,7 @@ using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
+using Avalonia.Styling;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.Input;
 using LookupFoundation.UI.Avalonia.Controls;
@@ -21,6 +22,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 public sealed class SettingsCardTests
 {
     private const double CardWidth = 520;
+    private const double WrappedCardWidth = 400;
 
     [Test]
     [Arguments(true, 1, true)]
@@ -165,6 +167,49 @@ public sealed class SettingsCardTests
     }
 
     [Test]
+    [Arguments(286d, 286d, false, true)]
+    [Arguments(476d, 420d, true, false)]
+    [Arguments(286d, 420d, true, false)]
+    public async Task Thresholds_ChangeOnAVisibleCard_MovesTheContentAndTheIconAtOnce(double wrapThreshold, double wrapNoIconThreshold, bool expectedWrapped, bool expectedIcon)
+    {
+        // Arrange
+        var card = CreateCardWithIcon(new Button { Content = "Change" });
+        card.Width = WrappedCardWidth;
+        using var window = ControlWindow.Show(card, width: 600);
+
+        // Act
+        card.WrapThreshold = wrapThreshold;
+        card.WrapNoIconThreshold = wrapNoIconThreshold;
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(Grid.GetRow(FindPart<ContentPresenter>(card, "PART_ContentPresenter"))).IsEqualTo(expectedWrapped ? 1 : 0);
+            await Assert.That(FindPart<Viewbox>(card, "PART_HeaderIconPresenterHolder").IsVisible).IsEqualTo(expectedIcon);
+        }
+    }
+
+    [Test]
+    public async Task WrapThreshold_StyleClassWithASmallerValue_ShowsTheContentBesideTheHeader()
+    {
+        // Arrange
+        var card = CreateCardWithIcon(new Button { Content = "Change" });
+        card.Width = WrappedCardWidth;
+        card.Styles.Add(new Style(selector => selector.OfType<SettingsCard>().Class("inline"))
+        {
+            Setters = { new Setter(SettingsCard.WrapThresholdProperty, 286d) }
+        });
+
+        using var window = ControlWindow.Show(card, width: 600);
+
+        // Act
+        card.Classes.Add("inline");
+
+        // Assert
+        await Assert.That(Grid.GetRow(FindPart<ContentPresenter>(card, "PART_ContentPresenter"))).IsEqualTo(0);
+    }
+
+    [Test]
     [Arguments(SettingsCardContentAlignment.Vertical, true, true)]
     [Arguments(SettingsCardContentAlignment.Left, false, false)]
     public async Task ContentAlignment_NarrowCard_WinsOverTheWidthThresholds(SettingsCardContentAlignment alignment, bool expectedHeader, bool expectedIcon)
@@ -294,7 +339,7 @@ public sealed class SettingsCardTests
     {
         // Arrange
         var toggle = new ToggleSwitch { OnContent = text, OffContent = text };
-        var card = new SettingsCard { Width = SettingsCard.WrapThreshold - 1, Header = "Backups", Content = toggle };
+        var card = new SettingsCard { Width = WrappedCardWidth, Header = "Backups", Content = toggle };
 
         // Act
         using var window = ControlWindow.Show(card, width: 600);
@@ -318,7 +363,7 @@ public sealed class SettingsCardTests
     {
         // Arrange
         var toggle = new ToggleSwitch { OnContent = onContent, OffContent = offContent, IsChecked = onContent is not null };
-        var card = new SettingsCard { Width = SettingsCard.WrapThreshold - 1, Header = "Backups", Content = toggle };
+        var card = new SettingsCard { Width = WrappedCardWidth, Header = "Backups", Content = toggle };
 
         // Act
         using var window = ControlWindow.Show(card, width: 600);
