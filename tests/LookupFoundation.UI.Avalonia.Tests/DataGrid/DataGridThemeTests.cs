@@ -135,7 +135,7 @@ public sealed class DataGridThemeTests
         var currentCell = dataGrid.GetVisualDescendants().OfType<DataGridCell>().First(cell => cell.Classes.Contains(":current"));
 
         // Assert
-        await Assert.That(DataGridFixtures.FindPart<Panel>(currentCell, "FocusVisual").IsVisible).IsEqualTo(expectedVisible);
+        await Assert.That(DataGridFixtures.FindPart<Border>(currentCell, "FocusVisual").IsVisible).IsEqualTo(expectedVisible);
 
         window.Close();
     }

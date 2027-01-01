@@ -6,6 +6,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform;
+using Avalonia.Styling;
 using Avalonia.Threading;
 
 namespace LookupFoundation.UI.Avalonia.Tests;
@@ -90,6 +91,42 @@ internal sealed class ControlWindow : IDisposable
         Window.KeyPress(key, modifiers, PhysicalKey.None, keySymbol: null);
         Window.KeyRelease(key, modifiers, PhysicalKey.None, keySymbol: null);
         Dispatcher.UIThread.RunJobs();
+    }
+
+    /// <summary>
+    ///     Moves the focus to the specified control with the pointer and then with the keyboard, and compares the top-left corner of an element.
+    /// </summary>
+    /// <param name="control">The control to focus.</param>
+    /// <param name="element">The control or a part of it with the frame.</param>
+    /// <returns>A line of text for each row of 12 pixels, 4 of them outside the element. The character <c>#</c> is a pixel of the frame.</returns>
+    public string ReadFocusFrame(Control control, Visual element)
+    {
+        const int outside = 4;
+        const int size = 12;
+
+        // The white and the black line of the frame differ from a dark gray surface
+        Window.RequestedThemeVariant = ThemeVariant.Dark;
+        Window.Background = Brushes.DimGray;
+
+        control.Focus(NavigationMethod.Pointer);
+        Dispatcher.UIThread.RunJobs();
+        var (pixels, stride) = Capture();
+
+        Window.FocusManager.Focus(null);
+        control.Focus(NavigationMethod.Tab);
+        Dispatcher.UIThread.RunJobs();
+        var (focusedPixels, _) = Capture();
+
+        var (left, top) = element.TranslatePoint(default, Window)!.Value;
+        var rows = Enumerable.Range((int)top - outside, size);
+        var columns = Enumerable.Range((int)left - outside, size).ToArray();
+
+        return string.Join('\n', rows.Select(row => string.Concat(columns.Select(column => IsChanged(row * stride + column * 4) ? '#' : '.'))));
+
+        bool IsChanged(int offset)
+        {
+            return !pixels.AsSpan(offset, length: 4).SequenceEqual(focusedPixels.AsSpan(offset, length: 4));
+        }
     }
 
     /// <summary>

@@ -37,6 +37,11 @@ internal sealed class TreeDataGridWindow : IDisposable
     }
 
     /// <summary>
+    ///     Gets the window that shows the tree data grid.
+    /// </summary>
+    public ControlWindow Window => _window;
+
+    /// <summary>
     ///     Gets the tree data grid.
     /// </summary>
     public TreeDataGrid Grid { get; }
