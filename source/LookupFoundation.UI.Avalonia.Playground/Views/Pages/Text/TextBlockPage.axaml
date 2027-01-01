@@ -33,6 +33,18 @@
         <Style Selector="TextBlock.title">
             <Setter Property="Theme" Value="{StaticResource TitleTextBlockStyle}" />
         </Style>
+        <Style Selector="SelectableTextBlock.caption">
+            <Setter Property="Theme" Value="{StaticResource CaptionSelectableTextBlockStyle}" />
+        </Style>
+        <Style Selector="SelectableTextBlock.body">
+            <Setter Property="Theme" Value="{StaticResource BodySelectableTextBlockStyle}" />
+        </Style>
+        <Style Selector="SelectableTextBlock.bodyLargeStrong">
+            <Setter Property="Theme" Value="{StaticResource BodyLargeStrongSelectableTextBlockStyle}" />
+        </Style>
+        <Style Selector="SelectableTextBlock.title">
+            <Setter Property="Theme" Value="{StaticResource TitleSelectableTextBlockStyle}" />
+        </Style>
     </UserControl.Styles>
 
     <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
@@ -136,15 +148,76 @@
             </controls:ControlExample>
 
             <controls:ControlExample
+                Header="Color of a state"
+                Description="Add a class to a text or an icon that shows a state. A disabled text or icon has the disabled color."
+                IsXamlExpanded="False"
+                XamlCode="{Binding StateXaml}">
+                <StackPanel IsEnabled="{Binding IsStateEnabled}" Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ui:SymbolIcon Classes="secondary" Symbol="Clock" />
+                        <TextBlock
+                            Classes="secondary"
+                            VerticalAlignment="Center"
+                            Text="Edited yesterday" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ui:SymbolIcon Classes="accent" Symbol="Sparkle" />
+                        <TextBlock
+                            Classes="accent"
+                            VerticalAlignment="Center"
+                            Text="New version available" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ui:SymbolIcon Classes="success" Symbol="CheckmarkCircle" />
+                        <TextBlock
+                            Classes="success"
+                            VerticalAlignment="Center"
+                            Text="Saved" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ui:SymbolIcon Classes="caution" Symbol="Warning" />
+                        <TextBlock
+                            Classes="caution"
+                            VerticalAlignment="Center"
+                            Text="The disk is almost full" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ui:SymbolIcon Classes="critical" Symbol="ErrorCircle" />
+                        <TextBlock
+                            Classes="critical"
+                            VerticalAlignment="Center"
+                            Text="The file isn't available" />
+                    </StackPanel>
+                </StackPanel>
+                <controls:ControlExample.Options>
+                    <CheckBox Content="IsEnabled" IsChecked="{Binding IsStateEnabled}" />
+                </controls:ControlExample.Options>
+            </controls:ControlExample>
+
+            <controls:ControlExample
                 Header="Selectable text"
-                Description="Use a selectable text block for text that people copy, for example an error message"
+                Description="Use a selectable text block for text that people copy, for example an error message. Set Theme to a step of the type ramp for selectable text."
                 XamlCode="{Binding SelectableXaml}"
                 Output="{Binding SelectionOutput}">
                 <SelectableTextBlock
+                    Classes.caption="{Binding SelectableThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=CaptionSelectableTextBlockStyle}"
+                    Classes.body="{Binding SelectableThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=BodySelectableTextBlockStyle}"
+                    Classes.bodyLargeStrong="{Binding SelectableThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=BodyLargeStrongSelectableTextBlockStyle}"
+                    Classes.title="{Binding SelectableThemeName, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=TitleSelectableTextBlockStyle}"
                     TextWrapping="Wrap"
                     Text="{Binding Address}"
                     SelectionStart="{Binding SelectionStart, Mode=TwoWay}"
                     SelectionEnd="{Binding SelectionEnd, Mode=TwoWay}" />
+                <controls:ControlExample.Options>
+                    <StackPanel Spacing="4">
+                        <Label Content="Theme" Target="SelectableThemeBox" />
+                        <ComboBox
+                            x:Name="SelectableThemeBox"
+                            HorizontalAlignment="Stretch"
+                            ItemsSource="{Binding SelectableThemeNames}"
+                            SelectedItem="{Binding SelectableThemeName}" />
+                    </StackPanel>
+                </controls:ControlExample.Options>
             </controls:ControlExample>
         </StackPanel>
     </ScrollViewer>

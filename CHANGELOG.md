@@ -57,6 +57,21 @@
 - The `transparent` class of a `Button` and a `ToggleButton` removes the fill and the border in every state.
   Under the pointer and while the button is pressed, the text has the accent color.
 - The `search` class of a `TextBox` and an `AutoCompleteBox` shows a search icon before the text.
+- The `secondary`, `accent`, `success`, `caution`, and `critical` classes of a text and an icon set its color.
+  A disabled text or icon with one of the classes has the disabled color.
+- `CaptionSelectableTextBlockStyle`, `BodySelectableTextBlockStyle`, `BodyLargeStrongSelectableTextBlockStyle`, and `TitleSelectableTextBlockStyle` are the steps of the type ramp for a `SelectableTextBlock`.
+- The `caution` and `critical` classes of a `Badge` mark a warning and an error.
+- The `subtle` class of a `SettingsGroup` removes the fill and the border around the rows, for a group whose content has its own surface.
+  The key `SettingsGroupBackground` sets the fill of every `SettingsGroup`.
+- The `island` class of a `Border` draws a surface with rounded corners that clips its child, for panels side by side.
+  The keys `IslandBackground` and `IslandBorderBrush` set its colors.
+- The `cellActions` class of a panel in a row of a `TableView`, a `DataGrid`, or a `TreeDataGrid` shows its buttons only under the pointer, in a selected row, and while the focus is in the row.
+- `BooleanConverters.ToIndex` binds a `bool` to the selected index of a control with two options, for example a `Segmented`.
+- The keys `ListViewItemBackgroundSelected` and `ListViewItemBackgroundSelectedPointerOver` set the fill of a selected row of a `ListBox`.
+  The key `GridSplitterBackgroundPointerOver` sets the fill of a `GridSplitter` under the pointer.
+- The tooltip and the automation name of the button in a `DrawerPage` are "Open Navigation" or "Close Navigation".
+  They were "Toggle navigation drawer" in both states.
+  The keys `NavigationButtonClosedName` and `NavigationButtonOpenName` set the two texts.
 - The `icon` class of a `Button` and a `ToggleButton` makes the button a square of 32 pixels, or of 28 pixels in the compact density.
 - A placeholder that is longer than its `TextBox`, `AutoCompleteBox`, `NumericUpDown`, or editable `ComboBox` ends with an ellipsis.
   Its last visible letter was cut.

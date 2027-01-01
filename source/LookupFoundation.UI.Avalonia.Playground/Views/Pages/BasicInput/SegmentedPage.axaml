@@ -115,6 +115,17 @@
                         XamlCode="{x:Static basicInput:SegmentedViewModel.ItemsXaml}">
                         <ui:Segmented ItemsSource="{Binding Filters}" SelectedItem="{Binding SelectedFilter}" />
                     </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Two segments for a Boolean value"
+                        Description="Bind SelectedIndex to a Boolean property with BooleanConverters.ToIndex. The second segment is True."
+                        XamlCode="{x:Static basicInput:SegmentedViewModel.BooleanXaml}"
+                        Output="{Binding BooleanOutput}">
+                        <ui:Segmented SelectedIndex="{Binding IsGrid, Converter={x:Static ui:BooleanConverters.ToIndex}}">
+                            <ui:SegmentedItem Content="List" />
+                            <ui:SegmentedItem Content="Grid" />
+                        </ui:Segmented>
+                    </controls:ControlExample>
                 </StackPanel>
             </ScrollViewer>
         </TabItem>

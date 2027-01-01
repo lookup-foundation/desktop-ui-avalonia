@@ -27,6 +27,7 @@
             <StaticResource x:Key="SettingsGroupForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
             <StaticResource x:Key="SettingsGroupDescriptionForeground" ResourceKey="TextFillColorSecondaryBrush" />
             <StaticResource x:Key="SettingsGroupDescriptionForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="SettingsGroupBackground" ResourceKey="SubtleFillColorTransparentBrush" />
             <StaticResource x:Key="SettingsGroupBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
             <StaticResource x:Key="SettingsGroupItemBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
         </ResourceDictionary>
@@ -35,6 +36,7 @@
             <StaticResource x:Key="SettingsGroupForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
             <StaticResource x:Key="SettingsGroupDescriptionForeground" ResourceKey="TextFillColorSecondaryBrush" />
             <StaticResource x:Key="SettingsGroupDescriptionForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="SettingsGroupBackground" ResourceKey="SubtleFillColorTransparentBrush" />
             <StaticResource x:Key="SettingsGroupBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
             <StaticResource x:Key="SettingsGroupItemBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
         </ResourceDictionary>
@@ -55,6 +57,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type controls:SettingsGroup}" TargetType="controls:SettingsGroup">
+        <Setter Property="Background" Value="{DynamicResource SettingsGroupBackground}" />
         <Setter Property="Foreground" Value="{DynamicResource SettingsGroupForeground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SettingsGroupBorderBrush}" />
         <Setter Property="BorderThickness" Value="{DynamicResource SettingsGroupBorderThickness}" />
@@ -116,6 +119,15 @@
 
         <Style Selector="^:rows /template/ Border#RowsBorder">
             <Setter Property="BorderThickness" Value="{TemplateBinding BorderThickness}" />
+        </Style>
+
+        <Style Selector="^.subtle">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <!-- The focus frame of a control at the edge of the group is outside the group -->
+            <Style Selector="^ /template/ Border#RowsBorder">
+                <Setter Property="ClipToBounds" Value="False" />
+            </Style>
         </Style>
     </ControlTheme>
 

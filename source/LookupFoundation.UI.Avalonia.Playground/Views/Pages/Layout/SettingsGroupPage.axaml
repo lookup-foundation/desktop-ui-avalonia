@@ -100,6 +100,28 @@
                             </ui:SettingsExpander>
                         </ui:SettingsGroup>
                     </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Settings group without a surface"
+                        Description="Add the subtle class to a group whose content has its own surface, for example cards. The group has no fill and no border."
+                        XamlCode="{Binding SubtleXaml}">
+                        <ui:SettingsGroup
+                            Classes="subtle"
+                            Header="Storage"
+                            Description="Deleted files use space for 30 days">
+                            <UniformGrid Columns="3" ColumnSpacing="8">
+                                <ui:Card Footer="Photos">
+                                    <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="12 GB" />
+                                </ui:Card>
+                                <ui:Card Footer="Documents">
+                                    <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="3 GB" />
+                                </ui:Card>
+                                <ui:Card Footer="Deleted files">
+                                    <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="1 GB" />
+                                </ui:Card>
+                            </UniformGrid>
+                        </ui:SettingsGroup>
+                    </controls:ControlExample>
                 </StackPanel>
             </ScrollViewer>
         </TabItem>

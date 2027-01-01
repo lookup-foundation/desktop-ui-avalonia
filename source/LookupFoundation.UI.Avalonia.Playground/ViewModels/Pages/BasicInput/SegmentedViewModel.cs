@@ -47,6 +47,14 @@ public sealed partial class SegmentedViewModel : ObservableObject
     ]);
 
     /// <summary>
+    ///     Gets the XAML of the example with a Boolean property.
+    /// </summary>
+    public static string BooleanXaml { get; } = XamlSnippet.WriteElement("ui:Segmented",
+        [("SelectedIndex", "{Binding IsGrid, Converter={x:Static ui:BooleanConverters.ToIndex}}")],
+        XamlSnippet.WriteElement("ui:SegmentedItem", [("Content", "List")]),
+        XamlSnippet.WriteElement("ui:SegmentedItem", [("Content", "Grid")]));
+
+    /// <summary>
     ///     Gets the orientations the examples offer.
     /// </summary>
     public IReadOnlyList<Orientation> Orientations { get; } = [Orientation.Horizontal, Orientation.Vertical];
@@ -101,6 +109,18 @@ public sealed partial class SegmentedViewModel : ObservableObject
     /// </summary>
     [ObservableProperty]
     public partial string? SelectedFilter { get; set; } = "Active";
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether the second segment of the example with a Boolean property is selected.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(BooleanOutput))]
+    public partial bool IsGrid { get; set; }
+
+    /// <summary>
+    ///     Gets the line under the example with a Boolean property that reports its value.
+    /// </summary>
+    public string BooleanOutput => $"IsGrid: {IsGrid}";
 
     /// <summary>
     ///     Gets the text of the list segment of the icon example.

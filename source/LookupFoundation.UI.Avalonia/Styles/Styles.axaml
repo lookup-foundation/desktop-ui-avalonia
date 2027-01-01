@@ -27,6 +27,16 @@
                 <DropDownButton Classes="subtle" Content="Subtle" />
                 <SplitButton Classes="subtle" Content="Subtle" />
             </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Classes="secondary" Text="Secondary" />
+                <TextBlock Classes="accent" Text="Accent" />
+                <TextBlock Classes="success" Text="Success" />
+                <TextBlock Classes="caution" Text="Caution" />
+                <TextBlock Classes="critical" Text="Critical" />
+            </StackPanel>
+            <Border Classes="island" Padding="12">
+                <TextBlock Text="Island" />
+            </Border>
             <!-- ReSharper restore Xaml.StyleClassNotFound -->
             <TextBox Classes="search" PlaceholderText="Search" />
             <TextBlock Classes="monospace" Text="Monospace text" />
@@ -132,6 +142,14 @@
                     <StaticResource x:Key="DangerButtonBorderBrushPressed" ResourceKey="ControlFillColorTransparentBrush" />
                     <StaticResource x:Key="DangerButtonBorderBrushDisabled" ResourceKey="ControlFillColorTransparentBrush" />
 
+                    <StaticResource x:Key="ListViewItemBackgroundSelected" ResourceKey="SubtleFillColorSecondaryBrush" />
+                    <StaticResource x:Key="ListViewItemBackgroundSelectedPointerOver" ResourceKey="SubtleFillColorTertiaryBrush" />
+
+                    <StaticResource x:Key="GridSplitterBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+
+                    <StaticResource x:Key="IslandBackground" ResourceKey="SolidBackgroundFillColorQuarternaryBrush" />
+                    <StaticResource x:Key="IslandBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+
                     <!-- The theme draws a strong line at the bottom of a text control -->
                     <StaticResource x:Key="TextControlBorderBrush" ResourceKey="ComboBoxBorderBrush" />
                     <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="ComboBoxBorderBrushPointerOver" />
@@ -190,6 +208,14 @@
                     <StaticResource x:Key="DangerButtonBorderBrushPointerOver" ResourceKey="AccentControlElevationBorderBrush" />
                     <StaticResource x:Key="DangerButtonBorderBrushPressed" ResourceKey="ControlFillColorTransparentBrush" />
                     <StaticResource x:Key="DangerButtonBorderBrushDisabled" ResourceKey="ControlFillColorTransparentBrush" />
+
+                    <StaticResource x:Key="ListViewItemBackgroundSelected" ResourceKey="SubtleFillColorSecondaryBrush" />
+                    <StaticResource x:Key="ListViewItemBackgroundSelectedPointerOver" ResourceKey="SubtleFillColorTertiaryBrush" />
+
+                    <StaticResource x:Key="GridSplitterBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+
+                    <StaticResource x:Key="IslandBackground" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
+                    <StaticResource x:Key="IslandBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
 
                     <StaticResource x:Key="TextControlBorderBrush" ResourceKey="ComboBoxBorderBrush" />
                     <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="ComboBoxBorderBrushPointerOver" />
@@ -481,6 +507,51 @@
                 <Setter Property="MinHeight" Value="{DynamicResource TimePickerThemeMinHeight}" />
             </ControlTheme>
 
+            <!-- The theme has one fill for a selected row and for a row under the pointer -->
+            <ControlTheme
+                x:Key="{x:Type ListBoxItem}"
+                TargetType="ListBoxItem"
+                BasedOn="{StaticResource FluentListBoxItemTheme}">
+                <Style Selector="^:selected">
+                    <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource ListViewItemBackgroundSelected}" />
+                    </Style>
+                    <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource ListViewItemBackgroundSelectedPointerOver}" />
+                    </Style>
+                    <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource ListViewItemBackgroundSelected}" />
+                    </Style>
+                </Style>
+            </ControlTheme>
+
+            <ControlTheme
+                x:Key="{x:Type GridSplitter}"
+                TargetType="GridSplitter"
+                BasedOn="{StaticResource DefaultGridSplitterTheme}">
+                <Style Selector="^:pointerover, ^:pressed">
+                    <Setter Property="Background" Value="{DynamicResource GridSplitterBackgroundPointerOver}" />
+                </Style>
+            </ControlTheme>
+
+            <!-- The theme has one name for the button of an open and of a closed pane -->
+            <x:String x:Key="NavigationButtonClosedName">Open Navigation</x:String>
+            <x:String x:Key="NavigationButtonOpenName">Close Navigation</x:String>
+
+            <ControlTheme
+                x:Key="{x:Type DrawerPage}"
+                TargetType="DrawerPage"
+                BasedOn="{StaticResource DefaultDrawerPageTheme}">
+                <Style Selector="^ /template/ ToggleButton:unchecked">
+                    <Setter Property="AutomationProperties.Name" Value="{DynamicResource NavigationButtonClosedName}" />
+                    <Setter Property="ToolTip.Tip" Value="{DynamicResource NavigationButtonClosedName}" />
+                </Style>
+                <Style Selector="^ /template/ ToggleButton:checked">
+                    <Setter Property="AutomationProperties.Name" Value="{DynamicResource NavigationButtonOpenName}" />
+                    <Setter Property="ToolTip.Tip" Value="{DynamicResource NavigationButtonOpenName}" />
+                </Style>
+            </ControlTheme>
+
             <ControlTheme
                 x:Key="{x:Type NavigationPage}"
                 TargetType="NavigationPage"
@@ -568,6 +639,45 @@
 
     <Style Selector=":is(TextBlock).monospace">
         <Setter Property="FontFamily" Value="{DynamicResource ContentControlMonoThemeFontFamily}" />
+    </Style>
+
+    <Style Selector=":is(TextBlock).secondary, :is(IconElement).secondary">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+    </Style>
+
+    <Style Selector=":is(TextBlock).accent, :is(IconElement).accent">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+    </Style>
+
+    <Style Selector=":is(TextBlock).success, :is(IconElement).success">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+    </Style>
+
+    <Style Selector=":is(TextBlock).caution, :is(IconElement).caution">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+    </Style>
+
+    <Style Selector=":is(TextBlock).critical, :is(IconElement).critical">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+    </Style>
+
+    <!-- A style with a class adds about 500 bytes to each text of a window: one style sets the disabled color of every class -->
+    <Style Selector=":is(TextBlock).secondary:disabled, :is(IconElement).secondary:disabled, :is(TextBlock).accent:disabled, :is(IconElement).accent:disabled, :is(TextBlock).success:disabled, :is(IconElement).success:disabled, :is(TextBlock).caution:disabled, :is(IconElement).caution:disabled, :is(TextBlock).critical:disabled, :is(IconElement).critical:disabled">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+    </Style>
+
+    <Style Selector="Border.island">
+        <Setter Property="Background" Value="{DynamicResource IslandBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource IslandBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+        <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+
+    <!-- The hidden buttons occupy their space in the column -->
+    <Style Selector="TableViewRow:not(:pointerover):not(:selected):not(:focus-within) :is(Panel).cellActions">
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Opacity" Value="0" />
     </Style>
 
     <Style Selector="controls|SettingsCard ComboBox, controls|SettingsCard Slider, controls|SettingsCard TextBox">

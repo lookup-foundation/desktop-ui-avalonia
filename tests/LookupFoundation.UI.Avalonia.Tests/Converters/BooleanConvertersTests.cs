@@ -29,4 +29,30 @@ public sealed class BooleanConvertersTests
         // Assert
         await Assert.That(value).IsEqualTo(expectedValue);
     }
+
+    [Test]
+    [Arguments(false, 0)]
+    [Arguments(true, 1)]
+    public async Task ToIndex_Value_IsTheIndexOfTheOption(bool value, int expectedIndex)
+    {
+        // Act
+        var index = BooleanConverters.ToIndex.Convert(value, typeof(int), parameter: null, CultureInfo.InvariantCulture);
+
+        // Assert
+        await Assert.That(index).IsEqualTo(expectedIndex);
+    }
+
+    [Test]
+    [Arguments(-1, false)]
+    [Arguments(0, false)]
+    [Arguments(1, true)]
+    [Arguments(2, false)]
+    public async Task ToIndex_ConvertBack_IsTrueOnlyForTheSecondOption(int index, bool expectedValue)
+    {
+        // Act
+        var value = BooleanConverters.ToIndex.ConvertBack(index, typeof(bool), parameter: null, CultureInfo.InvariantCulture);
+
+        // Assert
+        await Assert.That(value).IsEqualTo(expectedValue);
+    }
 }

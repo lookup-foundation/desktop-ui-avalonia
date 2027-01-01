@@ -15,6 +15,7 @@ using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Controls;
+using LookupFoundation.UI.Avalonia.Converters;
 using LookupFoundation.UI.Avalonia.Icons;
 using LookupFoundation.UI.Avalonia.Tests.Theme;
 using LookupFoundation.UI.Avalonia.Theme;
@@ -25,6 +26,27 @@ namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 [TestExecutor<HeadlessTestExecutor>]
 public sealed class SegmentedTests
 {
+    [Test]
+    public async Task SelectedIndex_BoundToABooleanProperty_FollowsTheValueAndTheClick()
+    {
+        // Arrange
+        var source = new Border { ClipToBounds = true };
+        var segmented = new Segmented { Items = { new SegmentedItem { Content = "List" }, new SegmentedItem { Content = "Grid" } } };
+        segmented.Bind(SelectingItemsControl.SelectedIndexProperty, CompiledBinding.Create((Border border) => border.ClipToBounds, source, BooleanConverters.ToIndex, BindingMode.TwoWay));
+        using var window = ControlWindow.Show(segmented);
+        var boundIndex = segmented.SelectedIndex;
+
+        // Act
+        window.Click(segmented.ContainerFromIndex(0)!);
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(boundIndex).IsEqualTo(1);
+            await Assert.That(source.ClipToBounds).IsFalse();
+        }
+    }
+
     [Test]
     public async Task Tab_FromThePreviousControl_FocusesOneSegmentAndThenTheNextControl()
     {

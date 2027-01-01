@@ -112,6 +112,17 @@
                 XamlCode="{Binding LongTextXaml}">
                 <ui:Badge MaxWidth="120" Content="Brushed stainless steel" />
             </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Badge of a warning or an error"
+                Description="Add the caution or the critical class to a badge with a value that needs attention, for example the state of an order"
+                XamlCode="{Binding StateXaml}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <ui:Badge Content="In stock" />
+                    <ui:Badge Classes="caution" Content="Last item" />
+                    <ui:Badge Classes="critical" Content="Sold out" />
+                </StackPanel>
+            </controls:ControlExample>
         </StackPanel>
     </ScrollViewer>
 

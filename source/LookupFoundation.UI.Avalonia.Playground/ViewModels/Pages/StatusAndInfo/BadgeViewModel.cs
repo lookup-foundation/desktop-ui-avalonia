@@ -92,6 +92,14 @@ public sealed partial class BadgeViewModel : ObservableObject
     /// </summary>
     public string LongTextXaml { get; } = WriteBadge("Brushed stainless steel", symbol: null, [("MaxWidth", "120")]);
 
+    /// <summary>
+    ///     Gets the XAML of the badges with a state.
+    /// </summary>
+    public string StateXaml { get; } = XamlSnippet.WriteElement("StackPanel", [("Orientation", "Horizontal"), ("Spacing", "8")],
+        WriteBadge("In stock", symbol: null, []),
+        WriteBadge("Last item", symbol: null, [("Classes", "caution")]),
+        WriteBadge("Sold out", symbol: null, [("Classes", "critical")]));
+
     private static string WriteBadge(string content, string? symbol, IEnumerable<(string Name, string? Value)> layout)
     {
         var icon = symbol is null ? null : XamlSnippet.WriteElement("ui:Badge.Icon", [], XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", symbol)]));

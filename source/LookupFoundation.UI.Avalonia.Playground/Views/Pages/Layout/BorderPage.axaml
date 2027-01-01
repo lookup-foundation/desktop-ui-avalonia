@@ -83,6 +83,26 @@
                     <CheckBox Content="ClipToBounds" IsChecked="{Binding IsClippedToBounds}" />
                 </controls:ControlExample.Options>
             </controls:ControlExample>
+
+            <controls:ControlExample
+                Header="Panels side by side"
+                Description="Add the island class to the border of each panel of a window, for example a list and the details of its selected item. The border has rounded corners and clips its child."
+                XamlCode="{x:Static layout:BorderViewModel.IslandXaml}">
+                <Grid
+                    Height="200"
+                    ColumnDefinitions="*,2*"
+                    ColumnSpacing="8">
+                    <Border Classes="island">
+                        <ListBox ItemsSource="{Binding Places}" SelectedItem="{Binding Place}" />
+                    </Border>
+                    <Border
+                        Classes="island"
+                        Grid.Column="1"
+                        Padding="16">
+                        <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="{Binding Place, TargetNullValue=Select a city}" />
+                    </Border>
+                </Grid>
+            </controls:ControlExample>
         </StackPanel>
     </ScrollViewer>
 

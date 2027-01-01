@@ -46,6 +46,36 @@ public sealed class TypographyTests
     }
 
     [Test]
+    [Arguments("Caption")]
+    [Arguments("Body")]
+    [Arguments("BodyLargeStrong")]
+    [Arguments("Title")]
+    public async Task SelectableTextBlockTheme_EachStep_DrawsTheTextOfTheTextBlockTheme(string step)
+    {
+        // Arrange
+        var textBlock = new TextBlock { Text = "Text", Theme = FindTheme($"{step}TextBlockStyle") };
+        var selectableTextBlock = new SelectableTextBlock { Text = "Text", Theme = FindTheme($"{step}SelectableTextBlockStyle") };
+
+        // Act
+        Show(new StackPanel { Children = { textBlock, selectableTextBlock } }, out var window);
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(ReadStep(selectableTextBlock)).IsEqualTo(ReadStep(textBlock));
+            await Assert.That(selectableTextBlock.Bounds.Height).IsEqualTo(textBlock.Bounds.Height);
+            await Assert.That(selectableTextBlock.ContextFlyout).IsNotNull().Because("a person copies the selected text from the menu");
+        }
+
+        window.Close();
+
+        static (double Size, FontWeight Weight, double LineHeight, TextTrimming Trimming, TextWrapping Wrapping) ReadStep(TextBlock textBlock)
+        {
+            return (textBlock.FontSize, textBlock.FontWeight, textBlock.LineHeight, textBlock.TextTrimming, textBlock.TextWrapping);
+        }
+    }
+
+    [Test]
     [Arguments(nameof(TextBlock))]
     [Arguments(nameof(SelectableTextBlock))]
     public async Task MonospaceClass_OnATextBlock_RendersInCommitMono(string controlName)
