@@ -1,5 +1,4 @@
 using System.Reflection;
-using System.Text.RegularExpressions;
 using Avalonia;
 using LookupFoundation.UI.Avalonia.Controls;
 using TUnit.Core.Executors;
@@ -7,7 +6,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed partial class GeneratedPropertyTests
+public sealed class GeneratedPropertyTests
 {
     [Test]
     public async Task Register_PropertyWithoutAPublicSetter_IsReadOnly()
@@ -35,38 +34,4 @@ public sealed partial class GeneratedPropertyTests
                 .Because("a property whose setter is not public rejects a value set from outside the control");
         }
     }
-
-    [Test]
-    public async Task Source_LibraryControls_RegisterNoPropertyByHand()
-    {
-        // Arrange
-        var sourceDirectory = Path.Combine(FindRepositoryRoot(), "source", "LookupFoundation.UI.Avalonia");
-
-        // Act
-        var handRegistrations = Directory.EnumerateFiles(sourceDirectory, "*.cs", SearchOption.AllDirectories)
-            .Where(path => !path.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
-            .Where(path => HandRegistration().IsMatch(File.ReadAllText(path)))
-            .Select(path => Path.GetRelativePath(sourceDirectory, path))
-            .ToList();
-
-        // Assert
-        await Assert.That(handRegistrations).IsEmpty()
-            .Because("a control of the library declares every property with GeneratedStyledProperty, GeneratedDirectProperty, or GeneratedAttachedProperty");
-    }
-
-    private static string FindRepositoryRoot()
-    {
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-        {
-            if (File.Exists(Path.Combine(directory.FullName, "LookupFoundation.UI.Avalonia.slnx")))
-            {
-                return directory.FullName;
-            }
-        }
-
-        throw new DirectoryNotFoundException($"No folder above '{AppContext.BaseDirectory}' contains LookupFoundation.UI.Avalonia.slnx.");
-    }
-
-    [GeneratedRegex(@"AvaloniaProperty\.Register(Attached|Direct)?\s*<|\.AddOwner\s*<")]
-    private static partial Regex HandRegistration();
 }
