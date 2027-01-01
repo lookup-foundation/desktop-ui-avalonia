@@ -38,6 +38,8 @@
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
 - `Skeleton` is a gray bar that pulses while a value loads.
   The bar appears after 300 milliseconds.
+- `SettingsCard.WrapThreshold` and `SettingsCard.WrapNoIconThreshold` change the widths below which a card moves its content under the header and hides its icon.
+  They were constants.
 - `SettingsGroup` shows related settings cards and settings expanders on one surface, under a header and a description.
   A line separates the visible rows.
 - `TrimmedText.HasToolTip` shows the complete text of a trimmed `TextBlock` in a tooltip.

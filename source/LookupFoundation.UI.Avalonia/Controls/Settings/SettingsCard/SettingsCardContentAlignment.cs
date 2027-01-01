@@ -9,7 +9,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 public enum SettingsCardContentAlignment
 {
     /// <summary>
-    ///     Places the content to the right of the header and the description, and below them when the card is narrower than 476 pixels.
+    ///     Places the content to the right of the header and the description, and below them when the card is narrower than <see cref="SettingsCard.WrapThreshold" /> or <see cref="SettingsCard.WrapNoIconThreshold" />.
     /// </summary>
     Right,
 

@@ -35,16 +35,6 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 public partial class SettingsCard : AvaloniaButton
 {
     /// <summary>
-    ///     The width, in pixels, below which the content moves under the header.
-    /// </summary>
-    public const double WrapThreshold = 476;
-
-    /// <summary>
-    ///     The width, in pixels, below which the header icon hides.
-    /// </summary>
-    public const double WrapNoIconThreshold = 286;
-
-    /// <summary>
     ///     The pseudo-class that a card takes when it has a header.
     /// </summary>
     private const string HeaderPseudoClass = ":header";
@@ -159,6 +149,25 @@ public partial class SettingsCard : AvaloniaButton
     [GeneratedStyledProperty(DefaultValue = true)]
     public partial bool IsActionIconVisible { get; set; }
 
+    /// <summary>
+    ///     Gets or sets the width, in pixels, below which the content moves under the header.
+    /// </summary>
+    /// <value>Defaults to 476.</value>
+    /// <remarks>
+    ///     The value applies to a card with <see cref="ContentAlignment" /> set to <see cref="SettingsCardContentAlignment.Right" />.
+    ///     A card narrower than <see cref="WrapNoIconThreshold" /> has its content under the header with every value.
+    /// </remarks>
+    [GeneratedStyledProperty(DefaultValue = 476.0)]
+    public partial double WrapThreshold { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the width, in pixels, below which the content moves under the header and the header icon hides.
+    /// </summary>
+    /// <value>Defaults to 286.</value>
+    /// <remarks>The value applies to a card with <see cref="ContentAlignment" /> set to <see cref="SettingsCardContentAlignment.Right" />.</remarks>
+    [GeneratedStyledProperty(DefaultValue = 286.0)]
+    public partial double WrapNoIconThreshold { get; set; }
+
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(SettingsCard);
 
@@ -248,7 +257,7 @@ public partial class SettingsCard : AvaloniaButton
             UpdateContentName();
             UpdateLayoutState();
         }
-        else if (change.Property == ContentAlignmentProperty || change.Property == BoundsProperty)
+        else if (change.Property == ContentAlignmentProperty || change.Property == WrapThresholdProperty || change.Property == WrapNoIconThresholdProperty || change.Property == BoundsProperty)
         {
             UpdateLayoutState();
         }
@@ -261,7 +270,7 @@ public partial class SettingsCard : AvaloniaButton
     {
         var width = Bounds.Width;
         var followsWidth = ContentAlignment == SettingsCardContentAlignment.Right && width > 0;
-        var isWrapped = followsWidth && width is >= WrapNoIconThreshold and < WrapThreshold;
+        var isWrapped = followsWidth && width >= WrapNoIconThreshold && width < WrapThreshold;
         var isWrappedNoIcon = followsWidth && width < WrapNoIconThreshold;
 
         PseudoClasses.Set(WrappedPseudoClass, isWrapped);
