@@ -102,6 +102,8 @@
 - The arrow keys move the focus in a `NavigationMenu`.
 - The key `NavigationMenuChevronMargin` is removed.
   The key `NavigationMenuItemContentMargin` sets the margin of an entry without a chevron.
+- The key `SettingsGroupDescriptionFontSize` is removed.
+  The description of a `SettingsGroup` has the size of `CaptionTextBlockFontSize`.
 - New `AlternationBrushes` of an `AlternatingPanel` change the backgrounds of its child panels immediately.
   The previous backgrounds were visible until a child changed.
 - `Title` of `PlaygroundViewModel` is the title of a gallery.
