@@ -2,37 +2,54 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <!-- No designer preview: the file merges the styles -->
+
     <ResourceDictionary.MergedDictionaries>
-        <ResourceInclude Source="/Styles/Controls/Chrome/WindowDrawnDecorations.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Collections/KeyValueList.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Dialogs/ContentDialog.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Icons/FontIcon.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Icons/ImageIcon.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Icons/SymbolIcon.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Layout/Card.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Layout/PropertySizer.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Navigation/BreadcrumbBar.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Navigation/NavigationAnchor.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Navigation/NavigationMenu.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Notifications/WindowNotificationManager.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Panels/AlternatingPanel.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Panels/VirtualizingItemsControl.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Segmented/Segmented.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Settings/SettingsCard.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Settings/SettingsExpander.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Settings/SettingsGroup.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Status/Badge.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Status/ColorSwatch.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Status/EmptyState.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Status/InfoBadge.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Status/InfoBar.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Status/ProgressRing.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Status/Skeleton.axaml" />
-        <ResourceInclude Source="/Styles/Controls/TableView/TableViewCell.axaml" />
-        <ResourceInclude Source="/Styles/Controls/TableView/TableViewColumnHeader.axaml" />
-        <ResourceInclude Source="/Styles/Controls/TableView/TableView.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Text/KeyVisual.axaml" />
-        <ResourceInclude Source="/Styles/Controls/Toolbars/SearchToolbar.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/BasicInput/Button.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/BasicInput/ComboBox.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/BasicInput/DropDownButton.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/BasicInput/SplitButton.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/BasicInput/ToggleButton.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Chrome/WindowDrawnDecorations.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Collections/KeyValueList.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Collections/ListBoxItem.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/DateAndTime/CalendarDatePicker.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/DateAndTime/DatePicker.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/DateAndTime/TimePicker.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Dialogs/ContentDialog.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Icons/FontIcon.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Icons/ImageIcon.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Icons/SymbolIcon.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Layout/Border.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Layout/Card.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Layout/GridSplitter.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Layout/PropertySizer.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Navigation/BreadcrumbBar.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Navigation/DrawerPage.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Navigation/NavigationAnchor.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Navigation/NavigationMenu.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Navigation/NavigationPage.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Notifications/WindowNotificationManager.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Panels/AlternatingPanel.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Panels/VirtualizingItemsControl.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Segmented/Segmented.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Settings/SettingsCard.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Settings/SettingsExpander.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Settings/SettingsGroup.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Status/Badge.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Status/ColorSwatch.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Status/EmptyState.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Status/InfoBadge.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Status/InfoBar.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Status/ProgressRing.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Status/Skeleton.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/TableView/TableViewCell.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/TableView/TableViewColumnHeader.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/TableView/TableView.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Text/AutoCompleteBox.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Text/KeyVisual.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Text/TextBox.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/Toolbars/SearchToolbar.axaml" />
     </ResourceDictionary.MergedDictionaries>
 
 </ResourceDictionary>

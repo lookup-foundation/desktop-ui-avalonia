@@ -1,4 +1,5 @@
 using System.Collections.Specialized;
+using System.Diagnostics.CodeAnalysis;
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
@@ -62,7 +63,7 @@ public sealed partial class ItemsStackPanel : VirtualizingStackPanel
     /// <summary>
     ///     The rows with a clip, because the sticky header covers them completely or in part.
     /// </summary>
-    private readonly List<Control> _coveredRows = [];
+    private readonly List<Control> _clippedRows = [];
 
     /// <summary>
     ///     The visible part of the panel.
@@ -170,7 +171,7 @@ public sealed partial class ItemsStackPanel : VirtualizingStackPanel
         oldValue?.RemoveHandler(SelectingItemsControl.SelectionChangedEvent, OnSelectionChanged);
         ItemsControl?.AddHandler(SelectingItemsControl.SelectionChangedEvent, OnSelectionChanged);
 
-        UncoverRows();
+        ClearRowClips();
         _firstVisibleIndex = -1;
         _header = null;
         _headerItem = null;
@@ -270,7 +271,7 @@ public sealed partial class ItemsStackPanel : VirtualizingStackPanel
     /// </remarks>
     private void OnPointerPressed(object? sender, PointerPressedEventArgs eventArgs)
     {
-        if (eventArgs is { KeyModifiers: KeyModifiers.None, Pointer.Type: PointerType.Mouse, Properties.IsLeftButtonPressed: true } && IsInHeader(eventArgs.Source) && !IsInButton(eventArgs.Source))
+        if (eventArgs is { KeyModifiers: KeyModifiers.None, Pointer.Type: PointerType.Mouse, Properties.IsLeftButtonPressed: true } && IsInHeader(eventArgs.Source) && !eventArgs.IsFromButton(_header))
         {
             ScrollToHeader();
         }
@@ -278,7 +279,7 @@ public sealed partial class ItemsStackPanel : VirtualizingStackPanel
 
     private void OnTapped(object? sender, TappedEventArgs eventArgs)
     {
-        if (eventArgs.KeyModifiers == KeyModifiers.None && IsInHeader(eventArgs.Source) && !IsInButton(eventArgs.Source))
+        if (eventArgs.KeyModifiers == KeyModifiers.None && IsInHeader(eventArgs.Source) && !eventArgs.IsFromButton(_header))
         {
             ScrollToHeader();
         }
@@ -331,9 +332,9 @@ public sealed partial class ItemsStackPanel : VirtualizingStackPanel
     /// </summary>
     private void ArrangeStickyHeader(double width)
     {
-        UncoverRows();
+        ClearRowClips();
 
-        var top = RoundToPixel(_viewport.Top);
+        var top = this.RoundToPixel(_viewport.Top);
         var header = HasGroups ? ShowHeader(top) : null;
 
         _separator.IsVisible = header is not null;
@@ -347,13 +348,13 @@ public sealed partial class ItemsStackPanel : VirtualizingStackPanel
             header.Measure(new Size(width, double.PositiveInfinity));
 
             var height = header.DesiredSize.Height;
-            _headerBottom = FindNextHeaderTop(RoundToPixel(top + height));
+            _headerBottom = FindNextHeaderTop(this.RoundToPixel(top + height));
             header.Arrange(new Rect(x: 0, _headerBottom - height, width, height));
 
             _separator.Measure(new Size(width, height));
             _separator.Arrange(new Rect(x: 0, _headerBottom - _separator.DesiredSize.Height, width, _separator.DesiredSize.Height));
 
-            CoverRows();
+            ClipRows();
         }
     }
 
@@ -456,25 +457,25 @@ public sealed partial class ItemsStackPanel : VirtualizingStackPanel
     /// <remarks>
     ///     An opaque background of the sticky header would hide a translucent material behind the list.
     /// </remarks>
-    private void CoverRows()
+    private void ClipRows()
     {
         for (var index = _firstVisibleIndex; index <= LastRealizedIndex && ContainerFromIndex(index) is { } row && row.Bounds.Top < _headerBottom; index++)
         {
             var coveredHeight = _headerBottom - row.Bounds.Top;
 
             row.Clip = new RectangleGeometry(new Rect(x: 0, coveredHeight, row.Bounds.Width, Math.Max(row.Bounds.Height - coveredHeight, val2: 0)));
-            _coveredRows.Add(row);
+            _clippedRows.Add(row);
         }
     }
 
-    private void UncoverRows()
+    private void ClearRowClips()
     {
-        foreach (var row in _coveredRows)
+        foreach (var row in _clippedRows)
         {
             row.ClearValue(ClipProperty);
         }
 
-        _coveredRows.Clear();
+        _clippedRows.Clear();
     }
 
     private int FindFirstVisibleIndex(double top)
@@ -570,19 +571,10 @@ public sealed partial class ItemsStackPanel : VirtualizingStackPanel
         return (element as Visual)?.GetSelfAndVisualAncestors().FirstOrDefault(ancestor => ReferenceEquals(ancestor.GetVisualParent(), this)) as Control;
     }
 
+    [MemberNotNullWhen(returnValue: true, nameof(_header))]
     private bool IsInHeader(object? element)
     {
         return _header is not null && ReferenceEquals(FindRow(element), _header);
-    }
-
-    private bool IsInButton(object? element)
-    {
-        return (element as Visual)?.GetSelfAndVisualAncestors().TakeWhile(ancestor => !ReferenceEquals(ancestor, _header)).Any(ancestor => ancestor is Button) == true;
-    }
-
-    private double RoundToPixel(double position)
-    {
-        return UseLayoutRounding ? LayoutHelper.RoundLayoutValue(position, LayoutHelper.GetLayoutScale(this)) : position;
     }
 
     /// <remarks>

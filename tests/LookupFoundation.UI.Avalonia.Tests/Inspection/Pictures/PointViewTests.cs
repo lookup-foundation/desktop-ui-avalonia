@@ -44,10 +44,10 @@ internal sealed class PointViewTests
             var height = layout.Foot.Y - layout.Position.Y;
             using (Assert.Multiple())
             {
-                await Assert.That(GetSign(layout.FirstCoordinate.X - origin.X)).IsEqualTo(Math.Sign(point.X)).Because($"{point} has the first axis to the right");
-                await Assert.That(GetSign(layout.SecondCoordinate.X - origin.X)).IsEqualTo(Math.Sign(point.Y)).Because($"{point} has the second axis to the right");
+                await Assert.That(GetSign(layout.XAxisPoint.X - origin.X)).IsEqualTo(Math.Sign(point.X)).Because($"{point} has the X axis to the right");
+                await Assert.That(GetSign(layout.YAxisPoint.X - origin.X)).IsEqualTo(Math.Sign(point.Y)).Because($"{point} has the Y axis to the right");
                 await Assert.That(GetSign(height)).IsEqualTo(Math.Sign(point.Z)).Because($"{point} has the third axis to the top");
-                await Assert.That(Point.Distance(layout.Foot - layout.FirstCoordinate, layout.SecondCoordinate - origin)).IsLessThan(Tolerance).Because($"{point} has parallel lines to its coordinates");
+                await Assert.That(Point.Distance(layout.Foot - layout.XAxisPoint, layout.YAxisPoint - origin)).IsLessThan(Tolerance).Because($"{point} has parallel lines to its coordinates");
                 await Assert.That(layout.Position.X).IsEqualTo(layout.Foot.X).Within(Tolerance);
             }
         }
@@ -70,8 +70,8 @@ internal sealed class PointViewTests
             var origin = layout.Axes.Origin;
             (double Coordinate, double Length)[] coordinates =
             [
-                (Math.Abs(point.X), Point.Distance(origin, layout.FirstCoordinate)),
-                (Math.Abs(point.Y), Point.Distance(origin, layout.SecondCoordinate)),
+                (Math.Abs(point.X), Point.Distance(origin, layout.XAxisPoint)),
+                (Math.Abs(point.Y), Point.Distance(origin, layout.YAxisPoint)),
                 (Math.Abs(point.Z), Point.Distance(layout.Foot, layout.Position))
             ];
 
@@ -97,14 +97,14 @@ internal sealed class PointViewTests
             // Assert
             var labels = layout.Labels.Select(static label => label.Bounds).ToArray();
             var frame = new Rect(0, 0, width, Height);
-            var place = new Rect(layout.Position - new Point(PointRadius, PointRadius), new Size(2 * PointRadius, 2 * PointRadius));
+            var pointBounds = new Rect(layout.Position - new Point(PointRadius, PointRadius), new Size(2 * PointRadius, 2 * PointRadius));
             using (Assert.Multiple())
             {
                 await Assert.That(labels).Count().IsEqualTo(6);
                 await Assert.That(labels).All(label => frame.Contains(label.TopLeft) && frame.Contains(label.BottomRight)).Because($"{point} has its labels inside {width}");
-                await Assert.That(labels).All(label => !label.Intersects(place)).Because($"{point} is beside its labels at {width}");
+                await Assert.That(labels).All(label => !label.Intersects(pointBounds)).Because($"{point} is beside its labels at {width}");
                 await Assert.That(labels.Index().All(label => labels.Skip(label.Index + 1).All(next => !next.Intersects(label.Item)))).IsTrue().Because($"{point} has separate labels at {width}");
-                await Assert.That(frame.Contains(place.TopLeft) && frame.Contains(place.BottomRight)).IsTrue();
+                await Assert.That(frame.Contains(pointBounds.TopLeft) && frame.Contains(pointBounds.BottomRight)).IsTrue();
             }
         }
     }
@@ -217,7 +217,7 @@ internal sealed class PointViewTests
         var origin = layout.Axes.Origin;
         using (Assert.Multiple())
         {
-            await Assert.That(new[] { Point.Distance(origin, layout.FirstCoordinate), Point.Distance(origin, layout.SecondCoordinate), Point.Distance(layout.Foot, layout.Position) }).All(static length => length > PointRadius);
+            await Assert.That(new[] { Point.Distance(origin, layout.XAxisPoint), Point.Distance(origin, layout.YAxisPoint), Point.Distance(layout.Foot, layout.Position) }).All(static length => length > PointRadius);
             await Assert.That(layout.Labels).All(static label => label.Bounds is { X: >= 0, Right: <= NarrowWidth });
         }
     }
@@ -287,9 +287,9 @@ internal sealed class PointViewTests
         {
             // Act
             var layout = CreateLayout(-direction * 10, FormatMillimeters, DefaultWidth);
-            var place = layout.Axes.Project(-direction * 0.95).ToPoint();
-            var negativePixel = ReadPixels(-direction * 10)[(int)place.Y * DefaultWidth + (int)place.X];
-            var positivePixel = ReadPixels(direction * 10)[(int)place.Y * DefaultWidth + (int)place.X];
+            var position = layout.Axes.Project(-direction * 0.95).ToPoint();
+            var negativePixel = ReadPixels(-direction * 10)[(int)position.Y * DefaultWidth + (int)position.X];
+            var positivePixel = ReadPixels(direction * 10)[(int)position.Y * DefaultWidth + (int)position.X];
 
             // Assert
             await Assert.That((negativePixel.A > 0, positivePixel.A > 0)).IsEqualTo((true, false)).Because($"only {-direction} requires the other side");

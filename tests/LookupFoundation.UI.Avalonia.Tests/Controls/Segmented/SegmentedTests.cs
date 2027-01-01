@@ -665,7 +665,7 @@ internal sealed class SegmentedTests
     }
 
     [Test]
-    [MethodDataSource(nameof(SegmentStates))]
+    [MethodDataSource(nameof(GetSegmentStates))]
     public async Task Appearance_SegmentState_PaintsTheFillAndTheRegularLabelOfTheDesign(string variantName, string state, string? fillKey, string labelKey)
     {
         // Arrange
@@ -716,8 +716,8 @@ internal sealed class SegmentedTests
 
         // Assert
         var track = colors.Paint("SegmentedBackground", Colors.White);
-        var selectedContrast = ThemeColors.ContrastRatio(ReadFill(window, frame, selected), track);
-        var hoveredContrast = ThemeColors.ContrastRatio(ReadFill(window, frame, hovered), track);
+        var selectedContrast = ThemeColors.GetContrastRatio(ReadFill(window, frame, selected), track);
+        var hoveredContrast = ThemeColors.GetContrastRatio(ReadFill(window, frame, hovered), track);
         await Assert.That(selectedContrast).IsGreaterThan(hoveredContrast).Because("a hovered segment that stands out more from the track than the selected one looks selected");
     }
 
@@ -1002,7 +1002,7 @@ internal sealed class SegmentedTests
         }
     }
 
-    public static IEnumerable<Func<(string VariantName, string State, string? FillKey, string LabelKey)>> SegmentStates()
+    public static IEnumerable<Func<(string VariantName, string State, string? FillKey, string LabelKey)>> GetSegmentStates()
     {
         foreach (var variantName in new[] { "Light", "Dark" })
         {

@@ -7,13 +7,13 @@
     <Styles.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceInclude Source="/Styles/Controls/Pictures/Palette.axaml" />
-                <ResourceInclude Source="/Styles/Controls/Pictures/DirectionView.axaml" />
-                <ResourceInclude Source="/Styles/Controls/Pictures/GeometryView.axaml" />
-                <ResourceInclude Source="/Styles/Controls/Pictures/MaterialLayersView.axaml" />
-                <ResourceInclude Source="/Styles/Controls/Pictures/OutlineView.axaml" />
-                <ResourceInclude Source="/Styles/Controls/Pictures/PointView.axaml" />
-                <ResourceInclude Source="/Styles/Controls/Pictures/SheetView.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/Pictures/Palette.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/Pictures/DirectionView.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/Pictures/GeometryView.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/Pictures/MaterialLayersView.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/Pictures/OutlineView.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/Pictures/PointView.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/Pictures/SheetView.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Styles.Resources>

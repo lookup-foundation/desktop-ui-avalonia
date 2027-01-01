@@ -7,7 +7,7 @@
     <Styles.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceInclude Source="/Styles/Controls/MarkdownView.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/MarkdownView.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Styles.Resources>

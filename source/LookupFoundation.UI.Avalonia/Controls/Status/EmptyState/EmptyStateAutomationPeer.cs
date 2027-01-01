@@ -18,9 +18,9 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 public class EmptyStateAutomationPeer : ControlAutomationPeer
 {
     /// <summary>
-    ///     The visuals that contain the empty state and hide it with their own visibility.
+    ///     The subscription to the visibility of every visual, or <see langword="null" /> outside a visual tree.
     /// </summary>
-    private readonly List<Visual> _ancestors = [];
+    private IDisposable? _visibilitySubscription;
 
     private bool _isAnnouncementPending;
 
@@ -36,7 +36,7 @@ public class EmptyStateAutomationPeer : ControlAutomationPeer
 
         if (owner.IsAttachedToVisualTree())
         {
-            ObserveAncestors(owner);
+            SubscribeToVisibility();
         }
     }
 
@@ -87,40 +87,28 @@ public class EmptyStateAutomationPeer : ControlAutomationPeer
 
     private void OnOwnerAttachedToVisualTree(object? sender, VisualTreeAttachmentEventArgs eventArgs)
     {
-        ObserveAncestors(Owner);
+        SubscribeToVisibility();
         RequestAnnouncement();
     }
 
     private void OnOwnerDetachedFromVisualTree(object? sender, VisualTreeAttachmentEventArgs eventArgs)
     {
-        foreach (var ancestor in _ancestors)
-        {
-            ancestor.PropertyChanged -= OnAncestorPropertyChanged;
-        }
-
-        _ancestors.Clear();
+        _visibilitySubscription?.Dispose();
+        _visibilitySubscription = null;
     }
 
-    private void OnAncestorPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs change)
+    private void OnVisualIsVisibleChanged(Visual visual, AvaloniaPropertyChangedEventArgs<bool> change)
     {
-        if (change.Property == Visual.IsVisibleProperty)
+        if (visual.IsVisualAncestorOf(Owner))
         {
             RequestAnnouncement();
         }
     }
 
-    /// <summary>
-    ///     Subscribes to the visibility of each visual that contains the empty state.
-    /// </summary>
-    /// <param name="owner">The empty state the peer exposes.</param>
     /// <remarks>Avalonia has no public event for a change of <see cref="Visual.IsEffectivelyVisible" />.</remarks>
-    private void ObserveAncestors(EmptyState owner)
+    private void SubscribeToVisibility()
     {
-        foreach (var ancestor in owner.GetVisualAncestors())
-        {
-            ancestor.PropertyChanged += OnAncestorPropertyChanged;
-            _ancestors.Add(ancestor);
-        }
+        _visibilitySubscription = Visual.IsVisibleProperty.Changed.AddClassHandler<Visual, bool>(OnVisualIsVisibleChanged);
     }
 
     private void RequestAnnouncement()

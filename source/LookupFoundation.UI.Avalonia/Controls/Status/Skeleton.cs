@@ -137,13 +137,13 @@ public class Skeleton : TemplatedControl
 
         if (visual is not null)
         {
-            StartPulse(visual, FindDelay());
+            StartPulse(visual, GetDelay());
         }
 
         _pulsingVisual = visual;
     }
 
-    private TimeSpan FindDelay()
+    private TimeSpan GetDelay()
     {
         return this.TryFindResource(DelayResourceKey, ActualThemeVariant, out var resource) && resource is TimeSpan delay ? delay : TimeSpan.Zero;
     }
@@ -153,8 +153,8 @@ public class Skeleton : TemplatedControl
         // Avalonia copies the opacity of the bar to its visual at each change of the bar.
         // A copy of another value than the last one stops the animation.
         visual.Opacity = 1;
-        visual.StartAnimation(nameof(CompositionVisual.Opacity), CreatePulse(visual.Compositor, delay));
-        visual.StartAnimation(nameof(CompositionVisual.Scale), CreateAppearance(visual.Compositor, delay));
+        visual.StartAnimation(nameof(CompositionVisual.Opacity), CreatePulseAnimation(visual.Compositor, delay));
+        visual.StartAnimation(nameof(CompositionVisual.Scale), CreateShowAnimation(visual.Compositor, delay));
     }
 
     private static void StopPulse(CompositionVisual visual)
@@ -163,32 +163,32 @@ public class Skeleton : TemplatedControl
         visual.Opacity = 0;
     }
 
-    private static ScalarKeyFrameAnimation CreatePulse(Compositor compositor, TimeSpan delay)
+    private static ScalarKeyFrameAnimation CreatePulseAnimation(Compositor compositor, TimeSpan delay)
     {
-        var pulse = compositor.CreateScalarKeyFrameAnimation();
-        pulse.DelayTime = delay;
-        pulse.DelayBehavior = AnimationDelayBehavior.SetInitialValueBeforeDelay;
-        pulse.Duration = PulseDuration;
-        pulse.IterationBehavior = AnimationIterationBehavior.Forever;
-        pulse.InsertKeyFrame(normalizedProgressKey: 0, value: 1, PulseEasing);
-        pulse.InsertKeyFrame(normalizedProgressKey: 0.5f, PulseOpacity, PulseEasing);
-        pulse.InsertKeyFrame(normalizedProgressKey: 1, value: 1, PulseEasing);
+        var animation = compositor.CreateScalarKeyFrameAnimation();
+        animation.DelayTime = delay;
+        animation.DelayBehavior = AnimationDelayBehavior.SetInitialValueBeforeDelay;
+        animation.Duration = PulseDuration;
+        animation.IterationBehavior = AnimationIterationBehavior.Forever;
+        animation.InsertKeyFrame(normalizedProgressKey: 0, value: 1, PulseEasing);
+        animation.InsertKeyFrame(normalizedProgressKey: 0.5f, PulseOpacity, PulseEasing);
+        animation.InsertKeyFrame(normalizedProgressKey: 1, value: 1, PulseEasing);
 
-        return pulse;
+        return animation;
     }
 
     /// <summary>
     ///     Creates the animation that shows the bar at its full size after the delay.
     /// </summary>
     /// <remarks>The animation changes the scale because the pulse animates the opacity from the start.</remarks>
-    private static Vector3DKeyFrameAnimation CreateAppearance(Compositor compositor, TimeSpan delay)
+    private static Vector3DKeyFrameAnimation CreateShowAnimation(Compositor compositor, TimeSpan delay)
     {
-        var appearance = compositor.CreateVector3DKeyFrameAnimation();
-        appearance.DelayTime = delay;
-        appearance.DelayBehavior = AnimationDelayBehavior.SetInitialValueBeforeDelay;
-        appearance.InsertKeyFrame(normalizedProgressKey: 0, default);
-        appearance.InsertKeyFrame(normalizedProgressKey: 1, new Vector3D(X: 1, Y: 1, Z: 1));
+        var animation = compositor.CreateVector3DKeyFrameAnimation();
+        animation.DelayTime = delay;
+        animation.DelayBehavior = AnimationDelayBehavior.SetInitialValueBeforeDelay;
+        animation.InsertKeyFrame(normalizedProgressKey: 0, default);
+        animation.InsertKeyFrame(normalizedProgressKey: 1, new Vector3D(X: 1, Y: 1, Z: 1));
 
-        return appearance;
+        return animation;
     }
 }

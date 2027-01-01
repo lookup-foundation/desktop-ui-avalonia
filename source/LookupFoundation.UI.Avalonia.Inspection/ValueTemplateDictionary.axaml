@@ -1,5 +1,5 @@
 <ResourceDictionary
-    x:Class="LookupFoundation.UI.Avalonia.Inspection.ValueViews"
+    x:Class="LookupFoundation.UI.Avalonia.Inspection.ValueTemplateDictionary"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection"

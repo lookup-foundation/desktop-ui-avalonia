@@ -41,7 +41,8 @@ internal sealed class SolidSurface
 
         // A closed surface has two triangles for each position and for every three sides
         var positions = new Dictionary<Vector3D, int>(corners.Length / 6);
-        var sides = new Dictionary<(int Start, int End), CommonSide>(corners.Length / 2);
+        var sides = new Dictionary<(int Start, int End), int>(corners.Length / 2);
+        var edgeSides = edges.SelectMany(static edge => edge.Zip(edge.Skip(1))).Select(side => GetKey(GetPosition(side.First), GetPosition(side.Second))).ToHashSet();
 
         for (var index = 0; index < corners.Length; index += 3)
         {
@@ -62,17 +63,6 @@ internal sealed class SolidSurface
             AddSide(index + 2);
         }
 
-        foreach (var (start, end) in edges.SelectMany(static edge => edge.Zip(edge.Skip(1))))
-        {
-            sides.Remove(GetKey(GetPosition(start), GetPosition(end)));
-        }
-
-        foreach (var side in sides.Values.Where(static side => side.TriangleCount == 2))
-        {
-            _oppositeSides[side.First] = side.Last;
-            _oppositeSides[side.Last] = side.First;
-        }
-
         // The corners of two faces with one position can have different rounding errors
         int GetPosition(Vector3D corner)
         {
@@ -89,8 +79,14 @@ internal sealed class SolidSurface
 
         void AddSide(int index)
         {
-            ref var side = ref CollectionsMarshal.GetValueRefOrAddDefault(sides, GetKey(_positions[index], _positions[GetNext(index)]), out var isKnown);
-            side = isKnown ? side with { Last = index, TriangleCount = side.TriangleCount + 1 } : new CommonSide(First: index, Last: index, TriangleCount: 1);
+            var key = GetKey(_positions[index], _positions[GetNext(index)]);
+
+            if (!edgeSides.Contains(key) && !sides.TryAdd(key, index))
+            {
+                var oppositeSide = sides[key];
+                _oppositeSides[index] = oppositeSide;
+                _oppositeSides[oppositeSide] = index;
+            }
         }
     }
 
@@ -105,7 +101,7 @@ internal sealed class SolidSurface
 
         for (var side = 0; side < _oppositeSides.Length; side++)
         {
-            if (_oppositeSides[side] is { } oppositeSide && oppositeSide > side && IsFacingViewer(side) == IsFacingViewer(oppositeSide) == HaveSameDirection(side, oppositeSide))
+            if (_oppositeSides[side] is { } oppositeSide && oppositeSide > side && IsFacingViewer(side) == IsFacingViewer(oppositeSide) == HasSameDirection(side, oppositeSide))
             {
                 silhouette.Add([_corners[side], _corners[GetNext(side)]]);
             }
@@ -170,7 +166,7 @@ internal sealed class SolidSurface
         {
             var orientation = 1;
 
-            while (_oppositeSides[side] is { } oppositeSide && IsSmooth(_normals[side / 3], _normals[oppositeSide / 3] * (HaveSameDirection(side, oppositeSide) ? -1 : 1)))
+            while (_oppositeSides[side] is { } oppositeSide && IsSmooth(_normals[side / 3], _normals[oppositeSide / 3] * (HasSameDirection(side, oppositeSide) ? -1 : 1)))
             {
                 var isStart = _positions[oppositeSide] == _positions[corner];
                 var neighbor = isStart ? oppositeSide : GetNext(oppositeSide);
@@ -179,7 +175,7 @@ internal sealed class SolidSurface
                     return;
                 }
 
-                orientation = HaveSameDirection(side, oppositeSide) ? -orientation : orientation;
+                orientation = HasSameDirection(side, oppositeSide) ? -orientation : orientation;
                 AddCorner(neighbor, orientation);
                 side = isStart ? GetPrevious(neighbor) : neighbor;
             }
@@ -209,7 +205,7 @@ internal sealed class SolidSurface
     }
 
     // Two triangles with the same order of corners have their common side in opposite directions
-    private bool HaveSameDirection(int side, int oppositeSide)
+    private bool HasSameDirection(int side, int oppositeSide)
     {
         return _positions[side] == _positions[oppositeSide];
     }
@@ -234,12 +230,4 @@ internal sealed class SolidSurface
 
         return normal * (1 / (Vector3D.DistanceSquared(_corners[corner], _corners[GetNext(corner)]) * Vector3D.DistanceSquared(_corners[corner], _corners[GetPrevious(corner)])));
     }
-
-    /// <summary>
-    ///     Represents a side with the triangles that contain it.
-    /// </summary>
-    /// <param name="First">The index of the side in the first triangle.</param>
-    /// <param name="Last">The index of the side in the last triangle.</param>
-    /// <param name="TriangleCount">The number of the triangles.</param>
-    private readonly record struct CommonSide(int First, int Last, int TriangleCount);
 }

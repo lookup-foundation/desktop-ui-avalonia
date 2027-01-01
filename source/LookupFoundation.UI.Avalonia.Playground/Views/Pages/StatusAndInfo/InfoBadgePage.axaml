@@ -134,6 +134,7 @@
                 <Grid HorizontalAlignment="Left">
                     <Button
                         Classes="subtle"
+                        Margin="0,4,4,0"
                         Padding="8"
                         ToolTip.Tip="Inbox"
                         AutomationProperties.Name="Inbox"
@@ -141,7 +142,6 @@
                         <ui:SymbolIcon Symbol="Mail" FontSize="20" />
                     </Button>
                     <ui:InfoBadge
-                        Margin="0,-4,-4,0"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Top"
                         IsHitTestVisible="False"

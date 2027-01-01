@@ -9,6 +9,7 @@ namespace LookupFoundation.UI.Avalonia.Converters;
 /// <summary>
 ///     Provides value converters that operate on <see cref="double" /> values.
 /// </summary>
+[PublicAPI]
 public static class DoubleConverters
 {
     /// <summary>

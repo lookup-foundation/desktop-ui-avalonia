@@ -5,6 +5,7 @@ namespace LookupFoundation.UI.Avalonia.Converters;
 /// <summary>
 ///     Provides value converters that operate on <see cref="bool" /> values.
 /// </summary>
+[PublicAPI]
 public static class BooleanConverters
 {
     /// <summary>

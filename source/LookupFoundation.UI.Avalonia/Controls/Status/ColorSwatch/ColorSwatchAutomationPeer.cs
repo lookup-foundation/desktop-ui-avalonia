@@ -71,6 +71,6 @@ public class ColorSwatchAutomationPeer : ControlAutomationPeer
             return Owner.TryFindResource(NoColorNameResourceKey, out var name) ? name as string : null;
         }
 
-        return value.A == byte.MaxValue ? $"#{value.R:X2}{value.G:X2}{value.B:X2}" : $"#{value.A:X2}{value.R:X2}{value.G:X2}{value.B:X2}";
+        return value.ToHexString();
     }
 }

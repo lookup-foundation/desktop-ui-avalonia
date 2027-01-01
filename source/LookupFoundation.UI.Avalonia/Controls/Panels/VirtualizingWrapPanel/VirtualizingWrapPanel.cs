@@ -40,6 +40,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///         The realization and the recycling of the elements follow <see cref="VirtualizingStackPanel" />.
 ///     </para>
 /// </remarks>
+[PublicAPI]
 public sealed partial class VirtualizingWrapPanel : VirtualizingPanel
 {
     /// <summary>

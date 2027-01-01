@@ -191,7 +191,7 @@ internal sealed class NotificationServiceTests
         Dispatcher.UIThread.RunJobs();
 
         // Assert
-        var bounds = FindCards(window).Select(card => LayoutBoundsInWindow(card, window)).ToList();
+        var bounds = FindCards(window).Select(card => GetLayoutBounds(card, window)).ToList();
         var newest = bounds[^1];
         using (Assert.Multiple())
         {
@@ -383,7 +383,7 @@ internal sealed class NotificationServiceTests
     /// <summary>
     ///     Adds the layout offsets of the ancestors without the render transforms of the open animation.
     /// </summary>
-    private static Rect LayoutBoundsInWindow(Visual visual, ControlWindow window)
+    private static Rect GetLayoutBounds(Visual visual, ControlWindow window)
     {
         var position = visual.Bounds.Position;
         for (var parent = visual.GetVisualParent(); parent is not null && parent != window.Window; parent = parent.GetVisualParent())

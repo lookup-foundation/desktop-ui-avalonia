@@ -24,27 +24,27 @@ internal sealed class FramelessClassTests
 {
     [Test]
     [MatrixDataSource]
-    public async Task Control_AtRestOrDisabled_DrawsNoFillAndNoBorder([Matrix("Light", "Dark")] string variantName, [Matrix("Button transparent", "ToggleButton transparent", "ComboBox subtle", "DropDownButton subtle", "SplitButton subtle", "ToggleSplitButton subtle")] string look, [Matrix(true, false)] bool isEnabled)
+    public async Task Control_AtRestOrDisabled_DrawsNoFillAndNoBorder([Matrix("Light", "Dark")] string variantName, [Matrix("Button transparent", "ToggleButton transparent", "ComboBox subtle", "DropDownButton subtle", "SplitButton subtle", "ToggleSplitButton subtle")] string controlName, [Matrix(true, false)] bool isEnabled)
     {
         // Arrange
         using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
-        var control = CreateControl(look);
+        var control = CreateControl(controlName);
         control.IsEnabled = isEnabled;
 
         // Act
         using var window = ShowOnPage(control, variantName);
 
         // Assert
-        await Assert.That(window.Capture().GetPixels(RowsAboveText(control)).Distinct()).IsEquivalentTo([colors.Page]);
+        await Assert.That(window.Capture().GetPixels(GetRowsAboveText(control)).Distinct()).IsEquivalentTo([colors.Page]);
     }
 
     [Test]
     [MatrixDataSource]
-    public async Task SubtleControl_UnderThePointer_HasTheFillOfASubtleButton([Matrix("Light", "Dark")] string variantName, [Matrix("ComboBox subtle", "DropDownButton subtle", "SplitButton subtle", "ToggleSplitButton subtle")] string look, [Matrix(true, false)] bool isPressed)
+    public async Task SubtleControl_UnderThePointer_HasTheFillOfASubtleButton([Matrix("Light", "Dark")] string variantName, [Matrix("ComboBox subtle", "DropDownButton subtle", "SplitButton subtle", "ToggleSplitButton subtle")] string controlName, [Matrix(true, false)] bool isPressed)
     {
         // Act
-        var expectedFill = ReadFillUnderThePointer(CreateControl("Button subtle"), variantName, isPressed);
-        var fill = ReadFillUnderThePointer(CreateControl(look), variantName, isPressed);
+        var expectedFill = ReadPointerOverFill(CreateControl("Button subtle"), variantName, isPressed);
+        var fill = ReadPointerOverFill(CreateControl(controlName), variantName, isPressed);
 
         // Assert
         await Assert.That(fill).IsEqualTo(expectedFill);
@@ -64,18 +64,18 @@ internal sealed class FramelessClassTests
         using var splitButtonWindow = ShowOnPage(splitButton, variantName);
 
         // Assert
-        var fill = toggleButtonWindow.Capture().GetPixel(FillPoint(toggleButton));
-        await Assert.That(splitButtonWindow.Capture().GetPixel(FillPoint(splitButton))).IsEqualTo(fill);
+        var fill = toggleButtonWindow.Capture().GetPixel(GetFillPixel(toggleButton));
+        await Assert.That(splitButtonWindow.Capture().GetPixel(GetFillPixel(splitButton))).IsEqualTo(fill);
     }
 
     [Test]
     [MatrixDataSource]
-    public async Task Control_EachDensity_HasTheSizeOfTheControlWithoutAClass([Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density, [Matrix("Button transparent", "ToggleButton transparent", "ComboBox subtle", "DropDownButton subtle", "SplitButton subtle", "ToggleSplitButton subtle")] string look)
+    public async Task Control_EachDensity_HasTheSizeOfTheControlWithoutAClass([Matrix(DensityStyle.Normal, DensityStyle.Compact)] DensityStyle density, [Matrix("Button transparent", "ToggleButton transparent", "ComboBox subtle", "DropDownButton subtle", "SplitButton subtle", "ToggleSplitButton subtle")] string controlName)
     {
         // Arrange
         ThemeLookup.FindTheme(Application.Current!).DensityStyle = density;
-        var control = CreateControl(look);
-        var defaultControl = CreateControl(look);
+        var control = CreateControl(controlName);
+        var defaultControl = CreateControl(controlName);
         defaultControl.Classes.Clear();
 
         // Act
@@ -104,7 +104,7 @@ internal sealed class FramelessClassTests
         await Assert.That(ThemeColors.GetColor(border.BorderBrush)).IsEqualTo(colors.Resolve("SystemControlErrorTextForegroundBrush").Color);
     }
 
-    private static Color ReadFillUnderThePointer(Control control, string variantName, bool isPressed)
+    private static Color ReadPointerOverFill(Control control, string variantName, bool isPressed)
     {
         using var window = ShowOnPage(control, variantName);
         var pointer = control.Bounds.TopLeft + new Point(x: 16, y: 16);
@@ -117,7 +117,7 @@ internal sealed class FramelessClassTests
 
         Dispatcher.UIThread.RunJobs();
 
-        return window.Capture().GetPixel(FillPoint(control));
+        return window.Capture().GetPixel(GetFillPixel(control));
     }
 
     private static ControlWindow ShowOnPage(Control control, string variantName)
@@ -140,19 +140,19 @@ internal sealed class FramelessClassTests
     /// <summary>
     ///     Gets the rows of pixels above the text of the specified control, which cross its border, its fill, and the separator of a split button.
     /// </summary>
-    private static PixelRect RowsAboveText(Control control)
+    private static PixelRect GetRowsAboveText(Control control)
     {
         return PixelRect.FromRect(control.Bounds, scale: 1).WithHeight(5);
     }
 
-    private static Point FillPoint(Control control)
+    private static Point GetFillPixel(Control control)
     {
         return control.Bounds.TopLeft + new Point(x: 8, y: 4);
     }
 
-    private static Control CreateControl(string look)
+    private static Control CreateControl(string controlName)
     {
-        var names = look.Split(' ');
+        var names = controlName.Split(' ');
         Control control = names[0] switch
         {
             "Button" => new Button { Content = "Text" },
@@ -161,7 +161,7 @@ internal sealed class FramelessClassTests
             "DropDownButton" => new DropDownButton { Content = "Text" },
             "SplitButton" => new SplitButton { Content = "Text" },
             "ToggleSplitButton" => new ToggleSplitButton { Content = "Text" },
-            _ => throw new ArgumentOutOfRangeException(nameof(look), look, message: null)
+            _ => throw new ArgumentOutOfRangeException(nameof(controlName), controlName, message: null)
         };
 
         control.Classes.Add(names[1]);

@@ -208,6 +208,7 @@ public sealed partial class InfoBadgeViewModel : ObservableObject
             var button = XamlSnippet.WriteElement("Button",
                 [
                     ("Classes", "subtle"),
+                    ("Margin", "0,4,4,0"),
                     ("Padding", "8"),
                     ("ToolTip.Tip", InboxLabel),
                     ("AutomationProperties.Name", InboxLabel),
@@ -217,7 +218,6 @@ public sealed partial class InfoBadgeViewModel : ObservableObject
 
             var badge = XamlSnippet.WriteElement("ui:InfoBadge",
             [
-                ("Margin", "0,-4,-4,0"),
                 ("HorizontalAlignment", "Right"),
                 ("VerticalAlignment", "Top"),
                 ("IsHitTestVisible", "False"),

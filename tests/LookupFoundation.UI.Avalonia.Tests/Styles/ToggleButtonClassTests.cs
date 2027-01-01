@@ -90,7 +90,7 @@ internal sealed class ToggleButtonClassTests
         var foreground = ThemeColors.Paint(presenter.Foreground, background);
 
         // Assert
-        await Assert.That(ThemeColors.ContrastRatio(foreground, background)).IsGreaterThanOrEqualTo(TextContrast);
+        await Assert.That(ThemeColors.GetContrastRatio(foreground, background)).IsGreaterThanOrEqualTo(TextContrast);
     }
 
     [Test]

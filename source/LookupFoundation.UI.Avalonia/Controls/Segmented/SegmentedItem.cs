@@ -17,6 +17,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///     The segment draws its selected fill itself only when the <see cref="Segmented" /> control that hosts it has no selection indicator in its template.
 /// </remarks>
 [PseudoClasses(IconLeftPseudoClass, IconTopPseudoClass, IconOnlyPseudoClass, ContentOnlyPseudoClass, VerticalPseudoClass, SelectionIndicatorPseudoClass)]
+[PublicAPI]
 public sealed partial class SegmentedItem : ListBoxItem
 {
     /// <summary>

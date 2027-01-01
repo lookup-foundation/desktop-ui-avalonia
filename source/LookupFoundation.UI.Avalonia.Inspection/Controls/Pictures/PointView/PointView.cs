@@ -110,8 +110,8 @@ public sealed partial class PointView : Control
             context.DrawText(label.Text, label.Position);
         }
 
-        AxonometricAxes.DrawDashes(context, PointBrush, layout.FirstCoordinate, layout.Foot);
-        AxonometricAxes.DrawDashes(context, PointBrush, layout.SecondCoordinate, layout.Foot);
+        AxonometricAxes.DrawDashes(context, PointBrush, layout.XAxisPoint, layout.Foot);
+        AxonometricAxes.DrawDashes(context, PointBrush, layout.YAxisPoint, layout.Foot);
         AxonometricAxes.DrawDashes(context, PointBrush, layout.Foot, layout.Position);
         context.DrawEllipse(PointBrush, pen: null, layout.Position, PointRadius, PointRadius);
     }
@@ -136,36 +136,36 @@ public sealed partial class PointView : Control
         var axes = AxonometricAxes.CreateProjection(size, labelHeight);
 
         // The labels are on the right side, and only a negative coordinate requires the left side
-        var horizontalShare = AxonometricAxes.HorizontalShare;
+        var horizontalRatio = AxonometricAxes.HorizontalRatio;
         var sideCount = point.X < 0 || point.Y < 0 ? 2 : 1;
-        var nameWidth = AxonometricAxes.LabelDistance * horizontalShare + names.Max(static name => name.Width) / 2 + PictureLabel.Spacing;
+        var nameWidth = AxonometricAxes.LabelDistance * horizontalRatio + names.Max(static name => name.Width) / 2 + PictureLabel.Spacing;
         var freeWidth = size.Width - 2 * AxonometricAxes.Padding - nameWidth;
         var valueWidth = values.Max(static value => value.Width);
 
         // The labels of X and Y have different rows if the axes have at least this length
         var minAxisLength = labelHeight - AxonometricAxes.LabelDistance;
-        if (valueWidth > freeWidth - minAxisLength * horizontalShare * sideCount)
+        if (valueWidth > freeWidth - minAxisLength * horizontalRatio * sideCount)
         {
-            valueWidth = freeWidth - VisibleAxisLength * horizontalShare * sideCount;
+            valueWidth = freeWidth - VisibleAxisLength * horizontalRatio * sideCount;
         }
 
         // Without this scale, the origin of a narrower picture moves before the axes shorten
-        var requiredWidth = axes.Scale * horizontalShare + nameWidth + valueWidth;
-        var widthShare = Math.Clamp((size.Width / 2 - AxonometricAxes.Padding) / requiredWidth, 0, 1);
-        var axisLength = Math.Min((freeWidth - valueWidth) / (horizontalShare * sideCount), axes.Scale * widthShare);
-        var leftWidth = axisLength * horizontalShare * (sideCount - 1);
+        var requiredWidth = axes.Scale * horizontalRatio + nameWidth + valueWidth;
+        var widthRatio = Math.Clamp((size.Width / 2 - AxonometricAxes.Padding) / requiredWidth, 0, 1);
+        var axisLength = Math.Min((freeWidth - valueWidth) / (horizontalRatio * sideCount), axes.Scale * widthRatio);
+        var leftWidth = axisLength * horizontalRatio * (sideCount - 1);
         axes = MoveOrigin(axes with { Scale = axisLength }, size.Width, leftWidth, names, values, valueWidth);
 
         var projection = axes with { Scale = Math.Max(axisLength - PointRadius, 0) / AxonometricAxes.AxisLength };
-        var vector = Fit(point, LineExtensions.DashLength / projection.Scale);
+        var vector = ExtendShortCoordinates(point, LineExtensions.DashLength / projection.Scale);
 
         return new PointLayout
         {
             Axes = axes,
             Position = projection.Project(vector).ToPoint(),
             Foot = projection.Project(new Vector3D(vector.X, vector.Y, 0)).ToPoint(),
-            FirstCoordinate = projection.Project(new Vector3D(vector.X, 0, 0)).ToPoint(),
-            SecondCoordinate = projection.Project(new Vector3D(0, vector.Y, 0)).ToPoint(),
+            XAxisPoint = projection.Project(new Vector3D(vector.X, 0, 0)).ToPoint(),
+            YAxisPoint = projection.Project(new Vector3D(0, vector.Y, 0)).ToPoint(),
             Labels = CreateLabels(axes, names, values, valueWidth, labelHeight)
         };
     }
@@ -221,7 +221,7 @@ public sealed partial class PointView : Control
     }
 
     // The result has a length of up to 1. A coordinate that isn't zero is visible beside a much longer one.
-    private static Vector3D Fit(Vector3D vector, double minCoordinate)
+    private static Vector3D ExtendShortCoordinates(Vector3D vector, double minCoordinate)
     {
         if (vector.Length == 0)
         {

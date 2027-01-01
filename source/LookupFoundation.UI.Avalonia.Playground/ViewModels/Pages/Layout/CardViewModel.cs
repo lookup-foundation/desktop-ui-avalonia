@@ -99,7 +99,7 @@ public sealed partial class CardViewModel : ObservableObject
     ///     Gets the XAML of the content example with the current options.
     /// </summary>
     public string ContentXaml => XamlSnippet.WriteElement("ui:Card", [("Footer", FooterText)],
-        TitleXaml(PlaceName, XamlSnippet.WriteElement("TextBlock", [("Text", PlaceAddress), ("TextWrapping", "Wrap")])));
+        WriteTitle(PlaceName, XamlSnippet.WriteElement("TextBlock", [("Text", PlaceAddress), ("TextWrapping", "Wrap")])));
 
     /// <summary>
     ///     Gets the XAML of the template example.
@@ -111,13 +111,13 @@ public sealed partial class CardViewModel : ObservableObject
                     XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", "Document")]),
                     XamlSnippet.WriteElement("TextBlock", [("Text", "{Binding Name}")]),
                     XamlSnippet.WriteElement("TextBlock", [("Foreground", "{DynamicResource TextFillColorSecondaryBrush}"), ("Text", "{Binding Details}")])))),
-        TitleXaml(Comment.Author, XamlSnippet.WriteElement("TextBlock", [("Text", Comment.Text), ("TextWrapping", "Wrap")])));
+        WriteTitle(Comment.Author, XamlSnippet.WriteElement("TextBlock", [("Text", Comment.Text), ("TextWrapping", "Wrap")])));
 
     /// <summary>
     ///     Gets the XAML of the actions example.
     /// </summary>
     public string ActionsXaml => XamlSnippet.WriteElement("ui:Card", [],
-        TitleXaml(SharedFileName, XamlSnippet.WriteElement("TextBlock", [("Text", SharedBy), ("TextWrapping", "Wrap")])),
+        WriteTitle(SharedFileName, XamlSnippet.WriteElement("TextBlock", [("Text", SharedBy), ("TextWrapping", "Wrap")])),
         XamlSnippet.WriteElement("ui:Card.Footer", [],
             XamlSnippet.WriteElement("StackPanel", [("HorizontalAlignment", "Right"), ("Orientation", "Horizontal"), ("Spacing", "8")],
                 XamlSnippet.WriteElement("Button", [("Command", "{Binding DismissCommand}"), ("Content", "Dismiss")]),
@@ -137,9 +137,9 @@ public sealed partial class CardViewModel : ObservableObject
         XamlSnippet.WriteElement("ItemsControl.ItemTemplate", [],
             XamlSnippet.WriteElement("DataTemplate", [("x:DataType", "models:City")],
                 XamlSnippet.WriteElement("ui:Card", [("VerticalAlignment", "Stretch")],
-                    TitleXaml("{Binding Name}", XamlSnippet.WriteElement("TextBlock", [("Foreground", "{DynamicResource TextFillColorSecondaryBrush}"), ("Text", "{Binding Country}")]))))));
+                    WriteTitle("{Binding Name}", XamlSnippet.WriteElement("TextBlock", [("Foreground", "{DynamicResource TextFillColorSecondaryBrush}"), ("Text", "{Binding Country}")]))))));
 
-    private static string TitleXaml(string title, string body)
+    private static string WriteTitle(string title, string body)
     {
         return XamlSnippet.WriteElement("StackPanel", [("Spacing", "4")],
             XamlSnippet.WriteElement("TextBlock", [("Theme", "{StaticResource BodyStrongTextBlockStyle}"), ("Text", title)]),

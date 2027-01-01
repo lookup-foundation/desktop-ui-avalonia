@@ -98,10 +98,10 @@ public sealed partial class DirectionView : Control
     {
         var axes = AxonometricAxes.CreateProjection(size, PictureLabel.GetHeight(this));
         var sideWidth = size.Width / 2 - AxonometricAxes.Padding;
-        var axisLength = (sideWidth - labelWidth / 2) / AxonometricAxes.HorizontalShare - AxonometricAxes.LabelDistance;
+        var axisLength = (sideWidth - labelWidth / 2) / AxonometricAxes.HorizontalRatio - AxonometricAxes.LabelDistance;
 
         // In a large picture, an arrow between the axes X and Y is wider than an axis with its name
-        var arrowLength = sideWidth / (AxonometricAxes.HorizontalShare * Math.Sqrt(2));
+        var arrowLength = sideWidth / (AxonometricAxes.HorizontalRatio * Math.Sqrt(2));
 
         return axes with { Scale = Math.Max(Math.Min(axes.Scale, Math.Min(axisLength, arrowLength * AxonometricAxes.AxisLength)), 0) };
     }

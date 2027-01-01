@@ -11,6 +11,7 @@ namespace LookupFoundation.UI.Avalonia.Converters;
 ///     A value of another type, such as a <see cref="long" /> or a <see cref="double" />, converts to <see cref="AvaloniaProperty.UnsetValue" />.
 ///     <see cref="DoubleConverters" /> converts a <see cref="double" />.
 /// </remarks>
+[PublicAPI]
 public static class Int32Converters
 {
     /// <summary>

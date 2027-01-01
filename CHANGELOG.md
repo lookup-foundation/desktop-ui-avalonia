@@ -20,6 +20,7 @@
 - `KeyVisual` shows a key of a shortcut, for example `Ctrl` or `F7`.
   `RenderKeyAsGlyph` shows a symbol in place of the name of an arrow, Enter, Backspace, Shift, or the Windows key.
   A screen reader reads the symbol as words, for example "Left arrow".
+  The keys `KeyVisualMinWidth`, `KeyVisualMinHeight`, `KeyVisualPadding`, `KeyVisualGlyphPadding`, and `KeyVisualGlyphSize` set its sizes.
 - `LookupFoundation.UI.Avalonia.Charts` draws the columns and the bars of ProCharts 12.2.0.1 in the colors, the font, and the density of the theme.
   A click on a column or a bar, or Enter on the focused one, raises `ItemClicked` of `ProChartView`.
 - `LookupFoundation.UI.Avalonia.Inspection` is a package with the values that an inspector shows, for example a number with a unit, a color, a link, an exception, or a missing value.
@@ -100,6 +101,14 @@
 - `FooterItemsSource` of a `NavigationMenu` lists the sections at the bottom of the menu.
   The other sections scroll above them.
 - The arrow keys move the focus in a `NavigationMenu`.
+- The key `NavigationMenuChevronMargin` is removed.
+  The key `NavigationMenuItemContentMargin` sets the margin of an entry without a chevron.
+- The key `SettingsGroupDescriptionFontSize` is removed.
+  The description of a `SettingsGroup` has the size of `CaptionTextBlockFontSize`.
+- New `AlternationBrushes` of an `AlternatingPanel` change the backgrounds of its child panels immediately.
+  The previous backgrounds were visible until a child changed.
+- A window with 200 controls of the library opens in 39 milliseconds.
+  It took 48 milliseconds.
 - `Title` of `PlaygroundViewModel` is the title of a gallery.
   The window, the taskbar, and the home page show it.
 - `OptionSlider` of `LookupFoundation.UI.Avalonia.Playground` is a slider for the options of a `ControlExample`.

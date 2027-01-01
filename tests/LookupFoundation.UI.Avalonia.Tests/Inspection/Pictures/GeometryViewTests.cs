@@ -279,9 +279,9 @@ internal sealed class GeometryViewTests
 
         (int Left, int Top, int Right, int Bottom) FindBounds(Func<Color, bool> isMatch)
         {
-            var places = pixels.Index().Where(pixel => isMatch(pixel.Item)).Select(pixel => (Column: pixel.Index % frame.PixelSize.Width, Row: pixel.Index / frame.PixelSize.Width)).ToArray();
+            var matchingPixels = pixels.Index().Where(pixel => isMatch(pixel.Item)).Select(pixel => (Column: pixel.Index % frame.PixelSize.Width, Row: pixel.Index / frame.PixelSize.Width)).ToArray();
 
-            return (places.Min(static place => place.Column), places.Min(static place => place.Row), places.Max(static place => place.Column), places.Max(static place => place.Row));
+            return (matchingPixels.Min(static pixel => pixel.Column), matchingPixels.Min(static pixel => pixel.Row), matchingPixels.Max(static pixel => pixel.Column), matchingPixels.Max(static pixel => pixel.Row));
         }
     }
 

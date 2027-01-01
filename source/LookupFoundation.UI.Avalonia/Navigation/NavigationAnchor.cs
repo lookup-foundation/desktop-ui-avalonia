@@ -8,6 +8,7 @@ namespace LookupFoundation.UI.Avalonia.Navigation;
 /// <summary>
 ///     Represents a labeled, command-bindable anchor used as a navigation entry.
 /// </summary>
+[PublicAPI]
 public sealed partial class NavigationAnchor : TemplatedControl
 {
     /// <summary>

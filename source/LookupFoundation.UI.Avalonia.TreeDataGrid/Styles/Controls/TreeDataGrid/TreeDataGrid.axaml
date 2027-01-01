@@ -10,9 +10,9 @@
     <!-- No designer preview: the rows and the columns of a tree data grid come from a source that the code creates -->
 
     <ResourceDictionary.MergedDictionaries>
-        <ResourceInclude Source="/Styles/Controls/TreeDataGrid/TreeDataGridCell.axaml" />
-        <ResourceInclude Source="/Styles/Controls/TreeDataGrid/TreeDataGridColumnHeader.axaml" />
-        <ResourceInclude Source="/Styles/Controls/TreeDataGrid/TreeDataGridRow.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/TreeDataGrid/TreeDataGridCell.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/TreeDataGrid/TreeDataGridColumnHeader.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/TreeDataGrid/TreeDataGridRow.axaml" />
     </ResourceDictionary.MergedDictionaries>
 
     <ControlTheme x:Key="{x:Type TreeDataGrid}" TargetType="TreeDataGrid">

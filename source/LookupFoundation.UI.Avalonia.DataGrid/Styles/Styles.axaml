@@ -56,7 +56,7 @@
                         </ResourceDictionary>
                     </density:DensityResources.Compact>
                 </density:DensityResources>
-                <ResourceInclude Source="/Styles/Controls/DataGrid/DataGrid.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/DataGrid/DataGrid.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Styles.Resources>

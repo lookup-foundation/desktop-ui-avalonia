@@ -7,6 +7,7 @@ namespace LookupFoundation.UI.Avalonia.Converters;
 /// <summary>
 ///     Provides value converters that operate on <see cref="DateTime" /> values.
 /// </summary>
+[PublicAPI]
 public static class DateTimeConverters
 {
     /// <summary>

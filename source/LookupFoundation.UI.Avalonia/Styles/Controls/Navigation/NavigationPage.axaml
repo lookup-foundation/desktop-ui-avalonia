@@ -1,0 +1,18 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:navigation="using:LookupFoundation.UI.Avalonia.Navigation">
+
+    <!-- No designer preview: the theme changes only the transition to the next page -->
+
+    <ControlTheme
+        x:Key="{x:Type NavigationPage}"
+        TargetType="NavigationPage"
+        BasedOn="{StaticResource DefaultNavigationPageTheme}">
+        <!-- The Fluent 2 theme has no drill-in transition for a pushed page -->
+        <Setter Property="PageTransition">
+            <navigation:DrillInTransition />
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

@@ -19,7 +19,7 @@ internal sealed class InfoBadgeTests
     /// <summary>
     ///     The scale at which a test renders a badge to find the pixels of its value.
     /// </summary>
-    private const int InkScale = 8;
+    private const int RenderScale = 8;
 
     [Test]
     public async Task Value_NoValueAndNoIcon_ShowsADot()
@@ -216,11 +216,11 @@ internal sealed class InfoBadgeTests
         theme.DensityStyle = density;
 
         // Act
-        var (inkColumns, inkRows) = RenderInk(badge);
+        var (textColumns, textRows) = FindTextPixels(badge);
 
         // Assert
-        var horizontalCenter = (inkColumns.First() + inkColumns.Last()) / 2d / InkScale;
-        var verticalCenter = (inkRows.First() + inkRows.Last() + 1) / 2d / InkScale;
+        var horizontalCenter = (textColumns.First() + textColumns.Last()) / 2d / RenderScale;
+        var verticalCenter = (textRows.First() + textRows.Last() + 1) / 2d / RenderScale;
         using (Assert.Multiple())
         {
             await Assert.That(horizontalCenter).IsEqualTo(badge.Bounds.Width / 2).Within(0.25)
@@ -269,21 +269,21 @@ internal sealed class InfoBadgeTests
         var badge = new InfoBadge { Value = value };
 
         // Act
-        var (inkColumns, inkRows) = RenderInk(badge);
+        var (textColumns, textRows) = FindTextPixels(badge);
 
         // Assert
-        var badgeWidth = badge.Bounds.Width * InkScale;
-        var badgeHeight = badge.Bounds.Height * InkScale;
+        var badgeWidth = badge.Bounds.Width * RenderScale;
+        var badgeHeight = badge.Bounds.Height * RenderScale;
         using (Assert.Multiple())
         {
             await Assert.That(badge.Bounds.Height).IsEqualTo(16d);
             await Assert.That(badge.Bounds.Width).IsGreaterThan(badge.Bounds.Height);
-            await Assert.That(inkColumns.First() / (double)InkScale).IsGreaterThanOrEqualTo(3.5)
+            await Assert.That(textColumns.First() / (double)RenderScale).IsGreaterThanOrEqualTo(3.5)
                 .Because("the side padding of 4 pixels separates the number from the round ends of the pill");
 
-            await Assert.That((badgeWidth - inkColumns.Last() - 1) / InkScale).IsGreaterThanOrEqualTo(3.5);
-            await Assert.That(inkRows.First()).IsGreaterThan(0);
-            await Assert.That(inkRows.Last()).IsLessThan((int)badgeHeight - 1);
+            await Assert.That((badgeWidth - textColumns.Last() - 1) / RenderScale).IsGreaterThanOrEqualTo(3.5);
+            await Assert.That(textRows.First()).IsGreaterThan(0);
+            await Assert.That(textRows.Last()).IsLessThan((int)badgeHeight - 1);
         }
     }
 
@@ -334,16 +334,16 @@ internal sealed class InfoBadgeTests
     /// <summary>
     ///     Renders a badge 8 times larger on black and finds the columns and the rows that contain its white value.
     /// </summary>
-    private static (int[] Columns, int[] Rows) RenderInk(InfoBadge badge)
+    private static (int[] Columns, int[] Rows) FindTextPixels(InfoBadge badge)
     {
-        var scaled = new LayoutTransformControl { LayoutTransform = new ScaleTransform(InkScale, InkScale), Child = badge };
+        var scaled = new LayoutTransformControl { LayoutTransform = new ScaleTransform(RenderScale, RenderScale), Child = badge };
         using var window = ControlWindow.Show(scaled);
         window.Window.Background = Brushes.Black;
         Dispatcher.UIThread.RunJobs();
         var frame = window.Capture();
 
-        var badgeWidth = (int)(badge.Bounds.Width * InkScale);
-        var badgeHeight = (int)(badge.Bounds.Height * InkScale);
+        var badgeWidth = (int)(badge.Bounds.Width * RenderScale);
+        var badgeHeight = (int)(badge.Bounds.Height * RenderScale);
         var columns = Enumerable.Range(start: 0, badgeWidth)
             .Where(column => Enumerable.Range(start: 0, badgeHeight).Any(row => IsWhite(frame.GetPixel(column, row))))
             .ToArray();

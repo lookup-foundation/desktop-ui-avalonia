@@ -1,0 +1,33 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <Grid
+            Width="260"
+            Height="120"
+            Margin="20"
+            ColumnDefinitions="*,8,*">
+            <GridSplitter Grid.Column="1" />
+        </Grid>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="GridSplitterBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="GridSplitterBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <ControlTheme
+        x:Key="{x:Type GridSplitter}"
+        TargetType="GridSplitter"
+        BasedOn="{StaticResource DefaultGridSplitterTheme}">
+        <Style Selector="^:pointerover, ^:pressed">
+            <Setter Property="Background" Value="{DynamicResource GridSplitterBackgroundPointerOver}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

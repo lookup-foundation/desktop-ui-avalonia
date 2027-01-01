@@ -22,12 +22,12 @@ namespace LookupFoundation.UI.Avalonia.Inspection;
 [PublicAPI]
 public sealed class ValueTemplates : IRecyclingDataTemplate
 {
-    private readonly ValueViews _views = [];
+    private readonly ValueTemplateDictionary _templates = [];
 
     /// <inheritdoc />
     public bool Match(object? data)
     {
-        return data is FormattedValue value && ValueViews.FindKey(value) is not null;
+        return data is FormattedValue value && ValueTemplateDictionary.FindKey(value) is not null;
     }
 
     /// <inheritdoc />
@@ -43,12 +43,12 @@ public sealed class ValueTemplates : IRecyclingDataTemplate
     /// </remarks>
     public Control? Build(object? data, Control? existing)
     {
-        if (data is not FormattedValue value || ValueViews.FindKey(value) is not { } key)
+        if (data is not FormattedValue value || ValueTemplateDictionary.FindKey(value) is not { } key)
         {
             return null;
         }
 
-        var presenter = existing as ValuePresenter ?? new ValuePresenter(_views);
+        var presenter = existing as ValuePresenter ?? new ValuePresenter(_templates);
         presenter.Show(value, key);
 
         return presenter;

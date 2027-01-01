@@ -95,15 +95,15 @@ public sealed partial class CodeBlock : SelectableTextBlock
         return inlines;
     }
 
-    private IBrush? GetBrush(XamlTokenKind kind)
+    private IBrush? GetBrush(CodeTokenKind kind)
     {
         return kind switch
         {
-            XamlTokenKind.Element => ElementBrush,
-            XamlTokenKind.Attribute => AttributeBrush,
-            XamlTokenKind.Value => ValueBrush,
-            XamlTokenKind.Delimiter => DelimiterBrush,
-            XamlTokenKind.Comment => CommentBrush,
+            CodeTokenKind.Element => ElementBrush,
+            CodeTokenKind.Attribute => AttributeBrush,
+            CodeTokenKind.Value => ValueBrush,
+            CodeTokenKind.Delimiter => DelimiterBrush,
+            CodeTokenKind.Comment => CommentBrush,
             _ => null
         };
     }

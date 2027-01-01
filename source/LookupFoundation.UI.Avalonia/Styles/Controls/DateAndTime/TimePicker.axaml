@@ -1,0 +1,34 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:density="using:LookupFoundation.UI.Avalonia.Density">
+
+    <Design.PreviewWith>
+        <TimePicker Margin="20" />
+    </Design.PreviewWith>
+
+    <ResourceDictionary.MergedDictionaries>
+        <density:DensityResources>
+            <density:DensityResources.Normal>
+                <ResourceDictionary>
+                    <x:Double x:Key="TimePickerThemeMinHeight">32</x:Double>
+                    <Thickness x:Key="TimePickerHostPadding">0,6,0,6</Thickness>
+                </ResourceDictionary>
+            </density:DensityResources.Normal>
+            <density:DensityResources.Compact>
+                <ResourceDictionary>
+                    <x:Double x:Key="TimePickerThemeMinHeight">28</x:Double>
+                    <Thickness x:Key="TimePickerHostPadding">0,4,0,4</Thickness>
+                </ResourceDictionary>
+            </density:DensityResources.Compact>
+        </density:DensityResources>
+    </ResourceDictionary.MergedDictionaries>
+
+    <ControlTheme
+        x:Key="{x:Type TimePicker}"
+        TargetType="TimePicker"
+        BasedOn="{StaticResource DefaultTimePickerTheme}">
+        <Setter Property="MinHeight" Value="{DynamicResource TimePickerThemeMinHeight}" />
+    </ControlTheme>
+
+</ResourceDictionary>

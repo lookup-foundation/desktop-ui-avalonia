@@ -7,7 +7,7 @@
     <Styles.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceInclude Source="/Styles/Controls/ProChartView.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/ProChartView.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Styles.Resources>

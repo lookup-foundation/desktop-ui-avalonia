@@ -136,12 +136,12 @@ internal sealed class TextBoxInnerContentTests
         {
             await Assert.That((icon.Symbol, icon.FontSize, icon.Margin)).IsEqualTo((Symbol.Search, 16d, new Thickness(left: 10, top: 0, right: 0, bottom: 0)));
             await Assert.That(icon.TranslatePoint(new Point(icon.Bounds.Width, y: 0), searchField)!.Value.X).IsLessThanOrEqualTo(text.TranslatePoint(point: default, searchField)!.Value.X);
-            await Assert.That(GetLook(searchField)).IsEqualTo(GetLook(plainField));
+            await Assert.That(GetFieldStyle(searchField)).IsEqualTo(GetFieldStyle(plainField));
         }
 
         theme.DensityStyle = DensityStyle.Normal;
 
-        static (double Height, double FontSize, CornerRadius CornerRadius, Thickness BorderThickness, IBrush? BorderBrush) GetLook(TemplatedControl field)
+        static (double Height, double FontSize, CornerRadius CornerRadius, Thickness BorderThickness, IBrush? BorderBrush) GetFieldStyle(TemplatedControl field)
         {
             return (field.Bounds.Height, field.FontSize, field.CornerRadius, field.BorderThickness, field.BorderBrush);
         }

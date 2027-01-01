@@ -64,8 +64,8 @@ public sealed partial class VirtualizingItemsControlViewModel : ObservableObject
     /// <summary>
     ///     Gets the XAML of the list example.
     /// </summary>
-    public string ListXaml { get; } = FileListXaml(
-        PanelXaml(XamlSnippet.WriteElement("VirtualizingStackPanel", [])),
+    public string ListXaml { get; } = WriteFileList(
+        WritePanel(XamlSnippet.WriteElement("VirtualizingStackPanel", [])),
         XamlSnippet.WriteElement("Grid",
             [("Margin", "12,8"), ("ColumnDefinitions", "Auto,*"), ("RowDefinitions", "Auto,Auto"), ("ColumnSpacing", "12")],
             XamlSnippet.WriteElement("ui:SymbolIcon", [("Grid.RowSpan", "2"), ("Symbol", "Document"), ("FontSize", "20")]),
@@ -83,8 +83,8 @@ public sealed partial class VirtualizingItemsControlViewModel : ObservableObject
     ///     Gets the XAML of the grid example with the current options.
     /// </summary>
     /// <remarks>The XAML sets no panel while the cards don't stretch: the default panel places them in rows that wrap.</remarks>
-    public string GridXaml => FileListXaml(
-        IsItemStretchingEnabled ? PanelXaml(XamlSnippet.WriteElement("ui:VirtualizingWrapPanel", [("IsItemStretchingEnabled", "True")])) : null,
+    public string GridXaml => WriteFileList(
+        IsItemStretchingEnabled ? WritePanel(XamlSnippet.WriteElement("ui:VirtualizingWrapPanel", [("IsItemStretchingEnabled", "True")])) : null,
         XamlSnippet.WriteElement("Border",
             [
                 ("Margin", "4"),
@@ -105,12 +105,12 @@ public sealed partial class VirtualizingItemsControlViewModel : ObservableObject
         XamlSnippet.WriteElement("DropDownButton.Flyout", [],
             XamlSnippet.WriteElement("Flyout", [],
                 XamlSnippet.WriteElement("ui:VirtualizingItemsControl", [("Width", "240"), ("MaxHeight", "320"), ("ItemsSource", "{Binding Cities}")],
-                    PanelXaml(XamlSnippet.WriteElement("VirtualizingStackPanel", [])),
+                    WritePanel(XamlSnippet.WriteElement("VirtualizingStackPanel", [])),
                     XamlSnippet.WriteElement("ui:VirtualizingItemsControl.ItemTemplate", [],
                         XamlSnippet.WriteElement("DataTemplate", [("x:DataType", "models:FilterOption")],
                             XamlSnippet.WriteElement("CheckBox", [("Content", "{Binding Name}"), ("IsChecked", "{Binding IsChecked}")])))))));
 
-    private static string FileListXaml(string? panel, string itemTemplate)
+    private static string WriteFileList(string? panel, string itemTemplate)
     {
         var template = XamlSnippet.WriteElement("ui:VirtualizingItemsControl.ItemTemplate", [],
             XamlSnippet.WriteElement("DataTemplate", [("x:DataType", "models:FileEntry")], itemTemplate));
@@ -119,7 +119,7 @@ public sealed partial class VirtualizingItemsControlViewModel : ObservableObject
             panel is null ? template : $"{panel}\n{template}");
     }
 
-    private static string PanelXaml(string panel)
+    private static string WritePanel(string panel)
     {
         return XamlSnippet.WriteElement("ui:VirtualizingItemsControl.ItemsPanel", [],
             XamlSnippet.WriteElement("ItemsPanelTemplate", [], panel));

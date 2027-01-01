@@ -1,0 +1,37 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <StackPanel Margin="20" Spacing="8">
+            <!-- ReSharper disable Xaml.StyleClassNotFound -->
+            <DropDownButton Classes="subtle" Content="Subtle" />
+            <!-- ReSharper restore Xaml.StyleClassNotFound -->
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <ControlTheme
+        x:Key="{x:Type DropDownButton}"
+        TargetType="DropDownButton"
+        BasedOn="{StaticResource DefaultDropDownButtonTheme}">
+        <Style Selector="^.subtle">
+            <Style Selector="^ /template/ Border#RootBorder">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrush}" />
+            </Style>
+            <Style Selector="^:pointerover /template/ Border#RootBorder">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundPointerOver}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrushPointerOver}" />
+            </Style>
+            <Style Selector="^:pressed /template/ Border#RootBorder">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundPressed}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrushPressed}" />
+            </Style>
+            <Style Selector="^:disabled /template/ Border#RootBorder">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundDisabled}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrushDisabled}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

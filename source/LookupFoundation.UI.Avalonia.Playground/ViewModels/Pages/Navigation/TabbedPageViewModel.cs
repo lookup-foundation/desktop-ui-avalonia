@@ -87,7 +87,7 @@ public sealed partial class TabbedPageViewModel : ObservableObject
                     ("Header", header),
                     ("TabbedPage.IsTabEnabled", index == 1 && !IsPhotosTabEnabled ? "False" : null)
                 ],
-                XamlSnippet.WriteElement("ContentPage.Icon", [], XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", SymbolOf(header))])),
+                XamlSnippet.WriteElement("ContentPage.Icon", [], XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", GetSymbol(header))])),
                 XamlSnippet.WriteElement("TextBlock", [("Margin", "16"), ("Text", PageText(header))])));
 
             return XamlSnippet.WriteElement("TabbedPage",
@@ -115,7 +115,7 @@ public sealed partial class TabbedPageViewModel : ObservableObject
     /// </summary>
     /// <param name="header">The header of the page.</param>
     /// <returns>The name of the symbol on the tab of the page.</returns>
-    private static string SymbolOf(string header)
+    private static string GetSymbol(string header)
     {
         return header == "Photos" ? "Image" : header;
     }

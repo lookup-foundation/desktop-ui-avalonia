@@ -18,6 +18,7 @@ namespace LookupFoundation.UI.Avalonia.Navigation;
 ///         The ellipsis is the last visual child of the panel and isn't an item of the breadcrumb bar.
 ///     </para>
 /// </remarks>
+[PublicAPI]
 public sealed class BreadcrumbBarPanel : Panel, INavigableContainer
 {
     /// <summary>

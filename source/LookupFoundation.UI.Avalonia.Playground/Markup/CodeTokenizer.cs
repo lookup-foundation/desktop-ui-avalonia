@@ -15,16 +15,16 @@ internal static class CodeTokenizer
     /// <param name="getMatchTokens">Returns the tokens of a match, whose joined texts reproduce the match.</param>
     /// <returns>The tokens in their order in the code.</returns>
     /// <remarks>The joined texts of the tokens reproduce the code.</remarks>
-    public static List<XamlToken> Tokenize(string code, Regex pattern, Func<Match, IEnumerable<XamlToken>> getMatchTokens)
+    public static List<CodeToken> Tokenize(string code, Regex pattern, Func<Match, IEnumerable<CodeToken>> getMatchTokens)
     {
-        var tokens = new List<XamlToken>();
+        var tokens = new List<CodeToken>();
         var position = 0;
 
         foreach (Match match in pattern.Matches(code))
         {
             if (match.Index > position)
             {
-                tokens.Add(new XamlToken(XamlTokenKind.Text, code[position..match.Index]));
+                tokens.Add(new CodeToken(CodeTokenKind.Text, code[position..match.Index]));
             }
 
             tokens.AddRange(getMatchTokens.Invoke(match));
@@ -33,7 +33,7 @@ internal static class CodeTokenizer
 
         if (position < code.Length)
         {
-            tokens.Add(new XamlToken(XamlTokenKind.Text, code[position..]));
+            tokens.Add(new CodeToken(CodeTokenKind.Text, code[position..]));
         }
 
         return tokens;

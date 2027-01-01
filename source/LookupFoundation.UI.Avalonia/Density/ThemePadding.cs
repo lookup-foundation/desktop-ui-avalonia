@@ -30,10 +30,10 @@ internal static partial class ThemePadding
     /// <param name="button">The button that the padding applies to.</param>
     /// <returns><see langword="true" /> if the padding of the button equals the padding of the theme; otherwise, <see langword="false" />.</returns>
     [GeneratedAttachedProperty]
-    public static partial bool GetIsUsed(Button button);
+    public static partial bool GetHasThemePadding(Button button);
 
     private static void OnPaddingChanged(Button button, AvaloniaPropertyChangedEventArgs eventArgs)
     {
-        SetIsUsed(button, button.Padding == GetValue(button));
+        SetHasThemePadding(button, button.Padding == GetValue(button));
     }
 }

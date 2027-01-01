@@ -11,10 +11,10 @@ namespace LookupFoundation.UI.Avalonia.Inspection;
 /// </remarks>
 internal sealed class ValuePresenter : Panel
 {
-    private readonly ValueViews _views;
+    private readonly ValueTemplateDictionary _templates;
 
     /// <summary>
-    ///     The created views by their keys in <see cref="ValueViews" />.
+    ///     The created views by the keys of their templates in <see cref="ValueTemplateDictionary" />.
     /// </summary>
     private readonly Dictionary<string, Control> _createdViews = [];
 
@@ -26,22 +26,22 @@ internal sealed class ValuePresenter : Panel
     /// <summary>
     ///     Initializes a new instance of the <see cref="ValuePresenter" /> class.
     /// </summary>
-    /// <param name="views">The dictionary with the template of each view.</param>
-    public ValuePresenter(ValueViews views)
+    /// <param name="templates">The dictionary with the template of each view.</param>
+    public ValuePresenter(ValueTemplateDictionary templates)
     {
-        _views = views;
+        _templates = templates;
     }
 
     /// <summary>
     ///     Shows a value in the view of its type.
     /// </summary>
     /// <param name="value">The value to show.</param>
-    /// <param name="key">The key of the view in <see cref="ValueViews" />.</param>
+    /// <param name="key">The key of the template in <see cref="ValueTemplateDictionary" />.</param>
     public void Show(FormattedValue value, string key)
     {
         if (!_createdViews.TryGetValue(key, out var view))
         {
-            view = _views.CreateView(key);
+            view = _templates.CreateView(key);
             _createdViews.Add(key, view);
         }
 

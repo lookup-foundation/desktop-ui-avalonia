@@ -24,13 +24,13 @@ internal static class ArrowExtensions
     ///     The part of a head in front of the end of its shaft.
     /// </summary>
     /// <remarks>The relation of the default arrow in Matplotlib: https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.quiver.html</remarks>
-    private const double NotchShare = 0.9;
+    private const double NotchRatio = 0.9;
 
     /// <summary>
     ///     The part of an arrow that its head occupies.
     /// </summary>
     /// <remarks>The relation of the default arrow in VTK: https://vtk.org/doc/nightly/html/classvtkArrowSource.html</remarks>
-    private const double HeadShare = 0.35;
+    private const double HeadRatio = 0.35;
 
     /// <summary>
     ///     The ratio between two neighboring widths of lines.
@@ -71,7 +71,7 @@ internal static class ArrowExtensions
             }
 
             var direction = (end - start) / length;
-            context.DrawLine(new Pen(brush, thickness, lineCap: PenLineCap.Round), start, end - direction * (HeadLength * NotchShare * thickness));
+            context.DrawLine(new Pen(brush, thickness, lineCap: PenLineCap.Round), start, end - direction * (HeadLength * NotchRatio * thickness));
             context.DrawArrowHead(brush, end, direction, thickness);
         }
 
@@ -86,7 +86,7 @@ internal static class ArrowExtensions
         {
             var side = new Point(-direction.Y, direction.X) * (HeadWidth / 2 * thickness);
             var foot = tip - direction * (HeadLength * thickness);
-            var notch = tip - direction * (HeadLength * NotchShare * thickness);
+            var notch = tip - direction * (HeadLength * NotchRatio * thickness);
 
             // The light comes from above and from the left
             var isSideShaded = side.X + side.Y > 0;
@@ -160,6 +160,6 @@ internal static class ArrowExtensions
     /// <returns>The length.</returns>
     public static double GetArrowLength(double thickness)
     {
-        return HeadLength * thickness / HeadShare;
+        return HeadLength * thickness / HeadRatio;
     }
 }

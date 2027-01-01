@@ -69,21 +69,21 @@ public sealed partial class LabelViewModel : ObservableObject
     /// </summary>
     public string FormXaml => IsLabelAbove
         ? XamlSnippet.WriteElement("StackPanel", [("Spacing", "12")], FormFields.Select((label, index) => XamlSnippet.WriteElement("StackPanel", [("Spacing", "4")],
-            XamlSnippet.WriteElement("Label", [("Content", label), ("Target", BoxName(index))]),
-            XamlSnippet.WriteElement("TextBox", [("x:Name", BoxName(index))]))))
+            XamlSnippet.WriteElement("Label", [("Content", label), ("Target", GetTextBoxName(index))]),
+            XamlSnippet.WriteElement("TextBox", [("x:Name", GetTextBoxName(index))]))))
         : XamlSnippet.WriteElement("Grid", [("ColumnDefinitions", "Auto,*"), ("RowDefinitions", "Auto,Auto,Auto"), ("ColumnSpacing", "12"), ("RowSpacing", "8")],
             FormFields.SelectMany((label, index) => (string[])
             [
-                XamlSnippet.WriteElement("Label", [("Grid.Row", Row(index)), ("VerticalAlignment", "Center"), ("Content", label), ("Target", BoxName(index))]),
-                XamlSnippet.WriteElement("TextBox", [("x:Name", BoxName(index)), ("Grid.Row", Row(index)), ("Grid.Column", "1")])
+                XamlSnippet.WriteElement("Label", [("Grid.Row", FormatRow(index)), ("VerticalAlignment", "Center"), ("Content", label), ("Target", GetTextBoxName(index))]),
+                XamlSnippet.WriteElement("TextBox", [("x:Name", GetTextBoxName(index)), ("Grid.Row", FormatRow(index)), ("Grid.Column", "1")])
             ]));
 
-    private static string BoxName(int index)
+    private static string GetTextBoxName(int index)
     {
         return $"{FormFields[index].TrimStart('_')}Box";
     }
 
-    private static string? Row(int index)
+    private static string? FormatRow(int index)
     {
         return index == 0 ? null : index.ToString(CultureInfo.InvariantCulture);
     }

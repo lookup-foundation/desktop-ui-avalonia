@@ -81,11 +81,11 @@ internal sealed class SearchToolbarTests
         using var window = ControlWindow.Show(toolbar, width: 600);
 
         // Act
-        var largestWidth = toolbar.SearchBox!.Bounds.Width;
+        var maximumWidth = toolbar.SearchBox!.Bounds.Width;
         Resize(toolbar, ToolsWidth + Spacing + 300 + Spacing + EndToolsWidth - 1);
 
         // Assert
-        await Assert.That(largestWidth).IsEqualTo(350);
+        await Assert.That(maximumWidth).IsEqualTo(350);
         await Assert.That(toolbar.SearchBox.IsEffectivelyVisible).IsFalse();
     }
 
@@ -290,14 +290,14 @@ internal sealed class SearchToolbarTests
 
         // Act
         Resize(toolbar, NarrowWidth);
-        var isOpenInTheNarrowToolbar = toolbar.IsSearchOpen;
+        var isSearchOpen = toolbar.IsSearchOpen;
         var isFocusedInTheNarrowToolbar = searchBox.IsKeyboardFocusWithin;
         Resize(toolbar, SmallestWidthWithTextBox);
 
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(isOpenInTheNarrowToolbar).IsTrue();
+            await Assert.That(isSearchOpen).IsTrue();
             await Assert.That(isFocusedInTheNarrowToolbar).IsTrue();
             await Assert.That(toolbar.IsSearchOpen).IsFalse();
             await Assert.That(searchBox.IsKeyboardFocusWithin).IsTrue();

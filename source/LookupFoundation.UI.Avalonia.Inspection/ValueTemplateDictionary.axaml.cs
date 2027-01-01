@@ -7,7 +7,7 @@ namespace LookupFoundation.UI.Avalonia.Inspection;
 /// <summary>
 ///     Represents the dictionary with the template of each view of a value.
 /// </summary>
-internal sealed class ValueViews : ResourceDictionary
+internal sealed class ValueTemplateDictionary : ResourceDictionary
 {
     private const string QuantityKey = "Quantity";
     private const string VectorKey = "Vector";
@@ -24,18 +24,18 @@ internal sealed class ValueViews : ResourceDictionary
     private const string StateKey = "State";
 
     /// <summary>
-    ///     Initializes a new instance of the <see cref="ValueViews" /> class.
+    ///     Initializes a new instance of the <see cref="ValueTemplateDictionary" /> class.
     /// </summary>
-    public ValueViews()
+    public ValueTemplateDictionary()
     {
         AvaloniaXamlLoader.Load(this);
     }
 
     /// <summary>
-    ///     Finds the key of the view that shows the specified value.
+    ///     Finds the key of the template that shows the specified value.
     /// </summary>
     /// <param name="value">The value to show.</param>
-    /// <returns>The key of the view, or <see langword="null" /> for a type that an application derives.</returns>
+    /// <returns>The key of the template, or <see langword="null" /> for a type that an application derives.</returns>
     public static string? FindKey(FormattedValue value)
     {
         return value switch
@@ -58,7 +58,7 @@ internal sealed class ValueViews : ResourceDictionary
     }
 
     /// <summary>
-    ///     Creates the view with the specified key.
+    ///     Creates the view from the template with the specified key.
     /// </summary>
     /// <param name="key">The key that <see cref="FindKey" /> returned.</param>
     /// <returns>The root control of the view. Its data context is the value.</returns>

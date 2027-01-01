@@ -309,12 +309,12 @@ internal sealed class ContentDialogTests
 
         // Assert
         var dialogBorder = FindTemplatePart<Border>(dialog, "PART_DialogBorder");
-        var placed = FindButton(dialog, button).GetBoundsIn(dialogBorder);
+        var actualBounds = FindButton(dialog, button).GetBoundsIn(dialogBorder);
         using (Assert.Multiple())
         {
-            await Assert.That(placed.Left).IsEqualTo(228d).Because("the button takes the column of the second of two buttons");
-            await Assert.That(placed.Width).IsEqualTo(195d);
-            await Assert.That(GetInnerBounds(dialogBorder).Right - placed.Right).IsEqualTo(24d);
+            await Assert.That(actualBounds.Left).IsEqualTo(228d).Because("the button takes the column of the second of two buttons");
+            await Assert.That(actualBounds.Width).IsEqualTo(195d);
+            await Assert.That(GetInnerBounds(dialogBorder).Right - actualBounds.Right).IsEqualTo(24d);
         }
 
         dialog.Hide();
@@ -699,13 +699,13 @@ internal sealed class ContentDialogTests
         // Assert
         var dialogBorder = FindTemplatePart<Border>(dialog, "PART_DialogBorder");
         var inside = GetInnerBounds(dialogBorder);
-        var placed = content.GetBoundsIn(dialogBorder);
+        var contentBounds = content.GetBoundsIn(dialogBorder);
         using (Assert.Multiple())
         {
-            await Assert.That(placed.Left - inside.Left).IsEqualTo(24d);
-            await Assert.That(placed.Top - inside.Top).IsEqualTo(24d);
-            await Assert.That(inside.Right - placed.Right).IsEqualTo(24d);
-            await Assert.That(inside.Bottom - placed.Bottom).IsEqualTo(24d);
+            await Assert.That(contentBounds.Left - inside.Left).IsEqualTo(24d);
+            await Assert.That(contentBounds.Top - inside.Top).IsEqualTo(24d);
+            await Assert.That(inside.Right - contentBounds.Right).IsEqualTo(24d);
+            await Assert.That(inside.Bottom - contentBounds.Bottom).IsEqualTo(24d);
         }
 
         dialog.Hide();
@@ -736,17 +736,17 @@ internal sealed class ContentDialogTests
         var dialogBorder = FindTemplatePart<Border>(dialog, "PART_DialogBorder");
         var inside = GetInnerBounds(dialogBorder);
         var title = FindTemplatePart<Control>(dialog, "PART_TitlePresenter").GetBoundsIn(dialogBorder);
-        var placedContent = content.GetBoundsIn(dialogBorder);
+        var contentBounds = content.GetBoundsIn(dialogBorder);
         var buttons = FindButton(dialog, ContentDialogButton.Primary).GetBoundsIn(dialogBorder);
         using (Assert.Multiple())
         {
             await Assert.That(title.Top - inside.Top).IsEqualTo(24d);
             await Assert.That(title.Left - inside.Left).IsEqualTo(24d);
             await Assert.That(title.Height).IsEqualTo(28d).Because("the title takes the line height of Subtitle");
-            await Assert.That(placedContent.Top - title.Bottom).IsEqualTo(16d);
-            await Assert.That(placedContent.Left - inside.Left).IsEqualTo(24d);
-            await Assert.That(inside.Right - placedContent.Right).IsEqualTo(24d);
-            await Assert.That(buttons.Top - placedContent.Bottom).IsEqualTo(16d);
+            await Assert.That(contentBounds.Top - title.Bottom).IsEqualTo(16d);
+            await Assert.That(contentBounds.Left - inside.Left).IsEqualTo(24d);
+            await Assert.That(inside.Right - contentBounds.Right).IsEqualTo(24d);
+            await Assert.That(buttons.Top - contentBounds.Bottom).IsEqualTo(16d);
             await Assert.That(inside.Bottom - buttons.Bottom).IsEqualTo(24d);
         }
 
@@ -780,11 +780,11 @@ internal sealed class ContentDialogTests
         Dispatcher.UIThread.RunJobs();
 
         // Assert
-        var grownBounds = dialogBorder.GetBoundsIn(host);
+        var boundsAfterGrowth = dialogBorder.GetBoundsIn(host);
         using (Assert.Multiple())
         {
             await Assert.That(initialBounds.Height).IsEqualTo(242d).Because("the border, the padding, the title, the content, the button row, and two gaps of 16 add up to 242");
-            await Assert.That(grownBounds.Height - initialBounds.Height).IsEqualTo(31d);
+            await Assert.That(boundsAfterGrowth.Height - initialBounds.Height).IsEqualTo(31d);
             await Assert.That(initialBounds.Center).IsEqualTo(new Point(x: 400, y: 300)).Because("the dialog is centered in its host");
         }
 
@@ -855,13 +855,13 @@ internal sealed class ContentDialogTests
         // Assert
         var dialogBorder = FindTemplatePart<Border>(dialog, "PART_DialogBorder");
         var contentScroll = FindTemplatePart<ScrollViewer>(dialog, "PART_ContentScroll");
-        var placed = dialogBorder.GetBoundsIn(host);
+        var actualBounds = dialogBorder.GetBoundsIn(host);
         using (Assert.Multiple())
         {
-            await Assert.That(placed.Left).IsEqualTo(24d);
-            await Assert.That(placed.Top).IsEqualTo(24d);
-            await Assert.That(host.Bounds.Width - placed.Right).IsEqualTo(24d);
-            await Assert.That(host.Bounds.Height - placed.Bottom).IsEqualTo(24d);
+            await Assert.That(actualBounds.Left).IsEqualTo(24d);
+            await Assert.That(actualBounds.Top).IsEqualTo(24d);
+            await Assert.That(host.Bounds.Width - actualBounds.Right).IsEqualTo(24d);
+            await Assert.That(host.Bounds.Height - actualBounds.Bottom).IsEqualTo(24d);
             await Assert.That(contentScroll.Extent.Height).IsGreaterThan(contentScroll.Viewport.Height).Because("content taller than the space inside the margin scrolls");
         }
 
@@ -925,13 +925,13 @@ internal sealed class ContentDialogTests
 
         // Assert
         var dialogBorder = FindTemplatePart<Border>(dialog, "PART_DialogBorder");
-        var placed = dialogBorder.GetBoundsIn(host);
+        var actualBounds = dialogBorder.GetBoundsIn(host);
         using (Assert.Multiple())
         {
-            await Assert.That(placed.Left).IsEqualTo(24d);
-            await Assert.That(placed.Top).IsEqualTo(24d);
-            await Assert.That(host.Bounds.Width - placed.Right).IsEqualTo(24d);
-            await Assert.That(host.Bounds.Height - placed.Bottom).IsEqualTo(24d);
+            await Assert.That(actualBounds.Left).IsEqualTo(24d);
+            await Assert.That(actualBounds.Top).IsEqualTo(24d);
+            await Assert.That(host.Bounds.Width - actualBounds.Right).IsEqualTo(24d);
+            await Assert.That(host.Bounds.Height - actualBounds.Bottom).IsEqualTo(24d);
         }
 
         dialog.Hide();

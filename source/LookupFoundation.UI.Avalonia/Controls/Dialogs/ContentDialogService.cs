@@ -9,6 +9,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 /// <summary>
 ///     Represents a service that shows content dialogs in the host of one window.
 /// </summary>
+[PublicAPI]
 public sealed class ContentDialogService : IContentDialogService
 {
     /// <summary>

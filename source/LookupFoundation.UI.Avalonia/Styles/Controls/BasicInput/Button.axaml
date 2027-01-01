@@ -1,0 +1,192 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:density="using:LookupFoundation.UI.Avalonia.Density">
+
+    <Design.PreviewWith>
+        <StackPanel Margin="20" Spacing="8">
+            <!-- ReSharper disable Xaml.StyleClassNotFound -->
+            <Button Content="Default" />
+            <Button Classes="accent" Content="Accent" />
+            <Button Classes="subtle" Content="Subtle" />
+            <Button Classes="transparent" Content="Transparent" />
+            <Button Classes="danger" Content="Danger" />
+            <!-- ReSharper restore Xaml.StyleClassNotFound -->
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.MergedDictionaries>
+        <density:DensityResources>
+            <density:DensityResources.Normal>
+                <ResourceDictionary>
+                    <x:Double x:Key="ButtonMinHeight">32</x:Double>
+                    <Thickness x:Key="ButtonPadding">11,4</Thickness>
+                    <Thickness x:Key="MenuScrollButtonPadding">11,6</Thickness>
+                    <x:Double x:Key="IconButtonSize">32</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Normal>
+            <density:DensityResources.Compact>
+                <ResourceDictionary>
+                    <x:Double x:Key="ButtonMinHeight">28</x:Double>
+                    <Thickness x:Key="ButtonPadding">9,3</Thickness>
+                    <Thickness x:Key="MenuScrollButtonPadding">9,4</Thickness>
+                    <x:Double x:Key="IconButtonSize">28</x:Double>
+                </ResourceDictionary>
+            </density:DensityResources.Compact>
+        </density:DensityResources>
+    </ResourceDictionary.MergedDictionaries>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="SubtleButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="SubtleButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="SubtleButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="SubtleButtonBackgroundDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="SubtleButtonForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SubtleButtonForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SubtleButtonForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="SubtleButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="SubtleButtonBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="SubtleButtonBorderBrushPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="SubtleButtonBorderBrushPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="SubtleButtonBorderBrushDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+
+            <StaticResource x:Key="TransparentButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="TransparentButtonForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TransparentButtonForegroundPointerOver" ResourceKey="AccentTextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TransparentButtonForegroundPressed" ResourceKey="AccentTextFillColorTertiaryBrush" />
+            <StaticResource x:Key="TransparentButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="TransparentButtonBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+
+            <SolidColorBrush x:Key="DangerButtonBackground" Color="{DynamicResource SystemFillColorCritical}" />
+            <SolidColorBrush
+                x:Key="DangerButtonBackgroundPointerOver"
+                Color="{DynamicResource SystemFillColorCritical}"
+                Opacity="0.9" />
+            <SolidColorBrush
+                x:Key="DangerButtonBackgroundPressed"
+                Color="{DynamicResource SystemFillColorCritical}"
+                Opacity="0.8" />
+            <StaticResource x:Key="DangerButtonBackgroundDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+            <StaticResource x:Key="DangerButtonForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <StaticResource x:Key="DangerButtonForegroundPointerOver" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <StaticResource x:Key="DangerButtonForegroundPressed" ResourceKey="TextOnAccentFillColorSecondaryBrush" />
+            <StaticResource x:Key="DangerButtonForegroundDisabled" ResourceKey="TextOnAccentFillColorDisabledBrush" />
+            <StaticResource x:Key="DangerButtonBorderBrush" ResourceKey="AccentControlElevationBorderBrush" />
+            <StaticResource x:Key="DangerButtonBorderBrushPointerOver" ResourceKey="AccentControlElevationBorderBrush" />
+            <StaticResource x:Key="DangerButtonBorderBrushPressed" ResourceKey="ControlFillColorTransparentBrush" />
+            <StaticResource x:Key="DangerButtonBorderBrushDisabled" ResourceKey="ControlFillColorTransparentBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="SubtleButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="SubtleButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="SubtleButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="SubtleButtonBackgroundDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="SubtleButtonForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SubtleButtonForegroundPointerOver" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="SubtleButtonForegroundPressed" ResourceKey="TextFillColorSecondaryBrush" />
+            <StaticResource x:Key="SubtleButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="SubtleButtonBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="SubtleButtonBorderBrushPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+            <StaticResource x:Key="SubtleButtonBorderBrushPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+            <StaticResource x:Key="SubtleButtonBorderBrushDisabled" ResourceKey="SubtleFillColorTransparentBrush" />
+
+            <StaticResource x:Key="TransparentButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
+            <StaticResource x:Key="TransparentButtonForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TransparentButtonForegroundPointerOver" ResourceKey="AccentTextFillColorPrimaryBrush" />
+            <StaticResource x:Key="TransparentButtonForegroundPressed" ResourceKey="AccentTextFillColorTertiaryBrush" />
+            <StaticResource x:Key="TransparentButtonForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="TransparentButtonBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
+
+            <SolidColorBrush x:Key="DangerButtonBackground" Color="{DynamicResource SystemFillColorCritical}" />
+            <SolidColorBrush
+                x:Key="DangerButtonBackgroundPointerOver"
+                Color="{DynamicResource SystemFillColorCritical}"
+                Opacity="0.9" />
+            <SolidColorBrush
+                x:Key="DangerButtonBackgroundPressed"
+                Color="{DynamicResource SystemFillColorCritical}"
+                Opacity="0.8" />
+            <StaticResource x:Key="DangerButtonBackgroundDisabled" ResourceKey="AccentFillColorDisabledBrush" />
+            <StaticResource x:Key="DangerButtonForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <StaticResource x:Key="DangerButtonForegroundPointerOver" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
+            <StaticResource x:Key="DangerButtonForegroundPressed" ResourceKey="TextOnAccentFillColorSecondaryBrush" />
+            <StaticResource x:Key="DangerButtonForegroundDisabled" ResourceKey="TextOnAccentFillColorDisabledBrush" />
+            <StaticResource x:Key="DangerButtonBorderBrush" ResourceKey="AccentControlElevationBorderBrush" />
+            <StaticResource x:Key="DangerButtonBorderBrushPointerOver" ResourceKey="AccentControlElevationBorderBrush" />
+            <StaticResource x:Key="DangerButtonBorderBrushPressed" ResourceKey="ControlFillColorTransparentBrush" />
+            <StaticResource x:Key="DangerButtonBorderBrushDisabled" ResourceKey="ControlFillColorTransparentBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!-- The Fluent 2 theme has only the accent class -->
+    <ControlTheme
+        x:Key="{x:Type Button}"
+        TargetType="Button"
+        BasedOn="{StaticResource DefaultButtonTheme}">
+        <Style Selector="^.subtle">
+            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource SubtleButtonForeground}" />
+            </Style>
+            <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundPointerOver}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrushPointerOver}" />
+                <Setter Property="Foreground" Value="{DynamicResource SubtleButtonForegroundPointerOver}" />
+            </Style>
+            <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundPressed}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrushPressed}" />
+                <Setter Property="Foreground" Value="{DynamicResource SubtleButtonForegroundPressed}" />
+            </Style>
+            <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundDisabled}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrushDisabled}" />
+                <Setter Property="Foreground" Value="{DynamicResource SubtleButtonForegroundDisabled}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^.transparent">
+            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource TransparentButtonBackground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource TransparentButtonBorderBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource TransparentButtonForeground}" />
+            </Style>
+            <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource TransparentButtonForegroundPointerOver}" />
+            </Style>
+            <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource TransparentButtonForegroundPressed}" />
+            </Style>
+            <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Foreground" Value="{DynamicResource TransparentButtonForegroundDisabled}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^.danger">
+            <Setter Property="BackgroundSizing" Value="OuterBorderEdge" />
+            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource DangerButtonBackground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource DangerButtonBorderBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource DangerButtonForeground}" />
+            </Style>
+            <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource DangerButtonBackgroundPointerOver}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource DangerButtonBorderBrushPointerOver}" />
+                <Setter Property="Foreground" Value="{DynamicResource DangerButtonForegroundPointerOver}" />
+            </Style>
+            <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource DangerButtonBackgroundPressed}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource DangerButtonBorderBrushPressed}" />
+                <Setter Property="Foreground" Value="{DynamicResource DangerButtonForegroundPressed}" />
+            </Style>
+            <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource DangerButtonBackgroundDisabled}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource DangerButtonBorderBrushDisabled}" />
+                <Setter Property="Foreground" Value="{DynamicResource DangerButtonForegroundDisabled}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

@@ -6,6 +6,7 @@ namespace LookupFoundation.UI.Avalonia.Converters;
 /// <summary>
 ///     Provides value converters that report whether an <see cref="IEnumerable" /> has any items.
 /// </summary>
+[PublicAPI]
 public static class CollectionConverters
 {
     /// <summary>

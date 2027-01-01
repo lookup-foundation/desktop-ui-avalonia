@@ -39,11 +39,11 @@
                 </ResourceDictionary>
             </density:DensityResources.Compact>
         </density:DensityResources>
-        <ResourceInclude Source="/Styles/Controls/DataGrid/DataGridCell.axaml" />
-        <ResourceInclude Source="/Styles/Controls/DataGrid/DataGridColumnHeader.axaml" />
-        <ResourceInclude Source="/Styles/Controls/DataGrid/DataGridRowGroupHeader.axaml" />
-        <ResourceInclude Source="/Styles/Controls/DataGrid/DataGridRowHeader.axaml" />
-        <ResourceInclude Source="/Styles/Controls/DataGrid/DataGridRow.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/DataGrid/DataGridCell.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/DataGrid/DataGridColumnHeader.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/DataGrid/DataGridRowGroupHeader.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/DataGrid/DataGridRowHeader.axaml" />
+        <MergeResourceInclude Source="/Styles/Controls/DataGrid/DataGridRow.axaml" />
     </ResourceDictionary.MergedDictionaries>
 
     <ControlTheme x:Key="{x:Type DataGrid}" TargetType="DataGrid">

@@ -23,14 +23,14 @@ internal sealed record PointLayout
     public required Point Foot { get; init; }
 
     /// <summary>
-    ///     Gets the position of the first coordinate on its axis.
+    ///     Gets the position of the X coordinate on its axis.
     /// </summary>
-    public required Point FirstCoordinate { get; init; }
+    public required Point XAxisPoint { get; init; }
 
     /// <summary>
-    ///     Gets the position of the second coordinate on its axis.
+    ///     Gets the position of the Y coordinate on its axis.
     /// </summary>
-    public required Point SecondCoordinate { get; init; }
+    public required Point YAxisPoint { get; init; }
 
     /// <summary>
     ///     Gets the names of the axes, each with the value of its coordinate after it.

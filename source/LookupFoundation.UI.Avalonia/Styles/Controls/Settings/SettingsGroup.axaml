@@ -46,7 +46,6 @@
     <Thickness x:Key="SettingsGroupBorderThickness">1</Thickness>
     <Thickness x:Key="SettingsGroupItemBorderThickness">0,1,0,0</Thickness>
     <Thickness x:Key="SettingsGroupHeaderMargin">0,0,0,8</Thickness>
-    <x:Double x:Key="SettingsGroupDescriptionFontSize">12</x:Double>
 
     <ControlTheme x:Key="SettingsGroupItemTheme" TargetType="ContentPresenter">
         <Setter Property="BorderBrush" Value="{DynamicResource SettingsGroupItemBorderBrush}" />
@@ -80,7 +79,7 @@
                     <ContentPresenter
                         Name="PART_DescriptionPresenter"
                         Margin="{DynamicResource SettingsGroupHeaderMargin}"
-                        FontSize="{DynamicResource SettingsGroupDescriptionFontSize}"
+                        FontSize="{DynamicResource CaptionTextBlockFontSize}"
                         Foreground="{DynamicResource SettingsGroupDescriptionForeground}"
                         Content="{TemplateBinding Description}"
                         TextWrapping="Wrap"

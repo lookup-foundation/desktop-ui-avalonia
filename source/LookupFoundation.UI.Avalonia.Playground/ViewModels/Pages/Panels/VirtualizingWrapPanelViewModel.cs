@@ -147,7 +147,7 @@ public sealed partial class VirtualizingWrapPanelViewModel : ObservableObject
     /// <summary>
     ///     Gets the XAML of the long list example with the current options.
     /// </summary>
-    public string LongListXaml => ListXaml(nameof(Tiles),
+    public string LongListXaml => WriteList(nameof(Tiles),
         [
             ("ScrollViewer.HorizontalScrollBarVisibility", Orientation == Orientation.Vertical ? nameof(ScrollBarVisibility.Auto) : null),
             ("ScrollViewer.VerticalScrollBarVisibility", Orientation == Orientation.Vertical ? nameof(ScrollBarVisibility.Disabled) : null)
@@ -164,13 +164,13 @@ public sealed partial class VirtualizingWrapPanelViewModel : ObservableObject
     /// <summary>
     ///     Gets the XAML of the sizes example with the current options.
     /// </summary>
-    public string SizesXaml => ListXaml(nameof(SizedTiles), [],
+    public string SizesXaml => WriteList(nameof(SizedTiles), [],
     [
         ("IsVariableItemSizeEnabled", "True"),
         XamlSnippet.Attribute("ItemAlignment", ItemAlignment, VirtualizingWrapPanelItemAlignment.Start)
     ]);
 
-    private static string ListXaml(string itemsSource, IEnumerable<(string Name, string? Value)> listAttributes, IEnumerable<(string Name, string? Value)> panelAttributes)
+    private static string WriteList(string itemsSource, IEnumerable<(string Name, string? Value)> listAttributes, IEnumerable<(string Name, string? Value)> panelAttributes)
     {
         return XamlSnippet.WriteElement("ui:VirtualizingItemsControl", [("Height", "240"), ("ItemsSource", $"{{Binding {itemsSource}}}"), .. listAttributes],
             XamlSnippet.WriteElement("ui:VirtualizingItemsControl.ItemsPanel", [],

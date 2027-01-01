@@ -6,6 +6,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 /// <summary>
 ///     Determines where a <see cref="SettingsCard" /> places its content.
 /// </summary>
+[PublicAPI]
 public enum SettingsCardContentAlignment
 {
     /// <summary>

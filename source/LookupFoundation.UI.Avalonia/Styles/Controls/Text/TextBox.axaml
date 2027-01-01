@@ -1,0 +1,37 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:density="using:LookupFoundation.UI.Avalonia.Density">
+
+    <Design.PreviewWith>
+        <TextBox Margin="20" PlaceholderText="TextBox" />
+    </Design.PreviewWith>
+
+    <ResourceDictionary.MergedDictionaries>
+        <density:DensityResources>
+            <density:DensityResources.Compact>
+                <ResourceDictionary>
+                    <x:Double x:Key="TextControlThemeMinHeight">28</x:Double>
+                    <Thickness x:Key="TextControlThemePadding">10,4,6,4</Thickness>
+                </ResourceDictionary>
+            </density:DensityResources.Compact>
+        </density:DensityResources>
+    </ResourceDictionary.MergedDictionaries>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <!-- The theme draws a strong line at the bottom of a text control -->
+            <StaticResource x:Key="TextControlBorderBrush" ResourceKey="ComboBoxBorderBrush" />
+            <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="ComboBoxBorderBrushPointerOver" />
+            <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="TextControlBorderBrush" ResourceKey="ComboBoxBorderBrush" />
+            <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="ComboBoxBorderBrushPointerOver" />
+            <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="ControlStrongStrokeColorDefaultBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Thickness x:Key="TextControlThemeBorderThicknessFocused">1</Thickness>
+
+</ResourceDictionary>

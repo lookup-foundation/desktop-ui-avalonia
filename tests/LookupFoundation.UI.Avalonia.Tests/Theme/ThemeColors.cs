@@ -133,10 +133,10 @@ internal sealed class ThemeColors : IDisposable
     /// <param name="first">The first color.</param>
     /// <param name="second">The second color.</param>
     /// <returns>A ratio from 1 for equal colors to 21 for black on white.</returns>
-    public static double ContrastRatio(Color first, Color second)
+    public static double GetContrastRatio(Color first, Color second)
     {
-        var firstLuminance = RelativeLuminance(first);
-        var secondLuminance = RelativeLuminance(second);
+        var firstLuminance = GetRelativeLuminance(first);
+        var secondLuminance = GetRelativeLuminance(second);
 
         return (Math.Max(firstLuminance, secondLuminance) + 0.05) / (Math.Min(firstLuminance, secondLuminance) + 0.05);
     }
@@ -146,7 +146,7 @@ internal sealed class ThemeColors : IDisposable
         return (byte)Math.Round(foreground * alpha + background * (1 - alpha));
     }
 
-    private static double RelativeLuminance(Color color)
+    private static double GetRelativeLuminance(Color color)
     {
         return 0.2126 * Linearize(color.R) + 0.7152 * Linearize(color.G) + 0.0722 * Linearize(color.B);
     }

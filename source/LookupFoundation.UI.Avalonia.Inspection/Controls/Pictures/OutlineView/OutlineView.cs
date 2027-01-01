@@ -107,20 +107,9 @@ public sealed partial class OutlineView : Control
         var bounds = new Rect(topLeft, bottomRight);
 
         var area = new Rect(Padding, Padding, Math.Max(Bounds.Width - 2 * Padding, 0), Math.Max(Bounds.Height - 2 * Padding, 0));
-        var scale = Math.Min(GetScale(area.Width, bounds.Width), GetScale(area.Height, bounds.Height));
-
-        // The points of a loop can have the same position
-        if (double.IsInfinity(scale))
-        {
-            scale = 1;
-        }
+        var scale = bounds.Size.CalculateScale(area.Size);
 
         return Matrix.CreateTranslation(-bounds.Center) * Matrix.CreateScale(scale, scale) * Matrix.CreateTranslation(area.Center);
-
-        static double GetScale(double available, double size)
-        {
-            return size > 0 ? available / size : double.PositiveInfinity;
-        }
     }
 
     private static StreamGeometry CreateGeometry(IEnumerable<Point[]> contours, Matrix transform)

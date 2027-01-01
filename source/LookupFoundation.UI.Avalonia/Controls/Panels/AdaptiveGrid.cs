@@ -17,6 +17,7 @@ namespace LookupFoundation.UI.Avalonia.Controls;
 ///         With an unbounded width, the panel places every child in one row at <see cref="MinItemWidth" />.
 ///     </para>
 /// </remarks>
+[PublicAPI]
 public sealed partial class AdaptiveGrid : Panel
 {
     static AdaptiveGrid()

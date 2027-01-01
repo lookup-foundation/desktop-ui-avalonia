@@ -561,7 +561,7 @@ internal sealed class MarkdownViewTests
             {
                 var text = window.Find<TextBlock>().Single(text => MarkdownWindow.ReadText(text) == title);
                 var background = text.GetVisualAncestors().OfType<Border>().Select(static border => border.Background).OfType<ISolidColorBrush>().First(static brush => brush.Color.A > 0);
-                await Assert.That(ThemeColors.ContrastRatio(ThemeColors.GetColor(text.Foreground), ThemeColors.Paint(background, colors.Page))).IsGreaterThanOrEqualTo(4.5).Because(title);
+                await Assert.That(ThemeColors.GetContrastRatio(ThemeColors.GetColor(text.Foreground), ThemeColors.Paint(background, colors.Page))).IsGreaterThanOrEqualTo(4.5).Because(title);
             }
         }
     }

@@ -1,13 +1,18 @@
 using System.Reflection;
 using System.Reflection.Emit;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Logging;
+using Avalonia.Markup.Xaml.Styling;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Controls;
+using LookupFoundation.UI.Avalonia.Inspection;
 using LookupFoundation.UI.Avalonia.Logging;
+using LookupFoundation.UI.Avalonia.Markdown;
 using LookupFoundation.UI.Avalonia.Tests.Logging;
 using Microsoft.Extensions.Logging;
+using ProCharts.Avalonia;
 using TUnit.Core.Executors;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
@@ -15,11 +20,17 @@ namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 [TestExecutor<HeadlessTestExecutor>]
 internal sealed class ControlRenderingTests
 {
+    /// <summary>
+    ///     The packages with controls that an application adds to the package of <see cref="InfoBadge" />.
+    /// </summary>
+    private static readonly Assembly[] CompanionAssemblies = [typeof(ProChartView).Assembly, typeof(GeometryView).Assembly, typeof(MarkdownView).Assembly];
+
     [Test]
     [MethodDataSource(nameof(LibraryControlTypes))]
     public async Task Show_EachLibraryControl_RendersWithoutAWarning(Type controlType)
     {
         // Arrange
+        IncludeCompanionStyles();
         var control = (Control)Activator.CreateInstance(controlType)!;
 
         // A closed info bar is hidden and renders nothing
@@ -59,6 +70,7 @@ internal sealed class ControlRenderingTests
     public async Task Show_DerivedLibraryControl_TakesTheThemeOfTheBase(Type controlType)
     {
         // Arrange
+        IncludeCompanionStyles();
         var baseControl = (TemplatedControl)Activator.CreateInstance(controlType)!;
         var derivedControl = (TemplatedControl)Activator.CreateInstance(CreateDerivedType(controlType))!;
 
@@ -84,11 +96,20 @@ internal sealed class ControlRenderingTests
 
     public static IEnumerable<Func<Type>> LibraryControlTypes()
     {
-        return typeof(InfoBadge).Assembly.GetExportedTypes()
+        return CompanionAssemblies.Prepend(typeof(InfoBadge).Assembly)
+            .SelectMany(assembly => assembly.GetExportedTypes())
             .Where(type => typeof(Control).IsAssignableFrom(type))
             .Where(type => type is { IsAbstract: false, ContainsGenericParameters: false } && type.GetConstructor(Type.EmptyTypes) is not null)
             .OrderBy(type => type.Name, StringComparer.Ordinal)
             .Select(type => (Func<Type>)(() => type));
+    }
+
+    private static void IncludeCompanionStyles()
+    {
+        foreach (var source in CompanionAssemblies.Select(assembly => new Uri($"avares://{assembly.GetName().Name}/Styles/Styles.axaml")))
+        {
+            Application.Current!.Styles.Add(new StyleInclude(source) { Source = source });
+        }
     }
 
     /// <summary>

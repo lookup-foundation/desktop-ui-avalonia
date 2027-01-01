@@ -16,6 +16,7 @@ namespace LookupFoundation.UI.Avalonia.Notifications;
 ///     A notification shown before the window opens waits until the manager applies its template.
 ///     Only the newest <see cref="WindowNotificationManager.MaxItems" /> notifications wait.
 /// </remarks>
+[PublicAPI]
 public sealed class NotificationService(TimeProvider timeProvider) : INotificationService
 {
     /// <summary>

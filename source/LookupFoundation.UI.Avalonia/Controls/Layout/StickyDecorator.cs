@@ -56,10 +56,10 @@ public sealed class StickyDecorator : Decorator
     {
         if (Child is { } child)
         {
-            var place = new Rect(finalSize).Deflate(Padding);
+            var contentBounds = new Rect(finalSize).Deflate(Padding);
 
-            child.Arrange(place.WithHeight(Math.Min(child.DesiredSize.Height, place.Height)));
-            MoveChild(child, place.Height);
+            child.Arrange(contentBounds.WithHeight(Math.Min(child.DesiredSize.Height, contentBounds.Height)));
+            UpdateTranslation(child, contentBounds.Height);
         }
 
         return finalSize;
@@ -85,7 +85,7 @@ public sealed class StickyDecorator : Decorator
 
         if (Child is { } child)
         {
-            MoveChild(child, Bounds.Height - Padding.Top - Padding.Bottom);
+            UpdateTranslation(child, Bounds.Height - Padding.Top - Padding.Bottom);
         }
     }
 
@@ -94,7 +94,7 @@ public sealed class StickyDecorator : Decorator
     /// </summary>
     /// <param name="child">The child.</param>
     /// <param name="height">The height of the decorator without the padding.</param>
-    private void MoveChild(Control child, double height)
+    private void UpdateTranslation(Control child, double height)
     {
         _translation.Y = Math.Clamp(_visibleTop, min: 0, Math.Max(height - child.DesiredSize.Height, val2: 0));
     }

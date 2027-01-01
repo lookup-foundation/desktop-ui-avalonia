@@ -93,7 +93,7 @@
                         <x:Double x:Key="CheckBoxGlyphSize">10</x:Double>
                     </md:MarkdownTextBlock.Resources>
                     <md:MarkdownTextBlock.Styles>
-                        <!-- The package enlarges a small picture to the width of the text -->
+                        <!-- The package enlarges a small image to the width of the text -->
                         <Style Selector="Image">
                             <Setter Property="StretchDirection" Value="DownOnly" />
                         </Style>

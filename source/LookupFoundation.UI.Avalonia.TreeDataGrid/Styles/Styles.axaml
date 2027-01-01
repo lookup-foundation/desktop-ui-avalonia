@@ -7,7 +7,7 @@
     <Styles.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceInclude Source="/Styles/Controls/TreeDataGrid/TreeDataGrid.axaml" />
+                <MergeResourceInclude Source="/Styles/Controls/TreeDataGrid/TreeDataGrid.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Styles.Resources>

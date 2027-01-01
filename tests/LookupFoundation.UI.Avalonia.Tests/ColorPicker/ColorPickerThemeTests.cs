@@ -21,7 +21,7 @@ internal sealed class ColorPickerThemeTests
 {
     private static readonly Color DodgerBlue = Color.Parse("#C01E90FF");
 
-    public static IEnumerable<Func<(ThemeVariant Variant, DensityStyle Density)>> Appearances()
+    public static IEnumerable<Func<(ThemeVariant Variant, DensityStyle Density)>> GetAppearances()
     {
         yield return () => (ThemeVariant.Light, DensityStyle.Normal);
         yield return () => (ThemeVariant.Light, DensityStyle.Compact);
@@ -30,7 +30,7 @@ internal sealed class ColorPickerThemeTests
     }
 
     [Test]
-    [MethodDataSource(nameof(Appearances))]
+    [MethodDataSource(nameof(GetAppearances))]
     public async Task Open_EveryAppearance_DrawsEveryPart(ThemeVariant variant, DensityStyle density, CancellationToken cancellationToken)
     {
         // Arrange
@@ -214,7 +214,7 @@ internal sealed class ColorPickerThemeTests
     }
 
     [Test]
-    [MethodDataSource(nameof(Appearances))]
+    [MethodDataSource(nameof(GetAppearances))]
     public async Task ColorView_EveryAppearance_DrawsTheOutlineOfTheSpectrum(ThemeVariant variant, DensityStyle density)
     {
         // Arrange
