@@ -67,6 +67,27 @@ public sealed class FocusFrameTests
         await Assert.That(edges).IsEqualTo(buttonEdges);
     }
 
+    [Test]
+    [MatrixDataSource]
+    public async Task KeyboardFocus_EditableComboBox_LooksLikeAFocusedTextBox([Matrix("Light", "Dark")] string variantName, [Matrix(true, false)] bool hasError)
+    {
+        // Arrange
+        var textBox = new TextBox { Text = "Text" };
+        var comboBox = new ComboBox { IsEditable = true, Text = "Text" };
+        if (hasError)
+        {
+            DataValidationErrors.SetErrors(textBox, ["Enter a number"]);
+            DataValidationErrors.SetErrors(comboBox, ["Enter a number"]);
+        }
+
+        // Act
+        var textBoxEdges = ReadFocusedEdges(textBox, variantName, inside: 3);
+        var edges = ReadFocusedEdges(comboBox, variantName, inside: 3);
+
+        // Assert
+        await Assert.That(edges).IsEqualTo(textBoxEdges);
+    }
+
     /// <summary>
     ///     Moves the keyboard focus to the specified control and reads the pixels across the middle of each edge of its box.
     /// </summary>

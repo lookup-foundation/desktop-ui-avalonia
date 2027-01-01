@@ -558,6 +558,10 @@
         <Setter Property="BorderBrush" Value="{DynamicResource SystemFillColorCriticalBrush}" />
     </Style>
 
+    <Style Selector="ComboBox[IsEditable=True]:focus-within /template/ Border#Background">
+        <Setter Property="Background" Value="{DynamicResource TextControlBackgroundFocused}" />
+    </Style>
+
     <Style Selector="ComboBox[IsEditable=True]:focus-within:not(:error) /template/ Border#Background">
         <Setter Property="BorderBrush" Value="{DynamicResource TextControlBorderBrushFocused}" />
     </Style>
