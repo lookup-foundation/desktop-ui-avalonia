@@ -5,6 +5,7 @@ using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Templates;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.VisualTree;
@@ -102,7 +103,7 @@ public sealed class InfoBarTests
             await Assert.That(closeButtonClicks).IsEqualTo(1);
             await Assert.That(closingReason).IsEqualTo(InfoBarCloseReason.CloseButton);
             await Assert.That(closedReason).IsEqualTo(InfoBarCloseReason.CloseButton);
-            await Assert.That(infoBar.Bounds.Height).IsEqualTo(0d);
+            await Assert.That(infoBar.IsVisible).IsFalse();
         }
     }
 
@@ -172,14 +173,14 @@ public sealed class InfoBarTests
         };
 
         using var window = ControlWindow.Show(infoBar, width: 600);
-        var isContentVisibleOnOpened = new List<bool>();
-        infoBar.Opened += (_, _) => isContentVisibleOnOpened.Add(FindPart<Border>(infoBar, "ContentRoot").IsVisible);
+        var isVisibleOnOpened = new List<bool>();
+        infoBar.Opened += (_, _) => isVisibleOnOpened.Add(infoBar.IsVisible);
 
         // Act
         infoBar.IsOpen = true;
 
         // Assert
-        await Assert.That(isContentVisibleOnOpened).IsEquivalentTo([true]);
+        await Assert.That(isVisibleOnOpened).IsEquivalentTo([true]);
     }
 
     [Test]
@@ -221,6 +222,52 @@ public sealed class InfoBarTests
         {
             await Assert.That(infoBar.IsOpen).IsFalse();
             await Assert.That(infoBar.Bounds.Height).IsEqualTo(0d);
+        }
+    }
+
+    [Test]
+    public async Task IsOpen_FalseWithAnOwnValueOfIsVisible_ShowsNoContent()
+    {
+        // Arrange
+        var infoBar = CreateOpenInfoBar();
+        infoBar.IsVisible = true;
+        using var window = ControlWindow.Show(infoBar, width: 600);
+
+        // Act
+        infoBar.IsOpen = false;
+        window.Window.UpdateLayout();
+
+        // Assert
+        await Assert.That(infoBar.Bounds.Height).IsEqualTo(0d);
+    }
+
+    [Test]
+    public async Task IsOpen_BarWithAMarginInAPanel_TakesSpaceOnlyWhileItIsOpen()
+    {
+        // Arrange
+        var infoBar = new InfoBar { Title = "Title", Margin = new Thickness(0, 12) };
+        var panel = new StackPanel
+        {
+            Spacing = 8,
+            VerticalAlignment = VerticalAlignment.Top,
+            Children = { new Border { Height = 20 }, infoBar, new Border { Height = 20 } }
+        };
+        using var window = ControlWindow.Show(panel, width: 600);
+        var heightBefore = panel.Bounds.Height;
+
+        // Act
+        infoBar.IsOpen = true;
+        window.Window.UpdateLayout();
+        var heightWhileOpen = panel.Bounds.Height;
+        infoBar.IsOpen = false;
+        window.Window.UpdateLayout();
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(heightBefore).IsEqualTo(48d).Because("the panel has one gap of 8 pixels between the two borders");
+            await Assert.That(heightWhileOpen).IsGreaterThan(heightBefore + 48).Because("an open bar is at least 48 pixels high");
+            await Assert.That(panel.Bounds.Height).IsEqualTo(heightBefore);
         }
     }
 

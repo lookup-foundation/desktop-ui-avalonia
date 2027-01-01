@@ -316,6 +316,14 @@
             </ControlTemplate>
         </Setter>
 
+        <!--
+            The margin of a hidden bar and the spacing of its panel take no space.
+            The content root hides a closed bar with an own value of IsVisible.
+        -->
+        <Style Selector="^:not(:open)">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
         <Style Selector="^:open /template/ Border#ContentRoot">
             <Setter Property="IsVisible" Value="True" />
         </Style>

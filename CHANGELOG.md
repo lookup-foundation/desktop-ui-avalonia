@@ -109,6 +109,8 @@
 - A focused numeric up-down with a validation error has the border color of the error.
 - The selected text of a `TextBox`, a `NumericUpDown`, and a `SelectableTextBlock` is white in both themes.
   In the light theme, it was dark on the accent color.
+- A closed `InfoBar` takes no space in a panel.
+  Its margin and the spacing of the panel were visible.
 - A child of an `EqualPanel` that needs more than the equal share takes the length that it needs if all children fit together.
   The panel cut the child, for example the longest text of a `Segmented`.
 - In a narrow `EqualPanel`, a child fits its content into the length that it receives: a picture scales, and a text wraps or ends with an ellipsis.

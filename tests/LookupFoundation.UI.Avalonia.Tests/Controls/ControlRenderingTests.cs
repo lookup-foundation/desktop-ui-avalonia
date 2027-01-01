@@ -21,6 +21,13 @@ public sealed class ControlRenderingTests
     {
         // Arrange
         var control = (Control)Activator.CreateInstance(controlType)!;
+
+        // A closed info bar is hidden and renders nothing
+        if (control is InfoBar infoBar)
+        {
+            infoBar.IsOpen = true;
+        }
+
         var loggerFactory = new RecordingLoggerFactory(LogLevel.Warning);
         var previousSink = Logger.Sink;
         Logger.Sink = new LoggerFactoryLogSink(loggerFactory);
