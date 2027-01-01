@@ -28,5 +28,10 @@
         </Panel>
       </ControlTemplate>
     </Setter>
+
+    <!-- Lookup Foundation: a solid background hides the effect that the system draws behind the window -->
+    <Style Selector="^[ActualTransparencyLevel=Blur], ^[ActualTransparencyLevel=AcrylicBlur], ^[ActualTransparencyLevel=Mica]">
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
   </ControlTheme>
 </ResourceDictionary>

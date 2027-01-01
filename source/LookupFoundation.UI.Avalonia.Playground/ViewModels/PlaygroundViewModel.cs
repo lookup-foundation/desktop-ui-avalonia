@@ -409,6 +409,12 @@ public partial class PlaygroundViewModel : ObservableObject
                         Header = "Viewbox",
                         Description = "Scales its content up or down to fill the space",
                         PageType = typeof(ViewboxPage)
+                    },
+                    new NavigationItem
+                    {
+                        Header = "Window",
+                        Description = "A window with Mica, acrylic, or blur behind its content",
+                        PageType = typeof(WindowPage)
                     }
                 ]
             },
