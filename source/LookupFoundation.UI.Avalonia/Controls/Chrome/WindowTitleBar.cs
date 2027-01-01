@@ -126,8 +126,8 @@ public static partial class WindowTitleBar
         window.SetValue(CaptionButtonsMarginProperty, new Thickness(left, 0, right, 0));
     }
 
-    private static bool IsCaptionButton(Visual visual) => WindowDecorationProperties.GetElementRole(visual) is WindowDecorationsElementRole.MinimizeButton
-        or WindowDecorationsElementRole.MaximizeButton
-        or WindowDecorationsElementRole.FullScreenButton
-        or WindowDecorationsElementRole.CloseButton;
+    private static bool IsCaptionButton(Visual visual)
+    {
+        return WindowDecorationProperties.GetElementRole(visual) is WindowDecorationsElementRole.MinimizeButton or WindowDecorationsElementRole.MaximizeButton or WindowDecorationsElementRole.FullScreenButton or WindowDecorationsElementRole.CloseButton;
+    }
 }

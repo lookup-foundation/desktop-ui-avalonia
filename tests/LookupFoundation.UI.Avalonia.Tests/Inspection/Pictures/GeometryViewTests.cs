@@ -204,7 +204,10 @@ internal sealed class GeometryViewTests
         await Assert.That(axesWithPlaneCount).IsGreaterThan(axesCount);
         await Assert.That(hiddenCount).IsEqualTo(0);
 
-        static int CountPixels(GeometryView view) => view.ReadPixels(new PixelSize(Width, Height)).Count(static pixel => pixel.A > 0);
+        static int CountPixels(GeometryView view)
+        {
+            return view.ReadPixels(new PixelSize(Width, Height)).Count(static pixel => pixel.A > 0);
+        }
     }
 
     [Test]
@@ -224,7 +227,10 @@ internal sealed class GeometryViewTests
         await Assert.That(center.Distinct().Count()).IsGreaterThan(1);
 
         // The diagonal of the rectangle goes through the center of the picture
-        static bool IsInCenter(int column, int row) => Math.Abs(column - Width / 2) < 10 && Math.Abs(row - Height / 2) < 10;
+        static bool IsInCenter(int column, int row)
+        {
+            return Math.Abs(column - Width / 2) < 10 && Math.Abs(row - Height / 2) < 10;
+        }
     }
 
     [Test]

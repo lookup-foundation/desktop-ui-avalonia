@@ -52,7 +52,10 @@ internal sealed class PointViewTests
             }
         }
 
-        static int GetSign(double distance) => Math.Abs(distance) < Tolerance ? 0 : Math.Sign(distance);
+        static int GetSign(double distance)
+        {
+            return Math.Abs(distance) < Tolerance ? 0 : Math.Sign(distance);
+        }
     }
 
     [Test]
@@ -162,7 +165,10 @@ internal sealed class PointViewTests
             await Assert.That(layouts.Zip(layouts.Skip(1))).All(static pair => pair.First.Axes.Scale - pair.Second.Axes.Scale < 1 && Math.Abs(pair.First.Axes.Origin.X - pair.Second.Axes.Origin.X) < 1).Because("the picture changes without a jump");
         }
 
-        static string FormatCoordinate(double millimeters) => string.Create(CultureInfo.InvariantCulture, $"{millimeters} mm");
+        static string FormatCoordinate(double millimeters)
+        {
+            return string.Create(CultureInfo.InvariantCulture, $"{millimeters} mm");
+        }
     }
 
     [Test]

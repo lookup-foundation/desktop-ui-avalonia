@@ -117,7 +117,10 @@ public sealed partial class OutlineView : Control
 
         return Matrix.CreateTranslation(-bounds.Center) * Matrix.CreateScale(scale, scale) * Matrix.CreateTranslation(area.Center);
 
-        static double GetScale(double available, double size) => size > 0 ? available / size : double.PositiveInfinity;
+        static double GetScale(double available, double size)
+        {
+            return size > 0 ? available / size : double.PositiveInfinity;
+        }
     }
 
     private static StreamGeometry CreateGeometry(IEnumerable<Point[]> contours, Matrix transform)

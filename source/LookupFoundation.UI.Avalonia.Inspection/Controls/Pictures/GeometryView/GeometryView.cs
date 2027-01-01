@@ -277,7 +277,10 @@ public sealed partial class GeometryView : Control
 
         return new AxonometricProjection(scale, area.Center - new Point(left + right, top + bottom) * (scale / 2));
 
-        static double GetScale(double available, double size) => size > 0 ? available / size : double.PositiveInfinity;
+        static double GetScale(double available, double size)
+        {
+            return size > 0 ? available / size : double.PositiveInfinity;
+        }
     }
 
     private static IEnumerable<Vector3D> GetPoints(GeometryFigure figure)

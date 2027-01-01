@@ -87,7 +87,10 @@ internal static class GeometryFigures
             new CornerAxesFigure(maximum, Sign: -1)
         ];
 
-        Vector3D[] Select(int[] indices) => Array.ConvertAll(indices, index => corners[index]);
+        Vector3D[] Select(int[] indices)
+        {
+            return Array.ConvertAll(indices, index => corners[index]);
+        }
     }
 
     private static IEnumerable<GeometryFigure> CreateMesh(Vector3D[] corners, double extrusion)
@@ -116,7 +119,10 @@ internal static class GeometryFigures
             yield return new EdgesFigure(GeometryPart.Mesh, [.. border, .. border.Select(edge => new[] { edge[0], Move(edge[0]) })]);
         }
 
-        Vector3D Move(Vector3D corner) => normals is null ? corner : corner + normals[corner] * extrusion;
+        Vector3D Move(Vector3D corner)
+        {
+            return normals is null ? corner : corner + normals[corner] * extrusion;
+        }
     }
 
     // The length of the cross product is proportional to the area of its triangle. A closed mesh has no common normal.
@@ -190,7 +196,10 @@ internal static class GeometryFigures
             new EdgesFigure(GeometryPart.Edges, Array.ConvertAll(edges, edge => Array.ConvertAll(edge, Move)))
         ];
 
-        Vector3D Move(Vector3D corner) => center + (corner - center) * scale;
+        Vector3D Move(Vector3D corner)
+        {
+            return center + (corner - center) * scale;
+        }
     }
 
     private static SurfaceFigure CreateSurface(GeometryPart part, Vector3D[] corners)
@@ -238,9 +247,15 @@ internal static class GeometryFigures
 
         return [.. chains.Select(static chain => chain.ToArray())];
 
-        bool IsClosed(List<Vector3D> chain) => AreConnected(chain[^1], chain[0]);
+        bool IsClosed(List<Vector3D> chain)
+        {
+            return AreConnected(chain[^1], chain[0]);
+        }
 
-        bool AreConnected(Vector3D end, Vector3D start) => Vector3D.Distance(end, start) <= tolerance;
+        bool AreConnected(Vector3D end, Vector3D start)
+        {
+            return Vector3D.Distance(end, start) <= tolerance;
+        }
     }
 
     private static double GetTolerance(Vector3D minimum, Vector3D maximum)
