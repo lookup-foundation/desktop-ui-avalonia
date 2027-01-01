@@ -51,7 +51,7 @@
         <Setter Property="density:ThemePadding.Value" Value="{DynamicResource ButtonPadding}" />
     </Style>
 
-    <Style Selector=":is(Button)[Height=NaN][(density|ThemePadding.IsUsed)=True]">
+    <Style Selector=":is(Button)[Height=NaN][(density|ThemePadding.HasThemePadding)=True]">
         <Setter Property="MinHeight" Value="{DynamicResource ButtonMinHeight}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>

@@ -96,10 +96,10 @@ internal sealed partial class GitHubMarkdownPlugin(bool isDark) : IMarkdownPlugi
             case "img" when ReadAttribute(tag, "src") is { } source:
                 tag.ReplaceBy(new LinkInline(source, string.Empty) { IsImage = true }.AppendChild(new LiteralInline(ReadAttribute(tag, "alt") ?? string.Empty)));
                 break;
-            case "/picture" when TakeContent(tag, "picture") is { } content:
+            case "/picture" when RemoveElement(tag, "picture") is { } content:
                 ReplacePicture(tag, content);
                 break;
-            case "/kbd" when TakeContent(tag, "kbd") is { } content:
+            case "/kbd" when RemoveElement(tag, "kbd") is { } content:
                 ReplaceKey(tag, content);
                 break;
         }
@@ -150,7 +150,7 @@ internal sealed partial class GitHubMarkdownPlugin(bool isDark) : IMarkdownPlugi
     }
 
     // Removes the start tag and the content between both tags from the text
-    private static List<Inline>? TakeContent(HtmlInline endTag, string name)
+    private static List<Inline>? RemoveElement(HtmlInline endTag, string name)
     {
         var startTag = endTag.PreviousSibling;
         while (startTag is not null && !(startTag is HtmlInline tag && ReadName(tag) == name))

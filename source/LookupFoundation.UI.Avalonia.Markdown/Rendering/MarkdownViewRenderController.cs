@@ -105,7 +105,7 @@ internal sealed class MarkdownViewRenderController(StyledElement view) : IMarkdo
         {
             if (element is Border border)
             {
-                // The border of a picture contains the error message after a failed loading
+                // The border of an image contains the error message after a failed loading
                 border.PropertyChanged += (_, eventArgs) =>
                 {
                     if (eventArgs.Property == Decorator.ChildProperty && border.Child is { } content)

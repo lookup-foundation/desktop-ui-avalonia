@@ -11,7 +11,7 @@ internal static class GeometryFigures
     ///     The half side of a plane through a point in relation to the length of an axis.
     /// </summary>
     /// <remarks>With this relation, the head of an axis is outside the planes.</remarks>
-    private const double PlaneShare = 1 / 1.8;
+    private const double PlaneRatio = 1 / 1.8;
 
     /// <summary>
     ///     The largest distance between two points with one position in relation to the size of the geometry.
@@ -271,9 +271,9 @@ internal static class GeometryFigures
 
         return
         [
-            CreatePlane(GeometryPart.XAxis, x * PlaneShare, y * PlaneShare),
-            CreatePlane(GeometryPart.YAxis, y * PlaneShare, z * PlaneShare),
-            CreatePlane(GeometryPart.ZAxis, z * PlaneShare, x * PlaneShare),
+            CreatePlane(GeometryPart.XAxis, x * PlaneRatio, y * PlaneRatio),
+            CreatePlane(GeometryPart.YAxis, y * PlaneRatio, z * PlaneRatio),
+            CreatePlane(GeometryPart.ZAxis, z * PlaneRatio, x * PlaneRatio),
             new AxisFigure(GeometryPart.XAxis, x),
             new AxisFigure(GeometryPart.YAxis, y),
             new AxisFigure(GeometryPart.ZAxis, z)

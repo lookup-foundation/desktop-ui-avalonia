@@ -5,22 +5,22 @@ using ProMarkdown.Services;
 namespace LookupFoundation.UI.Avalonia.Markdown.Rendering;
 
 /// <summary>
-///     Loads the pictures of a text and describes a failure for a person.
+///     Loads the images of a text and describes a failure for a person.
 /// </summary>
-/// <remarks>The view shows the message of the exception if the picture fails to load.</remarks>
-internal sealed class PictureLoader : IMarkdownImageLoader
+/// <remarks>The view shows the message of the exception if the image fails to load.</remarks>
+internal sealed class ImageLoader : IMarkdownImageLoader
 {
-    private PictureLoader()
+    private ImageLoader()
     {
     }
 
     /// <summary>
     ///     Gets the loader of every view.
     /// </summary>
-    public static PictureLoader Instance { get; } = new();
+    public static ImageLoader Instance { get; } = new();
 
     /// <inheritdoc />
-    /// <exception cref="InvalidOperationException">The picture isn't available.</exception>
+    /// <exception cref="InvalidOperationException">The image isn't available.</exception>
     public async Task<Bitmap> LoadAsync(MarkdownImageLoadRequest request, CancellationToken cancellationToken)
     {
         try

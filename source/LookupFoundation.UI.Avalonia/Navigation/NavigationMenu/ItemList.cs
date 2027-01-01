@@ -7,33 +7,33 @@ using Avalonia.Input;
 namespace LookupFoundation.UI.Avalonia.Navigation;
 
 /// <summary>
-///     Represents the entries of one source of the menu and the list box that shows them.
+///     Represents the items of one source of the menu and the list box that shows them.
 /// </summary>
-/// <param name="synchronize">The action that updates the menu after a change of the entries.</param>
-internal sealed class EntryList(Action synchronize)
+/// <param name="synchronize">The action that updates the menu after a change of the items.</param>
+internal sealed class ItemList(Action synchronize)
 {
     /// <summary>
-    ///     The entries that the list box shows in the current state of the menu.
+    ///     The items that the list box shows in the current state of the menu.
     /// </summary>
     private readonly ObservableCollection<NavigationItem> _visibleItems = [];
 
     /// <summary>
-    ///     The top-level entries whose trees the list observes for changes of expansion.
+    ///     The top-level items whose trees the list observes for changes of expansion.
     /// </summary>
     private IReadOnlyList<NavigationItem> _items = [];
 
     /// <summary>
-    ///     The source of the top-level entries, while the list observes it.
+    ///     The source of the top-level items, while the list observes it.
     /// </summary>
     private IEnumerable<NavigationItem>? _source;
 
     /// <summary>
-    ///     Gets the entries that the list box shows in the current state of the menu.
+    ///     Gets the items that the list box shows in the current state of the menu.
     /// </summary>
     public IReadOnlyList<NavigationItem> VisibleItems => _visibleItems;
 
     /// <summary>
-    ///     Gets or sets the list box of the template that shows the visible entries.
+    ///     Gets or sets the list box of the template that shows the visible items.
     /// </summary>
     public ListBox? ListBox
     {
@@ -87,10 +87,10 @@ internal sealed class EntryList(Action synchronize)
     }
 
     /// <summary>
-    ///     Selects the specified entry in the list box, or its closest visible category.
+    ///     Selects the specified item in the list box, or its closest visible category.
     /// </summary>
-    /// <param name="selected">The entry of the visible page.</param>
-    /// <returns><see langword="true" /> if the list box shows the entry or its category; otherwise, <see langword="false" />.</returns>
+    /// <param name="selected">The item of the visible page.</param>
+    /// <returns><see langword="true" /> if the list box shows the item or its category; otherwise, <see langword="false" />.</returns>
     public bool Highlight(NavigationItem? selected)
     {
         while (selected is not null && !_visibleItems.Contains(selected))

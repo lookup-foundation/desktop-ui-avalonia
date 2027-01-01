@@ -10,21 +10,21 @@ using Avalonia.VisualTree;
 namespace LookupFoundation.UI.Avalonia.Navigation;
 
 /// <summary>
-///     Represents the menu of a navigation pane: top-level entries, the entries of expanded categories, and a footer at the bottom of the pane.
+///     Represents the menu of a navigation pane: top-level items, the items of expanded categories, and a footer at the bottom of the pane.
 /// </summary>
 /// <remarks>
 ///     <para>
 ///         The menu is for the drawer of a <see cref="DrawerPage" />.
-///         While the drawer shows its compact rail, the menu lists only the top-level entries.
-///         It highlights the category of a selected nested entry.
+///         While the drawer shows its compact rail, the menu lists only the top-level items.
+///         It highlights the category of a selected nested item.
 ///     </para>
 ///     <para>
 ///         A click, Enter, or Space on a category expands or collapses it and opens the drawer first when the rail is compact.
-///         A click, Enter, or Space on an entry with a page sets <see cref="SelectedItem" /> and closes a drawer that overlays the content.
+///         A click, Enter, or Space on an item with a page sets <see cref="SelectedItem" /> and closes a drawer that overlays the content.
 ///         A category with a page does both on one click.
 ///     </para>
 ///     <para>
-///         The arrow keys, Home, and End move the focus through the entries of the menu and its footer.
+///         The arrow keys, Home, and End move the focus through the items of the menu and its footer.
 ///     </para>
 ///     <para>
 ///         The drawer opens when its layout changes to a side-by-side mode and closes when it changes to an overlay mode.
@@ -37,12 +37,12 @@ namespace LookupFoundation.UI.Avalonia.Navigation;
 public partial class NavigationMenu : TemplatedControl
 {
     /// <summary>
-    ///     The name of the template part that lists the visible entries of <see cref="ItemsSource" />.
+    ///     The name of the template part that lists the visible items of <see cref="ItemsSource" />.
     /// </summary>
     private const string ItemsListPartName = "PART_ItemsList";
 
     /// <summary>
-    ///     The name of the template part that lists the visible entries of <see cref="FooterItemsSource" />.
+    ///     The name of the template part that lists the visible items of <see cref="FooterItemsSource" />.
     /// </summary>
     private const string FooterItemsListPartName = "PART_FooterItemsList";
 
@@ -52,14 +52,14 @@ public partial class NavigationMenu : TemplatedControl
     private const string CompactPseudoClass = ":compact";
 
     /// <summary>
-    ///     The entries of <see cref="FooterItemsSource" /> and the list box that shows them.
+    ///     The items of <see cref="FooterItemsSource" /> and the list box that shows them.
     /// </summary>
-    private readonly EntryList _footerItems;
+    private readonly ItemList _footerItems;
 
     /// <summary>
-    ///     The entries of <see cref="ItemsSource" /> and the list box that shows them.
+    ///     The items of <see cref="ItemsSource" /> and the list box that shows them.
     /// </summary>
-    private readonly EntryList _items;
+    private readonly ItemList _items;
 
     /// <summary>
     ///     The drawer page that hosts the menu, found when the menu attaches to the visual tree.
@@ -77,31 +77,31 @@ public partial class NavigationMenu : TemplatedControl
     /// </summary>
     public NavigationMenu()
     {
-        _items = new EntryList(Synchronize);
-        _footerItems = new EntryList(Synchronize);
+        _items = new ItemList(Synchronize);
+        _footerItems = new ItemList(Synchronize);
 
         AddHandler(SelectingItemsControl.SelectionChangedEvent, OnListSelectionChanged);
-        AddHandler(TappedEvent, OnEntryTapped, handledEventsToo: true);
-        AddHandler(DoubleTappedEvent, OnEntryTapped, handledEventsToo: true);
+        AddHandler(TappedEvent, OnItemTapped, handledEventsToo: true);
+        AddHandler(DoubleTappedEvent, OnItemTapped, handledEventsToo: true);
     }
 
     /// <summary>
-    ///     Gets or sets the top-level entries of the menu.
+    ///     Gets or sets the top-level items of the menu.
     /// </summary>
     [GeneratedStyledProperty]
     public partial IEnumerable<NavigationItem>? ItemsSource { get; set; }
 
     /// <summary>
-    ///     Gets or sets the top-level entries at the bottom of the menu.
+    ///     Gets or sets the top-level items at the bottom of the menu.
     /// </summary>
-    /// <remarks>The entries of <see cref="ItemsSource" /> scroll above the footer.</remarks>
+    /// <remarks>The items of <see cref="ItemsSource" /> scroll above the footer.</remarks>
     [GeneratedStyledProperty]
     public partial IEnumerable<NavigationItem>? FooterItemsSource { get; set; }
 
     /// <summary>
-    ///     Gets or sets the entry of the visible page.
+    ///     Gets or sets the item of the visible page.
     /// </summary>
-    /// <value>An entry with a page, at any depth of <see cref="ItemsSource" /> or <see cref="FooterItemsSource" />, or <see langword="null" />.</value>
+    /// <value>An item with a page, at any depth of <see cref="ItemsSource" /> or <see cref="FooterItemsSource" />, or <see langword="null" />.</value>
     [GeneratedStyledProperty(DefaultBindingMode = BindingMode.TwoWay)]
     public partial NavigationItem? SelectedItem { get; set; }
 
@@ -202,15 +202,15 @@ public partial class NavigationMenu : TemplatedControl
         }
     }
 
-    private void ReplaceSource(EntryList entries, IEnumerable<NavigationItem>? source)
+    private void ReplaceSource(ItemList list, IEnumerable<NavigationItem>? source)
     {
         if (!this.IsAttachedToVisualTree())
         {
             return;
         }
 
-        entries.StopObserving();
-        entries.Observe(source);
+        list.StopObserving();
+        list.Observe(source);
         Synchronize();
     }
 
@@ -256,7 +256,7 @@ public partial class NavigationMenu : TemplatedControl
 
     // A second click within the double-click time raises DoubleTapped in place of Tapped.
     // Each click toggles the category.
-    private void OnEntryTapped(object? sender, TappedEventArgs eventArgs)
+    private void OnItemTapped(object? sender, TappedEventArgs eventArgs)
     {
         if (FindItem(eventArgs.Source) is { HasChildren: true } category)
         {
@@ -281,8 +281,8 @@ public partial class NavigationMenu : TemplatedControl
             _ => visible.Count - 1
         };
 
-        var entries = target < _items.VisibleItems.Count ? _items : _footerItems;
-        entries.Focus(visible[target]);
+        var list = target < _items.VisibleItems.Count ? _items : _footerItems;
+        list.Focus(visible[target]);
     }
 
     private void Open(NavigationItem item)

@@ -269,9 +269,9 @@ public partial class SettingsCard : AvaloniaButton
     private void UpdateLayoutState()
     {
         var width = Bounds.Width;
-        var followsWidth = ContentAlignment == SettingsCardContentAlignment.Right && width > 0;
-        var isWrapped = followsWidth && width >= WrapNoIconThreshold && width < WrapThreshold;
-        var isWrappedNoIcon = followsWidth && width < WrapNoIconThreshold;
+        var isWidthDependent = ContentAlignment == SettingsCardContentAlignment.Right && width > 0;
+        var isWrapped = isWidthDependent && width >= WrapNoIconThreshold && width < WrapThreshold;
+        var isWrappedNoIcon = isWidthDependent && width < WrapNoIconThreshold;
 
         PseudoClasses.Set(WrappedPseudoClass, isWrapped);
         PseudoClasses.Set(WrappedNoIconPseudoClass, isWrappedNoIcon);

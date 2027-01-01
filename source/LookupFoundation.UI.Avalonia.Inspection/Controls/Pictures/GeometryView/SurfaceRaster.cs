@@ -102,9 +102,9 @@ internal sealed class SurfaceRaster : IDisposable
         {
             var y = row + 0.5;
             var (left, right) = (0d, (double)_width);
-            Narrow(first, second, y, ref left, ref right);
-            Narrow(second, third, y, ref left, ref right);
-            Narrow(third, first, y, ref left, ref right);
+            ClipRow(first, second, y, ref left, ref right);
+            ClipRow(second, third, y, ref left, ref right);
+            ClipRow(third, first, y, ref left, ref right);
 
             var start = (int)Math.Ceiling(left - 0.5);
             var end = Math.Min((int)Math.Floor(right - 0.5), _width - 1);
@@ -207,7 +207,7 @@ internal sealed class SurfaceRaster : IDisposable
     }
 
     // The inner side of each edge is to the right of its direction, because the vertical axis points down
-    private static void Narrow(Vector3D start, Vector3D end, double y, ref double left, ref double right)
+    private static void ClipRow(Vector3D start, Vector3D end, double y, ref double left, ref double right)
     {
         var height = end.Y - start.Y;
         var distance = (end.X - start.X) * (y - start.Y);

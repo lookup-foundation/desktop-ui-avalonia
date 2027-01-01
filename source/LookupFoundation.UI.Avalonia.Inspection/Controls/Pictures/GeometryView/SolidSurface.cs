@@ -101,7 +101,7 @@ internal sealed class SolidSurface
 
         for (var side = 0; side < _oppositeSides.Length; side++)
         {
-            if (_oppositeSides[side] is { } oppositeSide && oppositeSide > side && IsFacingViewer(side) == IsFacingViewer(oppositeSide) == HaveSameDirection(side, oppositeSide))
+            if (_oppositeSides[side] is { } oppositeSide && oppositeSide > side && IsFacingViewer(side) == IsFacingViewer(oppositeSide) == HasSameDirection(side, oppositeSide))
             {
                 silhouette.Add([_corners[side], _corners[GetNext(side)]]);
             }
@@ -166,7 +166,7 @@ internal sealed class SolidSurface
         {
             var orientation = 1;
 
-            while (_oppositeSides[side] is { } oppositeSide && IsSmooth(_normals[side / 3], _normals[oppositeSide / 3] * (HaveSameDirection(side, oppositeSide) ? -1 : 1)))
+            while (_oppositeSides[side] is { } oppositeSide && IsSmooth(_normals[side / 3], _normals[oppositeSide / 3] * (HasSameDirection(side, oppositeSide) ? -1 : 1)))
             {
                 var isStart = _positions[oppositeSide] == _positions[corner];
                 var neighbor = isStart ? oppositeSide : GetNext(oppositeSide);
@@ -175,7 +175,7 @@ internal sealed class SolidSurface
                     return;
                 }
 
-                orientation = HaveSameDirection(side, oppositeSide) ? -orientation : orientation;
+                orientation = HasSameDirection(side, oppositeSide) ? -orientation : orientation;
                 AddCorner(neighbor, orientation);
                 side = isStart ? GetPrevious(neighbor) : neighbor;
             }
@@ -205,7 +205,7 @@ internal sealed class SolidSurface
     }
 
     // Two triangles with the same order of corners have their common side in opposite directions
-    private bool HaveSameDirection(int side, int oppositeSide)
+    private bool HasSameDirection(int side, int oppositeSide)
     {
         return _positions[side] == _positions[oppositeSide];
     }

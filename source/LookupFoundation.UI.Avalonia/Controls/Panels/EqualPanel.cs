@@ -140,7 +140,7 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
 
         // The arrange rounds the length of the panel up to a device pixel
         var panelLength = Math.Min(desiredLength, availableLength);
-        ShareLength(UseLayoutRounding ? LayoutHelper.RoundLayoutValueUp(panelLength, LayoutHelper.GetLayoutScale(this)) : panelLength);
+        DistributeLength(UseLayoutRounding ? LayoutHelper.RoundLayoutValueUp(panelLength, LayoutHelper.GetLayoutScale(this)) : panelLength);
         MeasureShortenedChildren(availableSize, isHorizontal);
 
         return isHorizontal ? new Size(desiredLength, _maxCrossLength) : new Size(_maxCrossLength, desiredLength);
@@ -156,7 +156,7 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
 
         var isHorizontal = Orientation == Orientation.Horizontal;
         var spacing = GetRoundedSpacing();
-        ShareLength(GetLength(finalSize, isHorizontal));
+        DistributeLength(GetLength(finalSize, isHorizontal));
 
         var offset = 0d;
         var index = 0;
@@ -221,28 +221,28 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
     ///     Divides a length of the panel among the visible children.
     /// </summary>
     /// <param name="panelLength">The length of the panel with the spacing.</param>
-    private void ShareLength(double panelLength)
+    private void DistributeLength(double panelLength)
     {
         var scale = LayoutHelper.GetLayoutScale(this);
         var availableLength = Math.Max(panelLength - GetRoundedSpacing() * (_neededLengths.Count - 1), val2: 0);
         var isSpaceSufficient = _neededLengths.Sum() <= availableLength;
-        var (equalShare, sharedLength, sharingCount) = GetEqualShare(availableLength, isSpaceSufficient);
+        var (equalLength, lengthToDistribute, distributedCount) = GetEqualLength(availableLength, isSpaceSufficient);
 
         _receivedLengths.Clear();
         foreach (var neededLength in _neededLengths)
         {
             var receivedLength = neededLength;
-            if (isSpaceSufficient ? neededLength <= equalShare : neededLength >= equalShare)
+            if (isSpaceSufficient ? neededLength <= equalLength : neededLength >= equalLength)
             {
                 // Each division rounds up: the first children take the remainder, one device pixel each
-                receivedLength = sharedLength / sharingCount;
+                receivedLength = lengthToDistribute / distributedCount;
                 if (UseLayoutRounding)
                 {
                     receivedLength = LayoutHelper.RoundLayoutValueUp(receivedLength, scale);
                 }
 
-                sharedLength -= receivedLength;
-                sharingCount--;
+                lengthToDistribute -= receivedLength;
+                distributedCount--;
             }
 
             _receivedLengths.Add(receivedLength);
@@ -250,46 +250,46 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
     }
 
     /// <summary>
-    ///     Gets the equal share of the children that don't take the length that they need.
+    ///     Gets the equal length of the children that don't take the length that they need.
     /// </summary>
     /// <param name="availableLength">The length of the panel without the spacing.</param>
     /// <param name="isSpaceSufficient"><see langword="true" /> if the sum of the needed lengths fits into <paramref name="availableLength" />; otherwise, <see langword="false" />.</param>
-    /// <returns>The share that selects the children, the length that these children divide, and their number.</returns>
+    /// <returns>The equal length, the length to distribute among these children, and their number.</returns>
     /// <remarks>
-    ///     A child takes the length that it needs if this length is longer than the share of a sufficient space or shorter than the share of an insufficient space.
-    ///     Each such child changes the share of the others.
+    ///     A child takes the length that it needs if this length is longer than the equal length in a sufficient space or shorter than the equal length in an insufficient space.
+    ///     Each such child changes the equal length of the others.
     /// </remarks>
-    private (double EqualShare, double SharedLength, int SharingCount) GetEqualShare(double availableLength, bool isSpaceSufficient)
+    private (double EqualLength, double LengthToDistribute, int DistributedCount) GetEqualLength(double availableLength, bool isSpaceSufficient)
     {
-        var equalShare = availableLength / _neededLengths.Count;
+        var equalLength = availableLength / _neededLengths.Count;
         var previousCount = _neededLengths.Count;
 
         while (true)
         {
-            var sharedLength = availableLength;
-            var sharingCount = 0;
+            var lengthToDistribute = availableLength;
+            var distributedCount = 0;
 
             foreach (var neededLength in _neededLengths)
             {
-                if (isSpaceSufficient ? neededLength <= equalShare : neededLength >= equalShare)
+                if (isSpaceSufficient ? neededLength <= equalLength : neededLength >= equalLength)
                 {
-                    sharingCount++;
+                    distributedCount++;
                 }
                 else
                 {
-                    sharedLength -= neededLength;
+                    lengthToDistribute -= neededLength;
                 }
             }
 
-            if (sharingCount == previousCount || sharingCount == 0)
+            if (distributedCount == previousCount || distributedCount == 0)
             {
-                return (equalShare, sharedLength, sharingCount);
+                return (equalLength, lengthToDistribute, distributedCount);
             }
 
             // A rounding error of the division must not select a child again: the loop would never end
-            var remainingShare = sharedLength / sharingCount;
-            equalShare = isSpaceSufficient ? Math.Min(equalShare, remainingShare) : Math.Max(equalShare, remainingShare);
-            previousCount = sharingCount;
+            var remainingLength = lengthToDistribute / distributedCount;
+            equalLength = isSpaceSufficient ? Math.Min(equalLength, remainingLength) : Math.Max(equalLength, remainingLength);
+            previousCount = distributedCount;
         }
     }
 }

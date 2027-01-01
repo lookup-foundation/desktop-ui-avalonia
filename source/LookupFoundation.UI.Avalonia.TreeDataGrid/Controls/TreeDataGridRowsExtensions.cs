@@ -5,12 +5,12 @@ using IModelIndexableRow = TreeDataGrid.Abstractions.Models.IModelIndexableRow;
 namespace LookupFoundation.UI.Avalonia.Controls;
 
 /// <summary>
-///     Finds the parents of a row in the flat list of the visible rows of a tree.
+///     Provides extension methods for <see cref="ITreeDataGridRows" /> to find the parents of a row.
 /// </summary>
 /// <remarks>
 ///     A parent is directly above its descendants, in a sorted tree too: a branch is one block of the list.
 /// </remarks>
-internal static class RowHierarchy
+internal static class TreeDataGridRowsExtensions
 {
     extension(ITreeDataGridRows rows)
     {

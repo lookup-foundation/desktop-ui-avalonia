@@ -62,7 +62,7 @@ internal sealed partial class SearchToolbarPanel : Panel
             _endToolsWidth = MeasureWidth(EndTools, availableSize);
         }
 
-        var searchWidth = GetRemainingWidth(availableSize.Width, Join(_completeHeaderWidth, Join(_toolsWidth, _endToolsWidth)));
+        var searchWidth = GetRemainingWidth(availableSize.Width, AddWithSpacing(_completeHeaderWidth, AddWithSpacing(_toolsWidth, _endToolsWidth)));
         Toolbar.SetIsSearchCollapsed(Toolbar.SearchBox is not null && (Toolbar.IsSearchAlwaysCollapsed || searchWidth < MinSearchWidth));
 
         if (Toolbar.IsSearchOpen)
@@ -73,14 +73,14 @@ internal sealed partial class SearchToolbarPanel : Panel
         }
 
         var searchSize = MeasureSearch(availableSize, searchWidth);
-        var endWidth = Join(searchSize.Width, _endToolsWidth);
+        var endWidth = AddWithSpacing(searchSize.Width, _endToolsWidth);
 
         _searchWidth = searchSize.Width;
-        _headerWidth = MathUtilities.LessThanOrClose(Join(_completeHeaderWidth, Join(_toolsWidth, endWidth)), availableSize.Width) ? _completeHeaderWidth : 0;
-        Tools.Measure(availableSize.WithWidth(GetRemainingWidth(availableSize.Width, Join(_headerWidth, endWidth))));
+        _headerWidth = MathUtilities.LessThanOrClose(AddWithSpacing(_completeHeaderWidth, AddWithSpacing(_toolsWidth, endWidth)), availableSize.Width) ? _completeHeaderWidth : 0;
+        Tools.Measure(availableSize.WithWidth(GetRemainingWidth(availableSize.Width, AddWithSpacing(_headerWidth, endWidth))));
         _closedHeight = Math.Max(Math.Max(Header.DesiredSize.Height, searchSize.Height), Math.Max(Tools.DesiredSize.Height, EndTools.DesiredSize.Height));
 
-        return new Size(Join(_headerWidth, Join(Tools.DesiredSize.Width, endWidth)), _closedHeight);
+        return new Size(AddWithSpacing(_headerWidth, AddWithSpacing(Tools.DesiredSize.Width, endWidth)), _closedHeight);
     }
 
     /// <inheritdoc />
@@ -95,7 +95,7 @@ internal sealed partial class SearchToolbarPanel : Panel
 
         var endToolsWidth = EndTools.DesiredSize.Width;
         var searchEnd = GetRemainingWidth(finalSize.Width, endToolsWidth);
-        var toolsEnd = GetRemainingWidth(finalSize.Width, Join(_searchWidth, endToolsWidth));
+        var toolsEnd = GetRemainingWidth(finalSize.Width, AddWithSpacing(_searchWidth, endToolsWidth));
         var toolsStart = _headerWidth > 0 ? _headerWidth + Spacing : 0;
         var search = Toolbar.IsSearchCollapsed ? SearchButton : SearchBox;
 
@@ -113,7 +113,7 @@ internal sealed partial class SearchToolbarPanel : Panel
     /// <param name="firstWidth">The first width.</param>
     /// <param name="secondWidth">The second width.</param>
     /// <returns>The width of both parts. An empty part has no space beside it.</returns>
-    private static double Join(double firstWidth, double secondWidth)
+    private static double AddWithSpacing(double firstWidth, double secondWidth)
     {
         return firstWidth > 0 && secondWidth > 0 ? firstWidth + Spacing + secondWidth : firstWidth + secondWidth;
     }

@@ -44,7 +44,7 @@ internal sealed class ChartItem : Control
     /// <inheritdoc />
     protected override AutomationPeer OnCreateAutomationPeer()
     {
-        return new Peer(this);
+        return new ChartItemAutomationPeer(this);
     }
 
     /// <inheritdoc />
@@ -90,7 +90,7 @@ internal sealed class ChartItem : Control
         }
     }
 
-    private sealed class Peer(ChartItem owner) : ControlAutomationPeer(owner), IInvokeProvider
+    private sealed class ChartItemAutomationPeer(ChartItem owner) : ControlAutomationPeer(owner), IInvokeProvider
     {
         private new ChartItem Owner => (ChartItem)base.Owner;
 
