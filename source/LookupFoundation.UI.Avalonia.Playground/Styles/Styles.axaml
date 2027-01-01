@@ -2,6 +2,8 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <!-- No designer preview: the file merges the styles -->
+
     <StyleInclude Source="/Styles/Page.axaml" />
 
     <Styles.Resources>
