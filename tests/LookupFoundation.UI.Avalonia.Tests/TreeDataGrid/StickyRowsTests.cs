@@ -561,6 +561,36 @@ public sealed class StickyRowsTests
     }
 
     [Test]
+    public async Task Tree_PropertiesSetOnTheWindow_HasTheStickyRowsOfTheWindow()
+    {
+        // Arrange
+        using var window = TreeDataGridWindow.Show(CreateItems(string.Empty, [3, 2, 2, 6]), isExpanded: true);
+
+        // Act
+        StickyRows.SetIsEnabled(window.Window.Window, value: true);
+        StickyRows.SetMaxRows(window.Window.Window, value: 2);
+        window.Scroll(FindOffset(window, "1.1.1.3"));
+
+        // Assert
+        await Assert.That(ReadNames(window.FindStickyRows())).IsEquivalentTo(["1", "1.1"], CollectionOrdering.Matching);
+    }
+
+    [Test]
+    public async Task Tree_OwnValueInAWindowWithTheProperty_HasNoStickyRows()
+    {
+        // Arrange
+        using var window = TreeDataGridWindow.Show(CreateItems(string.Empty, [3, 2, 2, 6]), isExpanded: true);
+        StickyRows.SetIsEnabled(window.Window.Window, value: true);
+
+        // Act
+        StickyRows.SetIsEnabled(window.Grid, value: false);
+        window.Scroll(FindOffset(window, "1.1.1.3"));
+
+        // Assert
+        await Assert.That(window.FindStickyRows()).IsEmpty();
+    }
+
+    [Test]
     public async Task Tree_ExpandedBeforeTheWindowOpens_CreatesOnlyTheVisibleRows()
     {
         // Arrange & Act

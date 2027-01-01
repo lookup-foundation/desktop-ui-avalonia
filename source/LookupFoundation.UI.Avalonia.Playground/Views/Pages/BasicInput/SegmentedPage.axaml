@@ -99,15 +99,10 @@
                     </controls:ControlExample>
 
                     <controls:ControlExample
-                        Header="Segments of equal width"
-                        Description="Set ItemsPanel to an EqualPanel to give every segment the same width. In a stretched control, the segments share the whole width."
-                        XamlCode="{x:Static basicInput:SegmentedViewModel.EqualWidthXaml}">
+                        Header="Stretched control"
+                        Description="Set HorizontalAlignment to Stretch to share the whole width between the segments, for example in a narrow pane."
+                        XamlCode="{x:Static basicInput:SegmentedViewModel.StretchedXaml}">
                         <ui:Segmented HorizontalAlignment="Stretch">
-                            <ui:Segmented.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <ui:EqualPanel Spacing="{DynamicResource SegmentedItemSpacing}" />
-                                </ItemsPanelTemplate>
-                            </ui:Segmented.ItemsPanel>
                             <ui:SegmentedItem Content="Day" />
                             <ui:SegmentedItem Content="Week" />
                             <ui:SegmentedItem Content="Month" />

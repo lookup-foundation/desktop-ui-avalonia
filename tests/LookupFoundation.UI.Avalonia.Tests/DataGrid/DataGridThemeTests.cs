@@ -1,9 +1,11 @@
+using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
 using Avalonia.Data;
 using Avalonia.Headless;
 using Avalonia.Input;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
@@ -172,6 +174,52 @@ public sealed class DataGridThemeTests
         finally
         {
             window.Close();
+        }
+    }
+
+    [Test]
+    [Arguments(VerticalAlignment.Top)]
+    [Arguments(VerticalAlignment.Center)]
+    [Arguments(VerticalAlignment.Bottom)]
+    public async Task ColumnHeader_VerticalContentAlignment_PutsTheSortIconBesideTheTextInThisPlace(VerticalAlignment alignment)
+    {
+        // Arrange
+        var firstLine = new TextBlock { Text = "Name" };
+        var middleLine = new TextBlock { Text = "3 offices" };
+        var lastLine = new TextBlock { Text = "2 countries" };
+        var dataGrid = DataGridFixtures.CreateDataGrid(DataGridFixtures.CreateItems());
+        dataGrid.Columns[0].Header = new StackPanel { Children = { firstLine, middleLine, lastLine } };
+        dataGrid.Columns[0].SortDirection = ListSortDirection.Ascending;
+        dataGrid.Styles.Add(new Style(selector => selector.OfType<DataGridColumnHeader>())
+        {
+            Setters = { new Setter(ContentControl.VerticalContentAlignmentProperty, alignment) }
+        });
+
+        // Act
+        var window = DataGridFixtures.Show(dataGrid);
+
+        // Assert
+        try
+        {
+            var header = dataGrid.GetVisualDescendants().OfType<DataGridColumnHeader>().Single(columnHeader => ReferenceEquals(columnHeader.Content, dataGrid.Columns[0].Header));
+            var sortIcon = header.GetVisualDescendants().OfType<Control>().Single(control => control.Name == "SortIcon");
+            var line = alignment switch
+            {
+                VerticalAlignment.Top => firstLine,
+                VerticalAlignment.Bottom => lastLine,
+                _ => middleLine
+            };
+
+            await Assert.That(FindCenter(sortIcon, header)).IsEqualTo(FindCenter(line, header)).Within(1);
+        }
+        finally
+        {
+            window.Close();
+        }
+
+        static double FindCenter(Control control, Visual header)
+        {
+            return control.TranslatePoint(new Point(0, control.Bounds.Height / 2), header)!.Value.Y;
         }
     }
 

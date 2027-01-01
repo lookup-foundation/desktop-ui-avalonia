@@ -10,6 +10,7 @@
 - `StickyRows.IsEnabled` of `LookupFoundation.UI.Avalonia.TreeDataGrid` shows the parents of the first visible row at the top of a scrolled `TreeDataGrid`.
   A click on a sticky row scrolls to the row.
   The sticky rows take at most 40 % of the height of the tree, and `StickyRows.MaxRows` limits their number.
+  A tree inherits both properties, for example from its window.
 - `KeyValueList` shows keys and their values in two columns.
   In a narrow list, each value is below its key.
   A `KeyValueItem` shows a skeleton while its value loads, and a person can select and copy the value.
@@ -36,6 +37,7 @@
   A narrow toolbar shows a button in place of the text box.
   The button opens the search over the complete width of the toolbar.
 - `Segmented` is a control of `LookupFoundation.UI.Avalonia` that selects one option from adjoining segments of text, icons, or both.
+  The segments have equal widths, and a stretched control shares its complete width between them.
 - `Skeleton` is a gray bar that pulses while a value loads.
   The bar appears after 300 milliseconds.
 - `SettingsCard.WrapThreshold` and `SettingsCard.WrapNoIconThreshold` change the widths below which a card moves its content under the header and hides its icon.
@@ -107,6 +109,12 @@
 - A disabled editable `ComboBox` has one background.
   The background of its text box was lighter in the dark theme.
 - A focused numeric up-down with a validation error has the border color of the error.
+- The selected text of a `TextBox`, a `NumericUpDown`, and a `SelectableTextBlock` is white in both themes.
+  In the light theme, it was dark on the accent color.
+- A closed `InfoBar` takes no space in a panel.
+  Its margin and the spacing of the panel were visible.
+- The sort icon of a `DataGrid` column is in the place that `VerticalContentAlignment` of its header sets.
+  It was always in the vertical center of the header.
 - A child of an `EqualPanel` that needs more than the equal share takes the length that it needs if all children fit together.
   The panel cut the child, for example the longest text of a `Segmented`.
 - In a narrow `EqualPanel`, a child fits its content into the length that it receives: a picture scales, and a text wraps or ends with an ellipsis.
