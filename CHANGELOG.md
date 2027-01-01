@@ -61,6 +61,8 @@
   The keys `IslandBackground` and `IslandBorderBrush` set its colors.
 - The `cellActions` class of a panel in a row of a `TableView`, a `DataGrid`, or a `TreeDataGrid` shows its buttons only under the pointer, in a selected row, and while the focus is in the row.
 - `BooleanConverters.ToIndex` binds a `bool` to the selected index of a control with two options, for example a `Segmented`.
+- The keys `ListViewItemBackgroundSelected` and `ListViewItemBackgroundSelectedPointerOver` set the fill of a selected row of a `ListBox`.
+  The key `GridSplitterBackgroundPointerOver` sets the fill of a `GridSplitter` under the pointer.
 - The `icon` class of a `Button` and a `ToggleButton` makes the button a square of 32 pixels, or of 28 pixels in the compact density.
 - A placeholder that is longer than its `TextBox`, `AutoCompleteBox`, `NumericUpDown`, or editable `ComboBox` ends with an ellipsis.
   Its last visible letter was cut.

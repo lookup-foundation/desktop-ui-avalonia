@@ -142,6 +142,11 @@
                     <StaticResource x:Key="DangerButtonBorderBrushPressed" ResourceKey="ControlFillColorTransparentBrush" />
                     <StaticResource x:Key="DangerButtonBorderBrushDisabled" ResourceKey="ControlFillColorTransparentBrush" />
 
+                    <StaticResource x:Key="ListViewItemBackgroundSelected" ResourceKey="SubtleFillColorSecondaryBrush" />
+                    <StaticResource x:Key="ListViewItemBackgroundSelectedPointerOver" ResourceKey="SubtleFillColorTertiaryBrush" />
+
+                    <StaticResource x:Key="GridSplitterBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
+
                     <StaticResource x:Key="IslandBackground" ResourceKey="SolidBackgroundFillColorQuarternaryBrush" />
                     <StaticResource x:Key="IslandBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
 
@@ -203,6 +208,11 @@
                     <StaticResource x:Key="DangerButtonBorderBrushPointerOver" ResourceKey="AccentControlElevationBorderBrush" />
                     <StaticResource x:Key="DangerButtonBorderBrushPressed" ResourceKey="ControlFillColorTransparentBrush" />
                     <StaticResource x:Key="DangerButtonBorderBrushDisabled" ResourceKey="ControlFillColorTransparentBrush" />
+
+                    <StaticResource x:Key="ListViewItemBackgroundSelected" ResourceKey="SubtleFillColorSecondaryBrush" />
+                    <StaticResource x:Key="ListViewItemBackgroundSelectedPointerOver" ResourceKey="SubtleFillColorTertiaryBrush" />
+
+                    <StaticResource x:Key="GridSplitterBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
 
                     <StaticResource x:Key="IslandBackground" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
                     <StaticResource x:Key="IslandBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
@@ -495,6 +505,33 @@
                 TargetType="TimePicker"
                 BasedOn="{StaticResource DefaultTimePickerTheme}">
                 <Setter Property="MinHeight" Value="{DynamicResource TimePickerThemeMinHeight}" />
+            </ControlTheme>
+
+            <!-- The theme has one fill for a selected row and for a row under the pointer -->
+            <ControlTheme
+                x:Key="{x:Type ListBoxItem}"
+                TargetType="ListBoxItem"
+                BasedOn="{StaticResource FluentListBoxItemTheme}">
+                <Style Selector="^:selected">
+                    <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource ListViewItemBackgroundSelected}" />
+                    </Style>
+                    <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource ListViewItemBackgroundSelectedPointerOver}" />
+                    </Style>
+                    <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource ListViewItemBackgroundSelected}" />
+                    </Style>
+                </Style>
+            </ControlTheme>
+
+            <ControlTheme
+                x:Key="{x:Type GridSplitter}"
+                TargetType="GridSplitter"
+                BasedOn="{StaticResource DefaultGridSplitterTheme}">
+                <Style Selector="^:pointerover, ^:pressed">
+                    <Setter Property="Background" Value="{DynamicResource GridSplitterBackgroundPointerOver}" />
+                </Style>
             </ControlTheme>
 
             <ControlTheme
