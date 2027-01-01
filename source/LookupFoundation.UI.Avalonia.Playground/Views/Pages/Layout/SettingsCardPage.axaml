@@ -29,7 +29,7 @@
                 <StackPanel Spacing="16">
                     <controls:ControlExample
                         Header="Settings card"
-                        Description="Shows one setting: an icon, a header, a description, and the control. In a card narrower than 476 pixels, the control moves under the header. Below 286 pixels, the icon disappears."
+                        Description="Shows one setting: an icon, a header, a description, and the control. In a card narrower than WrapThreshold, the control moves under the header. In a card narrower than WrapNoIconThreshold, the icon also disappears."
                         XamlCode="{Binding Xaml}"
                         Output="{Binding Output}">
                         <!-- The card takes the chosen width up to the width of the example area -->
@@ -44,6 +44,8 @@
                                 IsClickEnabled="{Binding IsClickEnabled}"
                                 IsEnabled="{Binding IsEnabled}"
                                 ContentAlignment="{Binding ContentAlignment}"
+                                WrapThreshold="{Binding WrapThreshold}"
+                                WrapNoIconThreshold="{Binding WrapNoIconThreshold}"
                                 Command="{Binding ClickCommand}">
                                 <ComboBox ItemsSource="{Binding Themes}" SelectedIndex="0" />
                             </ui:SettingsCard>
@@ -57,6 +59,20 @@
                                     SmallChange="5"
                                     TickFrequency="50"
                                     Value="{Binding Width}" />
+                                <controls:OptionSlider
+                                    Header="WrapThreshold"
+                                    Minimum="200"
+                                    Maximum="600"
+                                    SmallChange="1"
+                                    TickFrequency="50"
+                                    Value="{Binding WrapThreshold}" />
+                                <controls:OptionSlider
+                                    Header="WrapNoIconThreshold"
+                                    Minimum="200"
+                                    Maximum="600"
+                                    SmallChange="1"
+                                    TickFrequency="50"
+                                    Value="{Binding WrapNoIconThreshold}" />
                                 <StackPanel Spacing="4">
                                     <Label Content="ContentAlignment" Target="AlignmentBox" />
                                     <ComboBox

@@ -19,6 +19,16 @@ public sealed partial class SettingsCardViewModel : ObservableObject
     private const int DefaultWidth = 520;
 
     /// <summary>
+    ///     The width in pixels below which a card moves its content under the header by default.
+    /// </summary>
+    private const double DefaultWrapThreshold = 476;
+
+    /// <summary>
+    ///     The width in pixels below which a card hides its header icon by default.
+    /// </summary>
+    private const double DefaultWrapNoIconThreshold = 286;
+
+    /// <summary>
     ///     The description that the example shows under its header while <see cref="HasDescription" /> is <see langword="true" />.
     /// </summary>
     private const string CardDescription = "Choose light, dark, or the system setting";
@@ -103,13 +113,23 @@ public sealed partial class SettingsCardViewModel : ObservableObject
     /// <summary>
     ///     Gets or sets the largest width of the example in pixels.
     /// </summary>
-    /// <remarks>
-    ///     The content moves under the header below 476 pixels.
-    ///     The header icon hides below 286 pixels.
-    /// </remarks>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Xaml))]
     public partial double Width { get; set; } = DefaultWidth;
+
+    /// <summary>
+    ///     Gets or sets the width in pixels below which the example moves its content under the header.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Xaml))]
+    public partial double WrapThreshold { get; set; } = DefaultWrapThreshold;
+
+    /// <summary>
+    ///     Gets or sets the width in pixels below which the example hides its header icon.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Xaml))]
+    public partial double WrapNoIconThreshold { get; set; } = DefaultWrapNoIconThreshold;
 
     /// <summary>
     ///     Gets or sets the position of the font size slider in the settings page example.
@@ -151,6 +171,8 @@ public sealed partial class SettingsCardViewModel : ObservableObject
             ("Header", "Theme"),
             ("Description", Description),
             XamlSnippet.Attribute("ContentAlignment", ContentAlignment, SettingsCardContentAlignment.Right),
+            XamlSnippet.Attribute("WrapThreshold", WrapThreshold, DefaultWrapThreshold),
+            XamlSnippet.Attribute("WrapNoIconThreshold", WrapNoIconThreshold, DefaultWrapNoIconThreshold),
             XamlSnippet.Attribute("IsClickEnabled", IsClickEnabled, defaultValue: false),
             XamlSnippet.Attribute("IsEnabled", IsEnabled, defaultValue: true),
             ("Command", IsClickEnabled ? "{Binding ClickCommand}" : null)
