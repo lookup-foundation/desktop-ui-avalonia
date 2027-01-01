@@ -3,17 +3,32 @@ name: Compile solution
 on:
   push:
     branches:
-      - '**'
+      - main
   pull_request:
 
+concurrency:
+  group: compile-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
-  windows:
-    name: windows-2025
+  compile:
+    name: ${{ matrix.stages }}
     runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        stages:
+          - compile test xaml-verify
+          - pack aot
     steps:
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
 
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
@@ -25,6 +40,6 @@ jobs:
           key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj', 'Directory.Build.props', 'Directory.Packages.props') }}
           restore-keys: ${{ runner.os }}-nuget-
 
-      - name: Compile, test, and verify the XAML formatting
-        run: dotnet run -c Release -- compile test xaml-verify
+      - name: Run the build pipeline
+        run: dotnet run -c Release -- ${{ matrix.stages }}
         working-directory: "build"

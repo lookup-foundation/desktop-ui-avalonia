@@ -9,18 +9,7 @@
         <IsPackable>true</IsPackable>
         <Description>Values of an inspected object, their templates, and pictures of points, directions, and geometry in the look of the Lookup Foundation theme for Avalonia applications.</Description>
         <PackageTags>lookup-foundation;avalonia;ui;inspection</PackageTags>
-        <PackageReadmeFile>README.md</PackageReadmeFile>
-        <EnablePackageValidation>true</EnablePackageValidation>
     </PropertyGroup>
-
-    <!-- GitHub Packages does not support symbol packages -->
-    <PropertyGroup>
-        <DebugType>embedded</DebugType>
-    </PropertyGroup>
-
-    <ItemGroup>
-        <None Include="../../README.md" Pack="true" PackagePath=""/>
-    </ItemGroup>
 
     <ItemGroup>
         <PackageReference Include="Avalonia"/>

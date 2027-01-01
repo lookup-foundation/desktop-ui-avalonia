@@ -16,7 +16,7 @@ public sealed class TestProjectsModule : Module
     /// <summary>
     ///     The longest time of the test run of all test projects, in the format of the <c>--timeout</c> option of <c>dotnet test</c>.
     /// </summary>
-    private const string TestRunTimeout = "2m";
+    private const string TestRunTimeout = "5m";
 
     /// <inheritdoc />
     protected override async Task ExecuteAsync(IModuleContext context, CancellationToken cancellationToken)

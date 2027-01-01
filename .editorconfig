@@ -1817,7 +1817,7 @@ tab_width = 4
 
 # A style dictionary of a library takes the brushes and the metrics of the theme at run time, once the application includes the theme and the library styles.
 # Rider analyzes the dictionary without an application and resolves no resource of the theme.
-[{source/LookupFoundation.UI.Avalonia,source/LookupFoundation.UI.Avalonia.Charts,source/LookupFoundation.UI.Avalonia.ColorPicker,source/LookupFoundation.UI.Avalonia.DataGrid,source/LookupFoundation.UI.Avalonia.Markdown,source/LookupFoundation.UI.Avalonia.TreeDataGrid,source/LookupFoundation.UI.Avalonia.Playground}/Styles/**.axaml]
+[{source/LookupFoundation.UI.Avalonia,source/LookupFoundation.UI.Avalonia.Charts,source/LookupFoundation.UI.Avalonia.ColorPicker,source/LookupFoundation.UI.Avalonia.DataGrid,source/LookupFoundation.UI.Avalonia.Inspection,source/LookupFoundation.UI.Avalonia.Markdown,source/LookupFoundation.UI.Avalonia.TreeDataGrid,source/LookupFoundation.UI.Avalonia.Playground}/Styles/**.axaml]
 resharper_xaml_static_resource_not_resolved_highlighting = none
 
 # ProCharts documents only some of its members and draws a text through obsolete members of SKPaint.

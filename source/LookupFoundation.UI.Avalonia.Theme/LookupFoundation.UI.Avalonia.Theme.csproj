@@ -15,18 +15,7 @@
         <IsPackable>true</IsPackable>
         <Description>The Avalonia Fluent 2 theme with the bug fixes of Lookup Foundation.</Description>
         <PackageTags>lookup-foundation;avalonia;ui;theme;fluent</PackageTags>
-        <PackageReadmeFile>README.md</PackageReadmeFile>
-        <EnablePackageValidation>true</EnablePackageValidation>
     </PropertyGroup>
-
-    <!-- GitHub Packages does not support symbol packages -->
-    <PropertyGroup>
-        <DebugType>embedded</DebugType>
-    </PropertyGroup>
-
-    <ItemGroup>
-        <None Include="../../README.md" Pack="true" PackagePath=""/>
-    </ItemGroup>
 
     <ItemGroup>
         <PackageReference Include="Avalonia"/>

@@ -11,18 +11,7 @@
         <IsPackable>true</IsPackable>
         <Description>A Fluent 2 theme of TreeDataGrid for Avalonia applications, switched by the density of the Lookup Foundation theme.</Description>
         <PackageTags>lookup-foundation;avalonia;ui;treedatagrid;tree</PackageTags>
-        <PackageReadmeFile>README.md</PackageReadmeFile>
-        <EnablePackageValidation>true</EnablePackageValidation>
     </PropertyGroup>
-
-    <!-- GitHub Packages does not support symbol packages -->
-    <PropertyGroup>
-        <DebugType>embedded</DebugType>
-    </PropertyGroup>
-
-    <ItemGroup>
-        <None Include="../../README.md" Pack="true" PackagePath=""/>
-    </ItemGroup>
 
     <ItemGroup>
         <PackageReference Include="Avalonia"/>
