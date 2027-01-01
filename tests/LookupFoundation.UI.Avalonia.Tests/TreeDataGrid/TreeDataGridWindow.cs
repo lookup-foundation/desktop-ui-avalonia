@@ -10,12 +10,14 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Tests.Theme;
 using LookupFoundation.UI.Avalonia.Theme;
-using TreeDataGridCore.Models;
-using GridLength = TreeDataGridCore.GridLength;
+using TreeDataGrid.Abstractions;
+using TreeDataGrid.Abstractions.Models;
+using TreeDataGrid.Controls.A.Primitives;
+using GridLength = TreeDataGrid.Abstractions.GridLength;
 
 namespace LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
 
-using TreeDataGrid = global::Avalonia.Controls.TreeDataGrid;
+using TreeDataGrid = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 /// <summary>
 ///     Represents a window that includes the tree data grid theme and shows a tree data grid with a name and a check box column.
@@ -29,7 +31,7 @@ internal sealed class TreeDataGridWindow : IDisposable
 
     private readonly ControlWindow _window;
 
-    private TreeDataGridWindow(ControlWindow window, TreeDataGrid grid, TreeDataGridCore.HierarchicalTreeDataGridSource<TreeItem> source)
+    private TreeDataGridWindow(ControlWindow window, TreeDataGrid grid, HierarchicalTreeDataGridSource<TreeItem> source)
     {
         _window = window;
         Grid = grid;
@@ -49,7 +51,7 @@ internal sealed class TreeDataGridWindow : IDisposable
     /// <summary>
     ///     Gets the source of the rows and the columns.
     /// </summary>
-    public TreeDataGridCore.HierarchicalTreeDataGridSource<TreeItem> Source { get; }
+    public HierarchicalTreeDataGridSource<TreeItem> Source { get; }
 
     /// <summary>
     ///     Gets the header of the first column.
@@ -73,7 +75,7 @@ internal sealed class TreeDataGridWindow : IDisposable
     {
         ThemeLookup.FindTheme(Application.Current!).DensityStyle = density;
 
-        var source = new TreeDataGridCore.HierarchicalTreeDataGridSource<TreeItem>(items)
+        var source = new HierarchicalTreeDataGridSource<TreeItem>(items)
         {
             Columns =
             {

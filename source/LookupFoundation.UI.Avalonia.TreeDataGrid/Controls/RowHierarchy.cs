@@ -1,6 +1,6 @@
-using Avalonia.Controls.Models.TreeDataGrid;
-using TreeDataGridCore;
-using IModelIndexableRow = TreeDataGridCore.Models.IModelIndexableRow;
+using TreeDataGrid.Abstractions;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using IModelIndexableRow = TreeDataGrid.Abstractions.Models.IModelIndexableRow;
 
 namespace LookupFoundation.UI.Avalonia.Controls;
 

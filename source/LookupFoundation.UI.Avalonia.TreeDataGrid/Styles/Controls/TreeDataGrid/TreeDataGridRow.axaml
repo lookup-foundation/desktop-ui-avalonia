@@ -19,7 +19,7 @@
                     The fill has the margin of a tree view item, behind cells with the full width of the row.
                     With a margin around the cells, the grid scrolls sideways when a cell takes the focus.
                 -->
-                <Panel Background="Transparent">
+                <Panel Name="RowRoot" Background="Transparent">
                     <Border
                         Margin="{DynamicResource TreeViewItemPresenterMargin}"
                         Background="{TemplateBinding Background}"
@@ -52,16 +52,31 @@
                         ElementFactory="{TemplateBinding ElementFactory}"
                         Items="{TemplateBinding Columns}"
                         Rows="{TemplateBinding Rows}" />
+                    <Rectangle
+                        Name="HorizontalGridLine"
+                        Height="1"
+                        VerticalAlignment="Bottom"
+                        IsHitTestVisible="False"
+                        IsVisible="False"
+                        Fill="{DynamicResource TabularSurfaceGridLine}" />
                 </Panel>
             </ControlTemplate>
         </Setter>
+
+        <Style Selector="^:alternating:odd /template/ Panel#RowRoot">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+        </Style>
+
+        <Style Selector="^:horizontal-gridline /template/ Rectangle#HorizontalGridLine">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
 
         <Style Selector="^:pointerover">
             <Setter Property="Background" Value="{DynamicResource TreeViewItemBackgroundPointerOver}" />
             <Setter Property="Foreground" Value="{DynamicResource TreeViewItemForegroundPointerOver}" />
         </Style>
 
-        <Style Selector="^:selected">
+        <Style Selector="^:selected:not(:no-selection-highlight)">
             <Setter Property="Background" Value="{DynamicResource TreeViewItemBackgroundSelected}" />
             <Setter Property="Foreground" Value="{DynamicResource TreeViewItemForegroundSelected}" />
             <Style Selector="^ /template/ Rectangle#SelectionIndicator">

@@ -1,7 +1,5 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Models.TreeDataGrid;
-using Avalonia.Controls.Presentation;
 using Avalonia.Controls.Templates;
 using Avalonia.Headless;
 using Avalonia.Input;
@@ -10,12 +8,14 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Tests.DataGrid;
 using LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Presentation;
 using TUnit.Core.Executors;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Tabular;
 
 using DataGrid = global::Avalonia.Controls.DataGrid;
-using TreeDataGrid = global::Avalonia.Controls.TreeDataGrid;
+using TreeDataGrid = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 /// <summary>
 ///     Tests the class that shows the buttons of a table row only while a person works with the row.
@@ -156,7 +156,7 @@ internal sealed class CellActionsClassTests
             nameof(TreeDataGrid) => new TreeDataGrid
             {
                 PresentationOptions = new TreeDataGridPresentationOptions<TreeItem> { Columns = { ["Actions"] = column => new TemplateColumn<TreeItem>(column.Header, template) } },
-                Model = new TreeDataGridCore.FlatTreeDataGridSource<TreeItem>(items) { Columns = { new TreeDataGridCore.Models.TemplateColumn<TreeItem>("Actions", "Actions", new TreeDataGridCore.GridLength(120)) } }
+                Model = new global::TreeDataGrid.Abstractions.FlatTreeDataGridSource<TreeItem>(items) { Columns = { new global::TreeDataGrid.Abstractions.Models.TemplateColumn<TreeItem>("Actions", "Actions", new global::TreeDataGrid.Abstractions.GridLength(120)) } }
             },
             _ => throw new ArgumentOutOfRangeException(nameof(tableName), tableName, message: null)
         };

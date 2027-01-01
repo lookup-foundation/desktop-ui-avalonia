@@ -7,10 +7,13 @@ using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Navigation;
-using TreeDataGridCore.Selection;
-using IndexPath = TreeDataGridCore.IndexPath;
+using TreeDataGrid.Abstractions.Selection;
+using TreeDataGrid.Controls.A.Primitives;
+using IndexPath = TreeDataGrid.Abstractions.IndexPath;
 
 namespace LookupFoundation.UI.Avalonia.Playground.Controls;
+
+using TreeDataGrid = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 /// <summary>
 ///     Declares the attached properties that show the interaction states of the rows and the column headers of a <see cref="DataGrid" />, a <see cref="TableView" />, or a <see cref="TreeDataGrid" />, and of the items of a <see cref="TreeView" /> or a <see cref="NavigationMenu" />, in a <see cref="StateMatrix" />.

@@ -1,8 +1,8 @@
 using Avalonia.Controls;
-using Avalonia.Controls.Models.TreeDataGrid;
-using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Selection;
-using IRow = TreeDataGridCore.Models.IRow;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Primitives;
+using TreeDataGrid.Controls.A.Selection;
+using IRow = TreeDataGrid.Abstractions.Models.IRow;
 
 namespace LookupFoundation.UI.Avalonia.Controls;
 

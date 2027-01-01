@@ -4,8 +4,9 @@ using CommunityToolkit.Mvvm.Input;
 using LookupFoundation.UI.Avalonia.Controls;
 using LookupFoundation.UI.Avalonia.NativeAot.SampleData;
 using ProCharts;
-using TreeDataGridCore.Models;
-using GridLength = TreeDataGridCore.GridLength;
+using TreeDataGrid.Abstractions;
+using TreeDataGrid.Abstractions.Models;
+using GridLength = TreeDataGrid.Abstractions.GridLength;
 
 namespace LookupFoundation.UI.Avalonia.NativeAot.Views;
 
@@ -41,7 +42,7 @@ public sealed partial class CollectionsView : UserControl
         PlanetTable.ItemsSource = planets;
         PlanetGrid.ItemsSource = planets;
 
-        var planetTree = new TreeDataGridCore.HierarchicalTreeDataGridSource<PlanetGroup>(
+        var planetTree = new HierarchicalTreeDataGridSource<PlanetGroup>(
         [
             new PlanetGroup("Planets with rings", [.. planets.Where(planet => planet.HasRings).Select(planet => new PlanetGroup(planet.Name, []))]),
             new PlanetGroup("Planets without rings", [.. planets.Where(planet => !planet.HasRings).Select(planet => new PlanetGroup(planet.Name, []))])

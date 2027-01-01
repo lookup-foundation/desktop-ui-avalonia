@@ -10,9 +10,10 @@ using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Controls;
+using TreeDataGrid.Controls.A.Primitives;
 using TUnit.Assertions.Enums;
 using TUnit.Core.Executors;
-using IndexPath = TreeDataGridCore.IndexPath;
+using IndexPath = TreeDataGrid.Abstractions.IndexPath;
 
 namespace LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
 
@@ -282,6 +283,31 @@ internal sealed class StickyRowsTests
             await Assert.That(row.IsKeyboardFocusWithin).IsTrue();
             await Assert.That(ReadNames(window.FindStickyRows())).IsEquivalentTo(["1"]);
         }
+    }
+
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task StickyRow_Clicked_TheHandlerOfTheApplicationFindsTheRow(bool isSelected)
+    {
+        // Arrange
+        using var window = ShowTree();
+        window.Scroll(FindOffset(window, "1.2.2.3"));
+        if (isSelected)
+        {
+            window.Source.RowSelection!.SelectedIndex = new IndexPath(0, 1);
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        string? clickedName = null;
+        var grid = window.Grid;
+        grid.Tapped += (_, eventArgs) => clickedName = grid.TryGetRowModel<TreeItem>((Control)eventArgs.Source!, out var item) ? item.Name : null;
+
+        // Act
+        window.Click(FindName(window.FindStickyRows()[1]));
+
+        // Assert
+        await Assert.That(clickedName).IsEqualTo("1.2");
     }
 
     [Test]
