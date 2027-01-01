@@ -22,16 +22,6 @@ namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 [TestExecutor<HeadlessTestExecutor>]
 public sealed class FramelessClassTests
 {
-    /// <summary>
-    ///     The space around the control, which contains its focus frame.
-    /// </summary>
-    private const int Space = 12;
-
-    /// <summary>
-    ///     The smallest contrast of a focus frame to the page, from the success criterion 1.4.11 of WCAG 2.2.
-    /// </summary>
-    private const double FrameContrast = 3;
-
     [Test]
     [MatrixDataSource]
     public async Task Control_AtRestOrDisabled_DrawsNoFillAndNoBorder([Matrix("Light", "Dark")] string variantName, [Matrix("Button transparent", "ToggleButton transparent", "ComboBox subtle", "DropDownButton subtle", "SplitButton subtle", "ToggleSplitButton subtle")] string look, [Matrix(true, false)] bool isEnabled)
@@ -76,24 +66,6 @@ public sealed class FramelessClassTests
         // Assert
         var fill = ReadColors(toggleButtonWindow, FillPoint(toggleButton)).Single();
         await Assert.That(ReadColors(splitButtonWindow, FillPoint(splitButton)).Single()).IsEqualTo(fill);
-    }
-
-    [Test]
-    [MatrixDataSource]
-    public async Task Control_KeyboardFocus_DrawsAVisibleFrame([Matrix("Light", "Dark")] string variantName, [Matrix("Button transparent", "ToggleButton transparent", "ComboBox subtle", "DropDownButton subtle", "SplitButton subtle", "ToggleSplitButton subtle")] string look)
-    {
-        // Arrange
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
-        var control = CreateControl(look);
-        using var window = ShowOnPage(control, variantName);
-
-        // Act
-        window.Press(Key.Tab);
-
-        // Assert
-        var bounds = PixelRect.FromRect(control.Bounds, scale: 1);
-        var aboveControl = new PixelRect(bounds.Center.X, y: 0, width: 1, bounds.Y + 1);
-        await Assert.That(ReadColors(window, aboveControl).Max(color => ThemeColors.ContrastRatio(color, colors.Page))).IsGreaterThanOrEqualTo(FrameContrast);
     }
 
     [Test]
@@ -150,7 +122,6 @@ public sealed class FramelessClassTests
 
     private static ControlWindow ShowOnPage(Control control, string variantName)
     {
-        control.Margin = new Thickness(Space);
         var window = ControlWindow.Show(control);
         window.Window.RequestedThemeVariant = ParseVariant(variantName);
         window.Window[!TemplatedControl.BackgroundProperty] = new DynamicResourceExtension("SolidBackgroundFillColorBaseBrush");

@@ -92,8 +92,8 @@
   It was 12 pixels to the right.
 - In a taller row, a combo box and an auto-complete box are in the vertical center.
   They were at the top.
-- A `ComboBox` shows a frame around it when it has the keyboard focus.
-  The control cut off the frame.
+- A `ComboBox` with the keyboard focus has the same frame as a button.
+  The control drew a frame of its own and cut it off.
 - A focused numeric up-down with a validation error has the border color of the error.
 - A child of an `EqualPanel` that needs more than the equal share takes the length that it needs if all children fit together.
   The panel cut the child, for example the longest text of a `Segmented`.

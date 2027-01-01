@@ -443,15 +443,6 @@
                 TargetType="ComboBox"
                 BasedOn="{StaticResource DefaultComboBoxTheme}">
                 <Setter Property="VerticalAlignment" Value="Center" />
-                <!-- The frame of the keyboard focus is outside the bounds of the combo box -->
-                <Setter Property="ClipToBounds" Value="False" />
-
-                <Style Selector="^ /template/ DataValidationErrors">
-                    <Setter Property="ClipToBounds" Value="False" />
-                </Style>
-                <Style Selector="^ /template/ Border#HighlightBackground">
-                    <Setter Property="IsHitTestVisible" Value="False" />
-                </Style>
 
                 <Style Selector="^.subtle">
                     <Style Selector="^ /template/ Border#Background">
@@ -472,9 +463,6 @@
                     <Style Selector="^:disabled /template/ Border#Background">
                         <Setter Property="Background" Value="{DynamicResource SubtleButtonBackgroundDisabled}" />
                         <Setter Property="BorderBrush" Value="{DynamicResource SubtleButtonBorderBrushDisabled}" />
-                    </Style>
-                    <Style Selector="^ /template/ Border#HighlightBackground">
-                        <Setter Property="Background" Value="{DynamicResource SubtleButtonBackground}" />
                     </Style>
                 </Style>
             </ControlTheme>
