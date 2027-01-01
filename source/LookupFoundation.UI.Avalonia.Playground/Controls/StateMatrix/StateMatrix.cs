@@ -287,8 +287,6 @@ public sealed class StateMatrix : TemplatedControl
     ///     The focus visual that the window draws for a focused control is a child of the adorner layer of the window.
     ///     The adorner layer doesn't clip to the table.
     ///     The focus visual takes the corner radius of the control from its adorned element.
-    ///     The control can apply its template after the cell is attached.
-    ///     The matrix finds the focus target of the control again after each template.
     /// </remarks>
     private static void OnFocusedCellAttached(object? sender, VisualTreeAttachmentEventArgs eventArgs)
     {
@@ -302,12 +300,7 @@ public sealed class StateMatrix : TemplatedControl
             return;
         }
 
-        AdornerLayer.SetAdornedElement(focusVisual, FindTemplateFocusTarget(control));
-        if (control is TemplatedControl templatedControl)
-        {
-            templatedControl.TemplateApplied += (_, _) => AdornerLayer.SetAdornedElement(focusVisual, FindTemplateFocusTarget(control));
-        }
-
+        AdornerLayer.SetAdornedElement(focusVisual, control);
         focusVisual.IsHitTestVisible = false;
         content.Children.Add(focusVisual);
     }
@@ -330,6 +323,21 @@ public sealed class StateMatrix : TemplatedControl
     /// </summary>
     private sealed class FocusedCellPanel : Panel
     {
+        /// <remarks>
+        ///     A template part can be the content of another templated part, such as <see cref="DataValidationErrors" />.
+        ///     All templates of the control exist after the control is measured.
+        /// </remarks>
+        protected override Size MeasureOverride(Size availableSize)
+        {
+            if (Children is [var control, var focusVisual])
+            {
+                control.Measure(availableSize);
+                AdornerLayer.SetAdornedElement(focusVisual, FindTemplateFocusTarget(control));
+            }
+
+            return base.MeasureOverride(availableSize);
+        }
+
         /// <remarks>
         ///     The control precedes its focus visual among the children.
         ///     The control arranges its template before the panel reads the bounds of the adorned element.

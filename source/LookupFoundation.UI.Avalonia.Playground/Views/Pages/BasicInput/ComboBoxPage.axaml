@@ -139,11 +139,22 @@
                         </DataTemplate>
                     </controls:StateMatrixRow>
                     <controls:StateMatrixRow Header="Editable">
+                        <controls:StateMatrixRow.PseudoClasses>
+                            <controls:StateMatrixPseudoClass Name=":focus-within" State="Focused" />
+                        </controls:StateMatrixRow.PseudoClasses>
                         <DataTemplate>
                             <ComboBox
                                 Width="120"
+                                FocusAdorner="{x:Null}"
                                 IsEditable="True"
-                                Text="14" />
+                                Text="14">
+                                <ComboBox.Styles>
+                                    <!-- The text box of an editable combo box takes the focus, and the accent line marks the focus of the combo box itself -->
+                                    <Style Selector="ComboBox /template/ Rectangle#Pill">
+                                        <Setter Property="IsVisible" Value="False" />
+                                    </Style>
+                                </ComboBox.Styles>
+                            </ComboBox>
                         </DataTemplate>
                     </controls:StateMatrixRow>
                     <controls:StateMatrixRow Header="Error">
