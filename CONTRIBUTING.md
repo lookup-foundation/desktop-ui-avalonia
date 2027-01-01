@@ -79,11 +79,13 @@ For example, build the packages:
 dotnet run --project build -c Release -- pack
 ```
 
-Before you request a review, run the checks of the [Compile solution](.github/workflows/Compile.yml) workflow:
+Before you request a review, compile the solution, run the tests, and check the XAML formatting:
 
 ```shell
 dotnet run --project build -c Release -- compile test xaml-verify
 ```
+
+The [Compile solution](.github/workflows/Compile.yml) workflow runs these stages and the [Native AOT check](#native-aot-check) for each pull request.
 
 ## Gallery
 
