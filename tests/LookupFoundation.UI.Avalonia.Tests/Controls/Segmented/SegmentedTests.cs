@@ -1184,6 +1184,14 @@ public sealed class SegmentedTests
     ///     Creates a style that sets the panel of each segmented control.
     /// </summary>
     /// <remarks>A control without a logical parent has no styles of the window, and its panel changes to the default panel.</remarks>
+    private static Style CreateEqualPanelStyle()
+    {
+        return new Style(static selector => selector.OfType<Segmented>())
+        {
+            Setters = { new Setter(ItemsControl.ItemsPanelProperty, new FuncTemplate<Panel?>(static () => new EqualPanel())) }
+        };
+    }
+
     private static FuncTemplate<Panel?> CreateStackPanelTemplate()
     {
         return new FuncTemplate<Panel?>(static () => new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2 });
@@ -1198,14 +1206,6 @@ public sealed class SegmentedTests
         var end = last.TranslatePoint(new Point(last.Bounds.Width, last.Bounds.Height), segmented)!.Value;
 
         return new Thickness(start.X, start.Y, segmented.Bounds.Width - end.X, segmented.Bounds.Height - end.Y);
-    }
-
-    private static Style CreateEqualPanelStyle()
-    {
-        return new Style(static selector => selector.OfType<Segmented>())
-        {
-            Setters = { new Setter(ItemsControl.ItemsPanelProperty, new FuncTemplate<Panel?>(static () => new EqualPanel())) }
-        };
     }
 
     private static int[] FindSelectedIndexes(Segmented segmented)
