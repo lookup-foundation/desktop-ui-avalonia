@@ -73,6 +73,42 @@
                     </controls:ControlExample>
 
                     <controls:ControlExample
+                        Header="Choice between pictures"
+                        Description="Add the tiles class to show a few pictures in one row with equal widths. The frame of the selected one has the accent color. Set ItemsPanel to another panel if the items need more than one row."
+                        XamlCode="{Binding TilesXaml}"
+                        Output="{Binding TilesOutput}">
+                        <ListBox
+                            Classes="tiles"
+                            ItemsSource="{x:Static collections:ListBoxViewModel.Themes}"
+                            SelectedItem="{Binding SelectedTheme}"
+                            SelectionMode="AlwaysSelected"
+                            IsEnabled="{Binding IsTilesEnabled}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="ThemeVariant">
+                                    <StackPanel Spacing="8">
+                                        <ThemeVariantScope RequestedThemeVariant="{Binding}">
+                                            <Border
+                                                Height="80"
+                                                Padding="40,12,12,12"
+                                                Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                                                CornerRadius="{DynamicResource ControlCornerRadius}">
+                                                <Border Background="{DynamicResource AccentFillColorDefaultBrush}" />
+                                            </Border>
+                                        </ThemeVariantScope>
+                                        <TextBlock
+                                            Margin="0,0,0,4"
+                                            HorizontalAlignment="Center"
+                                            Text="{Binding}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <controls:ControlExample.Options>
+                            <CheckBox Content="IsEnabled" IsChecked="{Binding IsTilesEnabled}" />
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
                         Header="Incremental loading"
                         Description="Loads more items before the scroll ends. Set IncrementalLoading.Command to a command that adds the next items. The loading stops when CanExecute returns false."
                         XamlCode="{Binding IncrementalLoadingXaml}"
