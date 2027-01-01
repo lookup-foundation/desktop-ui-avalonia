@@ -49,7 +49,7 @@ Upstream code is third-party source that the repository changes in place:
 * Never squash a pull request that contains the merge of an upstream branch: merge it with a merge commit.
   The merge commit makes the upstream branch an ancestor of `main`.
   The next update merges only the changes of the new release.
-* The theme departs from upstream only for the text size of 13 and to fix an upstream bug: a missing compact value, a missing focus brush, or a text that is cut without an ellipsis.
+* The theme departs from upstream only for the text size of 13 and to fix an upstream bug: a missing compact value, a missing focus brush, a text that is cut without an ellipsis, or a background that hides the effect of a window.
   The paddings of a text control center a line of Segoe UI at 13 in the upstream height of the control.
   A stock control has the upstream colors and the upstream corner radius.
 

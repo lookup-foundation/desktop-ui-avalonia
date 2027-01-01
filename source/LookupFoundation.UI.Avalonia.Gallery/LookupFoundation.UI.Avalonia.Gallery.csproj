@@ -10,9 +10,6 @@
 
     <ItemGroup>
         <PackageReference Include="Avalonia.Desktop"/>
-    </ItemGroup>
-
-    <ItemGroup>
         <PackageReference Include="AvaloniaUI.DiagnosticsSupport" PrivateAssets="all"/>
     </ItemGroup>
 
