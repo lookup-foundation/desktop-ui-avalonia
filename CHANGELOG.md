@@ -102,6 +102,9 @@
   The frame has the corners and the side margins of the frame in a `TreeDataGrid`.
   Without a current cell, the frame is around the grid.
 - An editable `ComboBox` with the focus has the background of a focused text box.
+- A `Window` shows Mica, acrylic, or blur if an application only sets `TransparencyLevelHint`.
+  Its background is transparent while the system draws the effect, and solid in every other case.
+  The solid background covered the effect.
 - The focused column in the flyout of a `DatePicker` and a `TimePicker` has its focus frame inside the column.
   The frame covered the next columns, and the flyout cut it off.
 - The first column in the flyout of a `DatePicker` and a `TimePicker` has the focus frame if the keyboard opened the flyout.
