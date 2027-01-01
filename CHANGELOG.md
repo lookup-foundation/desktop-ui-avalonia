@@ -93,7 +93,7 @@
 - In a taller row, a combo box and an auto-complete box are in the vertical center.
   They were at the top.
 - A `ComboBox` with the keyboard focus has the same frame as a button.
-  The control drew a frame of its own and cut it off.
+  The control drew a separate frame and cut it off.
 - The back button of a `NavigationPage` and a tab of a `TabbedPage` with the keyboard focus have only the frame of a button.
   A second border was inside the frame.
 - A `DataGrid` with the keyboard focus has one frame, around the current cell or the current group header.
