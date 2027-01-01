@@ -8,6 +8,7 @@ using Avalonia.Input;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using LookupFoundation.UI.Avalonia.Tests.DataGrid;
 using LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
 using TUnit.Core.Executors;
 
@@ -162,7 +163,7 @@ public sealed class CellActionsClassTests
 
         table.Width = 400;
         table.Height = 300;
-        foreach (var source in new[] { TabularFixtures.DataGridStylesSource, TreeDataGridWindow.StylesSource })
+        foreach (var source in new[] { DataGridFixtures.DataGridStylesSource, TreeDataGridWindow.StylesSource })
         {
             table.Styles.Add(new StyleInclude(source) { Source = source });
         }

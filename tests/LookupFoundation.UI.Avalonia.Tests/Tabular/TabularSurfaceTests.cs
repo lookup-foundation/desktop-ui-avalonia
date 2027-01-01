@@ -5,6 +5,7 @@ using Avalonia.Controls.Shapes;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
+using LookupFoundation.UI.Avalonia.Tests.DataGrid;
 using LookupFoundation.UI.Avalonia.Tests.Theme;
 using LookupFoundation.UI.Avalonia.Theme;
 using TUnit.Core.Executors;
@@ -21,14 +22,14 @@ public sealed class TabularSurfaceTests
     {
         // Arrange
         var theme = ThemeLookup.FindTheme(Application.Current!);
-        var items = TabularFixtures.CreateItems();
-        var tableView = TabularFixtures.CreateTableView(items);
-        var dataGrid = TabularFixtures.CreateDataGrid(items);
+        var items = DataGridFixtures.CreateItems();
+        var tableView = DataGridFixtures.CreateTableView(items);
+        var dataGrid = DataGridFixtures.CreateDataGrid(items);
 
         theme.DensityStyle = density;
 
         // Act
-        var window = TabularFixtures.Show(new StackPanel { Children = { tableView, dataGrid } });
+        var window = DataGridFixtures.Show(new StackPanel { Children = { tableView, dataGrid } });
 
         // Assert
         try
@@ -36,11 +37,11 @@ public sealed class TabularSurfaceTests
             using (Assert.Multiple())
             {
                 await Assert.That(tableView.ContainerFromIndex(0)!.Bounds.Height).IsEqualTo(expectedHeight);
-                await Assert.That(TabularFixtures.Find<DataGridRow>(dataGrid).Bounds.Height).IsEqualTo(expectedHeight);
-                await Assert.That(TabularFixtures.FindPart<Panel>(tableView, "PART_HeaderRow").Bounds.Height).IsEqualTo(expectedHeight)
+                await Assert.That(DataGridFixtures.Find<DataGridRow>(dataGrid).Bounds.Height).IsEqualTo(expectedHeight);
+                await Assert.That(DataGridFixtures.FindPart<Panel>(tableView, "PART_HeaderRow").Bounds.Height).IsEqualTo(expectedHeight)
                     .Because("the header row has the row height with its grid line inside it");
 
-                await Assert.That(TabularFixtures.FindPart<DataGridColumnHeadersPresenter>(dataGrid, "PART_ColumnHeadersPresenter").Bounds.Height).IsEqualTo(expectedHeight);
+                await Assert.That(DataGridFixtures.FindPart<DataGridColumnHeadersPresenter>(dataGrid, "PART_ColumnHeadersPresenter").Bounds.Height).IsEqualTo(expectedHeight);
             }
         }
         finally
@@ -55,10 +56,10 @@ public sealed class TabularSurfaceTests
     {
         // Arrange
         var theme = ThemeLookup.FindTheme(Application.Current!);
-        var items = TabularFixtures.CreateItems();
-        var tableView = TabularFixtures.CreateTableView(items);
-        var dataGrid = TabularFixtures.CreateDataGrid(items);
-        var window = TabularFixtures.Show(new StackPanel { Children = { tableView, dataGrid } });
+        var items = DataGridFixtures.CreateItems();
+        var tableView = DataGridFixtures.CreateTableView(items);
+        var dataGrid = DataGridFixtures.CreateDataGrid(items);
+        var window = DataGridFixtures.Show(new StackPanel { Children = { tableView, dataGrid } });
 
         // Act
         theme.DensityStyle = DensityStyle.Compact;
@@ -70,7 +71,7 @@ public sealed class TabularSurfaceTests
             using (Assert.Multiple())
             {
                 await Assert.That(tableView.ContainerFromIndex(0)!.Bounds.Height).IsEqualTo(24d);
-                await Assert.That(TabularFixtures.Find<DataGridRow>(dataGrid).Bounds.Height).IsEqualTo(24d);
+                await Assert.That(DataGridFixtures.Find<DataGridRow>(dataGrid).Bounds.Height).IsEqualTo(24d);
             }
         }
         finally
@@ -84,15 +85,15 @@ public sealed class TabularSurfaceTests
     public async Task ColumnHeader_BothControls_ShowsSemiboldBodyTextInTheSecondaryTextColor()
     {
         // Arrange
-        var items = TabularFixtures.CreateItems();
-        var tableView = TabularFixtures.CreateTableView(items);
-        var dataGrid = TabularFixtures.CreateDataGrid(items);
+        var items = DataGridFixtures.CreateItems();
+        var tableView = DataGridFixtures.CreateTableView(items);
+        var dataGrid = DataGridFixtures.CreateDataGrid(items);
 
         // Act
-        var window = TabularFixtures.Show(new StackPanel { Children = { tableView, dataGrid } });
+        var window = DataGridFixtures.Show(new StackPanel { Children = { tableView, dataGrid } });
         var secondaryText = ((ISolidColorBrush)window.FindResource("TextFillColorSecondaryBrush")!).Color;
-        var tableHeader = TabularFixtures.Find<TableViewColumnHeader>(tableView);
-        var gridHeader = TabularFixtures.FindPart<DataGridColumnHeadersPresenter>(dataGrid, "PART_ColumnHeadersPresenter").Children.OfType<DataGridColumnHeader>().First();
+        var tableHeader = DataGridFixtures.Find<TableViewColumnHeader>(tableView);
+        var gridHeader = DataGridFixtures.FindPart<DataGridColumnHeadersPresenter>(dataGrid, "PART_ColumnHeadersPresenter").Children.OfType<DataGridColumnHeader>().First();
 
         // Assert
         using (Assert.Multiple())
@@ -114,10 +115,10 @@ public sealed class TabularSurfaceTests
     public async Task SelectedRow_BothVariants_PaintsTheNeutralFillAndThePillInBothControls(string variantName)
     {
         // Arrange
-        var items = TabularFixtures.CreateItems();
-        var tableView = TabularFixtures.CreateTableView(items);
-        var dataGrid = TabularFixtures.CreateDataGrid(items);
-        var window = TabularFixtures.Show(new StackPanel { Children = { tableView, dataGrid } }, ThemeVariant.Parse(variantName));
+        var items = DataGridFixtures.CreateItems();
+        var tableView = DataGridFixtures.CreateTableView(items);
+        var dataGrid = DataGridFixtures.CreateDataGrid(items);
+        var window = DataGridFixtures.Show(new StackPanel { Children = { tableView, dataGrid } }, ThemeVariant.Parse(variantName));
 
         // Act
         tableView.SelectedIndex = 0;
@@ -127,15 +128,15 @@ public sealed class TabularSurfaceTests
         var selectedFill = ((ISolidColorBrush)window.FindResource(window.ActualThemeVariant, "SubtleFillColorSecondaryBrush")!).Color;
         var pill = ((ISolidColorBrush)window.FindResource(window.ActualThemeVariant, "TabularSurfaceSelectionIndicatorFill")!).Color;
         var tableRow = tableView.ContainerFromIndex(0)!;
-        var gridRow = TabularFixtures.Find<DataGridRow>(dataGrid);
+        var gridRow = DataGridFixtures.Find<DataGridRow>(dataGrid);
 
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(ThemeColors.GetColor(TabularFixtures.FindPart<Border>(tableRow, "RootBorder").Background)).IsEqualTo(selectedFill);
-            await Assert.That(ThemeColors.GetColor(TabularFixtures.FindPart<Rectangle>(gridRow, "BackgroundRectangle").Fill)).IsEqualTo(selectedFill);
-            await Assert.That(ThemeColors.GetColor(TabularFixtures.FindPart<Rectangle>(tableRow, "PART_SelectionIndicator").Fill)).IsEqualTo(pill);
-            await Assert.That(ThemeColors.GetColor(TabularFixtures.FindPart<Rectangle>(gridRow, "SelectionIndicator").Fill)).IsEqualTo(pill);
+            await Assert.That(ThemeColors.GetColor(DataGridFixtures.FindPart<Border>(tableRow, "RootBorder").Background)).IsEqualTo(selectedFill);
+            await Assert.That(ThemeColors.GetColor(DataGridFixtures.FindPart<Rectangle>(gridRow, "BackgroundRectangle").Fill)).IsEqualTo(selectedFill);
+            await Assert.That(ThemeColors.GetColor(DataGridFixtures.FindPart<Rectangle>(tableRow, "PART_SelectionIndicator").Fill)).IsEqualTo(pill);
+            await Assert.That(ThemeColors.GetColor(DataGridFixtures.FindPart<Rectangle>(gridRow, "SelectionIndicator").Fill)).IsEqualTo(pill);
         }
 
         window.Close();
