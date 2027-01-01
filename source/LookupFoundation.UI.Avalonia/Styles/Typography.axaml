@@ -120,4 +120,41 @@
         <Setter Property="LineHeight" Value="{StaticResource DisplayTextBlockLineHeight}" />
     </ControlTheme>
 
+    <ControlTheme
+        x:Key="BodySelectableTextBlockStyle"
+        TargetType="SelectableTextBlock"
+        BasedOn="{StaticResource DefaultSelectableTextBlockTheme}">
+        <Setter Property="FontSize" Value="{StaticResource BodyTextBlockFontSize}" />
+        <Setter Property="LineHeight" Value="{StaticResource BodyTextBlockLineHeight}" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="CaptionSelectableTextBlockStyle"
+        TargetType="SelectableTextBlock"
+        BasedOn="{StaticResource BodySelectableTextBlockStyle}">
+        <Setter Property="FontSize" Value="{StaticResource CaptionTextBlockFontSize}" />
+        <Setter Property="LineHeight" Value="{StaticResource CaptionTextBlockLineHeight}" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="BodyLargeStrongSelectableTextBlockStyle"
+        TargetType="SelectableTextBlock"
+        BasedOn="{StaticResource BodySelectableTextBlockStyle}">
+        <Setter Property="FontSize" Value="{StaticResource BodyLargeTextBlockFontSize}" />
+        <Setter Property="LineHeight" Value="{StaticResource BodyLargeTextBlockLineHeight}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="TitleSelectableTextBlockStyle"
+        TargetType="SelectableTextBlock"
+        BasedOn="{StaticResource BodySelectableTextBlockStyle}">
+        <Setter Property="FontSize" Value="{StaticResource TitleTextBlockFontSize}" />
+        <Setter Property="LineHeight" Value="{StaticResource TitleTextBlockLineHeight}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </ControlTheme>
+
 </ResourceDictionary>
