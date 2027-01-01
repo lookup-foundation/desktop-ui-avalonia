@@ -115,7 +115,7 @@ public sealed class ButtonClassTests
 
     [Test]
     [MatrixDataSource]
-    public async Task TransparentButton_UnderThePointer_HasTheAccentTextColor([Matrix("Light", "Dark")] string variantName, [Matrix("Rest", "PointerOver", "Pressed", "Disabled")] string state)
+    public async Task TransparentButton_EachState_HasTheTextColorOfItsState([Matrix("Light", "Dark")] string variantName, [Matrix("Rest", "PointerOver", "Pressed", "Disabled")] string state)
     {
         // Arrange
         using var colors = ThemeColors.Open(ParseVariant(variantName));

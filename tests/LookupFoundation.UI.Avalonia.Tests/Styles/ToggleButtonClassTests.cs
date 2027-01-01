@@ -150,7 +150,7 @@ public sealed class ToggleButtonClassTests
 
     [Test]
     [MatrixDataSource]
-    public async Task TransparentToggleButton_SwitchedOnOrUnderThePointer_HasTheAccentTextColor([Matrix("Light", "Dark")] string variantName, [Matrix("Rest", "PointerOver", "Pressed", "Disabled")] string state, [Matrix(true, false)] bool isChecked)
+    public async Task TransparentToggleButton_EachState_HasTheTextColorOfItsState([Matrix("Light", "Dark")] string variantName, [Matrix("Rest", "PointerOver", "Pressed", "Disabled")] string state, [Matrix(true, false)] bool isChecked)
     {
         // Arrange
         using var colors = ThemeColors.Open(ParseVariant(variantName));
