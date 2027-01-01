@@ -23,6 +23,7 @@
                         XamlCode="{Binding StandardXaml}">
                         <ToggleButton
                             Classes.subtle="{Binding IsStandardSubtle}"
+                            Classes.transparent="{Binding IsStandardTransparent}"
                             Content="{Binding StandardContent}"
                             IsThreeState="{Binding IsStandardThreeState}"
                             IsEnabled="{Binding IsStandardEnabled}" />
@@ -32,7 +33,14 @@
                                     <Label Content="Content" Target="StandardContentBox" />
                                     <TextBox x:Name="StandardContentBox" Text="{Binding StandardContent}" />
                                 </StackPanel>
-                                <CheckBox Content="Subtle class" IsChecked="{Binding IsStandardSubtle}" />
+                                <StackPanel Spacing="4">
+                                    <Label Content="Style class" Target="StandardStyleBox" />
+                                    <ComboBox
+                                        x:Name="StandardStyleBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding Styles}"
+                                        SelectedItem="{Binding StandardStyle}" />
+                                </StackPanel>
                                 <CheckBox Content="IsThreeState" IsChecked="{Binding IsStandardThreeState}" />
                                 <CheckBox Content="IsEnabled" IsChecked="{Binding IsStandardEnabled}" />
                             </StackPanel>
@@ -98,6 +106,19 @@
                         <DataTemplate>
                             <ToggleButton
                                 Classes="subtle"
+                                Content="Toggle"
+                                IsChecked="True" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Unchecked, transparent">
+                        <DataTemplate>
+                            <ToggleButton Classes="transparent" Content="Toggle" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Checked, transparent">
+                        <DataTemplate>
+                            <ToggleButton
+                                Classes="transparent"
                                 Content="Toggle"
                                 IsChecked="True" />
                         </DataTemplate>

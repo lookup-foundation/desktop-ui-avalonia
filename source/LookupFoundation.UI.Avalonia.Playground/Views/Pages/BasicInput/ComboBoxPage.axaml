@@ -44,6 +44,7 @@
                                 IsVisible="{Binding IsHeaderVisible}" />
                             <ComboBox
                                 x:Name="ColorBox"
+                                Classes.subtle="{Binding IsSubtle}"
                                 MinWidth="200"
                                 PlaceholderText="{Binding PlaceholderText}"
                                 WrapSelection="{Binding IsSelectionWrapped}"
@@ -61,6 +62,7 @@
                                     <Label Content="PlaceholderText" Target="PlaceholderBox" />
                                     <TextBox x:Name="PlaceholderBox" Text="{Binding PlaceholderText}" />
                                 </StackPanel>
+                                <CheckBox Content="Subtle class" IsChecked="{Binding IsSubtle}" />
                                 <CheckBox Content="WrapSelection" IsChecked="{Binding IsSelectionWrapped}" />
                                 <CheckBox Content="IsEnabled" IsChecked="{Binding IsHeaderExampleEnabled}" />
                                 <Button Content="Clear selection" Command="{Binding ClearColorCommand}" />
@@ -126,12 +128,33 @@
                             </ComboBox>
                         </DataTemplate>
                     </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Selected item, subtle">
+                        <DataTemplate>
+                            <ComboBox
+                                Classes="subtle"
+                                Width="120"
+                                SelectedIndex="0">
+                                <ComboBoxItem Content="Blue" />
+                            </ComboBox>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
                     <controls:StateMatrixRow Header="Editable">
+                        <controls:StateMatrixRow.PseudoClasses>
+                            <controls:StateMatrixPseudoClass Name=":focus-within" State="Focused" />
+                        </controls:StateMatrixRow.PseudoClasses>
                         <DataTemplate>
                             <ComboBox
                                 Width="120"
+                                FocusAdorner="{x:Null}"
                                 IsEditable="True"
-                                Text="14" />
+                                Text="14">
+                                <ComboBox.Styles>
+                                    <!-- The text box of an editable combo box takes the focus, and the accent line marks the focus of the combo box itself -->
+                                    <Style Selector="ComboBox /template/ Rectangle#Pill">
+                                        <Setter Property="IsVisible" Value="False" />
+                                    </Style>
+                                </ComboBox.Styles>
+                            </ComboBox>
                         </DataTemplate>
                     </controls:StateMatrixRow>
                     <controls:StateMatrixRow Header="Error">

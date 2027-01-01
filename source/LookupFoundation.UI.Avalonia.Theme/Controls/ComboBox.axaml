@@ -175,7 +175,7 @@
   <ControlTheme x:Key="DefaultComboBoxTheme" TargetType="ComboBox">
     <Setter Property="Padding" Value="{DynamicResource ComboBoxPadding}" />
     <Setter Property="BackgroundSizing" Value="InnerBorderEdge" />
-    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <!-- Lookup Foundation: the default focus frame replaces a null FocusAdorner and the HighlightBackground border of the template -->
     <Setter Property="MaxDropDownHeight" Value="504" />
     <Setter Property="Foreground" Value="{DynamicResource ComboBoxForeground}" />
     <Setter Property="Background" Value="{DynamicResource ComboBoxBackground}" />
@@ -194,16 +194,6 @@
       <ControlTemplate>
         <DataValidationErrors>
           <Grid Name="LayoutRoot" ColumnDefinitions="*,32">
-            <Border x:Name="HighlightBackground"
-                    Grid.Column="0"
-                    Grid.ColumnSpan="2"
-                    Margin="-4"
-                    Background="{DynamicResource ComboBoxBackgroundUnfocused}"
-                    BackgroundSizing="InnerBorderEdge"
-                    BorderBrush="{DynamicResource ComboBoxBackgroundBorderBrushUnfocused}"
-                    BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{TemplateBinding CornerRadius}"
-                    Opacity="0"/>
             <Border x:Name="Background"
                     Grid.Column="0"
                     Grid.ColumnSpan="2"
@@ -369,10 +359,6 @@
 
     <!--  Focused State  -->
     <Style Selector="^:focus-visible">
-      <Style Selector="^ /template/ Border#HighlightBackground">
-        <Setter Property="Opacity" Value="1" />
-        <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxBackgroundBorderBrushFocused}" />
-      </Style>
       <Style Selector="^ /template/ Rectangle#Pill">
         <Setter Property="Opacity" Value="1" />
       </Style>

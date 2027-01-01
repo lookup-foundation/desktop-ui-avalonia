@@ -35,6 +35,13 @@ public sealed partial class SplitButtonViewModel : ObservableObject
     public partial string StandardContent { get; set; } = "Save";
 
     /// <summary>
+    ///     Gets or sets a value indicating whether the standard split button has the subtle class of a toolbar.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(StandardXaml))]
+    public partial bool IsStandardSubtle { get; set; }
+
+    /// <summary>
     ///     Gets or sets a value indicating whether the standard split button is enabled.
     /// </summary>
     [ObservableProperty]
@@ -93,6 +100,7 @@ public sealed partial class SplitButtonViewModel : ObservableObject
 
             return XamlSnippet.WriteElement("SplitButton",
                 [
+                    ("Classes", IsStandardSubtle ? "subtle" : null),
                     ("Content", StandardContent),
                     XamlSnippet.Attribute("IsEnabled", IsStandardEnabled, defaultValue: true),
                     ("Command", "{Binding SaveCommand}")

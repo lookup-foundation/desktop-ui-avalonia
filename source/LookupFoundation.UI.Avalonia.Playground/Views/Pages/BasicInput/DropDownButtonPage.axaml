@@ -22,7 +22,10 @@
                         Description="Opens a menu of related commands. If one of them is the main command, use a split button."
                         XamlCode="{Binding StandardXaml}"
                         Output="{Binding StandardOutput}">
-                        <DropDownButton Content="{Binding StandardContent}" IsEnabled="{Binding IsStandardEnabled}">
+                        <DropDownButton
+                            Classes.subtle="{Binding IsStandardSubtle}"
+                            Content="{Binding StandardContent}"
+                            IsEnabled="{Binding IsStandardEnabled}">
                             <DropDownButton.Flyout>
                                 <MenuFlyout>
                                     <MenuItem
@@ -46,6 +49,7 @@
                                     <Label Content="Content" Target="StandardContentBox" />
                                     <TextBox x:Name="StandardContentBox" Text="{Binding StandardContent}" />
                                 </StackPanel>
+                                <CheckBox Content="Subtle class" IsChecked="{Binding IsStandardSubtle}" />
                                 <CheckBox Content="IsEnabled" IsChecked="{Binding IsStandardEnabled}" />
                             </StackPanel>
                         </controls:ControlExample.Options>
@@ -124,6 +128,17 @@
                     <controls:StateMatrixRow Header="DropDownButton">
                         <DataTemplate>
                             <DropDownButton Content="Sort by">
+                                <DropDownButton.Flyout>
+                                    <MenuFlyout>
+                                        <MenuItem Header="Name" />
+                                    </MenuFlyout>
+                                </DropDownButton.Flyout>
+                            </DropDownButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="DropDownButton, subtle">
+                        <DataTemplate>
+                            <DropDownButton Classes="subtle" Content="Sort by">
                                 <DropDownButton.Flyout>
                                     <MenuFlyout>
                                         <MenuItem Header="Name" />

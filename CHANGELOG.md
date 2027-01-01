@@ -45,6 +45,9 @@
 - `TrimmedText.HasToolTip` shows the complete text of a trimmed `TextBlock` in a tooltip.
 - The `subtle` class of a `ToggleButton` removes the fill and the border of a button that is switched off.
   A button that is switched on has the fill of a selected item in the navigation menu and draws its icon and its text in the accent text color.
+- The `subtle` class of a `ComboBox`, a `DropDownButton`, a `SplitButton`, and a `ToggleSplitButton` removes the fill and the border of the control at rest.
+- The `transparent` class of a `Button` and a `ToggleButton` removes the fill and the border in every state.
+  Under the pointer and while the button is pressed, the text has the accent color.
 - The `search` class of a `TextBox` and an `AutoCompleteBox` shows a search icon before the text.
 - The `icon` class of a `Button` and a `ToggleButton` makes the button a square of 32 pixels, or of 28 pixels in the compact density.
 - A placeholder that is longer than its `TextBox`, `AutoCompleteBox`, `NumericUpDown`, or editable `ComboBox` ends with an ellipsis.
@@ -89,6 +92,9 @@
   It was 12 pixels to the right.
 - In a taller row, a combo box and an auto-complete box are in the vertical center.
   They were at the top.
+- A `ComboBox` with the keyboard focus has the same frame as a button.
+  The control drew a frame of its own and cut it off.
+- An editable `ComboBox` with the focus has the background of a focused text box.
 - A focused numeric up-down with a validation error has the border color of the error.
 - A child of an `EqualPanel` that needs more than the equal share takes the length that it needs if all children fit together.
   The panel cut the child, for example the longest text of a `Segmented`.

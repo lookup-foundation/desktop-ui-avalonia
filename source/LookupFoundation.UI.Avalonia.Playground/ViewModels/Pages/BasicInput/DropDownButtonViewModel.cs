@@ -60,6 +60,13 @@ public sealed partial class DropDownButtonViewModel : ObservableObject
     public partial string StandardContent { get; set; } = "Sort by";
 
     /// <summary>
+    ///     Gets or sets a value indicating whether the standard drop-down button has the subtle class of a toolbar.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(StandardXaml))]
+    public partial bool IsStandardSubtle { get; set; }
+
+    /// <summary>
     ///     Gets or sets a value indicating whether the standard drop-down button is enabled.
     /// </summary>
     [ObservableProperty]
@@ -126,6 +133,7 @@ public sealed partial class DropDownButtonViewModel : ObservableObject
     /// </summary>
     public string StandardXaml => XamlSnippet.WriteElement("DropDownButton",
         [
+            ("Classes", IsStandardSubtle ? "subtle" : null),
             ("Content", StandardContent),
             XamlSnippet.Attribute("IsEnabled", IsStandardEnabled, defaultValue: true)
         ],

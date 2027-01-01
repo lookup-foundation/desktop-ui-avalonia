@@ -96,6 +96,45 @@ public sealed class ButtonClassTests
     }
 
     [Test]
+    [MatrixDataSource]
+    public async Task TransparentButton_EachState_HasNoFillAndNoBorder([Matrix("Light", "Dark")] string variantName, [Matrix("Rest", "PointerOver", "Pressed", "Disabled")] string state)
+    {
+        // Arrange
+        using var colors = ThemeColors.Open(ParseVariant(variantName));
+
+        // Act
+        var presenter = ShowButton(colors, "transparent", state);
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(SolidBrush(presenter.Background).Color.A).IsEqualTo((byte)0);
+            await Assert.That(SolidBrush(presenter.BorderBrush).Color.A).IsEqualTo((byte)0);
+        }
+    }
+
+    [Test]
+    [MatrixDataSource]
+    public async Task TransparentButton_EachState_HasTheTextColorOfItsState([Matrix("Light", "Dark")] string variantName, [Matrix("Rest", "PointerOver", "Pressed", "Disabled")] string state)
+    {
+        // Arrange
+        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        var expectedKey = state switch
+        {
+            "PointerOver" => "AccentTextFillColorPrimaryBrush",
+            "Pressed" => "AccentTextFillColorTertiaryBrush",
+            "Disabled" => "TextFillColorDisabledBrush",
+            _ => "TextFillColorPrimaryBrush"
+        };
+
+        // Act
+        var presenter = ShowButton(colors, "transparent", state);
+
+        // Assert
+        await Assert.That(SolidBrush(presenter.Foreground).Color).IsEqualTo(colors.Resolve(expectedKey).Color);
+    }
+
+    [Test]
     [Arguments("Light")]
     [Arguments("Dark")]
     public async Task DangerButton_Disabled_LooksLikeTheDisabledAccentButton(string variantName)
@@ -116,11 +155,14 @@ public sealed class ButtonClassTests
 
     public static IEnumerable<Func<(string VariantName, string ButtonClass, string State)>> NeutralInteractiveStates()
     {
-        foreach (var (variantName, buttonClass) in VariantsAndClasses().Select(source => source()).Where(source => source.ButtonClass is DefaultClass or "subtle"))
+        foreach (var variantName in new[] { "Light", "Dark" })
         {
-            foreach (var state in new[] { "Rest", "PointerOver", "Pressed" })
+            foreach (var buttonClass in new[] { DefaultClass, "subtle", "transparent" })
             {
-                yield return () => (variantName, buttonClass, state);
+                foreach (var state in new[] { "Rest", "PointerOver", "Pressed" })
+                {
+                    yield return () => (variantName, buttonClass, state);
+                }
             }
         }
     }

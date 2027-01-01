@@ -23,6 +23,7 @@
                         XamlCode="{Binding StandardXaml}"
                         Output="{Binding StandardOutput}">
                         <SplitButton
+                            Classes.subtle="{Binding IsStandardSubtle}"
                             Content="{Binding StandardContent}"
                             IsEnabled="{Binding IsStandardEnabled}"
                             Command="{Binding SaveCommand}">
@@ -39,6 +40,7 @@
                                     <Label Content="Content" Target="StandardContentBox" />
                                     <TextBox x:Name="StandardContentBox" Text="{Binding StandardContent}" />
                                 </StackPanel>
+                                <CheckBox Content="Subtle class" IsChecked="{Binding IsStandardSubtle}" />
                                 <CheckBox Content="IsEnabled" IsChecked="{Binding IsStandardEnabled}" />
                             </StackPanel>
                         </controls:ControlExample.Options>
@@ -123,6 +125,31 @@
                     <controls:StateMatrixRow Header="ToggleSplitButton, checked" StatePartName="PART_PrimaryButton">
                         <DataTemplate>
                             <ToggleSplitButton Content="List" IsChecked="True">
+                                <ToggleSplitButton.Flyout>
+                                    <MenuFlyout>
+                                        <MenuItem Header="Bullets" />
+                                    </MenuFlyout>
+                                </ToggleSplitButton.Flyout>
+                            </ToggleSplitButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="SplitButton, subtle" StatePartName="PART_PrimaryButton">
+                        <DataTemplate>
+                            <SplitButton Classes="subtle" Content="Save">
+                                <SplitButton.Flyout>
+                                    <MenuFlyout>
+                                        <MenuItem Header="Save as" />
+                                    </MenuFlyout>
+                                </SplitButton.Flyout>
+                            </SplitButton>
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="ToggleSplitButton, checked, subtle" StatePartName="PART_PrimaryButton">
+                        <DataTemplate>
+                            <ToggleSplitButton
+                                Classes="subtle"
+                                Content="List"
+                                IsChecked="True">
                                 <ToggleSplitButton.Flyout>
                                     <MenuFlyout>
                                         <MenuItem Header="Bullets" />
