@@ -1,7 +1,4 @@
 using Avalonia.Controls;
-using Avalonia.Media;
-using Avalonia.Styling;
-using Avalonia.Threading;
 using LookupFoundation.UI.Avalonia.Navigation;
 using TUnit.Core.Executors;
 

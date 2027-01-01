@@ -8,13 +8,13 @@ internal sealed class GeometryFiguresTests
 {
     private const double Tolerance = 0.001;
 
-    private static readonly MeshGeometry3D Square = new([new(0, 0, 0), new(300, 0, 0), new(300, 300, 0), new(0, 300, 0)], [0, 1, 2, 0, 2, 3]);
+    private static readonly MeshGeometry3D Square = new([new Vector3D(0, 0, 0), new Vector3D(300, 0, 0), new Vector3D(300, 300, 0), new Vector3D(0, 300, 0)], [0, 1, 2, 0, 2, 3]);
 
     [Test]
     public async Task Create_ClosedMesh_HasNoNormal()
     {
         // Arrange
-        var mesh = new MeshGeometry3D([new(0, 0, 0), new(1, 0, 0), new(0, 1, 0), new(0, 0, 1)], [0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]);
+        var mesh = new MeshGeometry3D([new Vector3D(0, 0, 0), new Vector3D(1, 0, 0), new Vector3D(0, 1, 0), new Vector3D(0, 0, 1)], [0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3]);
 
         // Act
         var figures = GeometryFigures.Create(mesh);
@@ -46,10 +46,10 @@ internal sealed class GeometryFiguresTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(figures.OfType<SurfaceFigure>().Single().Corners).All(static corner => corner.Z == 50);
+            await Assert.That(figures.OfType<SurfaceFigure>().Single().Corners).All(static corner => corner.Z is 50);
             await Assert.That(figures.OfType<NormalFigure>().Single().Origin.Z).IsEqualTo(50);
-            await Assert.That(lines.Count(static line => line[0].Z == 0 && line[1].Z == 0)).IsEqualTo(4);
-            await Assert.That(lines.Count(static line => line[0].Z == 0 && line[1].Z == 50)).IsEqualTo(4);
+            await Assert.That(lines.Count(static line => line is [{ Z: 0 }, { Z: 0 }])).IsEqualTo(4);
+            await Assert.That(lines.Count(static line => line is [{ Z: 0 }, { Z: 50 }])).IsEqualTo(4);
         }
     }
 
@@ -79,7 +79,7 @@ internal sealed class GeometryFiguresTests
     public async Task Create_Scale_PreservesCenter()
     {
         // Arrange
-        var solid = new SolidGeometry3D(Square.Positions, Square.TriangleIndices, [[new(0, 0, 0), new(300, 0, 0)]]) { Scale = 2 };
+        var solid = new SolidGeometry3D(Square.Positions, Square.TriangleIndices, [[new Vector3D(0, 0, 0), new Vector3D(300, 0, 0)]]) { Scale = 2 };
 
         // Act
         var figures = GeometryFigures.Create(solid);
@@ -113,7 +113,7 @@ internal sealed class GeometryFiguresTests
     public async Task Create_OpenChain_HasOneTubeAndEachDirection()
     {
         // Arrange
-        var chain = new CurveGeometry3D([[new(0, 0, 0), new(900, 0, 0)], [new(900, 0, 0), new(900, 600, 0)], [new(900, 600, 0), new(0, 600, 0)]]);
+        var chain = new CurveGeometry3D([[new Vector3D(0, 0, 0), new Vector3D(900, 0, 0)], [new Vector3D(900, 0, 0), new Vector3D(900, 600, 0)], [new Vector3D(900, 600, 0), new Vector3D(0, 600, 0)]]);
 
         // Act
         var figures = GeometryFigures.Create(chain);
@@ -131,7 +131,7 @@ internal sealed class GeometryFiguresTests
     {
         // Arrange
         const double error = 1e-10;
-        var chain = new CurveGeometry3D([[new(0, 0, 0), new(900, 0, 0)], [new(900, error, 0), new(900, 600, 0)], [new(900, 600, error), new(error, 0, 0)]]);
+        var chain = new CurveGeometry3D([[new Vector3D(0, 0, 0), new Vector3D(900, 0, 0)], [new Vector3D(900, error, 0), new Vector3D(900, 600, 0)], [new Vector3D(900, 600, error), new Vector3D(error, 0, 0)]]);
 
         // Act
         var figures = GeometryFigures.Create(chain);
@@ -147,7 +147,7 @@ internal sealed class GeometryFiguresTests
     public async Task Create_SeparateCurves_HasSeparateTubes()
     {
         // Arrange
-        var curves = new CurveGeometry3D([[new(0, 0, 0), new(900, 0, 0)], [new(900, 1, 0), new(900, 600, 0)]]);
+        var curves = new CurveGeometry3D([[new Vector3D(0, 0, 0), new Vector3D(900, 0, 0)], [new Vector3D(900, 1, 0), new Vector3D(900, 600, 0)]]);
 
         // Act
         var figures = GeometryFigures.Create(curves);
@@ -161,7 +161,7 @@ internal sealed class GeometryFiguresTests
     {
         // Arrange
         Vector3D[] contour = [new(0, 0, 0), new(900, 0, 0), new(900, 600, 0), new(0, 0, 0)];
-        var curves = new CurveGeometry3D([contour, [new(0, 0, 0), new(0, 600, 0)]]);
+        var curves = new CurveGeometry3D([contour, [new Vector3D(0, 0, 0), new Vector3D(0, 600, 0)]]);
 
         // Act
         var figures = GeometryFigures.Create(curves);
@@ -187,6 +187,6 @@ internal sealed class GeometryFiguresTests
         yield return static () => new MeshGeometry3D([], []);
         yield return static () => new SolidGeometry3D([], [], []);
         yield return static () => new CurveGeometry3D([]);
-        yield return static () => new CurveGeometry3D([[], [new(1, 1, 1)]]);
+        yield return static () => new CurveGeometry3D([[], [new Vector3D(1, 1, 1)]]);
     }
 }

@@ -42,7 +42,7 @@
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="sampleData:Continent">
                                 <Grid ColumnDefinitions="120,*">
-                                    <ui:StickyDecorator Padding="{Binding $parent[UserControl].((layout:StickyDecoratorViewModel)DataContext).Padding}">
+                                    <ui:StickyDecorator Padding="{Binding $parent[UserControl].((layout:StickyDecoratorViewModel)DataContext)?.Padding}">
                                         <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding Name}" />
                                     </ui:StickyDecorator>
                                     <ItemsControl Grid.Column="1" ItemsSource="{Binding Cities}" />

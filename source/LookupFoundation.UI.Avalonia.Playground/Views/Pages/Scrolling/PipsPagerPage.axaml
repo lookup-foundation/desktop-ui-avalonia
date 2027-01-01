@@ -99,7 +99,6 @@
                 <controls:StateMatrix>
                     <controls:StateMatrixRow Header="Pip">
                         <DataTemplate>
-                            <!-- The inspection doesn't resolve the resources of the theme -->
                             <!-- ReSharper disable once Xaml.StaticResourceNotResolved -->
                             <ListBoxItem Theme="{StaticResource PipsPagerItemTheme}" />
                         </DataTemplate>

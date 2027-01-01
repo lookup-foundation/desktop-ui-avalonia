@@ -21,7 +21,7 @@ internal static class GeometrySamples
     /// <summary>
     ///     A vertical rectangle of 1200 × 900 mm with two triangles.
     /// </summary>
-    public static readonly MeshGeometry3D Rectangle = new([new(0, 0, 0), new(1200, 0, 0), new(1200, 0, 900), new(0, 0, 900)], [0, 1, 2, 0, 2, 3]);
+    public static readonly MeshGeometry3D Rectangle = new([new Vector3D(0, 0, 0), new Vector3D(1200, 0, 0), new Vector3D(1200, 0, 900), new Vector3D(0, 0, 900)], [0, 1, 2, 0, 2, 3]);
 
     /// <summary>
     ///     A solid with the form of a step.
@@ -36,12 +36,12 @@ internal static class GeometrySamples
     /// <summary>
     ///     A curve of three segments with a length of 2.6 m.
     /// </summary>
-    public static readonly CurveGeometry3D Curve = new([[new(0, 0, 0), new(750, 250, 0), new(1000, 1000, 0), new(2000, 1000, 0)]]) { Diameter = 50 };
+    public static readonly CurveGeometry3D Curve = new([[new Vector3D(0, 0, 0), new Vector3D(750, 250, 0), new Vector3D(1000, 1000, 0), new Vector3D(2000, 1000, 0)]]) { Diameter = 50 };
 
     /// <summary>
     ///     A closed contour of 900 × 600 mm.
     /// </summary>
-    public static readonly CurveGeometry3D Loop = new([[new(0, 0, 0), new(900, 0, 0), new(900, 600, 0), new(0, 600, 0), new(0, 0, 0)]]) { Diameter = 50 };
+    public static readonly CurveGeometry3D Loop = new([[new Vector3D(0, 0, 0), new Vector3D(900, 0, 0), new Vector3D(900, 600, 0), new Vector3D(0, 600, 0), new Vector3D(0, 0, 0)]]) { Diameter = 50 };
 
     /// <summary>
     ///     A point with axes of 270 mm.
@@ -76,6 +76,7 @@ internal static class GeometrySamples
             new(0, 0, 0), new(4000, 0, 0), new(4000, 0, 1000), new(2000, 0, 1000), new(2000, 0, 2000), new(0, 0, 2000),
             new(0, 3000, 0), new(4000, 3000, 0), new(4000, 3000, 1000), new(2000, 3000, 1000), new(2000, 3000, 2000), new(0, 3000, 2000)
         ];
+
         int[] triangleIndices =
         [
             0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5,
@@ -87,6 +88,7 @@ internal static class GeometrySamples
             4, 10, 11, 4, 11, 5,
             5, 11, 6, 5, 6, 0
         ];
+
         int[][] edges =
         [
             [0, 1, 2, 3, 4, 5, 0],

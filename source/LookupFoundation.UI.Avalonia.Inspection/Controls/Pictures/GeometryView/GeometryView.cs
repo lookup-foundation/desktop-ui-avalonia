@@ -253,7 +253,6 @@ public sealed partial class GeometryView : Control
         var (left, top) = (double.PositiveInfinity, double.PositiveInfinity);
         var (right, bottom) = (double.NegativeInfinity, double.NegativeInfinity);
 
-        // An empty frame has no size
         _frameFigures ??= GeometryFigures.Create(Frame);
         var figures = _frameFigures.Count > 0 ? _frameFigures : _figures ?? [];
         var diameter = figures.OfType<TubeFigure>().Max(static tube => tube.Diameter) ?? 0;
@@ -271,7 +270,6 @@ public sealed partial class GeometryView : Control
         var area = new Rect(Bounds.Size).Deflate(new Thickness(Math.Min(Padding, Bounds.Width / 2), Math.Min(Padding, Bounds.Height / 2)));
         var scale = Math.Min(GetScale(area.Width, right - left + diameter), GetScale(area.Height, bottom - top + diameter));
 
-        // A line that points to the viewer has no size in the drawing
         if (double.IsInfinity(scale))
         {
             scale = 1;
@@ -279,7 +277,10 @@ public sealed partial class GeometryView : Control
 
         return new AxonometricProjection(scale, area.Center - new Point(left + right, top + bottom) * (scale / 2));
 
-        static double GetScale(double available, double size) => size > 0 ? available / size : double.PositiveInfinity;
+        static double GetScale(double available, double size)
+        {
+            return size > 0 ? available / size : double.PositiveInfinity;
+        }
     }
 
     private static IEnumerable<Vector3D> GetPoints(GeometryFigure figure)
@@ -353,7 +354,7 @@ public sealed partial class GeometryView : Control
 
     private static void DrawBehindSurfaces(DrawingContext context, GeometryFigure figure, IBrush brush, LineSplitter splitter, AxonometricProjection projection)
     {
-        IReadOnlyList<Vector3D[]> lines = figure switch
+        var lines = figure switch
         {
             EdgesFigure edges => edges.Lines,
             AxisFigure axis => [[-axis.End, default]],
@@ -361,7 +362,7 @@ public sealed partial class GeometryView : Control
         };
 
         var dashes = lines.SelectMany(line => splitter.Split(projection.ProjectLine(line))).Where(static part => part.Visibility is LineVisibility.Hidden).SelectMany(static part => part.Points.Dash());
-        context.DrawGeometry(brush: null, new Pen(brush, NarrowThickness), CreateGeometry(dashes));
+        context.DrawGeometry(brush: null, new Pen { Brush = brush, Thickness = NarrowThickness, LineJoin = PenLineJoin.Miter }, CreateGeometry(dashes));
     }
 
     private static void DrawSurfaces(DrawingContext context, SurfaceRaster raster, IEnumerable<(GeometryFigure Figure, SolidColorBrush Brush)> figures, AxonometricProjection projection)
@@ -420,7 +421,7 @@ public sealed partial class GeometryView : Control
 
     private static void DrawVisibleParts(DrawingContext context, IBrush brush, IEnumerable<LinePart> parts, double outlineThickness)
     {
-        var lines = parts.ToLookup(static part => part.Visibility, static part => (IReadOnlyList<Point>)part.Points);
+        var lines = parts.ToLookup(static part => part.Visibility, static IReadOnlyList<Point> (part) => part.Points);
 
         context.DrawGeometry(brush: null, CreatePen(brush, NarrowThickness), CreateGeometry(lines[LineVisibility.Inner]));
         context.DrawGeometry(brush: null, CreatePen(brush, outlineThickness), CreateGeometry(lines[LineVisibility.Outer]));

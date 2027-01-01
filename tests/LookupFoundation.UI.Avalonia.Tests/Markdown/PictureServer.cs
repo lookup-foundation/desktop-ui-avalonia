@@ -29,6 +29,14 @@ internal sealed class PictureServer : IDisposable
     /// </summary>
     public string Address { get; }
 
+    /// <summary>
+    ///     Stops the server. Each later connection fails.
+    /// </summary>
+    public void Stop()
+    {
+        _listener.Stop();
+    }
+
     /// <inheritdoc />
     public void Dispose()
     {
@@ -45,7 +53,7 @@ internal sealed class PictureServer : IDisposable
                 _ = RespondAsync(await _listener.AcceptTcpClientAsync());
             }
         }
-        catch (Exception exception) when (exception is ObjectDisposedException or SocketException)
+        catch (Exception exception) when (exception is InvalidOperationException or SocketException)
         {
         }
     }

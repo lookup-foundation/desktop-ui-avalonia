@@ -13,7 +13,6 @@
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
-    <!-- The samples have different heights, therefore the list of the samples is at the top of the example. The class gives the setter a higher priority than the template -->
     <UserControl.Styles>
         <Style Selector="controls|ControlExample.topOptions /template/ Border#PART_OptionsPane > ContentPresenter">
             <Setter Property="VerticalAlignment" Value="Top" />

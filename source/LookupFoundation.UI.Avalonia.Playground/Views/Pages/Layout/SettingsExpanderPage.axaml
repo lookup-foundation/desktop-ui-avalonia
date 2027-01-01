@@ -16,7 +16,6 @@
     mc:Ignorable="d">
 
     <UserControl.Resources>
-        <!-- An expanded settings expander rounds only the top corners of its header -->
         <avaloniaConverters:CornerRadiusFilterConverter x:Key="TopCornerRadiusConverter" Filter="TopLeft, TopRight" />
     </UserControl.Resources>
 

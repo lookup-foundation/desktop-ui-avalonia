@@ -39,6 +39,7 @@ internal sealed class MarkdownWindow : IDisposable
             Height = 600,
             RequestedThemeVariant = theme ?? ThemeVariant.Light
         };
+
         Window.Styles.Add(new StyleInclude(StylesSource) { Source = StylesSource });
         if (!loadsPictures)
         {

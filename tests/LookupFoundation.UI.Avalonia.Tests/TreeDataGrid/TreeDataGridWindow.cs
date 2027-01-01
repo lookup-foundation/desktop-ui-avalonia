@@ -29,11 +29,10 @@ internal sealed class TreeDataGridWindow : IDisposable
     /// </summary>
     public static readonly Uri StylesSource = new("avares://LookupFoundation.UI.Avalonia.TreeDataGrid/Styles/Styles.axaml");
 
-    private readonly ControlWindow _window;
 
     private TreeDataGridWindow(ControlWindow window, TreeDataGrid grid, HierarchicalTreeDataGridSource<TreeItem> source)
     {
-        _window = window;
+        Window = window;
         Grid = grid;
         Source = source;
     }
@@ -41,7 +40,7 @@ internal sealed class TreeDataGridWindow : IDisposable
     /// <summary>
     ///     Gets the window that shows the tree data grid.
     /// </summary>
-    public ControlWindow Window => _window;
+    public ControlWindow Window { get; }
 
     /// <summary>
     ///     Gets the tree data grid.
@@ -60,7 +59,7 @@ internal sealed class TreeDataGridWindow : IDisposable
 
     public void Dispose()
     {
-        _window.Dispose();
+        Window.Dispose();
     }
 
     /// <summary>
@@ -79,7 +78,7 @@ internal sealed class TreeDataGridWindow : IDisposable
         {
             Columns =
             {
-                new HierarchicalExpanderColumn<TreeItem>(new TextColumn<TreeItem, string>("Name", item => item.Name, (item, name) => item.Name = name!, GridLength.Auto), item => item.Children),
+                new HierarchicalExpanderColumn<TreeItem>(new TextColumn<TreeItem, string>("Name", item => item.Name, (item, name) => item.Name = name, GridLength.Auto), item => item.Children),
                 new CheckBoxColumn<TreeItem>("Active", item => item.IsActive, (item, isActive) => item.IsActive = isActive, new GridLength(100))
             }
         };
@@ -171,7 +170,7 @@ internal sealed class TreeDataGridWindow : IDisposable
     /// <param name="target">A control of the window.</param>
     public void Click(Visual target)
     {
-        _window.Click(target);
+        Window.Click(target);
     }
 
     /// <summary>
@@ -180,9 +179,9 @@ internal sealed class TreeDataGridWindow : IDisposable
     /// <param name="target">A control of the window.</param>
     public void DoubleClick(Visual target)
     {
-        var center = target.GetBoundsIn(_window.Window).Center;
-        _window.Click(center);
-        _window.Click(center);
+        var center = target.GetBoundsIn(Window.Window).Center;
+        Window.Click(center);
+        Window.Click(center);
     }
 
     /// <summary>
@@ -191,11 +190,11 @@ internal sealed class TreeDataGridWindow : IDisposable
     /// <param name="target">A control of the window.</param>
     public void RightClick(Visual target)
     {
-        var center = target.GetBoundsIn(_window.Window).Center;
-        _window.Window.MouseMove(center);
-        _window.Window.MouseDown(center, MouseButton.Right);
+        var center = target.GetBoundsIn(Window.Window).Center;
+        Window.Window.MouseMove(center);
+        Window.Window.MouseDown(center, MouseButton.Right);
         Dispatcher.UIThread.RunJobs();
-        _window.Window.MouseUp(center, MouseButton.Right);
+        Window.Window.MouseUp(center, MouseButton.Right);
         Dispatcher.UIThread.RunJobs();
     }
 
@@ -205,7 +204,7 @@ internal sealed class TreeDataGridWindow : IDisposable
     /// <param name="target">A control of the window.</param>
     public void Hover(Visual target)
     {
-        _window.Window.MouseMove(target.GetBoundsIn(_window.Window).Center);
+        Window.Window.MouseMove(target.GetBoundsIn(Window.Window).Center);
         Dispatcher.UIThread.RunJobs();
     }
 
@@ -215,7 +214,7 @@ internal sealed class TreeDataGridWindow : IDisposable
     /// <param name="key">The key to press.</param>
     public void Press(Key key)
     {
-        _window.Press(key);
+        Window.Press(key);
     }
 
     /// <summary>
@@ -224,7 +223,7 @@ internal sealed class TreeDataGridWindow : IDisposable
     /// <returns>The focused control, or <see langword="null" /> if no control has the focus.</returns>
     public Control? FindFocusedControl()
     {
-        return _window.Window.FocusManager.GetFocusedElement() as Control;
+        return Window.Window.FocusManager.GetFocusedElement() as Control;
     }
 
     /// <summary>
@@ -244,6 +243,6 @@ internal sealed class TreeDataGridWindow : IDisposable
     /// <returns>The distance from the left edge of the window.</returns>
     public double FindLeft(Visual control)
     {
-        return control.TranslatePoint(default, _window.Window)!.Value.X;
+        return control.TranslatePoint(default, Window.Window)!.Value.X;
     }
 }

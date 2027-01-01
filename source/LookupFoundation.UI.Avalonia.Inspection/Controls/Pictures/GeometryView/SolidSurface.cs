@@ -113,7 +113,10 @@ internal sealed class SolidSurface
 
         return [.. silhouette];
 
-        bool IsFacingViewer(int corner) => Vector3D.Dot(_normals[corner / 3], SurfaceLight.ViewerDirection) > 0;
+        bool IsFacingViewer(int corner)
+        {
+            return Vector3D.Dot(_normals[corner / 3], SurfaceLight.ViewerDirection) > 0;
+        }
     }
 
     /// <summary>

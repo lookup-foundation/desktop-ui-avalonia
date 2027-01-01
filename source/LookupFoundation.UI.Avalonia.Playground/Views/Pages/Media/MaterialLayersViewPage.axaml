@@ -22,7 +22,6 @@
                 Description="Shows a cross section through layers of materials. Each layer has the color and the thickness of its material. Set StartText and EndText to name the outer faces."
                 XamlCode="{Binding Xaml}"
                 CSharpCode="{Binding Code}">
-                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:MaterialLayersView
                     Width="{Binding Width}"
                     Height="{x:Static media:PictureOptions.LowHeight}"

@@ -73,7 +73,7 @@ public sealed partial class StickyRowsViewModel : ObservableObject
     /// <summary>
     ///     Gets the C# that scrolls to a file.
     /// </summary>
-    public string TargetFoldersCode { get; } =
+    public string TargetFoldersCode =>
         """
         var rowIndex = Folders.Rows.ModelIndexToRowIndex(filePath);
         FolderTree.RowsPresenter?.BringIntoView(rowIndex);

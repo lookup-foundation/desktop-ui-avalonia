@@ -15,7 +15,7 @@ internal static class InfoBadgeConverters
     public static IMultiValueConverter ToItemStatus { get; } = new FuncMultiValueConverter<object, string?>(static values => values switch
     {
         [true, string { Length: > 0 } name, _] => name,
-        [true, _, int and >= 0 and var value] => value.ToString(CultureInfo.CurrentCulture),
+        [true, _, int value and >= 0] => value.ToString(CultureInfo.CurrentCulture),
         _ => null
     });
 }

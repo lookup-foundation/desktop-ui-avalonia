@@ -134,7 +134,7 @@ internal sealed class KeyValueListTests
 
         // Assert
         var longestKey = Math.Max(GetBounds(list, index: 0, FindKey).Width, GetBounds(list, index: 1, FindKey).Width);
-        await Assert.That(Enumerable.Range(0, 2).Select(index => GetBounds(list, index, FindValue).X)).ContainsOnly(x => x == longestKey + 12);
+        await Assert.That(Enumerable.Range(0, 2).Select(index => GetBounds(list, index, FindValue).X)).IsEquivalentTo([longestKey + 12, longestKey + 12]);
     }
 
     [Test]

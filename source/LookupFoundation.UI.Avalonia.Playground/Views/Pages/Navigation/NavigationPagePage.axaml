@@ -7,7 +7,6 @@
     xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
     xmlns:navigation="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Navigation"
     xmlns:navigationViews="using:LookupFoundation.UI.Avalonia.Playground.Views.Pages.Navigation"
-    xmlns:ui="https://github.com/lookup-foundation"
     x:DataType="navigation:NavigationPageViewModel"
     d:DesignHeight="900"
     d:DesignWidth="800"
@@ -15,7 +14,6 @@
     mc:Ignorable="d">
 
     <UserControl.Styles>
-        <!-- The frame shows the bounds of the navigation page inside the example -->
         <Style Selector="Border.frame">
             <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
             <Setter Property="BorderThickness" Value="1" />

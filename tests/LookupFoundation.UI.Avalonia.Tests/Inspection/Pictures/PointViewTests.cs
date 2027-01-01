@@ -52,7 +52,10 @@ internal sealed class PointViewTests
             }
         }
 
-        static int GetSign(double distance) => Math.Abs(distance) < Tolerance ? 0 : Math.Sign(distance);
+        static int GetSign(double distance)
+        {
+            return Math.Abs(distance) < Tolerance ? 0 : Math.Sign(distance);
+        }
     }
 
     [Test]
@@ -71,6 +74,7 @@ internal sealed class PointViewTests
                 (Math.Abs(point.Y), Point.Distance(origin, layout.SecondCoordinate)),
                 (Math.Abs(point.Z), Point.Distance(layout.Foot, layout.Position))
             ];
+
             using (Assert.Multiple())
             {
                 await Assert.That(coordinates.Where(static coordinate => coordinate.Coordinate > 0)).All(static coordinate => coordinate.Length > 2 * PointRadius).Because($"each coordinate of {point} is visible beside the point");
@@ -162,7 +166,10 @@ internal sealed class PointViewTests
             await Assert.That(layouts.Zip(layouts.Skip(1))).All(static pair => pair.First.Axes.Scale - pair.Second.Axes.Scale < 1 && Math.Abs(pair.First.Axes.Origin.X - pair.Second.Axes.Origin.X) < 1).Because("the picture changes without a jump");
         }
 
-        static string FormatCoordinate(double millimeters) => string.Create(CultureInfo.InvariantCulture, $"{millimeters} mm");
+        static string FormatCoordinate(double millimeters)
+        {
+            return string.Create(CultureInfo.InvariantCulture, $"{millimeters} mm");
+        }
     }
 
     [Test]
@@ -196,7 +203,7 @@ internal sealed class PointViewTests
         using (Assert.Multiple())
         {
             await Assert.That(layout.Labels.Select(static label => label.Text.Width)).IsEquivalentTo(wideLayout.Labels.Select(static label => label.Text.Width));
-            await Assert.That(layout.Labels).All(static label => label.Bounds.X >= 0 && label.Bounds.Right <= DefaultWidth);
+            await Assert.That(layout.Labels).All(static label => label.Bounds is { X: >= 0, Right: <= DefaultWidth });
         }
     }
 
@@ -211,7 +218,7 @@ internal sealed class PointViewTests
         using (Assert.Multiple())
         {
             await Assert.That(new[] { Point.Distance(origin, layout.FirstCoordinate), Point.Distance(origin, layout.SecondCoordinate), Point.Distance(layout.Foot, layout.Position) }).All(static length => length > PointRadius);
-            await Assert.That(layout.Labels).All(static label => label.Bounds.X >= 0 && label.Bounds.Right <= NarrowWidth);
+            await Assert.That(layout.Labels).All(static label => label.Bounds is { X: >= 0, Right: <= NarrowWidth });
         }
     }
 
@@ -239,7 +246,7 @@ internal sealed class PointViewTests
         var pixels = ReadPixels(default);
 
         // Assert
-        var points = pixels.Index().Where(static pixel => pixel.Item == Colors.Red).Select(static pixel => new Point(pixel.Index % DefaultWidth + 0.5, pixel.Index / DefaultWidth + 0.5)).ToArray();
+        var points = pixels.Index().Where(static pixel => pixel.Item == Colors.Red).Select(static pixel => PictureExtensions.GetPixelCenter(pixel.Index, DefaultWidth)).ToArray();
         using (Assert.Multiple())
         {
             await Assert.That(layout.Position).IsEqualTo(layout.Axes.Origin);

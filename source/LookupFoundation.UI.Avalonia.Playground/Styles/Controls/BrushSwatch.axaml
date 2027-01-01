@@ -20,10 +20,6 @@
         </StackPanel>
     </Design.PreviewWith>
 
-    <!--
-        A swatch is a card on the 4-pixel grid: 12 pixels of padding, a 40-pixel example, and 12 pixels between the example and the text.
-        A shadow swatch has 24 pixels of padding around the surface that casts the shadow.
-    -->
     <Thickness x:Key="BrushSwatchPadding">12</Thickness>
     <Thickness x:Key="BrushSwatchShadowPadding">24</Thickness>
     <x:Double x:Key="BrushSwatchPreviewSize">40</x:Double>

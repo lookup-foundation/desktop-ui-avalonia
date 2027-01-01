@@ -143,6 +143,7 @@
                 Text="{Binding Header}"
                 IsVisible="{Binding !$parent[navigation:NavigationMenu].IsCompact}" />
             <!-- An entry is not an element of the window: the badge has the data context of the menu -->
+            <!-- ReSharper disable once Xaml.MissingGridIndex -->
             <Panel x:Name="InfoBadgePanel" DataContext="{Binding $parent[navigation:NavigationMenu].DataContext}">
                 <Panel.Styles>
                     <Style Selector="Panel#InfoBadgePanel">
@@ -156,7 +157,7 @@
                         <Setter Property="VerticalAlignment" Value="Top" />
                     </Style>
                 </Panel.Styles>
-                <ContentPresenter Content="{Binding #EntryGrid.((navigation:NavigationItem)DataContext).InfoBadge}" />
+                <ContentPresenter Content="{Binding #EntryGrid.((navigation:NavigationItem)DataContext)?.InfoBadge}" />
             </Panel>
             <Panel
                 Grid.Column="3"

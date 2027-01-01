@@ -62,7 +62,7 @@ public sealed partial class ProChartViewViewModel : ObservableObject
     /// <summary>
     ///     Gets the C# of the bar chart example.
     /// </summary>
-    public static string BarCode { get; } = """
+    public static string BarCode => """
         var source = new StreamingChartDataSource(continents.Count, kind: ChartSeriesKind.Bar);
         source.AppendRange(
         [
@@ -86,7 +86,7 @@ public sealed partial class ProChartViewViewModel : ObservableObject
     /// <summary>
     ///     Gets the C# of the clickable example.
     /// </summary>
-    public static string ClickCode { get; } = """
+    public static string ClickCode => """
         private void OnWeekdayClicked(object? sender, ChartItemClickedEventArgs eventArgs)
         {
             OpenOrders(weekdays[eventArgs.Hit.PointIndex]);
@@ -186,7 +186,6 @@ public sealed partial class ProChartViewViewModel : ObservableObject
         var counts = new int[DeliveryRangeCount];
         for (var delivery = 0; delivery < DeliveryCount; delivery++)
         {
-            // The sum of several draws makes the times in the middle more frequent
             var share = Enumerable.Range(start: 0, count: 4).Average(_ => faker.Random.Double());
             counts[(int)(share * DeliveryRangeCount)]++;
         }

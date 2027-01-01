@@ -21,7 +21,6 @@
                 Header="Point view"
                 Description="Shows the position of a point in a coordinate system. A dashed line shows each coordinate. Set XText, YText, and ZText to show the coordinates with a unit."
                 XamlCode="{Binding Xaml}">
-                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:PointView
                     Width="{Binding Width}"
                     Height="{x:Static media:PictureOptions.LowHeight}"

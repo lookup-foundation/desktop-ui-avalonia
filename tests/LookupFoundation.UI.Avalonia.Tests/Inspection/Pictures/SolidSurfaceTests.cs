@@ -109,7 +109,10 @@ internal sealed class SolidSurfaceTests
             await Assert.That(baseDifferences.Max()).IsLessThan(Tolerance);
         }
 
-        bool IsFacingViewer(int side) => Vector3D.Dot(GetNormal(corners, side * 3), SurfaceLight.ViewerDirection) >= 0;
+        bool IsFacingViewer(int side)
+        {
+            return Vector3D.Dot(GetNormal(corners, side * 3), SurfaceLight.ViewerDirection) >= 0;
+        }
     }
 
     private static SolidSurface CreateSurface(SolidGeometry3D solid)

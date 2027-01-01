@@ -45,7 +45,6 @@ public sealed partial class VirtualizingWrapPanelPage : UserControl
         }
     }
 
-    // The realized range is a state of the panel in the visual tree: the view reports it in place of the view model
     private void OnLongListLayoutUpdated(object? sender, EventArgs eventArgs)
     {
         if (!_hasScrolled || LongList.ItemsPanelRoot is not VirtualizingWrapPanel { FirstRealizedIndex: >= 0 } panel)

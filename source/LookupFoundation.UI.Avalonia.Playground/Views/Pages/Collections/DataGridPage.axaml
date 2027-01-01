@@ -209,7 +209,7 @@
                                                     Classes="subtle icon"
                                                     ToolTip.Tip="Remove"
                                                     AutomationProperties.Name="Remove"
-                                                    Command="{Binding $parent[DataGrid].((collections:DataGridViewModel)DataContext).RemoveCityCommand}"
+                                                    Command="{Binding $parent[DataGrid].((collections:DataGridViewModel)DataContext)?.RemoveCityCommand}"
                                                     CommandParameter="{Binding}">
                                                     <ui:SymbolIcon Symbol="Delete" />
                                                 </Button>

@@ -13,7 +13,6 @@
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
-    <!-- A view model names a theme resource by its key: a class of the first example sets the theme of each key -->
     <UserControl.Styles>
         <Style Selector="TextBlock.caption">
             <Setter Property="Theme" Value="{StaticResource CaptionTextBlockStyle}" />

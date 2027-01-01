@@ -58,7 +58,6 @@ public sealed partial class OutlineView : Control
             return;
         }
 
-        // The end of a segment is the start of the next one
         var contours = loops.Select(static loop => ProjectPoints(loop.Segments.SelectMany(static segment => segment.SkipLast(1)))).Where(static contour => contour.Length > 2).ToArray();
         if (contours.Length == 0)
         {
@@ -118,7 +117,10 @@ public sealed partial class OutlineView : Control
 
         return Matrix.CreateTranslation(-bounds.Center) * Matrix.CreateScale(scale, scale) * Matrix.CreateTranslation(area.Center);
 
-        static double GetScale(double available, double size) => size > 0 ? available / size : double.PositiveInfinity;
+        static double GetScale(double available, double size)
+        {
+            return size > 0 ? available / size : double.PositiveInfinity;
+        }
     }
 
     private static StreamGeometry CreateGeometry(IEnumerable<Point[]> contours, Matrix transform)

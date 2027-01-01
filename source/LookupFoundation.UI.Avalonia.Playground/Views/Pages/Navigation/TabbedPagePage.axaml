@@ -15,7 +15,6 @@
     mc:Ignorable="d">
 
     <UserControl.Styles>
-        <!-- The frame shows the bounds of the tabbed page inside the example -->
         <Style Selector="Border.frame">
             <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
             <Setter Property="BorderThickness" Value="1" />

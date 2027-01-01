@@ -14,10 +14,6 @@
     mc:Ignorable="d">
 
     <UserControl.Styles>
-        <!--
-            The days of the calendar share one quiet fill.
-            The empty cells before the first day stand out.
-        -->
         <Style Selector="controls|NumberedTile.day">
             <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
             <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />

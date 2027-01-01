@@ -70,6 +70,7 @@ internal sealed class WindowThemeTests
         {
             Setters = { new Setter(TemplatedControl.BackgroundProperty, Brushes.Red) }
         });
+
         Dispatcher.UIThread.RunJobs();
         var color = window.Capture().GetPixel(column: 0, row: 0);
 

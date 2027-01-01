@@ -3,7 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
-using LookupFoundation.UI.Avalonia.Controls;
 using LookupFoundation.UI.Avalonia.Navigation;
 using LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Navigation;
 
@@ -76,7 +75,6 @@ public sealed partial class NavigationPagePage : UserControl
         (DataContext as NavigationPageViewModel)?.ReportFormOpened();
     }
 
-    // The playground logs an exception that the handler doesn't catch.
     // ReSharper disable once AsyncVoidEventHandlerMethod
     private async void OnPushClick(object? sender, RoutedEventArgs eventArgs)
     {
@@ -98,21 +96,18 @@ public sealed partial class NavigationPagePage : UserControl
         await Pages.PushAsync(page);
     }
 
-    // The playground logs an exception that the handler doesn't catch.
     // ReSharper disable once AsyncVoidEventHandlerMethod
     private async void OnPopClick(object? sender, RoutedEventArgs eventArgs)
     {
         await Pages.PopAsync();
     }
 
-    // The playground logs an exception that the handler doesn't catch.
     // ReSharper disable once AsyncVoidEventHandlerMethod
     private async void OnPopToRootClick(object? sender, RoutedEventArgs eventArgs)
     {
         await Pages.PopToRootAsync();
     }
 
-    // The playground logs an exception that the handler doesn't catch.
     // ReSharper disable once AsyncVoidEventHandlerMethod
     private async void OnServiceTabsSelectionChanged(object? sender, SelectionChangedEventArgs eventArgs)
     {
@@ -121,7 +116,6 @@ public sealed partial class NavigationPagePage : UserControl
             return;
         }
 
-        // The first page of a navigation page appears without a slide
         var isFirstTab = _serviceTabIndex < 0;
         var effect = tabs.SelectedIndex < _serviceTabIndex ? SlideNavigationTransitionEffect.FromLeft : SlideNavigationTransitionEffect.FromRight;
         _serviceTabIndex = tabs.SelectedIndex;
@@ -130,7 +124,6 @@ public sealed partial class NavigationPagePage : UserControl
         ReportServiceNavigation(isFirstTab ? $"Opened {tab}" : $"Opened {tab} from the {(effect == SlideNavigationTransitionEffect.FromLeft ? "left" : "right")}");
     }
 
-    // The playground logs an exception that the handler doesn't catch.
     // ReSharper disable once AsyncVoidEventHandlerMethod
     private async void OnServicePushClick(object? sender, RoutedEventArgs eventArgs)
     {
@@ -139,7 +132,6 @@ public sealed partial class NavigationPagePage : UserControl
         ReportServiceNavigation($"Pushed {header}");
     }
 
-    // The playground logs an exception that the handler doesn't catch.
     // ReSharper disable once AsyncVoidEventHandlerMethod
     private async void OnServiceGoBackClick(object? sender, RoutedEventArgs eventArgs)
     {
@@ -157,7 +149,6 @@ public sealed partial class NavigationPagePage : UserControl
         (DataContext as NavigationPageViewModel)?.ReportServiceNavigation(navigation);
     }
 
-    // The playground logs an exception that the handler doesn't catch.
     // ReSharper disable once AsyncVoidEventHandlerMethod
     private async void OnNewFolderClick(object? sender, RoutedEventArgs eventArgs)
     {
@@ -184,7 +175,6 @@ public sealed partial class NavigationPagePage : UserControl
         await FormPages.PushModalAsync(form);
     }
 
-    // The playground logs an exception that the handler doesn't catch.
     // ReSharper disable once AsyncVoidEventHandlerMethod
     private async void OnCreateFolderClick(object? sender, RoutedEventArgs eventArgs)
     {

@@ -42,7 +42,6 @@ internal static class GeometryFigures
         return [.. triangleIndices.Chunk(3).Where(triangle => triangle.Length == 3 && triangle.All(index => index >= 0 && index < positions.Count)).SelectMany(static triangle => triangle).Select(index => positions[index])];
     }
 
-    // One point has no direction and no length
     private static Vector3D[][] SelectLines(IReadOnlyList<IReadOnlyList<Vector3D>> lines)
     {
         return [.. lines.Where(static line => line.Count > 1).Select(static line => line.ToArray())];
@@ -61,6 +60,7 @@ internal static class GeometryFigures
             new(maximum.X, maximum.Y, maximum.Z),
             new(minimum.X, maximum.Y, maximum.Z)
         ];
+
         int[] triangles =
         [
             0, 3, 2, 0, 2, 1,
@@ -70,6 +70,7 @@ internal static class GeometryFigures
             2, 3, 7, 2, 7, 6,
             3, 0, 4, 3, 4, 7
         ];
+
         int[][] edges =
         [
             [0, 1, 2, 3, 0],
@@ -88,7 +89,10 @@ internal static class GeometryFigures
             new CornerAxesFigure(maximum, Sign: -1)
         ];
 
-        Vector3D[] Select(int[] indices) => Array.ConvertAll(indices, index => corners[index]);
+        Vector3D[] Select(int[] indices)
+        {
+            return Array.ConvertAll(indices, index => corners[index]);
+        }
     }
 
     private static IEnumerable<GeometryFigure> CreateMesh(Vector3D[] corners, double extrusion)
@@ -101,7 +105,6 @@ internal static class GeometryFigures
         var normals = extrusion == 0 ? null : GetNormals(corners);
         var movedCorners = Array.ConvertAll(corners, Move);
 
-        // The picture of a mesh shows its triangles, and each triangle has one shade
         yield return CreateSurface(GeometryPart.Surface, movedCorners);
         yield return new TrianglesFigure(movedCorners);
 
@@ -118,7 +121,10 @@ internal static class GeometryFigures
             yield return new EdgesFigure(GeometryPart.Mesh, [.. border, .. border.Select(edge => new[] { edge[0], Move(edge[0]) })]);
         }
 
-        Vector3D Move(Vector3D corner) => normals is null ? corner : corner + normals[corner] * extrusion;
+        Vector3D Move(Vector3D corner)
+        {
+            return normals is null ? corner : corner + normals[corner] * extrusion;
+        }
     }
 
     // The length of the cross product is proportional to the area of its triangle. A closed mesh has no common normal.
@@ -174,7 +180,6 @@ internal static class GeometryFigures
 
     private static GeometryFigure[] CreateSolid(Vector3D[] corners, Vector3D[][] edges, double scale)
     {
-        // A solid can have only edges
         var points = corners.Length > 0 ? corners : [.. edges.SelectMany(static edge => edge)];
         if (points.Length == 0)
         {
@@ -193,7 +198,10 @@ internal static class GeometryFigures
             new EdgesFigure(GeometryPart.Edges, Array.ConvertAll(edges, edge => Array.ConvertAll(edge, Move)))
         ];
 
-        Vector3D Move(Vector3D corner) => center + (corner - center) * scale;
+        Vector3D Move(Vector3D corner)
+        {
+            return center + (corner - center) * scale;
+        }
     }
 
     private static SurfaceFigure CreateSurface(GeometryPart part, Vector3D[] corners)
@@ -241,9 +249,15 @@ internal static class GeometryFigures
 
         return [.. chains.Select(static chain => chain.ToArray())];
 
-        bool IsClosed(List<Vector3D> chain) => AreConnected(chain[^1], chain[0]);
+        bool IsClosed(List<Vector3D> chain)
+        {
+            return AreConnected(chain[^1], chain[0]);
+        }
 
-        bool AreConnected(Vector3D end, Vector3D start) => Vector3D.Distance(end, start) <= tolerance;
+        bool AreConnected(Vector3D end, Vector3D start)
+        {
+            return Vector3D.Distance(end, start) <= tolerance;
+        }
     }
 
     private static double GetTolerance(Vector3D minimum, Vector3D maximum)

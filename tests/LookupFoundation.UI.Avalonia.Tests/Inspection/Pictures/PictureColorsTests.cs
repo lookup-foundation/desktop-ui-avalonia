@@ -37,9 +37,10 @@ internal sealed class PictureColorsTests
         using var colors = Show(view, variantName);
 
         // Assert
+        var page = colors.Page;
         var sides = GetSides(view.SurfaceColor!.Value);
         Color[] lines = [view.EdgeColor!.Value, view.MeshColor!.Value, view.CurveColor!.Value];
-        var contrasts = lines.SelectMany(color => sides.Append(colors.Page).Select(neighbor => GetContrast(color, neighbor)));
+        var contrasts = lines.SelectMany(color => sides.Append(page).Select(neighbor => GetContrast(color, neighbor)));
         await Assert.That(contrasts).All(static contrast => contrast > MinContrast);
     }
 
@@ -63,6 +64,7 @@ internal sealed class PictureColorsTests
         using var colors = Show(new Panel { Children = { geometry, outline } }, variantName);
 
         // Assert
+        var page = colors.Page;
         (Color Arrow, Color Line)[] pairs =
         [
             (geometry.AxisColor!.Value, geometry.EdgeColor!.Value),
@@ -70,7 +72,8 @@ internal sealed class PictureColorsTests
             (geometry.DirectionColor!.Value, geometry.CurveColor!.Value),
             (ThemeColors.GetColor(outline.DirectionBrush), ThemeColors.GetColor(outline.LineBrush))
         ];
-        await Assert.That(pairs.Select(pair => Math.Max(GetContrast(pair.Arrow, pair.Line), GetContrast(pair.Arrow, colors.Page)))).All(static contrast => contrast > MinContrast);
+
+        await Assert.That(pairs.Select(pair => Math.Max(GetContrast(pair.Arrow, pair.Line), GetContrast(pair.Arrow, page)))).All(static contrast => contrast > MinContrast);
     }
 
     [Test]
@@ -101,11 +104,12 @@ internal sealed class PictureColorsTests
         using var colors = Show(view, variantName);
 
         // Assert
+        var page = colors.Page;
         Color[] axes = [view.XAxisColor!.Value, view.YAxisColor!.Value, view.ZAxisColor!.Value];
         using (Assert.Multiple())
         {
             await Assert.That(axes.Select(GetStrongestChannel)).IsEquivalentTo(["Red", "Green", "Blue"], CollectionOrdering.Matching);
-            await Assert.That(axes.Select(axis => GetContrast(axis, colors.Page))).All(static contrast => contrast > MinContrast);
+            await Assert.That(axes.Select(axis => GetContrast(axis, page))).All(static contrast => contrast > MinContrast);
         }
     }
 
@@ -122,7 +126,8 @@ internal sealed class PictureColorsTests
         using var colors = Show(new Panel { Children = { point, direction } }, variantName);
 
         // Assert
-        await Assert.That(new[] { point.PointBrush, direction.DirectionBrush }.Select(brush => GetContrast(ThemeColors.GetColor(brush), colors.Page))).All(static contrast => contrast > MinContrast);
+        var page = colors.Page;
+        await Assert.That(new[] { point.PointBrush, direction.DirectionBrush }.Select(brush => GetContrast(ThemeColors.GetColor(brush), page))).All(static contrast => contrast > MinContrast);
     }
 
     [Test]
@@ -258,7 +263,7 @@ internal sealed class PictureColorsTests
             "Point" => new GeometryView { Geometry = new PointGeometry3D() },
             nameof(PointView) => new PointView { Point = new Vector3D(12450, 7200, 3600), XText = "12450 mm", YText = "7200 mm", ZText = "3600 mm" },
             nameof(DirectionView) => new DirectionView { Direction = new Vector3D(0.6, 0, 0.8) },
-            nameof(OutlineView) => new OutlineView { Loops = [new OutlineLoop([[new(0, 0, 0), new(4, 0, 0)], [new(4, 0, 0), new(4, 4, 0)], [new(4, 4, 0), new(0, 4, 0)], [new(0, 4, 0), new(0, 0, 0)]])] },
+            nameof(OutlineView) => new OutlineView { Loops = [new OutlineLoop([[new Vector3D(0, 0, 0), new Vector3D(4, 0, 0)], [new Vector3D(4, 0, 0), new Vector3D(4, 4, 0)], [new Vector3D(4, 4, 0), new Vector3D(0, 4, 0)], [new Vector3D(0, 4, 0), new Vector3D(0, 0, 0)]])] },
             nameof(SheetView) => new SheetView { SheetSize = new Size(800, 600), Viewports = [new Rect(200, 150, 400, 300)] },
             _ => throw new ArgumentOutOfRangeException(nameof(name), name, message: null)
         };

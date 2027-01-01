@@ -202,7 +202,6 @@ public sealed partial class ComboBoxViewModel : ObservableObject
 
     partial void OnSelectedTimeZoneChanged(string? oldValue, string? newValue)
     {
-        // The first value comes from the constructor, not from a person.
         if (oldValue is null || newValue is null)
         {
             return;

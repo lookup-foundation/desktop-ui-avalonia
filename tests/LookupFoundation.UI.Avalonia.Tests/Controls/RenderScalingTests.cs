@@ -173,6 +173,7 @@ internal sealed class RenderScalingTests
             VerticalAlignment = alignment == HorizontalAlignment.Stretch ? VerticalAlignment.Stretch : VerticalAlignment.Top,
             Spacing = 3
         };
+
         panel.Children.AddRange(neededLengths.Select(length => new MeasuredChild(length)));
         panel.Children.Insert(index: 1, new MeasuredChild(200) { IsVisible = false });
 

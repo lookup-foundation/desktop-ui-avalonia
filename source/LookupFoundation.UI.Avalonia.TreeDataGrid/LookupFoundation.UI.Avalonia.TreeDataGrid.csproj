@@ -6,7 +6,6 @@
         <RootNamespace>LookupFoundation.UI.Avalonia</RootNamespace>
     </PropertyGroup>
 
-    <!-- NuGet package -->
     <PropertyGroup>
         <IsPackable>true</IsPackable>
         <Description>A Fluent 2 theme of TreeDataGrid for Avalonia applications, switched by the density of the Lookup Foundation theme.</Description>

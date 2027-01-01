@@ -22,7 +22,7 @@
             <ListBox Height="320" ItemsSource="{Binding Rows}">
                 <ListBox.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <ui:ItemsStackPanel GroupHeaderType="sampleData:Continent" AreStickyGroupHeadersEnabled="{Binding $parent[UserControl].((panels:ItemsStackPanelViewModel)DataContext).HasStickyHeaders}" />
+                        <ui:ItemsStackPanel GroupHeaderType="sampleData:Continent" AreStickyGroupHeadersEnabled="{Binding $parent[UserControl].((panels:ItemsStackPanelViewModel)DataContext)?.HasStickyHeaders}" />
                     </ItemsPanelTemplate>
                 </ListBox.ItemsPanel>
                 <ListBox.DataTemplates>

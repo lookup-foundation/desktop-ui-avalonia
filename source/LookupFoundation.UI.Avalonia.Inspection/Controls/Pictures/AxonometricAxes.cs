@@ -52,7 +52,6 @@ internal static class AxonometricAxes
     /// <returns>The projection. An axis with the length 1 ends below its label.</returns>
     public static AxonometricProjection CreateProjection(Size size, double labelHeight)
     {
-        // Only the vertical axis has a label above it
         var labelSpace = LabelDistance + labelHeight / 2;
         var length = Math.Max(size.Height - 2 * Padding - labelSpace, 0) / 2;
 
@@ -78,7 +77,7 @@ internal static class AxonometricAxes
     /// <param name="line">The points of the line.</param>
     public static void DrawDashes(DrawingContext context, IBrush? brush, params IReadOnlyList<Point> line)
     {
-        var pen = new Pen(brush, AxisThickness);
+        var pen = new Pen { Brush = brush, Thickness = AxisThickness, LineJoin = PenLineJoin.Miter };
 
         foreach (var dash in line.Dash())
         {

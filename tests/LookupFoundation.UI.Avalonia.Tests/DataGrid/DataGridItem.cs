@@ -18,5 +18,6 @@ internal sealed record DataGridItem
     /// <summary>
     ///     Gets or sets a value indicating whether the check box of the row is checked.
     /// </summary>
+    [UsedImplicitly]
     public bool IsActive { get; set; }
 }

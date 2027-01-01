@@ -248,6 +248,7 @@ internal sealed class DataGridThemeTests
                 new Setter(ContentControl.VerticalContentAlignmentProperty, alignment)
             }
         });
+
         if (lineCount > 1)
         {
             dataGrid.Columns[0].HeaderTemplate = new FuncDataTemplate<string>((name, _) => new StackPanel
@@ -355,6 +356,7 @@ internal sealed class DataGridThemeTests
         var fills = rows
             .Select(row => row.GetVisualDescendants().OfType<Rectangle>().Single(line => line is { Name: "BottomGridLine" or "PART_BottomGridLine", Opacity: > 0 }).Fill)
             .ToList();
+
         var expectedFill = dataGrid.HorizontalGridLinesBrush;
         window.Close();
         using (Assert.Multiple())

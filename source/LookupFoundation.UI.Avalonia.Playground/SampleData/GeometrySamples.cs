@@ -66,6 +66,7 @@ internal static class GeometrySamples
         var positions = Enumerable.Range(start: 0, pointsPerSide * pointsPerSide)
             .Select(static index => (Column: index % pointsPerSide, Row: index / pointsPerSide))
             .Select(static point => new Vector3D(point.Column * spacing, point.Row * spacing, hillHeight * Math.Sin(point.Column * 0.75) * Math.Cos(point.Row * 0.6)));
+
         var triangleIndices = Enumerable.Range(start: 0, pointsPerSide * (pointsPerSide - 1))
             .Where(static index => index % pointsPerSide < pointsPerSide - 1)
             .SelectMany(static index => new[] { index, index + 1, index + pointsPerSide + 1, index, index + pointsPerSide + 1, index + pointsPerSide });
@@ -87,6 +88,7 @@ internal static class GeometrySamples
         var fillet = Enumerable.Range(start: 0, filletSegments + 1)
             .Select(static segment => Math.SinCos(segment * Math.PI / 2 / filletSegments))
             .Select(static angle => (X: halfWebThickness + filletRadius * (1 - angle.Sin), Z: flangeThickness + filletRadius * (1 - angle.Cos)));
+
         (double X, double Z)[] quarter = [(halfWidth, 0), (halfWidth, flangeThickness), .. fillet];
         (double X, double Z)[] half = [.. quarter, .. quarter.Reverse().Select(static point => (point.X, height - point.Z))];
         (double X, double Z)[] profile = [.. half, .. half.Select(static point => (-point.X, height - point.Z))];

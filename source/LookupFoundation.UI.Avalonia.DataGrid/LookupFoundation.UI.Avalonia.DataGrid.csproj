@@ -6,7 +6,6 @@
         <RootNamespace>LookupFoundation.UI.Avalonia</RootNamespace>
     </PropertyGroup>
 
-    <!-- NuGet package -->
     <PropertyGroup>
         <IsPackable>true</IsPackable>
         <Description>ProDataGrid with a Fluent 2 theme for Avalonia applications, switched by the density of the Lookup Foundation theme. ProDataGrid is trim and Native AOT compatible when columns use compiled bindings or value accessors.</Description>

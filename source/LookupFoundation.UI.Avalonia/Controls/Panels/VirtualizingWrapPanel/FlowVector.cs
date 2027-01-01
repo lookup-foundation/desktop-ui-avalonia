@@ -54,17 +54,6 @@ internal struct FlowVector
     internal Orientation Orientation;
 
     /// <summary>
-    ///     Gets a value indicating whether either length is not a number.
-    /// </summary>
-    /// <remarks>A length that is not a number marks an element that is not measured.</remarks>
-    internal bool IsNaN => double.IsNaN(Main) || double.IsNaN(Cross);
-
-    /// <summary>
-    ///     Gets a value indicating whether both lengths are measured and greater than 0.
-    /// </summary>
-    internal bool HasPositiveLengths => !IsNaN && Main > 0 && Cross > 0;
-
-    /// <summary>
     ///     Gets or sets the horizontal length.
     /// </summary>
     internal double Width

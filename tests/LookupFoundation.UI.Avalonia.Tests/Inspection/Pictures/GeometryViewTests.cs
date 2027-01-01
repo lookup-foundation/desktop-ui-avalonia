@@ -98,6 +98,7 @@ internal sealed class GeometryViewTests
             [.. GeometrySamples.Cylinder.Positions, center - right - up, center + right - up, center + right + up, center - right + up],
             [.. GeometrySamples.Cylinder.TriangleIndices, count, count + 1, count + 2, count, count + 2, count + 3],
             []);
+
         var view = CreateView(geometry, GeometryView.EdgeColorProperty, Colors.Red);
         view.SurfaceOpacity = 0;
 
@@ -204,7 +205,10 @@ internal sealed class GeometryViewTests
         await Assert.That(axesWithPlaneCount).IsGreaterThan(axesCount);
         await Assert.That(hiddenCount).IsEqualTo(0);
 
-        static int CountPixels(GeometryView view) => view.ReadPixels(new PixelSize(Width, Height)).Count(static pixel => pixel.A > 0);
+        static int CountPixels(GeometryView view)
+        {
+            return view.ReadPixels(new PixelSize(Width, Height)).Count(static pixel => pixel.A > 0);
+        }
     }
 
     [Test]
@@ -224,7 +228,10 @@ internal sealed class GeometryViewTests
         await Assert.That(center.Distinct().Count()).IsGreaterThan(1);
 
         // The diagonal of the rectangle goes through the center of the picture
-        static bool IsInCenter(int column, int row) => Math.Abs(column - Width / 2) < 10 && Math.Abs(row - Height / 2) < 10;
+        static bool IsInCenter(int column, int row)
+        {
+            return Math.Abs(column - Width / 2) < 10 && Math.Abs(row - Height / 2) < 10;
+        }
     }
 
     [Test]
@@ -425,7 +432,7 @@ internal sealed class GeometryViewTests
         yield return static () => (GeometrySamples.Rectangle, GeometrySamples.Rectangle with { Extrusion = 600 });
         yield return static () => (GeometrySamples.Step, GeometrySamples.Step with { Scale = 4 });
         yield return static () => (GeometrySamples.Curve, GeometrySamples.Curve with { Diameter = 150 });
-        yield return static () => (GeometrySamples.Point, GeometrySamples.Point with { AxisLength = 600 });
+        yield return static () => (GeometrySamples.Point, new PointGeometry3D { AxisLength = 600 });
     }
 
     private static int FindPixel(int column, int row)
@@ -472,6 +479,7 @@ internal sealed class GeometryViewTests
             YAxisColor = Colors.Black,
             ZAxisColor = Colors.Black
         };
+
         view.SetValue(property, color);
 
         return view;

@@ -53,8 +53,9 @@ public class MeshPictureBenchmark
 
         _bitmap = new RenderTargetBitmap(Size);
         _mesh = new MeshGeometry3D(
-            Enumerable.Range(0, rowLength * rowLength).Select(index => CreatePoint(index % rowLength / (double)cellCount, index / rowLength / (double)cellCount)).ToArray(),
+            Enumerable.Range(0, rowLength * rowLength).Select(index => Math.DivRem(index, rowLength)).Select(position => CreatePoint(position.Remainder / (double)cellCount, position.Quotient / (double)cellCount)).ToArray(),
             Enumerable.Range(0, cellCount * cellCount).Select(cell => cell / cellCount * rowLength + cell % cellCount).SelectMany(corner => new[] { corner, corner + 1, corner + rowLength + 1, corner, corner + rowLength + 1, corner + rowLength }).ToArray());
+
         _view = new GeometryView
         {
             SurfaceOpacity = 0.8,
@@ -62,6 +63,7 @@ public class MeshPictureBenchmark
             MeshColor = Colors.Blue,
             NormalColor = Colors.Red
         };
+
         _view.Measure(Size.ToSize(1));
         _view.Arrange(new Rect(Size.ToSize(1)));
     }

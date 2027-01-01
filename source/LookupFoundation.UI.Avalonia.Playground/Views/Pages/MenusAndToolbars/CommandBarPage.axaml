@@ -104,7 +104,6 @@
                         Description="Set Content to show text at the start of the bar. With IsDynamicOverflowEnabled, the last commands move to the menu when the bar is too narrow. A higher DynamicOverflowOrder moves a command there sooner."
                         XamlCode="{Binding OverflowXaml}"
                         Output="{Binding FileOutput}">
-                        <!-- The bar takes the chosen width up to the width of the example area -->
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition MaxWidth="{Binding BarWidth}" />

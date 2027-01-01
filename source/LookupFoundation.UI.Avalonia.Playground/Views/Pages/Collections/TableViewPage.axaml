@@ -15,7 +15,6 @@
     mc:Ignorable="d">
 
     <UserControl.Styles>
-        <!-- The comparison places the data grid under the table view in an example narrower than 720 pixels -->
         <ContainerQuery Name="TabularComparison" Query="max-width:719">
             <Style Selector="UniformGrid#TabularComparisonGrid">
                 <Setter Property="Columns" Value="1" />

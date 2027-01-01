@@ -17,7 +17,6 @@
             <Setter Property="Width" Value="64" />
             <Setter Property="Height" Value="64" />
         </Style>
-        <!-- The shaded area shows the bounds of the canvas because the canvas draws no background -->
         <Style Selector="Canvas.example">
             <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
         </Style>

@@ -4,16 +4,11 @@
     xmlns:pages="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages"
     xmlns:ui="https://github.com/lookup-foundation">
 
-    <!-- A tile is a card on the 4-px grid: 16 pixels of padding, a 40-pixel icon plate, and 12 pixels between its parts -->
     <Thickness x:Key="TilePadding">16</Thickness>
     <x:Double x:Key="TileIconPlateSize">40</x:Double>
     <x:Double x:Key="TileIconSize">20</x:Double>
     <x:Double x:Key="TileTitleFontSize">14</x:Double>
 
-    <!--
-        The adaptive grid sets the width of a tile.
-        The tallest tile of a row sets its height.
-    -->
     <ControlTheme
         x:Key="TileButtonTheme"
         TargetType="Button"

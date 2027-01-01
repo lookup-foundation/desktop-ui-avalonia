@@ -114,7 +114,6 @@ public sealed partial class OutlineViewViewModel : ObservableObject
         return Connect([.. Enumerable.Range(start: 0, cornerCount).Select(GetCornerAngle).Order().Select(CreateCorner)]);
     }
 
-    // A new corner is in the middle between two other corners, and the other corners have constant positions
     private static double GetCornerAngle(int index)
     {
         var angle = Math.PI / 4;
@@ -128,7 +127,6 @@ public sealed partial class OutlineViewViewModel : ObservableObject
         return angle;
     }
 
-    // The first opening is in the center of the border, and the others are beside it
     private static OutlineLoop CreateOpening(int index)
     {
         var center = index switch

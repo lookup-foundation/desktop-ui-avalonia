@@ -19,7 +19,6 @@
                 Header="Alternating panel"
                 Description="Shades every second item to make a long list easier to read. The stripes alternate even when an item is hidden."
                 XamlCode="{Binding RowsXaml}">
-                <!-- The scroll viewer fits a horizontal panel into a narrow example area -->
                 <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                     <ui:AlternatingPanel Orientation="{Binding Orientation}" Spacing="{Binding Spacing}">
                         <Grid ColumnDefinitions="*,Auto">

@@ -5,7 +5,6 @@
         <TargetFramework>net11.0</TargetFramework>
     </PropertyGroup>
 
-    <!-- NuGet package -->
     <PropertyGroup>
         <IsPackable>true</IsPackable>
         <Description>Extensible component gallery, pages, and view models for the Lookup Foundation Avalonia controls.</Description>

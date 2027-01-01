@@ -67,7 +67,7 @@ public sealed partial class SheetViewViewModel : ObservableObject
     /// <summary>
     ///     Gets the size of the sheet in the first example in millimeters.
     /// </summary>
-    public Size SheetSize { get; } = PaperSize;
+    public Size SheetSize => PaperSize;
 
     /// <summary>
     ///     Gets the positions and the sizes of the viewports in the first example in millimeters.

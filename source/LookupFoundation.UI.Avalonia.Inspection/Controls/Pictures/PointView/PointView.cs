@@ -99,7 +99,7 @@ public sealed partial class PointView : Control
         {
             if (coordinate < 0)
             {
-                context.DrawLine(new Pen(LabelBrush, AxonometricAxes.AxisThickness), origin, layout.Axes.Project(-direction).ToPoint());
+                context.DrawLine(new Pen { Brush = LabelBrush, Thickness = AxonometricAxes.AxisThickness }, origin, layout.Axes.Project(-direction).ToPoint());
             }
 
             context.DrawArrow(LabelBrush, origin, layout.Axes.Project(direction).ToPoint(), AxonometricAxes.AxisThickness, isTowardViewer: false);
@@ -233,6 +233,9 @@ public sealed partial class PointView : Control
 
         return visibleVector * (1 / Math.Max(visibleVector.Length, 1));
 
-        double Extend(double coordinate) => coordinate == 0 ? 0 : Math.CopySign(Math.Max(Math.Abs(coordinate), Math.Min(minCoordinate, 1)), coordinate);
+        double Extend(double coordinate)
+        {
+            return coordinate == 0 ? 0 : Math.CopySign(Math.Max(Math.Abs(coordinate), Math.Min(minCoordinate, 1)), coordinate);
+        }
     }
 }

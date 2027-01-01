@@ -17,10 +17,6 @@
 
     <x:Double x:Key="NumberedTileMinSize">48</x:Double>
 
-    <!--
-        The signal fills are dark in the light variant and light in the dark variant.
-        The inverse text color reads on them in both.
-    -->
     <ControlTheme x:Key="{x:Type controls:NumberedTile}" TargetType="controls:NumberedTile">
         <Setter Property="Focusable" Value="False" />
         <Setter Property="MinWidth" Value="{DynamicResource NumberedTileMinSize}" />

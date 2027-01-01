@@ -141,7 +141,6 @@ internal sealed partial class GitHubMarkdownPlugin(bool isDark) : IMarkdownPlugi
             return;
         }
 
-        // A combination of keys can have a separate tag around it
         foreach (var inline in content)
         {
             endTag.InsertBefore(inline);

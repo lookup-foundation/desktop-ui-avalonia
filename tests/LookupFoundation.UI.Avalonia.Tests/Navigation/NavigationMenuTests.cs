@@ -232,8 +232,8 @@ internal sealed partial class NavigationMenuTests
     public async Task ItemsSource_MenuIsRemoved_ReleasesTheMenu(bool isReplaced)
     {
         // Arrange
-        NavigationItem[] items = [new NavigationItem { Header = "Category", Children = [new NavigationItem { Header = "Page" }] }];
-        NavigationItem[] footerItems = [new NavigationItem { Header = "Settings" }];
+        NavigationItem[] items = [new() { Header = "Category", Children = [new NavigationItem { Header = "Page" }] }];
+        NavigationItem[] footerItems = [new() { Header = "Settings" }];
         var drawer = new DrawerPage { Content = new Panel() };
         using var window = ControlWindow.Show(drawer);
         var menu = AddMenu(drawer, items, footerItems, isReplaced);

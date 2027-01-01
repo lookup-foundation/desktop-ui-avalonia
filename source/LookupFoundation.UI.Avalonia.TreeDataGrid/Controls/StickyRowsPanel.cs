@@ -346,7 +346,6 @@ internal sealed partial class StickyRowsPanel : Decorator
     {
         var factory = presenter.ElementFactory!;
 
-        // A factory of an application can have several types of rows
         if (level < _stickyRows.Count && !factory.CanReuseElement(_stickyRows[level].Control, rows[rowIndex]))
         {
             RemoveStickyRows(level);

@@ -22,7 +22,6 @@
                 Description="Shows the area between an outer loop and its openings. The arrows show the direction of each segment that is long enough for an arrow."
                 XamlCode="{Binding Xaml}"
                 CSharpCode="{Binding Code}">
-                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:OutlineView
                     Width="{Binding Width}"
                     Height="{x:Static media:PictureOptions.ShapeHeight}"

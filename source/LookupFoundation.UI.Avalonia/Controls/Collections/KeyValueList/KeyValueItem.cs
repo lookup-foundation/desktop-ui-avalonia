@@ -146,15 +146,15 @@ public sealed partial class KeyValueItem : TemplatedControl
 
     private async void OnValueCopyingToClipboard(object? sender, RoutedEventArgs eventArgs)
     {
-        if (ClipboardText is not { } text || _valueText is not { } valueText || valueText.SelectedText != valueText.Text)
-        {
-            return;
-        }
-
-        eventArgs.Handled = true;
-
         try
         {
+            if (ClipboardText is not { } text || _valueText is not { } valueText || valueText.SelectedText != valueText.Text)
+            {
+                return;
+            }
+
+            eventArgs.Handled = true;
+
             if (TopLevel.GetTopLevel(this)?.Clipboard is { } clipboard)
             {
                 await clipboard.SetTextAsync(text);

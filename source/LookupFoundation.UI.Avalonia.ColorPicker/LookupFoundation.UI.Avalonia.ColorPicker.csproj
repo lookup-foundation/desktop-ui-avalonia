@@ -4,7 +4,6 @@
         <TargetFramework>net11.0</TargetFramework>
     </PropertyGroup>
 
-    <!-- NuGet package -->
     <PropertyGroup>
         <IsPackable>true</IsPackable>
         <Description>Fluent 2 theme of the Avalonia color picker, switched by the density of the Lookup Foundation theme.</Description>

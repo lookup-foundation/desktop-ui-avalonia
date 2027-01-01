@@ -404,7 +404,6 @@ public sealed partial class ItemsStackPanel : VirtualizingStackPanel
 
         ClearHeader();
 
-        // A list can have several types of containers
         if (_header is not null && (recycleKey is null || !recycleKey.Equals(_headerRecycleKey)))
         {
             RemoveInternalChild(_header);

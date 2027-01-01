@@ -14,7 +14,6 @@
     mc:Ignorable="d">
 
     <UserControl.Styles>
-        <!-- The frame shows the bounds of the drawer page inside the example -->
         <Style Selector="Border.frame">
             <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
             <Setter Property="BorderThickness" Value="1" />
@@ -40,22 +39,13 @@
                         IsGestureEnabled="{Binding IsGestureEnabled}"
                         IsOpen="{Binding IsOpen, Mode=TwoWay}">
                         <DrawerPage.Styles>
-                            <!--
-                                The closed drawer hides the labels.
-                                The compact rail shows only the icons.
-                            -->
                             <Style Selector="DrawerPage[IsOpen=False] TextBlock.label">
                                 <Setter Property="IsVisible" Value="False" />
                             </Style>
-                            <!--
-                                An entry fits the compact rail.
-                                Its icon lines up with the pane button.
-                            -->
                             <Style Selector="DrawerPage ListBoxItem">
                                 <Setter Property="MinWidth" Value="0" />
                                 <Setter Property="Padding" Value="14,0" />
                             </Style>
-                            <!-- A drawer above or below the content lists the entries in a row next to the pane button -->
                             <Style Selector="DrawerPage[DrawerPlacement=Top] ListBox, DrawerPage[DrawerPlacement=Bottom] ListBox">
                                 <Setter Property="ItemsPanel">
                                     <ItemsPanelTemplate>

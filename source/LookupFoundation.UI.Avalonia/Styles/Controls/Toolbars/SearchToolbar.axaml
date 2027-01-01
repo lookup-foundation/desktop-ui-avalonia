@@ -54,6 +54,7 @@
                         VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
                         Content="{TemplateBinding Content}"
                         ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    <!-- ReSharper disable Xaml.StyleClassNotFound -->
                     <Button
                         Name="PART_SearchButton"
                         Classes="subtle icon"
@@ -64,6 +65,7 @@
                         IsVisible="False">
                         <icons:SymbolIcon Symbol="Search" />
                     </Button>
+                    <!-- ReSharper restore Xaml.StyleClassNotFound -->
                     <Decorator
                         Name="SearchBoxHost"
                         WindowDecorationProperties.ElementRole="User"
