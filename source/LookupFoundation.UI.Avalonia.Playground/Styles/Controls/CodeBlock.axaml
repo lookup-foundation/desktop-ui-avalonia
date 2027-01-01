@@ -28,7 +28,6 @@
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
-    <!-- The only text of the playground in a monospaced font -->
     <ControlTheme
         x:Key="{x:Type controls:CodeBlock}"
         TargetType="controls:CodeBlock"

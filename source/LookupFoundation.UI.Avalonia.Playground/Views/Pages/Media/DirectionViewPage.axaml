@@ -21,7 +21,6 @@
                 Header="Direction view"
                 Description="Shows the direction of a vector. The dashed lines are its projection onto the XY plane and the height of its end."
                 XamlCode="{Binding Xaml}">
-                <!-- Layout rounding moves the center of a picture with an odd width by half a pixel -->
                 <inspection:DirectionView
                     Width="{Binding Width}"
                     Height="{x:Static media:PictureOptions.LowHeight}"

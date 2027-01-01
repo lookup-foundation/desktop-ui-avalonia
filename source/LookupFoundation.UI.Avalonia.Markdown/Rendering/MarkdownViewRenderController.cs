@@ -75,7 +75,6 @@ internal sealed class MarkdownViewRenderController(StyledElement view) : IMarkdo
         var controller = request.Context.ThemePalette is { IsDark: true } ? DarkController : LightController;
         var result = controller.Render(request);
 
-        // Only a heading has the font of the system
         foreach (var heading in result.Inlines.OfType<InlineUIContainer>().Select(static container => container.Child).OfType<TextBlock>().Where(static text => text.FontFamily == FontFamily.Default))
         {
             // TODO: Find the headings in another way when ProMarkdown renders them with the font of the control. Version 0.3.3 uses the font of the system.
@@ -148,7 +147,6 @@ internal sealed class MarkdownViewRenderController(StyledElement view) : IMarkdo
             }
             else
             {
-                // The line contains only a picture
                 content.Margin = new Thickness(indent, content.Margin.Top, content.Margin.Right, content.Margin.Bottom);
             }
 

@@ -296,7 +296,6 @@ public sealed partial class TreeDataGridViewModel : ObservableObject
         return source;
     }
 
-    // The playground logs an exception that the handler doesn't catch.
     // ReSharper disable once AsyncVoidEventHandlerMethod
     private async void OnLoadingFolderExpanding(object? sender, RowEventArgs<HierarchicalRow<FileEntry>> eventArgs)
     {

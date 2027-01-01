@@ -33,19 +33,13 @@
                         CompactPaneLength="{Binding CompactPaneLength}"
                         UseLightDismissOverlayMode="{Binding UseLightDismissOverlayMode}">
                         <SplitView.Styles>
-                            <!--
-                                The closed pane hides the labels.
-                                The compact strip shows only the icons.
-                            -->
                             <Style Selector="SplitView[IsPaneOpen=False] TextBlock.label">
                                 <Setter Property="IsVisible" Value="False" />
                             </Style>
-                            <!-- An entry fits the compact strip -->
                             <Style Selector="SplitView ListBoxItem">
                                 <Setter Property="MinWidth" Value="0" />
                                 <Setter Property="Padding" Value="14,0" />
                             </Style>
-                            <!-- A pane above or below the content lists the entries in a row -->
                             <Style Selector="SplitView[PanePlacement=Top] ListBox, SplitView[PanePlacement=Bottom] ListBox">
                                 <Setter Property="ItemsPanel">
                                     <ItemsPanelTemplate>

@@ -42,7 +42,6 @@ internal static class GeometryFigures
         return [.. triangleIndices.Chunk(3).Where(triangle => triangle.Length == 3 && triangle.All(index => index >= 0 && index < positions.Count)).SelectMany(static triangle => triangle).Select(index => positions[index])];
     }
 
-    // One point has no direction and no length
     private static Vector3D[][] SelectLines(IReadOnlyList<IReadOnlyList<Vector3D>> lines)
     {
         return [.. lines.Where(static line => line.Count > 1).Select(static line => line.ToArray())];
@@ -101,7 +100,6 @@ internal static class GeometryFigures
         var normals = extrusion == 0 ? null : GetNormals(corners);
         var movedCorners = Array.ConvertAll(corners, Move);
 
-        // The picture of a mesh shows its triangles, and each triangle has one shade
         yield return CreateSurface(GeometryPart.Surface, movedCorners);
         yield return new TrianglesFigure(movedCorners);
 
@@ -174,7 +172,6 @@ internal static class GeometryFigures
 
     private static GeometryFigure[] CreateSolid(Vector3D[] corners, Vector3D[][] edges, double scale)
     {
-        // A solid can have only edges
         var points = corners.Length > 0 ? corners : [.. edges.SelectMany(static edge => edge)];
         if (points.Length == 0)
         {

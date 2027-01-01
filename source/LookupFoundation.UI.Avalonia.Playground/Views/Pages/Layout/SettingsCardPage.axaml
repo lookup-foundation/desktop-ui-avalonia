@@ -32,7 +32,6 @@
                         Description="Shows one setting: an icon, a header, a description, and the control. In a card narrower than WrapThreshold, the control moves under the header. In a card narrower than WrapNoIconThreshold, the icon also disappears."
                         XamlCode="{Binding Xaml}"
                         Output="{Binding Output}">
-                        <!-- The card takes the chosen width up to the width of the example area -->
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition MaxWidth="{Binding Width}" />

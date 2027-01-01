@@ -30,7 +30,6 @@
                 Header="Virtualizing items control"
                 Description="Creates only the visible items. A long list opens fast and scrolls smoothly. Set ItemsPanel to a virtualizing wrap panel with IsItemStretchingEnabled to stretch the items across each row."
                 XamlCode="{Binding GridXaml}">
-                <!-- The panel matches the default panel while the cards don't stretch -->
                 <ui:VirtualizingItemsControl Classes="framed" ItemsSource="{Binding Files}">
                     <ui:VirtualizingItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>

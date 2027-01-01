@@ -58,7 +58,6 @@ public sealed partial class OutlineView : Control
             return;
         }
 
-        // The end of a segment is the start of the next one
         var contours = loops.Select(static loop => ProjectPoints(loop.Segments.SelectMany(static segment => segment.SkipLast(1)))).Where(static contour => contour.Length > 2).ToArray();
         if (contours.Length == 0)
         {

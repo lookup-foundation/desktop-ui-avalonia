@@ -36,7 +36,6 @@ public sealed partial class ContentDialogPage : UserControl
         DataContext = viewModel;
     }
 
-    // The playground logs an exception that the handler doesn't catch.
     // ReSharper disable once AsyncVoidEventHandlerMethod
     private async void OnShowCommentDialogClick(object? sender, RoutedEventArgs eventArgs)
     {
@@ -59,7 +58,6 @@ public sealed partial class ContentDialogPage : UserControl
         }
     }
 
-    // The playground logs an exception that the handler doesn't catch.
     // ReSharper disable once AsyncVoidEventHandlerMethod
     private async void OnShowUpdateDialogClick(object? sender, RoutedEventArgs eventArgs)
     {
@@ -79,7 +77,6 @@ public sealed partial class ContentDialogPage : UserControl
         viewModel.ReportUpdateDialogClosed(result);
     }
 
-    // The playground logs an exception that the handler doesn't catch.
     // ReSharper disable once AsyncVoidEventHandlerMethod
     private async void OnShowAreaDialogClick(object? sender, RoutedEventArgs eventArgs)
     {
@@ -95,8 +92,6 @@ public sealed partial class ContentDialogPage : UserControl
             CloseButtonText = ContentDialogViewModel.CloseButtonLabel
         };
 
-        // A second dialog in the same host fails at once.
-        // The open dialog stays open.
         try
         {
             var result = await dialog.ShowAsync();

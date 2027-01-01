@@ -91,7 +91,6 @@ public sealed partial class PageViewer : Window
 
         Viewer.SizeChanged -= OnViewerSizeChanged;
 
-        // The first page to size the viewer moves the window back to the center of the screen.
         if (SizeToContent is SizeToContent.WidthAndHeight or SizeToContent.Width)
         {
             var left = Bounds.Left - (Bounds.Width - MinWidth) / 2;

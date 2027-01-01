@@ -253,7 +253,6 @@ public sealed partial class GeometryView : Control
         var (left, top) = (double.PositiveInfinity, double.PositiveInfinity);
         var (right, bottom) = (double.NegativeInfinity, double.NegativeInfinity);
 
-        // An empty frame has no size
         _frameFigures ??= GeometryFigures.Create(Frame);
         var figures = _frameFigures.Count > 0 ? _frameFigures : _figures ?? [];
         var diameter = figures.OfType<TubeFigure>().Max(static tube => tube.Diameter) ?? 0;
@@ -271,7 +270,6 @@ public sealed partial class GeometryView : Control
         var area = new Rect(Bounds.Size).Deflate(new Thickness(Math.Min(Padding, Bounds.Width / 2), Math.Min(Padding, Bounds.Height / 2)));
         var scale = Math.Min(GetScale(area.Width, right - left + diameter), GetScale(area.Height, bottom - top + diameter));
 
-        // A line that points to the viewer has no size in the drawing
         if (double.IsInfinity(scale))
         {
             scale = 1;

@@ -28,14 +28,11 @@ public sealed partial class RefreshContainerPage : UserControl
         DataContext = viewModel;
     }
 
-    // The refresh visualizer is a part of the container in the visual tree: the view starts it in place of the view model
     private void OnRefreshButtonClick(object? sender, RoutedEventArgs eventArgs)
     {
         FilesRefresh.RequestRefresh();
     }
 
-    // The container shows its spinner until the view completes the deferral of the request.
-    // The playground logs an exception that the handler doesn't catch.
     // ReSharper disable once AsyncVoidEventHandlerMethod
     private async void OnFilesRefreshRefreshRequested(object? sender, RefreshRequestedEventArgs eventArgs)
     {

@@ -186,7 +186,6 @@ public sealed partial class ProChartViewViewModel : ObservableObject
         var counts = new int[DeliveryRangeCount];
         for (var delivery = 0; delivery < DeliveryCount; delivery++)
         {
-            // The sum of several draws makes the times in the middle more frequent
             var share = Enumerable.Range(start: 0, count: 4).Average(_ => faker.Random.Double());
             counts[(int)(share * DeliveryRangeCount)]++;
         }

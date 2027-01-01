@@ -86,7 +86,6 @@
             </Style>
         </Style>
 
-        <!-- The pane toggle is in the title bar, over the icon column of the rail -->
         <Style Selector="DrawerPage#Drawer /template/ ToggleButton#PART_CompactPaneToggle">
             <Setter Property="IsVisible" Value="False" />
         </Style>
@@ -103,7 +102,6 @@
             </Style>
         </ContainerQuery>
 
-        <!-- The page header has the margins of a page -->
         <Style Selector="StackPanel#PageHeader">
             <Setter Property="Margin" Value="36,24,36,16" />
         </Style>
@@ -119,7 +117,6 @@
         RowDefinitions="Auto,*"
         Container.Name="Shell"
         Container.Sizing="Width">
-        <!-- The title bar fits a 32-pixel control with 8-pixel margins -->
         <Grid
             x:Name="TitleBar"
             Height="{Binding $parent[Window].ExtendClientAreaTitleBarHeightHint}"
@@ -198,7 +195,6 @@
                 <ui:SymbolIcon Symbol="Search" />
             </Button>
 
-            <!-- The window assigns the view model of the appearance controls -->
             <StackPanel
                 x:Name="AppearanceBar"
                 x:DataType="viewModels:AppearanceViewModel"
@@ -262,7 +258,6 @@
                         Spacing="8"
                         IsVisible="{Binding IsPageHeaderVisible}">
                         <ui:BreadcrumbBar x:Name="BreadcrumbBar" ItemsSource="{Binding Breadcrumbs}">
-                            <!-- The template of the breadcrumb bar reads these keys -->
                             <!-- ReSharper disable Xaml.RedundantResource -->
                             <ui:BreadcrumbBar.Resources>
                                 <x:Double x:Key="BreadcrumbBarItemThemeFontSize">28</x:Double>
