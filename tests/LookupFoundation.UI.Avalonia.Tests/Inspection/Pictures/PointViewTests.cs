@@ -8,7 +8,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class PointViewTests
+internal sealed class PointViewTests
 {
     private const double MillimetersPerFoot = 304.8;
     private const double PointRadius = 4;

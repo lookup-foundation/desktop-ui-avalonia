@@ -8,12 +8,13 @@ using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using LookupFoundation.UI.Avalonia.Controls;
+using LookupFoundation.UI.Avalonia.Tests.Theme;
 using TUnit.Core.Executors;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class SkeletonTests
+internal sealed class SkeletonTests
 {
     /// <summary>
     ///     The time between the skeleton and its bar in milliseconds.
@@ -40,11 +41,11 @@ public sealed class SkeletonTests
         using var window = Show(skeleton, variantName, scaling);
 
         // Act
-        var atStart = ReadBarOpacity(window, skeleton, scaling);
+        var atStart = ReadBarOpacity(window, skeleton);
         clock.MoveTo(Delay - 1);
-        var beforeDelay = ReadBarOpacity(window, skeleton, scaling);
+        var beforeDelay = ReadBarOpacity(window, skeleton);
         clock.MoveTo(Delay + 2);
-        var afterDelay = ReadBarOpacity(window, skeleton, scaling);
+        var afterDelay = ReadBarOpacity(window, skeleton);
 
         // Assert
         using (Assert.Multiple())
@@ -285,7 +286,7 @@ public sealed class SkeletonTests
     {
         var window = ControlWindow.Show(content);
         window.Window.Background = variantName == "Dark" ? Brushes.Black : Brushes.White;
-        window.Window.RequestedThemeVariant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        window.Window.RequestedThemeVariant = ThemeVariant.Parse(variantName);
         window.Window.SetRenderScaling(scaling);
         Dispatcher.UIThread.RunJobs();
 
@@ -296,14 +297,12 @@ public sealed class SkeletonTests
     ///     Renders the window and compares the center of the bar with the color of its background.
     /// </summary>
     /// <returns>The opacity of the bar, from 0 to 1.</returns>
-    private static double ReadBarOpacity(ControlWindow window, Skeleton skeleton, double scaling = 1)
+    private static double ReadBarOpacity(ControlWindow window, Skeleton skeleton)
     {
-        var (pixels, stride) = window.Capture();
-        var center = skeleton.TranslatePoint(skeleton.Bounds.WithX(0).WithY(0).Center, window.Window)!.Value;
-        var pixel = pixels[(int)(center.Y * scaling) * stride + (int)(center.X * scaling) * 4];
+        var pixel = window.Capture().GetPixel(skeleton.GetBoundsIn(window.Window).Center).B;
 
-        var page = ((ISolidColorBrush)window.Window.Background!).Color.B;
-        var bar = ((ISolidColorBrush)skeleton.Background!).Color;
+        var page = ThemeColors.GetColor(window.Window.Background).B;
+        var bar = ThemeColors.GetColor(skeleton.Background);
         var visibleDifference = Math.Abs(bar.B - page) * (bar.A / 255d);
 
         return Math.Abs(pixel - page) / visibleDifference;

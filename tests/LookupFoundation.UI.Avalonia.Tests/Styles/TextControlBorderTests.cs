@@ -11,7 +11,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class TextControlBorderTests
+internal sealed class TextControlBorderTests
 {
     /// <summary>
     ///     The width of a control, with the text at the left edge and the buttons at the right edge.
@@ -67,18 +67,19 @@ public sealed class TextControlBorderTests
         [Matrix("Light", "Dark")] string variantName)
     {
         // Arrange
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         using var window = ShowControl(CreateControl(controlName), variantName);
         var expectedColor = colors.Paint("ControlStrongStrokeColorDefaultBrush", colors.Page);
 
         // Act
         FocusControl(window);
+        var frame = window.Capture();
 
         // Assert
         using (Assert.Multiple())
         {
             await Assert.That(ReadBorder(window).IsEvenlyDrawnIn(expectedColor)).IsTrue();
-            await Assert.That(ReadPixel(window, EmptyColumn, ControlHeight - 2)).IsEqualTo(ReadPixel(window, EmptyColumn, ControlHeight - 4)).Because("the pixel over the bottom border belongs to the fill");
+            await Assert.That(frame.GetPixel(EmptyColumn, ControlHeight - 2)).IsEqualTo(frame.GetPixel(EmptyColumn, ControlHeight - 4)).Because("the pixel over the bottom border belongs to the fill");
             await Assert.That(ThemeColors.ContrastRatio(expectedColor, colors.Page)).IsGreaterThanOrEqualTo(MinimumContrast);
         }
     }
@@ -90,7 +91,7 @@ public sealed class TextControlBorderTests
         [Matrix("Light", "Dark")] string variantName)
     {
         // Arrange
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         using var window = ShowControl(CreateControl(controlName), variantName);
         var rest = ReadBorder(window);
 
@@ -115,7 +116,7 @@ public sealed class TextControlBorderTests
         [Matrix("Light", "Dark")] string variantName)
     {
         // Arrange
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var control = CreateControl(controlName);
         DataValidationErrors.SetErrors(control, ["Enter a number"]);
         using var window = ShowControl(control, variantName);
@@ -144,11 +145,10 @@ public sealed class TextControlBorderTests
 
         // Act
         using var window = ShowControl(comboBox, variantName);
+        var frame = window.Capture();
 
         // Assert
-        var textFill = ReadPixel(window, EmptyColumn, ControlHeight / 2);
-        var arrowFill = ReadPixel(window, ArrowColumn, ControlHeight / 2);
-        await Assert.That(textFill).IsEqualTo(arrowFill);
+        await Assert.That(frame.GetPixel(EmptyColumn, ControlHeight / 2)).IsEqualTo(frame.GetPixel(ArrowColumn, ControlHeight / 2));
     }
 
     /// <summary>
@@ -159,7 +159,7 @@ public sealed class TextControlBorderTests
     /// <returns>The shown window.</returns>
     private static ControlWindow ShowControl(Control control, string variantName)
     {
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var window = ControlWindow.Show(control);
 
         // A combo box fades its fill after a change of the theme variant: two frames of the fade have different colors
@@ -168,7 +168,7 @@ public sealed class TextControlBorderTests
             visual.Transitions = null;
         }
 
-        window.Window.RequestedThemeVariant = ParseVariant(variantName);
+        window.Window.RequestedThemeVariant = ThemeVariant.Parse(variantName);
         window.Window.Background = new SolidColorBrush(colors.Page);
         window.Window.MouseMove(new Point(ControlWidth * 2, ControlHeight * 3));
         Dispatcher.UIThread.RunJobs();
@@ -198,24 +198,13 @@ public sealed class TextControlBorderTests
 
     private static BorderColors ReadBorder(ControlWindow window)
     {
+        var frame = window.Capture();
+
         return new BorderColors(
-            ReadPixel(window, column: 0, ControlHeight / 2),
-            ReadPixel(window, EmptyColumn, row: 0),
-            ReadPixel(window, ControlWidth - 1, ControlHeight / 2),
-            ReadPixel(window, EmptyColumn, ControlHeight - 1));
-    }
-
-    private static Color ReadPixel(ControlWindow window, int column, int row)
-    {
-        var (pixels, stride) = window.Capture();
-        var offset = row * stride + column * 4;
-
-        return Color.FromRgb(pixels[offset + 2], pixels[offset + 1], pixels[offset]);
-    }
-
-    private static ThemeVariant ParseVariant(string variantName)
-    {
-        return variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+            frame.GetPixel(column: 0, ControlHeight / 2),
+            frame.GetPixel(EmptyColumn, row: 0),
+            frame.GetPixel(ControlWidth - 1, ControlHeight / 2),
+            frame.GetPixel(EmptyColumn, ControlHeight - 1));
     }
 
     private static Control CreateControl(string controlName)

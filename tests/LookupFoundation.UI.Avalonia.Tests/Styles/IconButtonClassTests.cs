@@ -2,7 +2,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
-using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Threading;
@@ -16,7 +15,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class IconButtonClassTests
+internal sealed class IconButtonClassTests
 {
     [Test]
     [MatrixDataSource]
@@ -28,7 +27,7 @@ public sealed class IconButtonClassTests
         var textBox = new TextBox { Text = "Text" };
 
         // Act
-        using var window = ShowScaled(new StackPanel { Orientation = Orientation.Horizontal, Children = { textBox, button } }, scaling);
+        using var window = ControlWindow.Show(new StackPanel { Orientation = Orientation.Horizontal, Children = { textBox, button } }, scaling: scaling);
 
         // Assert
         using (Assert.Multiple())
@@ -48,11 +47,11 @@ public sealed class IconButtonClassTests
         var button = CreateIconButton(buttonType, "icon");
 
         // Act
-        using var window = ShowScaled(button, scaling);
+        using var window = ControlWindow.Show(button, scaling: scaling);
 
         // Assert
         var icon = button.GetVisualDescendants().OfType<SymbolIcon>().Single();
-        var center = icon.TranslatePoint(new Rect(icon.Bounds.Size).Center, button)!.Value;
+        var center = icon.GetBoundsIn(button).Center;
         var devicePixel = 1 / scaling;
         using (Assert.Multiple())
         {
@@ -112,7 +111,7 @@ public sealed class IconButtonClassTests
         // Assert
         var adorner = AdornerLayer.GetAdornerLayer(button)!.Children.Single(child => AdornerLayer.GetAdornedElement(child) == button);
         var ring = adorner.GetSelfAndVisualDescendants().OfType<Border>().First();
-        var ringBounds = new Rect(ring.TranslatePoint(point: default, button)!.Value, ring.Bounds.Size);
+        var ringBounds = ring.GetBoundsIn(button);
         using (Assert.Multiple())
         {
             await Assert.That(ring.IsEffectivelyVisible).IsTrue();
@@ -146,14 +145,5 @@ public sealed class IconButtonClassTests
         button.Content = new SymbolIcon { Symbol = Symbol.Link };
 
         return button;
-    }
-
-    private static ControlWindow ShowScaled(Control content, double scaling)
-    {
-        var window = ControlWindow.Show(content);
-        window.Window.SetRenderScaling(scaling);
-        Dispatcher.UIThread.RunJobs();
-
-        return window;
     }
 }

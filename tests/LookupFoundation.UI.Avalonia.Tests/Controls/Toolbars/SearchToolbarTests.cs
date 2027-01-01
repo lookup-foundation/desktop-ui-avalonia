@@ -15,7 +15,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class SearchToolbarTests
+internal sealed class SearchToolbarTests
 {
     private const double ToolsWidth = 60;
     private const double EndToolsWidth = 32;
@@ -46,8 +46,8 @@ public sealed class SearchToolbarTests
         using (Assert.Multiple())
         {
             await Assert.That(FindSearchButton(toolbar).IsEffectivelyVisible).IsFalse();
-            await Assert.That(GetPlace(toolbar.SearchBox!, toolbar)).IsEqualTo(new Rect(width - EndToolsWidth - Spacing - expectedWidth, y: 0, expectedWidth, height: 32));
-            await Assert.That(GetPlace((Control)toolbar.EndTools!, toolbar).Right).IsEqualTo(width);
+            await Assert.That(toolbar.SearchBox!.GetBoundsIn(toolbar)).IsEqualTo(new Rect(width - EndToolsWidth - Spacing - expectedWidth, y: 0, expectedWidth, height: 32));
+            await Assert.That(((Control)toolbar.EndTools!).GetBoundsIn(toolbar).Right).IsEqualTo(width);
         }
     }
 
@@ -66,8 +66,8 @@ public sealed class SearchToolbarTests
         using (Assert.Multiple())
         {
             await Assert.That(toolbar.SearchBox!.IsEffectivelyVisible).IsFalse();
-            await Assert.That(GetPlace(FindSearchButton(toolbar), toolbar)).IsEqualTo(new Rect(width - EndToolsWidth - Spacing - ButtonWidth, y: 0, ButtonWidth, height: 32));
-            await Assert.That(GetPlace((Control)toolbar.Content!, toolbar).Width).IsGreaterThanOrEqualTo(ToolsWidth);
+            await Assert.That(FindSearchButton(toolbar).GetBoundsIn(toolbar)).IsEqualTo(new Rect(width - EndToolsWidth - Spacing - ButtonWidth, y: 0, ButtonWidth, height: 32));
+            await Assert.That(((Control)toolbar.Content!).GetBoundsIn(toolbar).Width).IsGreaterThanOrEqualTo(ToolsWidth);
         }
     }
 
@@ -325,8 +325,8 @@ public sealed class SearchToolbarTests
         {
             await Assert.That(FindHeaderPresenter(toolbar).Bounds.Width).IsEqualTo(expectedWidth);
             await Assert.That(toolbar.SearchBox!.IsEffectivelyVisible).IsEqualTo(hasTextBox);
-            await Assert.That(GetPlace((Control)toolbar.Content!, toolbar).X).IsEqualTo(expectedWidth > 0 ? HeaderWidth + Spacing : 0);
-            await Assert.That(GetPlace((Control)toolbar.Content!, toolbar).Width).IsGreaterThanOrEqualTo(ToolsWidth);
+            await Assert.That(((Control)toolbar.Content!).GetBoundsIn(toolbar).X).IsEqualTo(expectedWidth > 0 ? HeaderWidth + Spacing : 0);
+            await Assert.That(((Control)toolbar.Content!).GetBoundsIn(toolbar).Width).IsGreaterThanOrEqualTo(ToolsWidth);
         }
     }
 
@@ -346,7 +346,7 @@ public sealed class SearchToolbarTests
         using var window = ControlWindow.Show(toolbar, width: 600);
 
         // Assert
-        await Assert.That(GetPlace((Control)toolbar.Content, toolbar).X).IsEqualTo(expectedStart);
+        await Assert.That(((Control)toolbar.Content).GetBoundsIn(toolbar).X).IsEqualTo(expectedStart);
     }
 
     [Test]
@@ -362,7 +362,7 @@ public sealed class SearchToolbarTests
 
         // Assert
         var button = toolbar.GetVisualDescendants().OfType<Button>().Single(static button => button.Content is "Sort");
-        await Assert.That(GetPlace(button, toolbar).Right).IsEqualTo(500);
+        await Assert.That(button.GetBoundsIn(toolbar).Right).IsEqualTo(500);
     }
 
     private static SearchToolbar CreateToolbar(double width)
@@ -389,11 +389,6 @@ public sealed class SearchToolbarTests
     private static IBrush? GetIconBrush(Button button)
     {
         return button.GetVisualDescendants().OfType<SymbolIcon>().Single().Foreground;
-    }
-
-    private static Rect GetPlace(Control control, SearchToolbar toolbar)
-    {
-        return new Rect(control.TranslatePoint(new Point(x: 0, y: 0), toolbar)!.Value, control.Bounds.Size);
     }
 
     private static void Resize(SearchToolbar toolbar, double width)

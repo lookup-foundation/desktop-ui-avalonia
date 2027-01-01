@@ -8,7 +8,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Density;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class DensityResourcesTests
+internal sealed class DensityResourcesTests
 {
     private const string SharedKey = "DensityResourcesTests.Shared";
     private const string NormalOnlyKey = "DensityResourcesTests.NormalOnly";

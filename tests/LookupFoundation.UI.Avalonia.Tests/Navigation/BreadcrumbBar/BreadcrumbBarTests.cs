@@ -12,7 +12,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Navigation;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class BreadcrumbBarTests
+internal sealed class BreadcrumbBarTests
 {
     private static readonly string[] SixItems = ["Home", "Documents", "Design", "Northwind", "Images", "Folder"];
 

@@ -13,7 +13,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 ///     Tests the style classes that set the color of a text and of an icon.
 /// </summary>
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class StateColorClassTests
+internal sealed class StateColorClassTests
 {
     private static readonly Dictionary<string, string> ClassBrushes = new()
     {
@@ -32,7 +32,7 @@ public sealed class StateColorClassTests
         [Matrix("secondary", "accent", "success", "caution", "critical")] string className)
     {
         // Arrange
-        using var colors = ThemeColors.Open(variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light);
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var control = CreateControl(controlName);
         control.Classes.Add(className);
 

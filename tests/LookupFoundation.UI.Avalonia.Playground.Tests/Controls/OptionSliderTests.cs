@@ -14,7 +14,7 @@ using TUnit.Assertions.Enums;
 
 namespace LookupFoundation.UI.Avalonia.Playground.Tests.Controls;
 
-public sealed class OptionSliderTests
+internal sealed class OptionSliderTests
 {
     /// <summary>
     ///     The smallest width of a slider in the options pane of a <see cref="ControlExample" />.

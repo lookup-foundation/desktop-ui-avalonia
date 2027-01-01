@@ -10,7 +10,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class WindowTitleBarTests
+internal sealed class WindowTitleBarTests
 {
     /// <summary>
     ///     The width of a caption button of the default decorations theme.

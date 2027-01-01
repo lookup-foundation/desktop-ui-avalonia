@@ -62,14 +62,26 @@ internal sealed class ThemeColors : IDisposable
     /// <param name="brush">The solid color brush.</param>
     /// <param name="background">The opaque color under the brush.</param>
     /// <returns>The color with the alpha of the color and the opacity of the brush applied.</returns>
-    public static Color Paint(ISolidColorBrush brush, Color background)
+    public static Color Paint(IBrush? brush, Color background)
     {
-        var alpha = brush.Color.A / 255d * brush.Opacity;
+        var color = GetColor(brush);
+        var alpha = color.A / 255d * brush!.Opacity;
 
         return Color.FromRgb(
-            Blend(brush.Color.R, background.R, alpha),
-            Blend(brush.Color.G, background.G, alpha),
-            Blend(brush.Color.B, background.B, alpha));
+            Blend(color.R, background.R, alpha),
+            Blend(color.G, background.G, alpha),
+            Blend(color.B, background.B, alpha));
+    }
+
+    /// <summary>
+    ///     Gets the color of a solid color brush.
+    /// </summary>
+    /// <param name="brush">The brush.</param>
+    /// <returns>The color without the opacity of the brush.</returns>
+    /// <exception cref="InvalidOperationException">The brush is <see langword="null" /> or isn't a solid color brush.</exception>
+    public static Color GetColor(IBrush? brush)
+    {
+        return brush is ISolidColorBrush solidBrush ? solidBrush.Color : throw new InvalidOperationException($"The control paints {brush?.GetType().Name ?? "no brush"} in place of a solid color brush.");
     }
 
     /// <summary>

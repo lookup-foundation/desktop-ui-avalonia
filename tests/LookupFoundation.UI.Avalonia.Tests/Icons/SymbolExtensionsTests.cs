@@ -5,7 +5,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.Icons;
 /// <remarks>
 ///     The expected code points come from the glyph maps of Fluent System Icons 1.1.347, such as <c>ic_fluent_add_20_regular</c> = <c>0xF109</c>.
 /// </remarks>
-public sealed class SymbolExtensionsTests
+internal sealed class SymbolExtensionsTests
 {
     [Test]
     [Arguments(12d, 0xF107)]

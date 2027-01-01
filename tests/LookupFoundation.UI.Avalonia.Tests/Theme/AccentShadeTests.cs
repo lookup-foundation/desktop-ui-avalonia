@@ -8,7 +8,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class AccentShadeTests
+internal sealed class AccentShadeTests
 {
     private static readonly string[] ShadeKeys =
     [
@@ -29,7 +29,7 @@ public sealed class AccentShadeTests
     {
         // Arrange
         var accent = Color.Parse(accentCode);
-        var variant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        var variant = ThemeVariant.Parse(variantName);
         SetAccent(variant, accent);
         using var colors = ThemeColors.Open(variant);
         var link = new HyperlinkButton { Content = "Release notes" };
@@ -38,7 +38,7 @@ public sealed class AccentShadeTests
         colors.Show(link);
 
         // Assert
-        var linkColor = ((ISolidColorBrush)link.Foreground!).Color;
+        var linkColor = ThemeColors.GetColor(link.Foreground);
         using (Assert.Multiple())
         {
             await Assert.That(ThemeColors.ContrastRatio(linkColor, colors.Page)).IsGreaterThanOrEqualTo(4.5).Because($"{linkColor} is a text on the page");

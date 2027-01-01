@@ -10,7 +10,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class EqualPanelTests
+internal sealed class EqualPanelTests
 {
     [Test]
     [Arguments(Orientation.Horizontal)]
@@ -147,7 +147,7 @@ public sealed class EqualPanelTests
         using var window = ControlWindow.Show(panel);
 
         // Assert
-        var boundsInWindow = panel.Children.Select(child => new Rect(child.Bounds.Size).TransformToAABB(child.TransformToVisual(window.Window)!.Value)).ToList();
+        var boundsInWindow = panel.Children.Select(child => child.GetBoundsIn(window.Window)).ToList();
         using (Assert.Multiple())
         {
             await Assert.That(boundsInWindow.Select(bounds => bounds.Right)).IsEquivalentTo([205d, 122d, 60d], CollectionOrdering.Matching);

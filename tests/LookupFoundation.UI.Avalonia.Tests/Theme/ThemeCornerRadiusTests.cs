@@ -6,7 +6,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ThemeCornerRadiusTests
+internal sealed class ThemeCornerRadiusTests
 {
     [Test]
     [Arguments(nameof(CheckBox))]

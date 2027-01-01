@@ -6,7 +6,6 @@ using Avalonia.Controls.Templates;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Layout;
-using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using LookupFoundation.UI.Avalonia.Controls;
@@ -17,7 +16,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class KeyVisualTests
+internal sealed class KeyVisualTests
 {
     [Test]
     public async Task Content_TextAndSymbols_HaveOneHeight()
@@ -105,7 +104,7 @@ public sealed class KeyVisualTests
         using (Assert.Multiple())
         {
             await Assert.That(FindChild(key)).IsTypeOf<SymbolIcon>().And.Member(icon => icon.Symbol, shown => shown.IsEqualTo(symbol));
-            await Assert.That(CreatePeer(key).GetName()).IsEqualTo(automationName);
+            await Assert.That(ControlAutomationPeer.CreatePeerForElement(key).GetName()).IsEqualTo(automationName);
         }
     }
 
@@ -122,7 +121,7 @@ public sealed class KeyVisualTests
         using (Assert.Multiple())
         {
             await Assert.That(FindChild(key)).IsTypeOf<PathIcon>();
-            await Assert.That(CreatePeer(key).GetName()).IsEqualTo("Windows");
+            await Assert.That(ControlAutomationPeer.CreatePeerForElement(key).GetName()).IsEqualTo("Windows");
         }
     }
 
@@ -142,7 +141,7 @@ public sealed class KeyVisualTests
         using (Assert.Multiple())
         {
             await Assert.That(FindChild(key)).IsTypeOf<TextBlock>().And.Member(text => text.Text, text => text.IsEqualTo(name));
-            await Assert.That(CreatePeer(key).GetName()).IsEqualTo(name);
+            await Assert.That(ControlAutomationPeer.CreatePeerForElement(key).GetName()).IsEqualTo(name);
         }
     }
 
@@ -181,7 +180,7 @@ public sealed class KeyVisualTests
         using var window = ControlWindow.Show(key);
 
         // Assert
-        await Assert.That(CreatePeer(key).GetName()).IsEqualTo("Flèche gauche");
+        await Assert.That(ControlAutomationPeer.CreatePeerForElement(key).GetName()).IsEqualTo("Flèche gauche");
     }
 
     [Test]
@@ -194,7 +193,7 @@ public sealed class KeyVisualTests
         using var window = ControlWindow.Show(key);
 
         // Assert
-        var peer = CreatePeer(key);
+        var peer = ControlAutomationPeer.CreatePeerForElement(key);
         using (Assert.Multiple())
         {
             await Assert.That(peer.GetAutomationControlType()).IsEqualTo(AutomationControlType.Text);
@@ -211,7 +210,7 @@ public sealed class KeyVisualTests
     public async Task IsEnabled_False_DrawsTheColorsOfADisabledControl(string variantName)
     {
         // Arrange
-        using var colors = ThemeColors.Open(variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light);
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var key = new KeyVisual { Content = "Left", RenderKeyAsGlyph = true, IsEnabled = false };
 
         // Act
@@ -221,8 +220,8 @@ public sealed class KeyVisualTests
         var icon = (SymbolIcon)FindChild(key)!;
         using (Assert.Multiple())
         {
-            await Assert.That(ReadColor(key.Background)).IsEqualTo(colors.Resolve("ControlFillColorDisabledBrush").Color);
-            await Assert.That(ReadColor(icon.Foreground)).IsEqualTo(colors.Resolve("TextFillColorDisabledBrush").Color);
+            await Assert.That(ThemeColors.GetColor(key.Background)).IsEqualTo(colors.Resolve("ControlFillColorDisabledBrush").Color);
+            await Assert.That(ThemeColors.GetColor(icon.Foreground)).IsEqualTo(colors.Resolve("TextFillColorDisabledBrush").Color);
         }
     }
 
@@ -246,15 +245,5 @@ public sealed class KeyVisualTests
     private static Control? FindChild(KeyVisual key)
     {
         return key.GetTemplateDescendants().OfType<ContentPresenter>().Single().Child;
-    }
-
-    private static AutomationPeer CreatePeer(KeyVisual key)
-    {
-        return ControlAutomationPeer.CreatePeerForElement(key);
-    }
-
-    private static Color ReadColor(IBrush? brush)
-    {
-        return brush is ISolidColorBrush solid ? solid.Color : throw new InvalidOperationException($"The key paints {brush?.GetType().Name ?? "no brush"} in place of a solid color brush.");
     }
 }

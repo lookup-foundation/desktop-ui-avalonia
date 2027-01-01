@@ -11,7 +11,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.DataGrid;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class DataGridColumnSortTests
+internal sealed class DataGridColumnSortTests
 {
     [Test]
     [Arguments(0)]

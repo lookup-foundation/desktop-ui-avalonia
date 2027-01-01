@@ -9,7 +9,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Navigation;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class DrillInTransitionTests
+internal sealed class DrillInTransitionTests
 {
     [Test]
     [Arguments(true, 0.94)]

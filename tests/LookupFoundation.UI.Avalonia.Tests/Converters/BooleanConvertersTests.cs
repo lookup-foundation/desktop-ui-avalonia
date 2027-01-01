@@ -3,7 +3,7 @@ using LookupFoundation.UI.Avalonia.Converters;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Converters;
 
-public sealed class BooleanConvertersTests
+internal sealed class BooleanConvertersTests
 {
     [Test]
     [Arguments(true, 1d)]

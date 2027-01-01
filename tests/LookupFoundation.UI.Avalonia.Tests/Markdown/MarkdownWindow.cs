@@ -141,7 +141,7 @@ internal sealed class MarkdownWindow : IDisposable
     /// <returns>The rectangle in the coordinates of the window.</returns>
     public Rect GetBounds(Visual visual)
     {
-        return new Rect(visual.Bounds.Size).TransformToAABB(visual.TransformToVisual(Window)!.Value);
+        return visual.GetBoundsIn(Window);
     }
 
     /// <summary>

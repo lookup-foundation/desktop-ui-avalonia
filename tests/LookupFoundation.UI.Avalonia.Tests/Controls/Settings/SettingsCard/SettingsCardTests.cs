@@ -19,7 +19,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class SettingsCardTests
+internal sealed class SettingsCardTests
 {
     private const double CardWidth = 520;
     private const double WrappedCardWidth = 400;
@@ -323,8 +323,8 @@ public sealed class SettingsCardTests
 
         // Assert
         var contentRight = CardWidth - card.Padding.Right - card.BorderThickness.Right;
-        var switchBounds = BoundsInCard(card, FindPart<Border>(toggle, "OuterBorder"));
-        var textBounds = BoundsInCard(card, FindPart<ContentPresenter>(toggle, "PART_OnContentPresenter"));
+        var switchBounds = FindPart<Border>(toggle, "OuterBorder").GetBoundsIn(card);
+        var textBounds = FindPart<ContentPresenter>(toggle, "PART_OnContentPresenter").GetBoundsIn(card);
         using (Assert.Multiple())
         {
             await Assert.That(switchBounds.Right).IsEqualTo(contentRight);
@@ -345,8 +345,8 @@ public sealed class SettingsCardTests
         using var window = ControlWindow.Show(card, width: 600);
 
         // Assert
-        var header = BoundsInCard(card, FindPart<ContentPresenter>(card, "PART_HeaderPresenter"));
-        var switchBounds = BoundsInCard(card, FindPart<Border>(toggle, "OuterBorder"));
+        var header = FindPart<ContentPresenter>(card, "PART_HeaderPresenter").GetBoundsIn(card);
+        var switchBounds = FindPart<Border>(toggle, "OuterBorder").GetBoundsIn(card);
         using (Assert.Multiple())
         {
             await Assert.That(switchBounds.Top).IsGreaterThanOrEqualTo(header.Bottom);
@@ -369,10 +369,10 @@ public sealed class SettingsCardTests
         using var window = ControlWindow.Show(card, width: 600);
 
         // Assert
-        var header = BoundsInCard(card, FindPart<ContentPresenter>(card, "PART_HeaderPresenter"));
-        var switchBounds = BoundsInCard(card, FindPart<Border>(toggle, "OuterBorder"));
+        var header = FindPart<ContentPresenter>(card, "PART_HeaderPresenter").GetBoundsIn(card);
+        var switchBounds = FindPart<Border>(toggle, "OuterBorder").GetBoundsIn(card);
         var contentPresenter = FindPart<ContentPresenter>(toggle, onContent is null ? "PART_OffContentPresenter" : "PART_OnContentPresenter");
-        var contentBounds = BoundsInCard(card, contentPresenter.Child!);
+        var contentBounds = contentPresenter.Child!.GetBoundsIn(card);
         using (Assert.Multiple())
         {
             await Assert.That(contentPresenter.IsEffectivelyVisible).IsTrue();
@@ -393,11 +393,6 @@ public sealed class SettingsCardTests
             },
             Content = content
         };
-    }
-
-    private static Rect BoundsInCard(SettingsCard card, Control part)
-    {
-        return new Rect(part.TranslatePoint(point: default, card)!.Value, part.Bounds.Size);
     }
 
     private static T FindPart<T>(TemplatedControl control, string name) where T : Control

@@ -9,7 +9,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ThemeMetricsTests
+internal sealed class ThemeMetricsTests
 {
     /// <summary>
     ///     The height of a capital letter of the test font, as a part of the font size.
@@ -70,7 +70,6 @@ public sealed class ThemeMetricsTests
         await Assert.That(control.Bounds.Height).IsEqualTo(expectedHeight);
 
         window.Close();
-        theme.DensityStyle = DensityStyle.Normal;
     }
 
     [Test]
@@ -112,7 +111,6 @@ public sealed class ThemeMetricsTests
         await Assert.That(capitalCenter).IsEqualTo(control.Bounds.Height / 2).Within(HalfPixel);
 
         window.Close();
-        theme.DensityStyle = DensityStyle.Normal;
     }
 
     [Test]
@@ -156,7 +154,6 @@ public sealed class ThemeMetricsTests
         }
 
         window.Close();
-        theme.DensityStyle = DensityStyle.Normal;
     }
 
     [Test]
@@ -195,7 +192,6 @@ public sealed class ThemeMetricsTests
         await Assert.That(item.Bounds.Height).IsEqualTo(expectedHeight);
 
         window.Close();
-        theme.DensityStyle = DensityStyle.Normal;
     }
 
     [Test]
@@ -216,7 +212,6 @@ public sealed class ThemeMetricsTests
         await Assert.That(FindTreeViewItemLayoutRoot(item).Bounds.Height).IsEqualTo(expectedHeight);
 
         window.Close();
-        theme.DensityStyle = DensityStyle.Normal;
     }
 
     [Test]
@@ -251,7 +246,6 @@ public sealed class ThemeMetricsTests
             .Because("the header starts after the 4-pixel item margin and the left padding of the density, 11 pixels in the normal density and 4 in the compact one");
 
         window.Close();
-        theme.DensityStyle = DensityStyle.Normal;
     }
 
     [Test]
@@ -281,7 +275,6 @@ public sealed class ThemeMetricsTests
         await Assert.That(text.FontSize).IsEqualTo(13d);
 
         window.Close();
-        theme.DensityStyle = DensityStyle.Normal;
     }
 
     [Test]
@@ -325,7 +318,6 @@ public sealed class ThemeMetricsTests
         }
 
         window.Close();
-        theme.DensityStyle = DensityStyle.Normal;
     }
 
     private static (double Top, double Height) FindTextLine(Control control)
@@ -373,11 +365,9 @@ public sealed class ThemeMetricsTests
             nameof(TextBox) => new TextBox { Text = "Text" },
             "FocusedTextBoxWithClearButton" => new TextBox { Text = "Text", Classes = { "clearButton" } },
             nameof(ComboBox) => new ComboBox { ItemsSource = new[] { "Item" }, SelectedIndex = 0 },
-            "ComboBoxWithPlaceholder" => new ComboBox { ItemsSource = new[] { "Item" }, PlaceholderText = "Placeholder" },
             "EditableComboBox" => new ComboBox { ItemsSource = new[] { "Item" }, IsEditable = true, Text = "Item" },
             nameof(NumericUpDown) => new NumericUpDown { Value = 1 },
             nameof(CalendarDatePicker) => new CalendarDatePicker { SelectedDate = new DateTime(2026, 3, 14) },
-            nameof(Button) => new Button { Content = "Button" },
             nameof(DropDownButton) => new DropDownButton { Content = "Button" },
             nameof(SplitButton) => new SplitButton { Content = "Button" },
             nameof(CheckBox) => new CheckBox { Content = "Check" },

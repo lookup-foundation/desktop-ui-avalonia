@@ -12,7 +12,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class VirtualizingWrapPanelTests
+internal sealed class VirtualizingWrapPanelTests
 {
     /// <summary>
     ///     Determines how a source collection changes from one filter to the next.

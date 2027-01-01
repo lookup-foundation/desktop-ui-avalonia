@@ -7,7 +7,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class MaterialLayersViewTests
+internal sealed class MaterialLayersViewTests
 {
     private const string ShortThickness = "124 mm";
     private const string LongThickness = "1234.56789012345 mm";

@@ -20,7 +20,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.DataGrid;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class DataGridThemeTests
+internal sealed class DataGridThemeTests
 {
     [Test]
     [Arguments(DensityStyle.Normal, 32d)]
@@ -80,7 +80,7 @@ public sealed class DataGridThemeTests
 
                 foreach (var groupHeader in groupHeaders)
                 {
-                    await Assert.That(((ISolidColorBrush)groupHeader.Background!).Color).IsEqualTo(groupFill);
+                    await Assert.That(ThemeColors.GetColor(groupHeader.Background)).IsEqualTo(groupFill);
                     await Assert.That(groupHeader.Bounds.Height).IsEqualTo(expectedHeight);
                 }
             }
@@ -104,7 +104,7 @@ public sealed class DataGridThemeTests
 
         // Act
         var header = dataGrid.GetVisualDescendants().OfType<DataGridColumnHeader>().First(columnHeader => Equals(columnHeader.Content, "Name"));
-        var center = header.TranslatePoint(new Point(header.Bounds.Width / 2, header.Bounds.Height / 2), window)!.Value;
+        var center = header.GetBoundsIn(window).Center;
         window.MouseDown(center, MouseButton.Left);
         window.MouseUp(center, MouseButton.Left);
         Dispatcher.UIThread.RunJobs();
@@ -371,7 +371,7 @@ public sealed class DataGridThemeTests
     public async Task BeginEdit_TextCell_DrawsTheBorderOfAFocusedTextBox(string variantName)
     {
         // Arrange
-        var variant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        var variant = ThemeVariant.Parse(variantName);
         var dataGrid = DataGridFixtures.CreateDataGrid(DataGridFixtures.CreateItems());
         var window = DataGridFixtures.Show(dataGrid, variant);
         var expectedColor = ((ISolidColorBrush)window.FindResource(variant, "ControlStrongStrokeColorDefaultBrush")!).Color;
@@ -394,7 +394,7 @@ public sealed class DataGridThemeTests
                 await Assert.That(isEditing).IsTrue();
                 await Assert.That(textBox.IsFocused).IsTrue();
                 await Assert.That(border.BorderThickness).IsEqualTo(new Thickness(1));
-                await Assert.That((border.BorderBrush as ISolidColorBrush)?.Color).IsEqualTo(expectedColor);
+                await Assert.That(ThemeColors.GetColor(border.BorderBrush)).IsEqualTo(expectedColor);
             }
         }
         finally

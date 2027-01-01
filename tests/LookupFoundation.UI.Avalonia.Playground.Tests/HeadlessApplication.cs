@@ -7,7 +7,7 @@ namespace LookupFoundation.UI.Avalonia.Playground.Tests;
 /// <summary>
 ///     Represents the test application that runs the styles of the library, the opt-in themes, and the playground styles on the headless platform with Skia rendering, in the order in which the playground application includes them.
 /// </summary>
-public sealed class HeadlessApplication : Application
+internal sealed class HeadlessApplication : Application
 {
     private static readonly Uri[] StyleSources =
     [

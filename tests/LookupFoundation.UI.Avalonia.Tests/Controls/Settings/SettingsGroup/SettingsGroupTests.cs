@@ -18,7 +18,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class SettingsGroupTests
+internal sealed class SettingsGroupTests
 {
     private static readonly Thickness NoLine = new(0);
     private static readonly Thickness LineAbove = new(left: 0, top: 1, right: 0, bottom: 0);

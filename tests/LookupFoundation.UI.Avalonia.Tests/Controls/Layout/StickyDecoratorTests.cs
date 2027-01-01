@@ -7,7 +7,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class StickyDecoratorTests
+internal sealed class StickyDecoratorTests
 {
     private const double SectionHeight = 300;
     private const double HeadingHeight = 20;

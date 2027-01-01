@@ -7,7 +7,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ControlIconTests
+internal sealed class ControlIconTests
 {
     [Test]
     [Arguments(nameof(SettingsCard), 20d)]

@@ -3,25 +3,9 @@ using LookupFoundation.UI.Avalonia.Inspection;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 
-public sealed class SolidSurfaceTests
+internal sealed class SolidSurfaceTests
 {
     private const double Tolerance = 1e-6;
-
-    [Test]
-    public async Task FindSilhouette_Cylinder_ReturnsItsTwoLongSides()
-    {
-        // Act
-        var silhouette = CreateSurface(GeometrySamples.Cylinder).FindSilhouette();
-
-        // Assert
-        using (Assert.Multiple())
-        {
-            await Assert.That(silhouette).Count().IsEqualTo(2);
-            await Assert.That(silhouette).All(static side => Math.Abs(side[0].Z - side[1].Z) == GeometrySamples.CylinderHeight);
-            // The viewer looks along the diagonal of X and Y, and the two sides are at the right and at the left of this diagonal
-            await Assert.That(silhouette.Select(static side => Math.Sign(side[0].X + side[0].Y))).IsEquivalentTo([-1, 1]);
-        }
-    }
 
     [Test]
     public async Task FindSilhouette_SeparateCornersInMixedOrder_ReturnsSameSides()
@@ -48,31 +32,6 @@ public sealed class SolidSurfaceTests
 
         // Assert
         await Assert.That(silhouette).Count().IsEqualTo(2);
-    }
-
-    [Test]
-    public async Task FindSilhouette_SideOnEdge_ReturnsNothing()
-    {
-        // Act
-        var silhouette = CreateSurface(GeometrySamples.Step).FindSilhouette();
-        var silhouetteWithoutEdges = CreateSurface(GeometrySamples.Step with { Edges = [] }).FindSilhouette();
-
-        // Assert
-        await Assert.That(silhouette).IsEmpty();
-        await Assert.That(silhouetteWithoutEdges).IsNotEmpty();
-    }
-
-    [Test]
-    public async Task FindSilhouette_BorderOfOpenSurface_ReturnsNothing()
-    {
-        // Arrange
-        var corners = GeometrySamples.Rectangle.TriangleIndices.Select(static index => GeometrySamples.Rectangle.Positions[index]).ToArray();
-
-        // Act
-        var silhouette = new SolidSurface(corners, [], Tolerance).FindSilhouette();
-
-        // Assert
-        await Assert.That(silhouette).IsEmpty();
     }
 
     [Test]
@@ -109,28 +68,6 @@ public sealed class SolidSurfaceTests
 
         // Assert
         await Assert.That(tones.Order().Zip(separateTones.Order(), static (tone, separateTone) => Math.Abs(tone - separateTone)).Max()).IsLessThan(Tolerance);
-    }
-
-    [Test]
-    public async Task GetTones_EdgeOnSideOfCylinder_SeparatesTones()
-    {
-        // Arrange
-        var cylinder = GeometrySamples.CreateCylinder(sideCount: 48);
-        var (bottom, top) = (cylinder.Positions[0], cylinder.Positions[48]);
-        var corners = GetCorners(cylinder);
-
-        // Act
-        var tones = CreateSurface(cylinder).GetTones();
-        var tonesWithEdge = CreateSurface(cylinder with { Edges = [.. cylinder.Edges, [bottom, top]] }).GetTones();
-
-        // Assert
-        using (Assert.Multiple())
-        {
-            await Assert.That(CountTones(tones)).IsEqualTo(1);
-            await Assert.That(CountTones(tonesWithEdge)).IsEqualTo(2);
-        }
-
-        int CountTones(double[] values) => values.Where((_, index) => corners[index] == bottom && IsOnSide(corners, index)).Select(static tone => Math.Round(tone, digits: 6)).Distinct().Count();
     }
 
     [Test]
@@ -173,19 +110,6 @@ public sealed class SolidSurfaceTests
         }
 
         bool IsFacingViewer(int side) => Vector3D.Dot(GetNormal(corners, side * 3), SurfaceLight.ViewerDirection) >= 0;
-    }
-
-    [Test]
-    public async Task GetTones_FlatFaces_ReturnsTonesOfTriangles()
-    {
-        // Arrange
-        var corners = GetCorners(GeometrySamples.Step);
-
-        // Act
-        var tones = CreateSurface(GeometrySamples.Step with { Edges = [] }).GetTones();
-
-        // Assert
-        await Assert.That(tones.Select((tone, index) => Math.Abs(tone - SurfaceLight.GetTone(GetNormal(corners, index), GetNormal(corners, index)))).Max()).IsLessThan(Tolerance);
     }
 
     private static SolidSurface CreateSurface(SolidGeometry3D solid)

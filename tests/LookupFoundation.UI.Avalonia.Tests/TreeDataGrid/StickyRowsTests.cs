@@ -17,7 +17,7 @@ using IndexPath = TreeDataGridCore.IndexPath;
 namespace LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class StickyRowsTests
+internal sealed class StickyRowsTests
 {
     private const double RowHeight = 32;
 
@@ -515,7 +515,7 @@ public sealed class StickyRowsTests
         window.Scroll(FindOffset(window, "1.1.1.3"));
 
         // Act
-        var peers = FindDescendants(ControlAutomationPeer.CreatePeerForElement(window.Grid)).OfType<ControlAutomationPeer>();
+        var peers = ControlAutomationPeer.CreatePeerForElement(window.Grid).GetDescendants().OfType<ControlAutomationPeer>();
 
         // Assert
         await Assert.That(peers.Select(peer => peer.Owner).OfType<TreeDataGridRow>()).IsEquivalentTo(FindRows(window));
@@ -724,11 +724,6 @@ public sealed class StickyRowsTests
     {
         var parts = name.Split('.');
         return Enumerable.Range(start: 1, parts.Length - 1).Select(count => string.Join('.', parts.Take(count)));
-    }
-
-    private static IEnumerable<AutomationPeer> FindDescendants(AutomationPeer peer)
-    {
-        return peer.GetChildren().SelectMany(child => FindDescendants(child).Prepend(child));
     }
 
     private static TextBlock FindName(TreeDataGridRow row)

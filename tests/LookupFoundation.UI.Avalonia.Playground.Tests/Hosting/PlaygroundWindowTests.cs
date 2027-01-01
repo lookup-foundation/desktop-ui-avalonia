@@ -11,7 +11,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace LookupFoundation.UI.Avalonia.Playground.Tests.Hosting;
 
-public sealed class PlaygroundWindowTests
+internal sealed class PlaygroundWindowTests
 {
     [Test]
     public async Task Title_GalleryOfConsumer_IsInWindowAndOnHomePage()

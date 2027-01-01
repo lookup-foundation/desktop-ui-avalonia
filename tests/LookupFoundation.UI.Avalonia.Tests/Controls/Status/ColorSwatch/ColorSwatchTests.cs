@@ -1,18 +1,18 @@
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
-using Avalonia.Headless;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using LookupFoundation.UI.Avalonia.Controls;
+using LookupFoundation.UI.Avalonia.Tests.Theme;
 using TUnit.Core.Executors;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ColorSwatchTests
+internal sealed class ColorSwatchTests
 {
     private const string Translucent = "#801E90FF";
 
@@ -41,6 +41,7 @@ public sealed class ColorSwatchTests
 
         // Act
         using var window = Show(swatch, variantName, color, scaling);
+        var frame = window.Capture();
 
         // Assert
         var bounds = swatch.Bounds;
@@ -55,8 +56,8 @@ public sealed class ColorSwatchTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(ReadPixels(window, scaling, [bounds.Center])).IsEquivalentTo([color]);
-            await Assert.That(ReadPixels(window, scaling, borderPoints).Select(border => Math.Abs(GetLuminance(border) - pageLuminance))).All().Satisfy(difference => difference.IsGreaterThan(0.25));
+            await Assert.That(frame.GetPixel(bounds.Center)).IsEqualTo(color);
+            await Assert.That(borderPoints.Select(point => Math.Abs(GetLuminance(frame.GetPixel(point)) - pageLuminance))).All().Satisfy(difference => difference.IsGreaterThan(0.25));
         }
     }
 
@@ -74,8 +75,8 @@ public sealed class ColorSwatchTests
         using var transparentWindow = Show(transparent, variantName, Color.Parse(pageColorName), scaling: 1);
 
         // Assert
-        var missingCenter = ReadPixels(missingWindow, scaling: 1, [missing.Bounds.Center]).Single();
-        var transparentCenter = ReadPixels(transparentWindow, scaling: 1, [transparent.Bounds.Center]).Single();
+        var missingCenter = missingWindow.Capture().GetPixel(missing.Bounds.Center);
+        var transparentCenter = transparentWindow.Capture().GetPixel(transparent.Bounds.Center);
         await Assert.That(Math.Abs(GetLuminance(missingCenter) - GetLuminance(transparentCenter))).IsGreaterThan(0.1);
     }
 
@@ -99,11 +100,11 @@ public sealed class ColorSwatchTests
 
         // Act
         using var window = Show(swatch, variantName, Colors.Gray, scaling: 1);
+        var frame = window.Capture();
 
         // Assert
         var cellCenter = swatch.Bounds.TopLeft + new Point(CellSize * 2.5, CellSize / 2);
-        var cells = ReadPixels(window, scaling: 1, [cellCenter, cellCenter + new Point(CellSize, y: 0)]);
-        await Assert.That(cells[0] != cells[1]).IsEqualTo(expectedCheckerboard);
+        await Assert.That(frame.GetPixel(cellCenter) != frame.GetPixel(cellCenter + new Point(CellSize, y: 0))).IsEqualTo(expectedCheckerboard);
     }
 
     [Test]
@@ -117,10 +118,10 @@ public sealed class ColorSwatchTests
         // Act
         swatch.Color = Colors.Lime;
         Dispatcher.UIThread.RunJobs();
-        var changedColor = ReadPixels(window, scaling: 1, [point]).Single();
+        var changedColor = window.Capture().GetPixel(point);
         swatch.Color = null;
         Dispatcher.UIThread.RunJobs();
-        var missingColor = ReadPixels(window, scaling: 1, [point]).Single();
+        var missingColor = window.Capture().GetPixel(point);
 
         // Assert
         using (Assert.Multiple())
@@ -221,30 +222,12 @@ public sealed class ColorSwatchTests
 
     private static ControlWindow Show(ColorSwatch swatch, string variantName, Color pageColor, double scaling)
     {
-        var window = ControlWindow.Show(swatch, width: 60, height: 40);
+        var window = ControlWindow.Show(swatch, width: 60, height: 40, scaling);
         window.Window.Background = new ImmutableSolidColorBrush(pageColor);
-        window.Window.RequestedThemeVariant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
-        window.Window.SetRenderScaling(scaling);
+        window.Window.RequestedThemeVariant = ThemeVariant.Parse(variantName);
         Dispatcher.UIThread.RunJobs();
 
         return window;
-    }
-
-    /// <summary>
-    ///     Renders the window and reads the color of the pixel at each point.
-    /// </summary>
-    private static List<Color> ReadPixels(ControlWindow window, double scaling, IReadOnlyList<Point> points)
-    {
-        var (pixels, stride) = window.Capture();
-
-        return points.Select(ReadPixel).ToList();
-
-        Color ReadPixel(Point point)
-        {
-            var offset = (int)(point.Y * scaling) * stride + (int)(point.X * scaling) * 4;
-
-            return Color.FromRgb(pixels[offset + 2], pixels[offset + 1], pixels[offset]);
-        }
     }
 
     private static double GetLuminance(Color color)

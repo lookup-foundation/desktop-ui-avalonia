@@ -9,7 +9,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class TextSelectionThemeTests
+internal sealed class TextSelectionThemeTests
 {
     /// <summary>
     ///     A font size whose strokes are wider than the blended pixels at their edges.
@@ -31,14 +31,16 @@ public sealed class TextSelectionThemeTests
         };
 
         using var window = ControlWindow.Show(control);
-        window.Window.RequestedThemeVariant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        window.Window.RequestedThemeVariant = ThemeVariant.Parse(variantName);
 
         // Act
         var textBounds = SelectText(control, window.Window);
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
 
         // Assert
-        await Assert.That(ContainsWhitePixel(pixels, stride, textBounds)).IsTrue();
+        // The pixels at the edges also contain the color of the control
+        var pixels = frame.GetPixels(PixelRect.FromRect(textBounds.Deflate(2), scale: 1));
+        await Assert.That(pixels).Contains(static pixel => pixel is { R: >= 240, G: >= 240, B: >= 240 });
     }
 
     /// <summary>
@@ -59,25 +61,5 @@ public sealed class TextSelectionThemeTests
         var presenter = textBox.GetVisualDescendants().OfType<TextPresenter>().Single();
 
         return new Rect(presenter.TranslatePoint(point: default, window)!.Value, new Size(presenter.TextLayout.Width, presenter.TextLayout.Height));
-    }
-
-    private static bool ContainsWhitePixel(byte[] pixels, int stride, Rect bounds)
-    {
-        // The pixels at the edges also contain the color of the control
-        var area = bounds.Deflate(2);
-
-        for (var row = (int)Math.Ceiling(area.Top); row < (int)area.Bottom; row++)
-        {
-            for (var column = (int)Math.Ceiling(area.Left); column < (int)area.Right; column++)
-            {
-                var offset = row * stride + column * 4;
-                if (pixels.AsSpan(offset, length: 3).IndexOfAnyExceptInRange((byte)240, byte.MaxValue) < 0)
-                {
-                    return true;
-                }
-            }
-        }
-
-        return false;
     }
 }

@@ -5,7 +5,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Tabular;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class TabularContrastTests
+internal sealed class TabularContrastTests
 {
     private const double TextContrast = 4.5;
     private const double NonTextContrast = 3;
@@ -31,7 +31,7 @@ public sealed class TabularContrastTests
     public async Task Text_EachPartAndState_ReachesTheTextContrast(string variantName, string fillKey, string textKey)
     {
         // Arrange
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var surface = colors.Paint(SurfaceBrushKey, colors.Page);
 
         // Act
@@ -50,7 +50,7 @@ public sealed class TabularContrastTests
     public async Task SelectionIndicator_OnEachSelectedFill_ReachesTheNonTextContrast(string variantName, string fillKey)
     {
         // Arrange
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var surface = colors.Paint(SurfaceBrushKey, colors.Page);
 
         // Act
@@ -60,15 +60,5 @@ public sealed class TabularContrastTests
         // Assert
         await Assert.That(ThemeColors.ContrastRatio(indicator, fill)).IsGreaterThanOrEqualTo(NonTextContrast)
             .Because("the pill is the only part of a selection that differs from a row under the pointer");
-    }
-
-    private static ThemeVariant ParseVariant(string variantName)
-    {
-        return variantName switch
-        {
-            "Light" => ThemeVariant.Light,
-            "Dark" => ThemeVariant.Dark,
-            _ => throw new ArgumentOutOfRangeException(nameof(variantName), variantName, message: null)
-        };
     }
 }

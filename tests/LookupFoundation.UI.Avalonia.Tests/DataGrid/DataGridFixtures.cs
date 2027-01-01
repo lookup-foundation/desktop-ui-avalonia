@@ -65,6 +65,24 @@ internal static class DataGridFixtures
     }
 
     /// <summary>
+    ///     Creates a table view with a name and a group column.
+    /// </summary>
+    /// <param name="items">The items of the rows.</param>
+    /// <returns>The table view.</returns>
+    public static TableView CreateTableView(IEnumerable<DataGridItem> items)
+    {
+        return new TableView
+        {
+            ItemsSource = items,
+            Columns =
+            {
+                new TableViewColumn { Header = "Name", Binding = CompiledBinding.Create((DataGridItem item) => item.Name) },
+                new TableViewColumn { Header = "Group", Binding = CompiledBinding.Create((DataGridItem item) => item.Group) }
+            }
+        };
+    }
+
+    /// <summary>
     ///     Creates a data grid with a name and a group column.
     /// </summary>
     /// <param name="items">The items of the rows, or a collection view that groups them.</param>

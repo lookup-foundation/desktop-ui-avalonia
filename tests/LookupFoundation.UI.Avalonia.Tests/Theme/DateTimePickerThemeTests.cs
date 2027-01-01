@@ -11,7 +11,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class DateTimePickerThemeTests
+internal sealed class DateTimePickerThemeTests
 {
     [Test]
     [Arguments("DatePicker")]
@@ -31,11 +31,11 @@ public sealed class DateTimePickerThemeTests
 
         // Assert
         var band = presenter.GetTemplateDescendants().OfType<Border>().Single(border => border.Name == "HighlightRect");
-        var bandBounds = new Rect(band.TranslatePoint(point: default, presenter)!.Value, band.Bounds.Size);
+        var bandBounds = band.GetBoundsIn(presenter);
         var fillBounds = presenter.GetVisualDescendants()
             .OfType<ListBoxItem>()
             .Select(item => item.GetVisualDescendants().OfType<ContentPresenter>().First(fill => fill.Name == "PART_ContentPresenter"))
-            .Select(fill => new Rect(fill.TranslatePoint(point: default, presenter)!.Value, fill.Bounds.Size))
+            .Select(fill => fill.GetBoundsIn(presenter))
             .ToList();
 
         await Assert.That((fillBounds.Min(bounds => bounds.Left), fillBounds.Max(bounds => bounds.Right))).IsEqualTo((bandBounds.Left, bandBounds.Right));
@@ -65,7 +65,7 @@ public sealed class DateTimePickerThemeTests
         using (Assert.Multiple())
         {
             await Assert.That(column.Name).IsEqualTo(pickerName == "DatePicker" ? "PART_MonthSelector" : "PART_HourSelector");
-            await Assert.That(FindFocusFrames(window, column)).IsEquivalentTo([ReadBounds(window, column)]);
+            await Assert.That(FindFocusFrames(window, column)).IsEquivalentTo([column.GetBoundsIn(window.Window)]);
         }
     }
 
@@ -104,7 +104,7 @@ public sealed class DateTimePickerThemeTests
         using (Assert.Multiple())
         {
             await Assert.That(column.Name).IsEqualTo(expectedColumn);
-            await Assert.That(FindFocusFrames(window, column)).IsEquivalentTo([ReadBounds(window, column)]);
+            await Assert.That(FindFocusFrames(window, column)).IsEquivalentTo([column.GetBoundsIn(window.Window)]);
         }
     }
 
@@ -143,11 +143,6 @@ public sealed class DateTimePickerThemeTests
     {
         Dispatcher.UIThread.RunJobs();
 
-        return [.. AdornerLayer.GetAdornerLayer(column)!.Children.Select(frame => ReadBounds(window, frame))];
-    }
-
-    private static Rect ReadBounds(ControlWindow window, Visual visual)
-    {
-        return new Rect(visual.TranslatePoint(point: default, window.Window)!.Value, visual.Bounds.Size);
+        return [.. AdornerLayer.GetAdornerLayer(column)!.Children.Select(frame => frame.GetBoundsIn(window.Window))];
     }
 }

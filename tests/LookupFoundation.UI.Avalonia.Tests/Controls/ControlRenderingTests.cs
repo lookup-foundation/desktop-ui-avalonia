@@ -13,7 +13,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ControlRenderingTests
+internal sealed class ControlRenderingTests
 {
     [Test]
     [MethodDataSource(nameof(LibraryControlTypes))]
