@@ -94,6 +94,8 @@
   They were at the top.
 - A `ComboBox` with the keyboard focus has the same frame as a button.
   The control drew a frame of its own and cut it off.
+- The back button of a `NavigationPage` with the keyboard focus has only the frame of a button.
+  A second border was inside the frame.
 - An editable `ComboBox` with the focus has the background of a focused text box.
 - A focused numeric up-down with a validation error has the border color of the error.
 - A child of an `EqualPanel` that needs more than the equal share takes the length that it needs if all children fit together.

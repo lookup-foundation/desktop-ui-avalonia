@@ -126,11 +126,7 @@
                 <Style Selector="Button#PART_BackButton:disabled">
                   <Setter Property="Opacity" Value="0.4" />
                 </Style>
-                <Style Selector="Button#PART_BackButton:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
-                  <Setter Property="BorderBrush" Value="{DynamicResource FocusStrokeColorOuterBrush}" /> <!-- Lookup Foundation: the border takes a brush, not a color -->
-                  <Setter Property="BorderThickness" Value="2" />
-                  <Setter Property="CornerRadius" Value="4" />
-                </Style>
+                <!-- Lookup Foundation: the default focus frame replaces the border that a focused back button drew inside itself -->
                 <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
                   <Setter Property="Background" Value="Transparent" />
                 </Style>
