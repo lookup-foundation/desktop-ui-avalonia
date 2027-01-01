@@ -42,6 +42,51 @@ public sealed class DateTimePickerThemeTests
     }
 
     [Test]
+    [MatrixDataSource]
+    public async Task Open_Keyboard_ShowsTheFocusFrameInsideTheFirstColumn([Matrix("DatePicker", "TimePicker")] string pickerName, [Matrix(1, 2)] int openings)
+    {
+        // Arrange
+        var picker = CreatePicker(pickerName);
+        using var window = ControlWindow.Show(picker, width: 500, height: 600);
+        var button = FindFlyoutButton(picker);
+
+        // Act
+        for (var opening = 1; opening <= openings; opening++)
+        {
+            // The closed flyout returns the focus to the button without a navigation method
+            window.Press(Key.Escape);
+            window.Window.FocusManager.Focus(null);
+            button.Focus(NavigationMethod.Tab);
+            window.Press(Key.Enter);
+        }
+
+        // Assert
+        var column = FindFocusedColumn(window);
+        using (Assert.Multiple())
+        {
+            await Assert.That(column.Name).IsEqualTo(pickerName == "DatePicker" ? "PART_MonthSelector" : "PART_HourSelector");
+            await Assert.That(FindFocusFrames(window, column)).IsEquivalentTo([ReadBounds(window, column)]);
+        }
+    }
+
+    [Test]
+    [Arguments("DatePicker")]
+    [Arguments("TimePicker")]
+    public async Task Open_Click_ShowsNoFocusFrame(string pickerName)
+    {
+        // Arrange
+        var picker = CreatePicker(pickerName);
+        using var window = ControlWindow.Show(picker, width: 500, height: 600);
+
+        // Act
+        window.Click(FindFlyoutButton(picker));
+
+        // Assert
+        var column = FindFocusedColumn(window);
+        await Assert.That(FindFocusFrames(window, column)).IsEmpty();
+    }
+
+    [Test]
     [Arguments("DatePicker", "PART_DaySelector")]
     [Arguments("TimePicker", "PART_MinuteSelector")]
     public async Task TabKey_OpenFlyout_MovesTheFocusFrameToTheSecondColumn(string pickerName, string expectedColumn)

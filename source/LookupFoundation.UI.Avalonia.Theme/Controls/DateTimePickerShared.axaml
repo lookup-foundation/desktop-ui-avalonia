@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:fluent="using:LookupFoundation.UI.Avalonia.Theme"
         x:ClassModifier="internal">
   <Design.PreviewWith>
     <Border Padding="20" Width="200">
@@ -18,6 +19,7 @@
 
   <!-- Lookup Foundation: the focus frame of a column is inside the column, as in WinUI, and the flyout doesn't cut it off -->
   <ControlTheme x:Key="{x:Type DateTimePickerPanel}" TargetType="DateTimePickerPanel">
+    <Setter Property="fluent:DateTimePickerFocus.IsEnabled" Value="True" />
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border BorderThickness="{DynamicResource SystemControlFocusVisualPrimaryThickness}"

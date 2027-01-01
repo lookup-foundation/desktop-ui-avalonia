@@ -97,6 +97,8 @@
 - An editable `ComboBox` with the focus has the background of a focused text box.
 - The focused column in the flyout of a `DatePicker` and a `TimePicker` has its focus frame inside the column.
   The frame covered the next columns, and the flyout cut it off.
+- The first column in the flyout of a `DatePicker` and a `TimePicker` has the focus frame if the keyboard opened the flyout.
+  The frame was visible only after Tab.
 - A focused numeric up-down with a validation error has the border color of the error.
 - A child of an `EqualPanel` that needs more than the equal share takes the length that it needs if all children fit together.
   The panel cut the child, for example the longest text of a `Segmented`.
