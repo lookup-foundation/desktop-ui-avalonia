@@ -10,7 +10,7 @@ namespace LookupFoundation.UI.Avalonia.Inspection;
 ///     The bindings are the number, the format of the application for one line, and the format of the application for several lines.
 ///     If the application declares no format, the converter uses the format of the package.
 /// </remarks>
-internal sealed class MoreLinesConverter : IMultiValueConverter
+internal sealed class HiddenLineCountConverter : IMultiValueConverter
 {
     /// <summary>
     ///     Gets or sets the format of the package for one line.

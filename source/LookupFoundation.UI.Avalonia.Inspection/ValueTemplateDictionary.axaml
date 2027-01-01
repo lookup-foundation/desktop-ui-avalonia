@@ -12,8 +12,8 @@
     <x:String x:Key="TextValueOneMoreLineFormat">+{0} line</x:String>
     <x:String x:Key="TextValueMoreLinesFormat">+{0:N0} lines</x:String>
 
-    <inspection:MoreLinesConverter
-        x:Key="MoreLinesConverter"
+    <inspection:HiddenLineCountConverter
+        x:Key="HiddenLineCountConverter"
         OneLineFormat="{StaticResource TextValueOneMoreLineFormat}"
         LinesFormat="{StaticResource TextValueMoreLinesFormat}" />
 
@@ -147,8 +147,8 @@
             ToolTip.Tip="{Binding Text}">
             <TextBlock DockPanel.Dock="Right" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
                 <TextBlock.Text>
-                    <MultiBinding Converter="{StaticResource MoreLinesConverter}">
-                        <Binding Path="MoreLineCount" />
+                    <MultiBinding Converter="{StaticResource HiddenLineCountConverter}">
+                        <Binding Path="HiddenLineCount" />
                         <DynamicResource ResourceKey="TextValueOneMoreLineFormat" />
                         <DynamicResource ResourceKey="TextValueMoreLinesFormat" />
                     </MultiBinding>

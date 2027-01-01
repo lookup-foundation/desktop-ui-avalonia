@@ -25,7 +25,7 @@ internal sealed class FormattedValueTests
     [Arguments("First\r\nSecond\r\nThird", "First", 2)]
     [Arguments("First\rSecond", "First", 1)]
     [Arguments("\nSecond", "", 1)]
-    public async Task FirstLine_TextWithLineBreaks_SeparatesTheOtherLines(string text, string expectedFirstLine, int expectedMoreLineCount)
+    public async Task FirstLine_TextWithLineBreaks_SeparatesTheOtherLines(string text, string expectedFirstLine, int expectedHiddenLineCount)
     {
         // Arrange
         var value = new TextValue(text);
@@ -34,7 +34,7 @@ internal sealed class FormattedValueTests
         using (Assert.Multiple())
         {
             await Assert.That(value.FirstLine).IsEqualTo(expectedFirstLine);
-            await Assert.That(value.MoreLineCount).IsEqualTo(expectedMoreLineCount);
+            await Assert.That(value.HiddenLineCount).IsEqualTo(expectedHiddenLineCount);
         }
     }
 
