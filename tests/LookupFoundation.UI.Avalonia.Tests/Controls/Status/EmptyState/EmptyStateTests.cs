@@ -320,6 +320,23 @@ internal sealed class EmptyStateTests
     }
 
     [Test]
+    public async Task IsVisible_ChangedOutsideTheParentsOfTheState_AnnouncesNothing()
+    {
+        // Arrange
+        var emptyState = CreateDocumentState();
+        var sibling = new Border();
+        using var window = ControlWindow.Show(new StackPanel { Children = { emptyState, sibling } });
+        var announcements = RecordAnnouncements(emptyState);
+
+        // Act
+        sibling.IsVisible = false;
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        await Assert.That(announcements).IsEmpty();
+    }
+
+    [Test]
     public async Task VisualTree_PageShownAgain_AnnouncesTheHeaderAndTheDescription()
     {
         // Arrange
