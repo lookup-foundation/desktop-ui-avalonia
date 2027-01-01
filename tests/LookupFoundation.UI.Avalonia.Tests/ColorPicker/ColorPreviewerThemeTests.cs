@@ -35,9 +35,10 @@ public sealed class ColorPreviewerThemeTests
 
         // Act
         using var window = Show(previewer, variantName, Colors.White, scaling: 1);
+        var frame = window.Capture();
 
         // Assert
-        var colors = ReadPixels(window, scaling: 1, [.. Enumerable.Range(start: -2, count: 5).Select(position => FindSection(previewer, position))]);
+        var colors = Enumerable.Range(start: -2, count: 5).Select(position => frame.GetPixel(FindSection(previewer, position)));
         await Assert.That(colors).IsEquivalentTo(new[] { 2, 1, 0, -1, -2 }.Select(step => AccentColorConverter.GetAccent(Blue, step).ToRgb()), CollectionOrdering.Matching);
     }
 
@@ -60,7 +61,7 @@ public sealed class ColorPreviewerThemeTests
         using (Assert.Multiple())
         {
             await Assert.That(previewer.HsvColor).IsEqualTo(new HsvColor(Blue.A, Blue.H, Blue.S, expectedValue));
-            await Assert.That(ReadPixels(window, scaling: 1, [FindSection(previewer, position: 0)]).Single()).IsEqualTo(previewer.HsvColor.ToRgb());
+            await Assert.That(window.Capture().GetPixel(FindSection(previewer, position: 0))).IsEqualTo(previewer.HsvColor.ToRgb());
         }
     }
 
@@ -73,9 +74,10 @@ public sealed class ColorPreviewerThemeTests
 
         // Act
         window.Click(FindSection(previewer, position: -2));
+        var frame = window.Capture();
 
         // Assert
-        var colors = ReadPixels(window, scaling: 1, [.. Enumerable.Range(start: -2, count: 5).Select(position => FindSection(previewer, position))]);
+        var colors = Enumerable.Range(start: -2, count: 5).Select(position => frame.GetPixel(FindSection(previewer, position)));
         using (Assert.Multiple())
         {
             await Assert.That(colors.Distinct()).IsEquivalentTo([Blue.ToRgb()]);
@@ -92,11 +94,11 @@ public sealed class ColorPreviewerThemeTests
 
         // Act
         using var window = Show(previewer, variantName, Colors.White, scaling: 1);
+        var frame = window.Capture();
 
         // Assert
         var cellCenter = previewer.Bounds.TopLeft + new Point(CellSize * 20.5, CellSize * 3.5);
-        var cells = ReadPixels(window, scaling: 1, [cellCenter, cellCenter + new Point(CellSize, y: 0)]);
-        await Assert.That(cells[0] != cells[1]).IsEqualTo(opacity < 1);
+        await Assert.That(frame.GetPixel(cellCenter) != frame.GetPixel(cellCenter + new Point(CellSize, y: 0))).IsEqualTo(opacity < 1);
     }
 
     [Test]
@@ -109,14 +111,14 @@ public sealed class ColorPreviewerThemeTests
 
         // Act
         using var window = Show(previewer, variantName, pageColor, scaling);
+        var frame = window.Capture();
 
         // Assert
         var edge = new Point(previewer.Bounds.Center.X, previewer.Bounds.Top + 0.5 / scaling);
-        var colors = ReadPixels(window, scaling, [edge, previewer.Bounds.Center]);
         using (Assert.Multiple())
         {
-            await Assert.That(colors[0]).IsNotEqualTo(pageColor);
-            await Assert.That(colors[1]).IsEqualTo(pageColor);
+            await Assert.That(frame.GetPixel(edge)).IsNotEqualTo(pageColor);
+            await Assert.That(frame.GetPixel(previewer.Bounds.Center)).IsEqualTo(pageColor);
         }
     }
 
@@ -140,7 +142,7 @@ public sealed class ColorPreviewerThemeTests
         previewer.Margin = new Thickness(20);
         previewer.VerticalAlignment = VerticalAlignment.Top;
 
-        var window = ColorPickerWindow.Show(previewer, variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light);
+        var window = ColorPickerWindow.Show(previewer, ThemeVariant.Parse(variantName));
         window.Window.Background = new ImmutableSolidColorBrush(pageColor);
         window.Window.SetRenderScaling(scaling);
         Dispatcher.UIThread.RunJobs();
@@ -164,22 +166,5 @@ public sealed class ColorPreviewerThemeTests
             > 0 => new Point(strip.Right + ShadeWidth * (position - 2.5), strip.Center.Y),
             _ => strip.Center
         };
-    }
-
-    /// <summary>
-    ///     Renders the window and reads the color of the pixel at each point.
-    /// </summary>
-    private static List<Color> ReadPixels(ControlWindow window, double scaling, IReadOnlyList<Point> points)
-    {
-        var (pixels, stride) = window.Capture();
-
-        return points.Select(ReadPixel).ToList();
-
-        Color ReadPixel(Point point)
-        {
-            var offset = (int)(point.Y * scaling) * stride + (int)(point.X * scaling) * 4;
-
-            return Color.FromRgb(pixels[offset + 2], pixels[offset + 1], pixels[offset]);
-        }
     }
 }

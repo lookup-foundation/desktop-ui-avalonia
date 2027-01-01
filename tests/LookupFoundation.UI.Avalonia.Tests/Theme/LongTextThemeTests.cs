@@ -50,7 +50,7 @@ public sealed class LongTextThemeTests
             await Assert.That(text.TextLayout.TextLines.Count).IsEqualTo(1);
             await Assert.That(text.TextLayout.TextLines[0].HasCollapsed).IsTrue().Because("the text ends in an ellipsis");
             await Assert.That(text.TextLayout.Width).IsLessThanOrEqualTo(text.Bounds.Width).Because("the text draws nothing past its own bounds");
-            await Assert.That(BoundsIn(text, control).Right).IsLessThanOrEqualTo(control.Bounds.Width);
+            await Assert.That(text.GetBoundsIn(control).Right).IsLessThanOrEqualTo(control.Bounds.Width);
         }
     }
 
@@ -73,7 +73,7 @@ public sealed class LongTextThemeTests
         using (Assert.Multiple())
         {
             await Assert.That(placeholder.TextLayout.TextLines.Single().HasCollapsed).IsTrue().Because("the text ends in an ellipsis");
-            await Assert.That(BoundsIn(placeholder, control).Right).IsLessThanOrEqualTo(control.Bounds.Width);
+            await Assert.That(placeholder.GetBoundsIn(control).Right).IsLessThanOrEqualTo(control.Bounds.Width);
         }
     }
 
@@ -128,7 +128,7 @@ public sealed class LongTextThemeTests
         {
             await Assert.That(placeholder.TextLayout.TextLines.Count).IsGreaterThan(1);
             await Assert.That(placeholder.TextLayout.TextLines.Any(static line => line.HasCollapsed)).IsFalse();
-            await Assert.That(BoundsIn(placeholder, textBox).Bottom).IsLessThanOrEqualTo(textBox.Bounds.Height);
+            await Assert.That(placeholder.GetBoundsIn(textBox).Bottom).IsLessThanOrEqualTo(textBox.Bounds.Height);
         }
     }
 
@@ -141,7 +141,7 @@ public sealed class LongTextThemeTests
         // Act
         using var window = ControlWindow.Show(textBox);
         AvaloniaHeadlessPlatform.ForceRenderTimerTick();
-        var center = BoundsIn(FindPart<TextBlock>(textBox, PlaceholderPartName), window.Window).Center;
+        var center = FindPart<TextBlock>(textBox, PlaceholderPartName).GetBoundsIn(window.Window).Center;
         var target = window.Window.InputHitTest(center) as Visual;
 
         // Assert
@@ -163,8 +163,8 @@ public sealed class LongTextThemeTests
         using var window = ControlWindow.Show(control);
 
         // Assert
-        var text = BoundsIn(FindText(control), control);
-        var glyph = BoundsIn(FindPart<Control>(control, glyphName), control);
+        var text = FindText(control).GetBoundsIn(control);
+        var glyph = FindPart<Control>(control, glyphName).GetBoundsIn(control);
         using (Assert.Multiple())
         {
             await Assert.That(glyph.Width).IsGreaterThan(0d);
@@ -185,8 +185,8 @@ public sealed class LongTextThemeTests
         using var window = ControlWindow.Show(control);
 
         // Assert
-        var icon = BoundsIn(FindPart<Viewbox>(control, "ContentViewbox"), control);
-        var label = BoundsIn(FindText(control), control);
+        var icon = FindPart<Viewbox>(control, "ContentViewbox").GetBoundsIn(control);
+        var label = FindText(control).GetBoundsIn(control);
         using (Assert.Multiple())
         {
             await Assert.That(icon.Size).IsEqualTo(new Size(16, 16));
@@ -229,7 +229,7 @@ public sealed class LongTextThemeTests
             await Assert.That(header.TextLayout.TextLines.Count).IsGreaterThan(1);
             await Assert.That(header.TextLayout.TextLines.Any(line => line.HasCollapsed)).IsFalse().Because("the header shows every word");
             await Assert.That(header.TextLayout.Width).IsLessThanOrEqualTo(header.Bounds.Width);
-            await Assert.That(BoundsIn(header, toggleSwitch).Right).IsLessThanOrEqualTo(toggleSwitch.Bounds.Width);
+            await Assert.That(header.GetBoundsIn(toggleSwitch).Right).IsLessThanOrEqualTo(toggleSwitch.Bounds.Width);
         }
     }
 
@@ -290,10 +290,5 @@ public sealed class LongTextThemeTests
     private static T FindPart<T>(Control control, string name) where T : Control
     {
         return control.GetVisualDescendants().OfType<T>().Single(part => part.Name == name);
-    }
-
-    private static Rect BoundsIn(Visual visual, Visual ancestor)
-    {
-        return new Rect(visual.TranslatePoint(point: default, ancestor)!.Value, visual.Bounds.Size);
     }
 }

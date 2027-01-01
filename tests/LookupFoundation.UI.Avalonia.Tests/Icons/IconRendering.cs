@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -20,13 +19,11 @@ internal sealed class IconRendering
 
     private const int WindowSize = 80;
 
-    private readonly byte[] _pixels;
-    private readonly int _stride;
+    private readonly RenderedFrame _frame;
 
-    private IconRendering(byte[] pixels, int stride)
+    private IconRendering(RenderedFrame frame)
     {
-        _pixels = pixels;
-        _stride = stride;
+        _frame = frame;
     }
 
     /// <summary>
@@ -52,14 +49,11 @@ internal sealed class IconRendering
         window.Show();
         Dispatcher.UIThread.RunJobs();
 
-        using var frame = window.CaptureRenderedFrame()!;
-        using var buffer = frame.Lock();
-
-        var pixels = new byte[buffer.RowBytes * buffer.Size.Height];
-        Marshal.Copy(buffer.Address, pixels, startIndex: 0, pixels.Length);
+        using var bitmap = window.CaptureRenderedFrame()!;
+        var frame = new RenderedFrame(bitmap, scaling: 1);
         window.Close();
 
-        return new IconRendering(pixels, buffer.RowBytes);
+        return new IconRendering(frame);
     }
 
     /// <summary>
@@ -70,7 +64,7 @@ internal sealed class IconRendering
     /// <returns>The green channel of the pixel.</returns>
     public byte GetBrightness(int column, int row)
     {
-        return _pixels[(Offset + row) * _stride + (Offset + column) * 4 + 1];
+        return _frame.GetPixel(Offset + column, Offset + row).G;
     }
 
     /// <summary>
@@ -80,6 +74,6 @@ internal sealed class IconRendering
     /// <returns><see langword="true" /> if every pixel is equal; otherwise, <see langword="false" />.</returns>
     public bool HasSamePixels(IconRendering other)
     {
-        return _pixels.AsSpan().SequenceEqual(other._pixels);
+        return _frame.Pixels.SequenceEqual(other._frame.Pixels);
     }
 }

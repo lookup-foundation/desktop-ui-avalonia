@@ -690,12 +690,12 @@ public sealed partial class NavigationMenuTests
         {
             var container = FindContainer(item);
 
-            return new Rect(container.TranslatePoint(default, Drawer)!.Value, container.Bounds.Size);
+            return container.GetBoundsIn(Drawer);
         }
 
         public Rect FindBounds(InfoBadge badge)
         {
-            return new Rect(badge.TranslatePoint(default, Drawer)!.Value, badge.Bounds.Size);
+            return badge.GetBoundsIn(Drawer);
         }
 
         public void Click(NavigationItem item, RawInputModifiers modifiers = RawInputModifiers.None)

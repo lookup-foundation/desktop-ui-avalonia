@@ -12,6 +12,7 @@ using CommunityToolkit.Mvvm.Input;
 using LookupFoundation.UI.Avalonia.Controls;
 using LookupFoundation.UI.Avalonia.Icons;
 using LookupFoundation.UI.Avalonia.Inspection;
+using LookupFoundation.UI.Avalonia.Tests.Theme;
 using TUnit.Core.Executors;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
@@ -217,7 +218,7 @@ public sealed class ValueTemplatesTests
         var control = CreateControl(new LinkValue("Entrance door", Detail: null, new RelayCommand(() => { })));
         using var window = ControlWindow.Show(control);
         var link = FindAll<Button>(control).Single();
-        var center = link.TranslatePoint(new Point(link.Bounds.Width / 2, link.Bounds.Height / 2), window.Window)!.Value;
+        var center = link.GetBoundsIn(window.Window).Center;
 
         // Act
         var restBackground = link.Background;
@@ -266,9 +267,7 @@ public sealed class ValueTemplatesTests
         panel.Children.AddRange(controls);
 
         // Act
-        using var window = ControlWindow.Show(panel, height: 600);
-        window.Window.SetRenderScaling(scaling);
-        Dispatcher.UIThread.RunJobs();
+        using var window = ControlWindow.Show(panel, height: 600, scaling: scaling);
 
         // Assert
         using (Assert.Multiple())
@@ -403,7 +402,7 @@ public sealed class ValueTemplatesTests
 
     private static void SetVariant(ControlWindow window, string variantName)
     {
-        window.Window.RequestedThemeVariant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        window.Window.RequestedThemeVariant = ThemeVariant.Parse(variantName);
         Dispatcher.UIThread.RunJobs();
     }
 

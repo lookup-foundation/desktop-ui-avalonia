@@ -2,8 +2,6 @@ using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
-using Avalonia.Headless;
-using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.Input;
@@ -53,7 +51,7 @@ public sealed class NavigationAnchorTests
         // Assert
         var label = FindLabel(anchor);
         var disabledText = (ISolidColorBrush)window.Window.FindResource("TextFillColorDisabledBrush")!;
-        await Assert.That(((ISolidColorBrush)label.Foreground!).Color).IsEqualTo(disabledText.Color);
+        await Assert.That(ThemeColors.GetColor(label.Foreground)).IsEqualTo(disabledText.Color);
     }
 
     [Test]
@@ -68,7 +66,7 @@ public sealed class NavigationAnchorTests
         // Assert
         var label = FindLabel(anchor);
         var primaryText = (ISolidColorBrush)window.Window.FindResource("TextFillColorPrimaryBrush")!;
-        await Assert.That(((ISolidColorBrush)label.Foreground!).Color).IsEqualTo(primaryText.Color);
+        await Assert.That(ThemeColors.GetColor(label.Foreground)).IsEqualTo(primaryText.Color);
     }
 
     [Test]

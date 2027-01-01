@@ -242,7 +242,7 @@ public sealed class ContentDialogTests
         using (Assert.Multiple())
         {
             await Assert.That(FindTemplatePart<Control>(dialog, "CommandSpace").IsVisible).IsFalse();
-            await Assert.That(inside.Bottom - GetBoundsIn(content, dialogBorder).Bottom).IsEqualTo(24d);
+            await Assert.That(inside.Bottom - content.GetBoundsIn(dialogBorder).Bottom).IsEqualTo(24d);
         }
 
         dialog.Hide();
@@ -270,8 +270,8 @@ public sealed class ContentDialogTests
 
         // Assert
         var dialogBorder = FindTemplatePart<Border>(dialog, "PART_DialogBorder");
-        var closeButton = GetBoundsIn(FindButton(dialog, ContentDialogButton.Close), dialogBorder);
-        var primaryButton = GetBoundsIn(FindButton(dialog, ContentDialogButton.Primary), dialogBorder);
+        var closeButton = FindButton(dialog, ContentDialogButton.Close).GetBoundsIn(dialogBorder);
+        var primaryButton = FindButton(dialog, ContentDialogButton.Primary).GetBoundsIn(dialogBorder);
         using (Assert.Multiple())
         {
             await Assert.That(closeButton.Left).IsEqualTo(25d).Because("the 1-pixel border and the padding of 24 come before the row");
@@ -309,7 +309,7 @@ public sealed class ContentDialogTests
 
         // Assert
         var dialogBorder = FindTemplatePart<Border>(dialog, "PART_DialogBorder");
-        var placed = GetBoundsIn(FindButton(dialog, button), dialogBorder);
+        var placed = FindButton(dialog, button).GetBoundsIn(dialogBorder);
         using (Assert.Multiple())
         {
             await Assert.That(placed.Left).IsEqualTo(228d).Because("the button takes the column of the second of two buttons");
@@ -336,9 +336,9 @@ public sealed class ContentDialogTests
 
         // Assert
         var dialogBorder = FindTemplatePart<Border>(dialog, "PART_DialogBorder");
-        var closeButton = GetBoundsIn(FindButton(dialog, ContentDialogButton.Close), dialogBorder);
-        var secondaryButton = GetBoundsIn(FindButton(dialog, ContentDialogButton.Secondary), dialogBorder);
-        var primaryButton = GetBoundsIn(FindButton(dialog, ContentDialogButton.Primary), dialogBorder);
+        var closeButton = FindButton(dialog, ContentDialogButton.Close).GetBoundsIn(dialogBorder);
+        var secondaryButton = FindButton(dialog, ContentDialogButton.Secondary).GetBoundsIn(dialogBorder);
+        var primaryButton = FindButton(dialog, ContentDialogButton.Primary).GetBoundsIn(dialogBorder);
         using (Assert.Multiple())
         {
             await Assert.That(closeButton.Left).IsEqualTo(25d);
@@ -699,7 +699,7 @@ public sealed class ContentDialogTests
         // Assert
         var dialogBorder = FindTemplatePart<Border>(dialog, "PART_DialogBorder");
         var inside = GetInnerBounds(dialogBorder);
-        var placed = GetBoundsIn(content, dialogBorder);
+        var placed = content.GetBoundsIn(dialogBorder);
         using (Assert.Multiple())
         {
             await Assert.That(placed.Left - inside.Left).IsEqualTo(24d);
@@ -735,9 +735,9 @@ public sealed class ContentDialogTests
         // Assert
         var dialogBorder = FindTemplatePart<Border>(dialog, "PART_DialogBorder");
         var inside = GetInnerBounds(dialogBorder);
-        var title = GetBoundsIn(FindTemplatePart<Control>(dialog, "PART_TitlePresenter"), dialogBorder);
-        var placedContent = GetBoundsIn(content, dialogBorder);
-        var buttons = GetBoundsIn(FindButton(dialog, ContentDialogButton.Primary), dialogBorder);
+        var title = FindTemplatePart<Control>(dialog, "PART_TitlePresenter").GetBoundsIn(dialogBorder);
+        var placedContent = content.GetBoundsIn(dialogBorder);
+        var buttons = FindButton(dialog, ContentDialogButton.Primary).GetBoundsIn(dialogBorder);
         using (Assert.Multiple())
         {
             await Assert.That(title.Top - inside.Top).IsEqualTo(24d);
@@ -773,14 +773,14 @@ public sealed class ContentDialogTests
         var showTask = dialog.ShowAsync();
         Dispatcher.UIThread.RunJobs();
         var dialogBorder = FindTemplatePart<Border>(dialog, "PART_DialogBorder");
-        var initialBounds = GetBoundsIn(dialogBorder, host);
+        var initialBounds = dialogBorder.GetBoundsIn(host);
 
         // Act
         content.Height = 131;
         Dispatcher.UIThread.RunJobs();
 
         // Assert
-        var grownBounds = GetBoundsIn(dialogBorder, host);
+        var grownBounds = dialogBorder.GetBoundsIn(host);
         using (Assert.Multiple())
         {
             await Assert.That(initialBounds.Height).IsEqualTo(242d).Because("the border, the padding, the title, the content, the button row, and two gaps of 16 add up to 242");
@@ -855,7 +855,7 @@ public sealed class ContentDialogTests
         // Assert
         var dialogBorder = FindTemplatePart<Border>(dialog, "PART_DialogBorder");
         var contentScroll = FindTemplatePart<ScrollViewer>(dialog, "PART_ContentScroll");
-        var placed = new Rect(dialogBorder.TranslatePoint(point: default, host)!.Value, dialogBorder.Bounds.Size);
+        var placed = dialogBorder.GetBoundsIn(host);
         using (Assert.Multiple())
         {
             await Assert.That(placed.Left).IsEqualTo(24d);
@@ -925,7 +925,7 @@ public sealed class ContentDialogTests
 
         // Assert
         var dialogBorder = FindTemplatePart<Border>(dialog, "PART_DialogBorder");
-        var placed = new Rect(dialogBorder.TranslatePoint(point: default, host)!.Value, dialogBorder.Bounds.Size);
+        var placed = dialogBorder.GetBoundsIn(host);
         using (Assert.Multiple())
         {
             await Assert.That(placed.Left).IsEqualTo(24d);
@@ -1060,11 +1060,6 @@ public sealed class ContentDialogTests
     private static Button FindButton(ContentDialog dialog, ContentDialogButton button)
     {
         return FindTemplatePart<Button>(dialog, $"PART_{button}Button");
-    }
-
-    private static Rect GetBoundsIn(Visual visual, Visual relativeTo)
-    {
-        return new Rect(visual.TranslatePoint(point: default, relativeTo)!.Value, visual.Bounds.Size);
     }
 
     private static Rect GetInnerBounds(Border border)

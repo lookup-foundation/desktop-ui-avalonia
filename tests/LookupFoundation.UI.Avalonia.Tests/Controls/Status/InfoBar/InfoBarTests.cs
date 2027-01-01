@@ -44,8 +44,8 @@ public sealed class InfoBarTests
             await Assert.That(standardIcon.IsEffectivelyVisible).IsTrue();
             await Assert.That(standardIcon.Symbol).IsEqualTo(expectedSymbol);
             await Assert.That(standardIcon.Variant).IsEqualTo(SymbolVariant.Filled);
-            await Assert.That(ColorOf(standardIcon.Foreground)).IsEqualTo(FindColor(infoBar, iconKey));
-            await Assert.That(ColorOf(FindPart<Border>(infoBar, "ContentRoot").Background)).IsEqualTo(FindColor(infoBar, backgroundKey));
+            await Assert.That(ThemeColors.GetColor(standardIcon.Foreground)).IsEqualTo(FindColor(infoBar, iconKey));
+            await Assert.That(ThemeColors.GetColor(FindPart<Border>(infoBar, "ContentRoot").Background)).IsEqualTo(FindColor(infoBar, backgroundKey));
         }
     }
 
@@ -61,7 +61,7 @@ public sealed class InfoBarTests
     public async Task Severity_EachVariant_DrawsTheTitleAndTheMessageAboveTheTextContrast(string variantName, InfoBarSeverity severity)
     {
         // Arrange
-        using var colors = ThemeColors.Open(variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light);
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var infoBar = CreateOpenInfoBar();
         infoBar.Severity = severity;
 
@@ -486,16 +486,9 @@ public sealed class InfoBarTests
         return actionButton.GetVisualDescendants().OfType<TextBlock>().Single().TranslatePoint(new Point(0, 0), infoBar)!.Value;
     }
 
-    private static Color? ColorOf(IBrush? brush)
+    private static Color FindColor(InfoBar infoBar, string resourceKey)
     {
-        return (brush as ISolidColorBrush)?.Color;
-    }
-
-    private static Color? FindColor(InfoBar infoBar, string resourceKey)
-    {
-        infoBar.TryFindResource(resourceKey, infoBar.ActualThemeVariant, out var brush);
-
-        return ColorOf(brush as IBrush);
+        return ThemeColors.GetColor(infoBar.FindResource(infoBar.ActualThemeVariant, resourceKey) as IBrush);
     }
 
     private sealed class RecordingCommand : ICommand

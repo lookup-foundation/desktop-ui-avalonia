@@ -4,10 +4,10 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Markup.Xaml.MarkupExtensions;
-using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using LookupFoundation.UI.Avalonia.Tests.Theme;
 using TUnit.Core.Executors;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
@@ -140,7 +140,7 @@ public sealed class FocusFrameTests
         var content = host ?? control;
         content.Margin = new Thickness(Outside);
         using var window = ControlWindow.Show(content);
-        window.Window.RequestedThemeVariant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        window.Window.RequestedThemeVariant = ThemeVariant.Parse(variantName);
         window.Window[!TemplatedControl.BackgroundProperty] = new DynamicResourceExtension("SolidBackgroundFillColorBaseBrush");
 
         // No time passes in the test: the fade to the color of a state never ends
@@ -154,9 +154,9 @@ public sealed class FocusFrameTests
 
         // The message of an error is a part of the control below its box
         var box = control.GetVisualDescendants().OfType<Border>().FirstOrDefault(part => part.Name is "Background" or "PART_BorderElement") ?? (Visual)control;
-        var bounds = new Rect(box.Bounds.Size).TransformToAABB(box.TransformToVisual(window.Window)!.Value);
+        var bounds = box.GetBoundsIn(window.Window);
         var (left, top, right, bottom) = ((int)bounds.Left, (int)bounds.Top, (int)bounds.Right - 1, (int)bounds.Bottom - 1);
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
         var steps = Enumerable.Range(-Outside, Outside + inside).ToArray();
 
         return $"""
@@ -166,9 +166,9 @@ public sealed class FocusFrameTests
                 Bottom {Read(step => ((left + right) / 2, bottom - step))}
                 """;
 
-        string Read(Func<int, (int X, int Y)> locate)
+        string Read(Func<int, (int Column, int Row)> locate)
         {
-            return string.Join(' ', steps.Select(locate).Select(point => point.Y * stride + point.X * 4).Select(offset => Color.FromRgb(pixels[offset + 2], pixels[offset + 1], pixels[offset])));
+            return string.Join(' ', steps.Select(locate).Select(pixel => frame.GetPixel(pixel.Column, pixel.Row)));
         }
     }
 

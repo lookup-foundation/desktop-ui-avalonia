@@ -10,8 +10,8 @@ using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Icons;
+using LookupFoundation.UI.Avalonia.Tests.Theme;
 using LookupFoundation.UI.Avalonia.Theme;
-using TreeDataGridCore;
 using TUnit.Assertions.Enums;
 using TUnit.Core.Executors;
 
@@ -99,7 +99,7 @@ public sealed class TreeDataGridThemeTests
     public async Task Row_PointerOverSelectedAndDisabled_TakesTheBrushesOfATreeViewItem(string variantName)
     {
         // Arrange
-        var variant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        var variant = ThemeVariant.Parse(variantName);
         using var window = TreeDataGridWindow.Show([new TreeItem("Ada"), new TreeItem("Grace")], variant: variant);
         var row = window.FindRow(0);
         var indicator = row.GetVisualDescendants().OfType<Rectangle>().Single(rectangle => rectangle.Name == "SelectionIndicator");
@@ -108,28 +108,28 @@ public sealed class TreeDataGridThemeTests
         using (Assert.Multiple())
         {
             window.Hover(row);
-            await Assert.That(ReadColor(row.Background)).IsEqualTo(FindColor("TreeViewItemBackgroundPointerOver"));
+            await Assert.That(ThemeColors.GetColor(row.Background)).IsEqualTo(FindColor("TreeViewItemBackgroundPointerOver"));
             await Assert.That(indicator.IsVisible).IsFalse();
 
             window.Click(row);
-            await Assert.That(ReadColor(row.Background)).IsEqualTo(FindColor("TreeViewItemBackgroundSelectedPointerOver"));
+            await Assert.That(ThemeColors.GetColor(row.Background)).IsEqualTo(FindColor("TreeViewItemBackgroundSelectedPointerOver"));
             await Assert.That(indicator.IsVisible).IsTrue();
 
             window.Hover(window.FindRow(1));
-            await Assert.That(ReadColor(row.Background)).IsEqualTo(FindColor("TreeViewItemBackgroundSelected"));
+            await Assert.That(ThemeColors.GetColor(row.Background)).IsEqualTo(FindColor("TreeViewItemBackgroundSelected"));
 
             window.Grid.IsEnabled = false;
             Dispatcher.UIThread.RunJobs();
-            await Assert.That(ReadColor(row.Background)).IsEqualTo(FindColor("TreeViewItemBackgroundSelectedDisabled"));
-            await Assert.That(ReadColor(row.Foreground)).IsEqualTo(FindColor("TreeViewItemForegroundSelectedDisabled"));
-            await Assert.That(ReadColor(indicator.Fill)).IsEqualTo(FindColor("TabularSurfaceSelectionIndicatorFillDisabled"));
+            await Assert.That(ThemeColors.GetColor(row.Background)).IsEqualTo(FindColor("TreeViewItemBackgroundSelectedDisabled"));
+            await Assert.That(ThemeColors.GetColor(row.Foreground)).IsEqualTo(FindColor("TreeViewItemForegroundSelectedDisabled"));
+            await Assert.That(ThemeColors.GetColor(indicator.Fill)).IsEqualTo(FindColor("TabularSurfaceSelectionIndicatorFillDisabled"));
         }
 
         return;
 
         Color FindColor(string key)
         {
-            return ReadColor((IBrush)window.Grid.FindResource(variant, key)!);
+            return ThemeColors.GetColor((IBrush)window.Grid.FindResource(variant, key)!);
         }
     }
 
@@ -279,10 +279,5 @@ public sealed class TreeDataGridThemeTests
     private static int CountFocusAdorners(TreeDataGridWindow window)
     {
         return AdornerLayer.GetAdornerLayer(window.Grid)!.Children.Count(adorner => adorner.IsVisible);
-    }
-
-    private static Color ReadColor(IBrush? brush)
-    {
-        return ((ISolidColorBrush)brush!).Color;
     }
 }

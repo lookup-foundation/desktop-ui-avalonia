@@ -3,7 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
-using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Threading;
@@ -33,6 +32,8 @@ public sealed class RenderScalingTests
     /// </summary>
     private const double ArithmeticTolerance = 1e-9;
 
+    private const double WindowWidth = 800;
+
     [Test]
     [Arguments(1.5)]
     [Arguments(2d)]
@@ -55,7 +56,7 @@ public sealed class RenderScalingTests
         }
 
         // Act
-        using var window = ShowScaled(grid, scaling);
+        using var window = ControlWindow.Show(grid, WindowWidth, scaling: scaling);
 
         // Assert
         var devicePixel = 1 / scaling + ArithmeticTolerance;
@@ -86,7 +87,7 @@ public sealed class RenderScalingTests
         };
 
         // Act
-        using var window = ShowScaled(panel, scaling);
+        using var window = ControlWindow.Show(panel, WindowWidth, scaling: scaling);
 
         // Assert
         var devicePixel = 1 / scaling + ArithmeticTolerance;
@@ -123,7 +124,7 @@ public sealed class RenderScalingTests
         };
 
         // Act
-        using var window = ShowScaled(panel, scaling);
+        using var window = ControlWindow.Show(panel, WindowWidth, scaling: scaling);
 
         // Assert
         var devicePixel = 1 / scaling + ArithmeticTolerance;
@@ -149,7 +150,7 @@ public sealed class RenderScalingTests
         panel.Children.AddRange(neededWidths.Select(width => new Border { Child = new Border { Width = width / scaling } }));
 
         // Act
-        using var window = ShowScaled(panel, scaling);
+        using var window = ControlWindow.Show(panel, WindowWidth, scaling: scaling);
 
         // Assert
         await Assert.That(panel.Children.Select(child => (int)Math.Round(child.Bounds.Width * scaling))).IsEquivalentTo(expectedWidths, CollectionOrdering.Matching);
@@ -176,7 +177,7 @@ public sealed class RenderScalingTests
         panel.Children.Insert(index: 1, new MeasuredChild(200) { IsVisible = false });
 
         var host = new Border { Child = panel };
-        using var window = ShowScaled(host, scaling);
+        using var window = ControlWindow.Show(host, WindowWidth, scaling: scaling);
 
         // Act
         var layouts = Enumerable.Range(start: 20, count: 280).Select(step => step * 1.1).SelectMany(ArrangeChildren).ToArray();
@@ -213,7 +214,7 @@ public sealed class RenderScalingTests
         var panel = new EqualPanel { Orientation = orientation, Spacing = spacing };
         panel.Children.AddRange(neededLengths.Take(childCount).Select(length => new Border { Child = new Border { Width = length, Height = length } }));
 
-        using var window = ShowScaled(panel, scaling);
+        using var window = ControlWindow.Show(panel, WindowWidth, scaling: scaling);
         var panelLengths = Enumerable.Range((int)(100 * scaling), (int)(500 * scaling)).ToArray();
 
         // Act
@@ -280,7 +281,7 @@ public sealed class RenderScalingTests
             Content = itemsControl
         };
 
-        using var window = ShowScaled(scrollViewer, scaling);
+        using var window = ControlWindow.Show(scrollViewer, WindowWidth, scaling: scaling);
         var itemsPerRow = panel.Children.Count(child => child is { IsVisible: true, Bounds.Y: 0 });
         var rowHeight = panel.Children[0].Bounds.Height;
 
@@ -324,7 +325,7 @@ public sealed class RenderScalingTests
         }
 
         // Act
-        using var window = ShowScaled(scaledTextBox, scaling);
+        using var window = ControlWindow.Show(scaledTextBox, WindowWidth, scaling: scaling);
 
         // Assert
         var icon = scaledTextBox.GetVisualDescendants().OfType<SymbolIcon>().FirstOrDefault();
@@ -333,7 +334,7 @@ public sealed class RenderScalingTests
             await Assert.That(scaledTextBox.Bounds.Height).IsEqualTo(unscaledHeight).Within(1 / scaling + ArithmeticTolerance);
             if (icon is not null)
             {
-                await Assert.That(VerticalCenterIn(icon, scaledTextBox)).IsEqualTo(scaledTextBox.Bounds.Height / 2).Within(1 / scaling + ArithmeticTolerance);
+                await Assert.That(icon.GetBoundsIn(scaledTextBox).Center.Y).IsEqualTo(scaledTextBox.Bounds.Height / 2).Within(1 / scaling + ArithmeticTolerance);
             }
         }
     }
@@ -354,7 +355,7 @@ public sealed class RenderScalingTests
         var textBox = CreateTextBox("clearButton", hasIcon: true);
 
         theme.DensityStyle = density;
-        using var window = ShowScaled(textBox, scaling);
+        using var window = ControlWindow.Show(textBox, WindowWidth, scaling: scaling);
 
         // Act
         textBox.Focus();
@@ -367,8 +368,8 @@ public sealed class RenderScalingTests
         using (Assert.Multiple())
         {
             await Assert.That(textBox.Bounds.Height).IsEqualTo(expectedHeight).Within(devicePixel);
-            await Assert.That(VerticalCenterIn(symbol, textBox)).IsEqualTo(expectedHeight / 2).Within(devicePixel);
-            await Assert.That(VerticalCenterIn(button, textBox)).IsEqualTo(expectedHeight / 2).Within(devicePixel);
+            await Assert.That(symbol.GetBoundsIn(textBox).Center.Y).IsEqualTo(expectedHeight / 2).Within(devicePixel);
+            await Assert.That(button.GetBoundsIn(textBox).Center.Y).IsEqualTo(expectedHeight / 2).Within(devicePixel);
         }
     }
 
@@ -384,7 +385,7 @@ public sealed class RenderScalingTests
         segmented.SelectedIndex = 1;
 
         // Act
-        using var window = ShowScaled(segmented, scaling);
+        using var window = ControlWindow.Show(segmented, WindowWidth, scaling: scaling);
 
         // Assert
         var devicePixel = 1 / scaling + ArithmeticTolerance;
@@ -408,7 +409,7 @@ public sealed class RenderScalingTests
             segmented.Items.Add(new SegmentedItem { Content = text, Icon = hasIcons ? new SymbolIcon { Symbol = Symbol.Folder } : null });
         }
 
-        using var window = ShowScaled(segmented, scaling);
+        using var window = ControlWindow.Show(segmented, WindowWidth, scaling: scaling);
         var textBlocks = texts.Take(segmentCount).Select(text => segmented.GetVisualDescendants().OfType<TextBlock>().Single(textBlock => textBlock.Text == text)).ToArray();
 
         var textWidths = textBlocks.Select(textBlock => textBlock.Bounds.Width).ToArray();
@@ -461,7 +462,7 @@ public sealed class RenderScalingTests
         };
 
         // Act
-        using var window = ShowScaled(segmented, scaling);
+        using var window = ControlWindow.Show(segmented, WindowWidth, scaling: scaling);
 
         // Assert
         // The width of a text and its position each round to a device pixel
@@ -489,7 +490,7 @@ public sealed class RenderScalingTests
     {
         // Arrange
         var segmented = CreateSegmented();
-        using var window = ShowScaled(segmented, scaling);
+        using var window = ControlWindow.Show(segmented, WindowWidth, scaling: scaling);
         var segment = (SegmentedItem)segmented.ContainerFromIndex(0)!;
         var previousWidth = segment.Bounds.Width;
 
@@ -514,7 +515,7 @@ public sealed class RenderScalingTests
         var theme = ThemeLookup.FindTheme(Application.Current!);
         var segmented = CreateSegmented();
         var button = new Button { Content = "Refresh" };
-        using var window = ShowScaled(new StackPanel { Orientation = Orientation.Horizontal, Children = { segmented, button } }, scaling);
+        using var window = ControlWindow.Show(new StackPanel { Orientation = Orientation.Horizontal, Children = { segmented, button } }, WindowWidth, scaling: scaling);
 
         // Act
         var normalHeights = (Segmented: segmented.Bounds.Height, Button: button.Bounds.Height);
@@ -541,7 +542,7 @@ public sealed class RenderScalingTests
         var segmented = CreateSegmented();
         var disabledSegment = (SegmentedItem)segmented.Items[2]!;
         disabledSegment.IsEnabled = false;
-        using var window = ShowScaled(segmented, scaling);
+        using var window = ControlWindow.Show(segmented, WindowWidth, scaling: scaling);
 
         // Act
         var initialIndex = segmented.SelectedIndex;
@@ -574,7 +575,7 @@ public sealed class RenderScalingTests
         var group = new SettingsGroup { Width = 501, Items = { new SettingsCard { Header = "Always on top" }, expander, new SettingsCard { Header = "Remember the size" } } };
 
         // Act
-        using var window = ShowScaled(group, scaling);
+        using var window = ControlWindow.Show(group, WindowWidth, scaling: scaling);
 
         // Assert
         var containers = group.GetRealizedContainers().ToList();
@@ -585,15 +586,6 @@ public sealed class RenderScalingTests
             await Assert.That(lineHeights).All().Satisfy(height => height.IsGreaterThanOrEqualTo(1 - ArithmeticTolerance));
             await Assert.That(lineHeights.Select(height => height - Math.Round(height))).All().Satisfy(fraction => fraction.IsEqualTo(0d).Within(ArithmeticTolerance));
         }
-    }
-
-    private static ControlWindow ShowScaled(Control content, double scaling)
-    {
-        var window = ControlWindow.Show(content, width: 800);
-        window.Window.SetRenderScaling(scaling);
-        Dispatcher.UIThread.RunJobs();
-
-        return window;
     }
 
     private static Segmented CreateSegmented()
@@ -631,10 +623,5 @@ public sealed class RenderScalingTests
 
         textBox.Classes.AddRange(classes.Split(' ', StringSplitOptions.RemoveEmptyEntries));
         return textBox;
-    }
-
-    private static double VerticalCenterIn(Visual visual, Visual ancestor)
-    {
-        return visual.TranslatePoint(new Point(x: 0, visual.Bounds.Height / 2), ancestor)!.Value.Y;
     }
 }

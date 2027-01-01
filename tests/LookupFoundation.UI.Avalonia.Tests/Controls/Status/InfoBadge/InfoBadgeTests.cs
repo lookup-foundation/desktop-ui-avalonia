@@ -322,13 +322,13 @@ public sealed class InfoBadgeTests
 
         // Act
         using var window = ControlWindow.Show(badge);
-        window.Window.RequestedThemeVariant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        window.Window.RequestedThemeVariant = ThemeVariant.Parse(variantName);
         badge.Theme = (ControlTheme)window.Window.FindResource(themeKey)!;
         Dispatcher.UIThread.RunJobs();
 
         // Assert
         var criticalFill = (ISolidColorBrush)window.Window.FindResource(window.Window.ActualThemeVariant, "SystemFillColorCriticalBrush")!;
-        await Assert.That(((ISolidColorBrush)badge.Background!).Color).IsEqualTo(criticalFill.Color);
+        await Assert.That(ThemeColors.GetColor(badge.Background)).IsEqualTo(criticalFill.Color);
     }
 
     /// <summary>
@@ -340,26 +340,24 @@ public sealed class InfoBadgeTests
         using var window = ControlWindow.Show(scaled);
         window.Window.Background = Brushes.Black;
         Dispatcher.UIThread.RunJobs();
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
 
         var badgeWidth = (int)(badge.Bounds.Width * InkScale);
         var badgeHeight = (int)(badge.Bounds.Height * InkScale);
         var columns = Enumerable.Range(start: 0, badgeWidth)
-            .Where(column => Enumerable.Range(start: 0, badgeHeight).Any(row => IsWhite(pixels, stride, column, row)))
+            .Where(column => Enumerable.Range(start: 0, badgeHeight).Any(row => IsWhite(frame.GetPixel(column, row))))
             .ToArray();
 
         var rows = Enumerable.Range(start: 0, badgeHeight)
-            .Where(row => Enumerable.Range(start: 0, badgeWidth).Any(column => IsWhite(pixels, stride, column, row)))
+            .Where(row => Enumerable.Range(start: 0, badgeWidth).Any(column => IsWhite(frame.GetPixel(column, row))))
             .ToArray();
 
         return (columns, rows);
     }
 
-    private static bool IsWhite(byte[] pixels, int stride, int column, int row)
+    private static bool IsWhite(Color color)
     {
-        var offset = row * stride + column * 4;
-
-        return pixels[offset] > 200 && pixels[offset + 1] > 200 && pixels[offset + 2] > 200;
+        return color is { R: > 200, G: > 200, B: > 200 };
     }
 
     private static TextBlock FindValueText(InfoBadge badge)

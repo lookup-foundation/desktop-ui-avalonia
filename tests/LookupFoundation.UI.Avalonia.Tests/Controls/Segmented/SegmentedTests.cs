@@ -254,7 +254,7 @@ public sealed class SegmentedTests
         segmented.SelectedIndex = 2;
         using var window = ControlWindow.Show(segmented);
         var segment = segmented.ContainerFromIndex(2)!;
-        var center = segment.TranslatePoint(new Point(segment.Bounds.Width / 2, segment.Bounds.Height / 2), window.Window)!.Value;
+        var center = segment.GetBoundsIn(window.Window).Center;
 
         // Act
         window.Window.MouseDown(center, MouseButton.Left, RawInputModifiers.Control);
@@ -669,7 +669,7 @@ public sealed class SegmentedTests
     public async Task Appearance_SegmentState_PaintsTheFillAndTheRegularLabelOfTheDesign(string variantName, string state, string? fillKey, string labelKey)
     {
         // Arrange
-        var variant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        var variant = ThemeVariant.Parse(variantName);
         using var colors = ThemeColors.Open(variant);
         var segmented = CreateSegmented();
 
@@ -684,7 +684,7 @@ public sealed class SegmentedTests
         using (Assert.Multiple())
         {
             await Assert.That(IsClose(shown.Fill, expectedFill)).IsTrue().Because($"the segment paints {expectedFill} over the fill of the control, not {shown.Fill}");
-            await Assert.That(((ISolidColorBrush)label.Foreground!).Color).IsEqualTo(colors.Resolve(labelKey).Color);
+            await Assert.That(ThemeColors.GetColor(label.Foreground)).IsEqualTo(colors.Resolve(labelKey).Color);
             await Assert.That(label.FontWeight).IsEqualTo(FontWeight.Normal);
         }
     }
@@ -695,7 +695,7 @@ public sealed class SegmentedTests
     public async Task Appearance_SelectedAndHoveredSegments_DrawsTheSelectedFillWithTheHigherContrast(string variantName)
     {
         // Arrange
-        var variant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        var variant = ThemeVariant.Parse(variantName);
         using var colors = ThemeColors.Open(variant);
         var segmented = CreateSegmented();
         using var window = ControlWindow.Show(segmented);
@@ -712,12 +712,12 @@ public sealed class SegmentedTests
         // Act
         ((IPseudoClasses)hovered.Classes).Add(":pointerover");
         Dispatcher.UIThread.RunJobs();
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
 
         // Assert
         var track = colors.Paint("SegmentedBackground", Colors.White);
-        var selectedContrast = ThemeColors.ContrastRatio(ReadFill(window, pixels, stride, selected), track);
-        var hoveredContrast = ThemeColors.ContrastRatio(ReadFill(window, pixels, stride, hovered), track);
+        var selectedContrast = ThemeColors.ContrastRatio(ReadFill(window, frame, selected), track);
+        var hoveredContrast = ThemeColors.ContrastRatio(ReadFill(window, frame, hovered), track);
         await Assert.That(selectedContrast).IsGreaterThan(hoveredContrast).Because("a hovered segment that stands out more from the track than the selected one looks selected");
     }
 
@@ -736,7 +736,7 @@ public sealed class SegmentedTests
         var segment = segmented.ContainerFromIndex(1)!;
         var adorner = AdornerLayer.GetAdornerLayer(segment)!.Children.Single(child => AdornerLayer.GetAdornedElement(child) == segment);
         var ring = adorner.GetSelfAndVisualDescendants().OfType<Border>().First();
-        var ringBounds = new Rect(ring.TranslatePoint(point: default, segmented)!.Value, ring.Bounds.Size);
+        var ringBounds = ring.GetBoundsIn(segmented);
         await Assert.That(new Rect(segmented.Bounds.Size).Contains(ringBounds)).IsTrue().Because($"the ring at {ringBounds} covers no control next to this one");
     }
 
@@ -776,13 +776,13 @@ public sealed class SegmentedTests
 
         // Act
         using var window = ControlWindow.Show(segmented);
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
 
         // Assert
         var size = segmented.Bounds.Size;
         const int aboveText = 5;
-        var rightSegment = ReadColor(pixels, stride, (int)(size.Width * 5 / 6), aboveText);
-        var leftSegment = ReadColor(pixels, stride, (int)(size.Width / 6), aboveText);
+        var rightSegment = frame.GetPixel((int)(size.Width * 5 / 6), aboveText);
+        var leftSegment = frame.GetPixel((int)(size.Width / 6), aboveText);
         await Assert.That(rightSegment.B).IsGreaterThan(leftSegment.B).Because("the first segment of a right-to-left control is at the right, over the white selected fill");
     }
 
@@ -997,8 +997,8 @@ public sealed class SegmentedTests
         var standaloneFill = FindStateFill(standalone);
         using (Assert.Multiple())
         {
-            await Assert.That(((ISolidColorBrush)hostedFill.Background!).Color.A).IsEqualTo((byte)0);
-            await Assert.That(((ISolidColorBrush)standaloneFill.Background!).Color.A).IsGreaterThan((byte)0);
+            await Assert.That(ThemeColors.GetColor(hostedFill.Background).A).IsEqualTo((byte)0);
+            await Assert.That(ThemeColors.GetColor(standaloneFill.Background).A).IsGreaterThan((byte)0);
         }
     }
 
@@ -1036,8 +1036,8 @@ public sealed class SegmentedTests
         using var window = ControlWindow.Show(segmented);
 
         // Assert
-        var icon = BoundsInSegment(FindIconBox(segment), segment);
-        var label = BoundsInSegment(FindLabel(segment), segment);
+        var icon = FindIconBox(segment).GetBoundsIn(segment);
+        var label = FindLabel(segment).GetBoundsIn(segment);
         using (Assert.Multiple())
         {
             await Assert.That(segment.Classes).Contains(":icon-left");
@@ -1058,8 +1058,8 @@ public sealed class SegmentedTests
         using var window = ControlWindow.Show(segmented);
 
         // Assert
-        var icon = BoundsInSegment(FindIconBox(segment), segment);
-        var label = BoundsInSegment(FindLabel(segment), segment);
+        var icon = FindIconBox(segment).GetBoundsIn(segment);
+        var label = FindLabel(segment).GetBoundsIn(segment);
         using (Assert.Multiple())
         {
             await Assert.That(segment.Classes).Contains(":icon-top");
@@ -1080,8 +1080,8 @@ public sealed class SegmentedTests
 
         // Assert
         var text = segment.GetVisualDescendants().OfType<TextBlock>().Single(textBlock => textBlock.Text == "Last seven days");
-        var icon = BoundsInSegment(FindIconBox(segment), segment);
-        var label = BoundsInSegment(text, segment);
+        var icon = FindIconBox(segment).GetBoundsIn(segment);
+        var label = text.GetBoundsIn(segment);
         using (Assert.Multiple())
         {
             await Assert.That(text.TextLayout.TextLines.Count).IsEqualTo(1);
@@ -1145,9 +1145,8 @@ public sealed class SegmentedTests
         }
 
         Dispatcher.UIThread.RunJobs();
-        var (pixels, stride) = window.Capture();
 
-        return (window, segment, ReadFill(window, pixels, stride, segment));
+        return (window, segment, ReadFill(window, window.Capture(), segment));
     }
 
     private static Viewbox FindIconBox(SegmentedItem segment)
@@ -1155,26 +1154,12 @@ public sealed class SegmentedTests
         return segment.GetVisualDescendants().OfType<Viewbox>().Single(box => box.Name == "PART_IconBox");
     }
 
-    private static Rect BoundsInSegment(Visual visual, SegmentedItem segment)
-    {
-        return new Rect(visual.TranslatePoint(point: default, segment)!.Value, visual.Bounds.Size);
-    }
-
-    private static Color ReadColor(byte[] pixels, int stride, int column, int row)
-    {
-        var offset = row * stride + column * 4;
-
-        return Color.FromRgb(pixels[offset + 2], pixels[offset + 1], pixels[offset]);
-    }
-
     /// <summary>
     ///     Reads the rendered fill of a segment at the middle of its width, between its top edge and its label.
     /// </summary>
-    private static Color ReadFill(ControlWindow window, byte[] pixels, int stride, SegmentedItem segment)
+    private static Color ReadFill(ControlWindow window, RenderedFrame frame, SegmentedItem segment)
     {
-        var aboveLabel = segment.TranslatePoint(new Point(segment.Bounds.Width / 2, y: 3), window.Window)!.Value;
-
-        return ReadColor(pixels, stride, (int)aboveLabel.X, (int)aboveLabel.Y);
+        return frame.GetPixel(segment.TranslatePoint(new Point(segment.Bounds.Width / 2, y: 3), window.Window)!.Value);
     }
 
     /// <summary>

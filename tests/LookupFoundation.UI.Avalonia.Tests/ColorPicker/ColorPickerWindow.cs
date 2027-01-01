@@ -131,19 +131,11 @@ internal sealed class ColorPickerWindow : IDisposable
     /// <param name="part">The part to read.</param>
     /// <param name="points">The distances from the left and the top edge as fractions of the width and the height.</param>
     /// <returns>The colors in the order of the points.</returns>
-    public Color[] ReadColors(Control part, params ReadOnlySpan<Point> points)
+    public Color[] ReadColors(Control part, params IEnumerable<Point> points)
     {
-        var (pixels, stride) = _window.Capture();
-        var colors = new Color[points.Length];
+        var frame = _window.Capture();
 
-        for (var index = 0; index < points.Length; index++)
-        {
-            var point = FindPoint(part, points[index].X, points[index].Y);
-            var offset = (int)point.Y * stride + (int)point.X * 4;
-            colors[index] = Color.FromRgb(pixels[offset + 2], pixels[offset + 1], pixels[offset]);
-        }
-
-        return colors;
+        return points.Select(point => frame.GetPixel(FindPoint(part, point.X, point.Y))).ToArray();
     }
 
     private Point FindPoint(Control part, double horizontal, double vertical)

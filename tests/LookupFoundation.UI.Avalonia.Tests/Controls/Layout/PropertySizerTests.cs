@@ -71,7 +71,7 @@ public sealed class PropertySizerTests
         // Arrange
         var (content, pane, sizer) = CreatePane(Orientation.Vertical);
         using var window = ControlWindow.Show(content);
-        var start = Center(window.Window, sizer);
+        var start = sizer.GetBoundsIn(window.Window).Center;
 
         // Act
         window.Window.MouseDown(start, MouseButton.Left);
@@ -94,7 +94,7 @@ public sealed class PropertySizerTests
         sizer.Minimum = 100;
         sizer.Maximum = 150;
         using var window = ControlWindow.Show(content, width: 600);
-        var start = Center(window.Window, sizer);
+        var start = sizer.GetBoundsIn(window.Window).Center;
 
         // Act
         window.Window.MouseDown(start, MouseButton.Left);
@@ -139,7 +139,7 @@ public sealed class PropertySizerTests
         Drag(window, sizer, new Vector(30, 0));
 
         // Act
-        window.Window.MouseMove(Center(window.Window, sizer) + new Vector(2, 0));
+        window.Window.MouseMove(sizer.GetBoundsIn(window.Window).Center + new Vector(2, 0));
         Dispatcher.UIThread.RunJobs();
 
         // Assert
@@ -214,7 +214,7 @@ public sealed class PropertySizerTests
             }
         };
         using var window = ControlWindow.Show(content);
-        var start = Center(window.Window, sizer);
+        var start = sizer.GetBoundsIn(window.Window).Center;
 
         // Act
         window.Window.MouseDown(start, MouseButton.Left);
@@ -306,7 +306,7 @@ public sealed class PropertySizerTests
         // Arrange
         var (content, pane, sizer) = CreatePane(Orientation.Vertical);
         using var window = ControlWindow.Show(content);
-        var start = Center(window.Window, sizer);
+        var start = sizer.GetBoundsIn(window.Window).Center;
         window.Window.MouseDown(start, MouseButton.Left);
         window.Window.MouseMove(start + new Vector(30, 0));
 
@@ -323,26 +323,26 @@ public sealed class PropertySizerTests
     public async Task PointerOver_BesideAGridSplitter_HasTheSameFill(string variantName)
     {
         // Arrange
-        using var colors = ThemeColors.Open(variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light);
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var sizer = new PropertySizer { Height = 40 };
         var splitter = new GridSplitter { Height = 40 };
         colors.Show(new StackPanel { Orientation = Orientation.Horizontal, Children = { sizer, splitter } });
         var window = (Window)TopLevel.GetTopLevel(sizer)!;
 
         // Act
-        window.MouseMove(Center(window, sizer));
+        window.MouseMove(sizer.GetBoundsIn(window).Center);
         Dispatcher.UIThread.RunJobs();
-        var fill = ReadColor(sizer.Background);
+        var fill = ThemeColors.GetColor(sizer.Background);
 
-        window.MouseMove(Center(window, splitter));
+        window.MouseMove(splitter.GetBoundsIn(window).Center);
         Dispatcher.UIThread.RunJobs();
-        var splitterFill = ReadColor(splitter.Background);
+        var splitterFill = ThemeColors.GetColor(splitter.Background);
 
         // Assert
         using (Assert.Multiple())
         {
             await Assert.That(fill).IsEqualTo(splitterFill);
-            await Assert.That(fill).IsNotEqualTo(ReadColor(sizer.Background));
+            await Assert.That(fill).IsNotEqualTo(ThemeColors.GetColor(sizer.Background));
             await Assert.That(sizer.Bounds.Width).IsEqualTo(splitter.Bounds.Width);
         }
     }
@@ -357,11 +357,11 @@ public sealed class PropertySizerTests
         using var window = ControlWindow.Show(new StackPanel { Orientation = Orientation.Horizontal, Children = { sizer, splitter } });
 
         // Act
-        window.Window.MouseMove(Center(window.Window, sizer));
+        window.Window.MouseMove(sizer.GetBoundsIn(window.Window).Center);
         Dispatcher.UIThread.RunJobs();
         var fill = sizer.Background;
 
-        window.Window.MouseMove(Center(window.Window, splitter));
+        window.Window.MouseMove(splitter.GetBoundsIn(window.Window).Center);
         Dispatcher.UIThread.RunJobs();
         var splitterFill = splitter.Background;
 
@@ -413,20 +413,10 @@ public sealed class PropertySizerTests
 
     private static void Drag(ControlWindow window, PropertySizer sizer, Vector movement)
     {
-        var start = Center(window.Window, sizer);
+        var start = sizer.GetBoundsIn(window.Window).Center;
         window.Window.MouseDown(start, MouseButton.Left);
         window.Window.MouseMove(start + movement);
         window.Window.MouseUp(start + movement, MouseButton.Left);
         Dispatcher.UIThread.RunJobs();
-    }
-
-    private static Point Center(Window window, Control control)
-    {
-        return control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), window)!.Value;
-    }
-
-    private static Color ReadColor(IBrush? brush)
-    {
-        return brush is ISolidColorBrush solid ? solid.Color : throw new InvalidOperationException($"The splitter paints {brush?.GetType().Name ?? "no brush"} in place of a solid color brush.");
     }
 }

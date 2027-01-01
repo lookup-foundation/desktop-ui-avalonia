@@ -38,7 +38,7 @@ public sealed class WindowThemeTests
         ReportTransparencyLevel(window, effect);
 
         // Assert
-        await Assert.That(ReadColor(window)).IsEqualTo(Transparent);
+        await Assert.That(window.Capture().GetPixel(column: 0, row: 0)).IsEqualTo(Transparent);
     }
 
     [Test]
@@ -47,7 +47,7 @@ public sealed class WindowThemeTests
     {
         // Arrange
         using var window = ShowWindow();
-        var color = ReadColor(window);
+        var color = window.Capture().GetPixel(column: 0, row: 0);
         ReportTransparencyLevel(window, WindowTransparencyLevel.Mica);
 
         // Act
@@ -56,7 +56,7 @@ public sealed class WindowThemeTests
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(ReadColor(window)).IsEqualTo(color);
+            await Assert.That(window.Capture().GetPixel(column: 0, row: 0)).IsEqualTo(color);
             await Assert.That(color.A).IsEqualTo(byte.MaxValue);
         }
     }
@@ -71,7 +71,7 @@ public sealed class WindowThemeTests
             Setters = { new Setter(TemplatedControl.BackgroundProperty, Brushes.Red) }
         });
         Dispatcher.UIThread.RunJobs();
-        var color = ReadColor(window);
+        var color = window.Capture().GetPixel(column: 0, row: 0);
 
         // Act
         ReportTransparencyLevel(window, WindowTransparencyLevel.Mica);
@@ -80,7 +80,7 @@ public sealed class WindowThemeTests
         using (Assert.Multiple())
         {
             await Assert.That(color).IsEqualTo(Colors.Red);
-            await Assert.That(ReadColor(window)).IsEqualTo(Transparent);
+            await Assert.That(window.Capture().GetPixel(column: 0, row: 0)).IsEqualTo(Transparent);
         }
     }
 
@@ -95,7 +95,7 @@ public sealed class WindowThemeTests
         ReportTransparencyLevel(window, WindowTransparencyLevel.Mica);
 
         // Assert
-        await Assert.That(ReadColor(window)).IsEqualTo(Colors.Red);
+        await Assert.That(window.Capture().GetPixel(column: 0, row: 0)).IsEqualTo(Colors.Red);
     }
 
     [Test]
@@ -110,7 +110,7 @@ public sealed class WindowThemeTests
         ReportTransparencyLevel(window, WindowTransparencyLevel.Transparent);
 
         // Assert
-        await Assert.That(ReadColor(window)).IsEqualTo(Transparent);
+        await Assert.That(window.Capture().GetPixel(column: 0, row: 0)).IsEqualTo(Transparent);
     }
 
     private static ControlWindow ShowWindow()
@@ -120,13 +120,6 @@ public sealed class WindowThemeTests
         Dispatcher.UIThread.RunJobs();
 
         return window;
-    }
-
-    private static Color ReadColor(ControlWindow window)
-    {
-        var (pixels, _) = window.Capture();
-
-        return Color.FromArgb(pixels[3], pixels[2], pixels[1], pixels[0]);
     }
 
     /// <summary>

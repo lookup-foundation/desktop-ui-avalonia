@@ -273,10 +273,10 @@ public sealed class KeyValueListTests
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(new[] { loadedItem, loadingItem }.Select(static item => CreatePeer(FindKey(item)).IsContentElement())).ContainsOnly(static isContent => isContent);
-            await Assert.That(CreatePeer(FindValue(loadedItem)).IsContentElement()).IsTrue();
-            await Assert.That(CreatePeer(FindValue(loadedItem)).GetLabeledBy()).IsEqualTo(CreatePeer(FindKey(loadedItem)));
-            await Assert.That(CreatePeer(FindValue(loadingItem)).IsControlElement()).IsFalse();
+            await Assert.That(new[] { loadedItem, loadingItem }.Select(static item => ControlAutomationPeer.CreatePeerForElement(FindKey(item)).IsContentElement())).ContainsOnly(static isContent => isContent);
+            await Assert.That(ControlAutomationPeer.CreatePeerForElement(FindValue(loadedItem)).IsContentElement()).IsTrue();
+            await Assert.That(ControlAutomationPeer.CreatePeerForElement(FindValue(loadedItem)).GetLabeledBy()).IsEqualTo(ControlAutomationPeer.CreatePeerForElement(FindKey(loadedItem)));
+            await Assert.That(ControlAutomationPeer.CreatePeerForElement(FindValue(loadingItem)).IsControlElement()).IsFalse();
             await Assert.That(FindValue(loadingItem).Focusable).IsFalse();
         }
     }
@@ -307,11 +307,6 @@ public sealed class KeyValueListTests
         return item.GetVisualDescendants().OfType<SelectableTextBlock>().Single();
     }
 
-    private static AutomationPeer CreatePeer(Control control)
-    {
-        return ControlAutomationPeer.CreatePeerForElement(control);
-    }
-
     /// <summary>
     ///     Reads the bounds of a text relative to the list.
     /// </summary>
@@ -319,6 +314,6 @@ public sealed class KeyValueListTests
     {
         var text = find((KeyValueItem)list.ContainerFromIndex(index)!);
 
-        return new Rect(text.TranslatePoint(point: default, list)!.Value, text.Bounds.Size);
+        return text.GetBoundsIn(list);
     }
 }

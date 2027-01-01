@@ -101,7 +101,7 @@ public sealed class TabularSurfaceTests
             {
                 await Assert.That(header.FontWeight).IsEqualTo(FontWeight.SemiBold);
                 await Assert.That(header.FontSize).IsEqualTo(13d);
-                await Assert.That(((ISolidColorBrush)header.Foreground!).Color).IsEqualTo(secondaryText);
+                await Assert.That(ThemeColors.GetColor(header.Foreground)).IsEqualTo(secondaryText);
             }
         }
 
@@ -117,7 +117,7 @@ public sealed class TabularSurfaceTests
         var items = TabularFixtures.CreateItems();
         var tableView = TabularFixtures.CreateTableView(items);
         var dataGrid = TabularFixtures.CreateDataGrid(items);
-        var window = TabularFixtures.Show(new StackPanel { Children = { tableView, dataGrid } }, variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light);
+        var window = TabularFixtures.Show(new StackPanel { Children = { tableView, dataGrid } }, ThemeVariant.Parse(variantName));
 
         // Act
         tableView.SelectedIndex = 0;
@@ -132,10 +132,10 @@ public sealed class TabularSurfaceTests
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(((ISolidColorBrush)TabularFixtures.FindPart<Border>(tableRow, "RootBorder").Background!).Color).IsEqualTo(selectedFill);
-            await Assert.That(((ISolidColorBrush)TabularFixtures.FindPart<Rectangle>(gridRow, "BackgroundRectangle").Fill!).Color).IsEqualTo(selectedFill);
-            await Assert.That(((ISolidColorBrush)TabularFixtures.FindPart<Rectangle>(tableRow, "PART_SelectionIndicator").Fill!).Color).IsEqualTo(pill);
-            await Assert.That(((ISolidColorBrush)TabularFixtures.FindPart<Rectangle>(gridRow, "SelectionIndicator").Fill!).Color).IsEqualTo(pill);
+            await Assert.That(ThemeColors.GetColor(TabularFixtures.FindPart<Border>(tableRow, "RootBorder").Background)).IsEqualTo(selectedFill);
+            await Assert.That(ThemeColors.GetColor(TabularFixtures.FindPart<Rectangle>(gridRow, "BackgroundRectangle").Fill)).IsEqualTo(selectedFill);
+            await Assert.That(ThemeColors.GetColor(TabularFixtures.FindPart<Rectangle>(tableRow, "PART_SelectionIndicator").Fill)).IsEqualTo(pill);
+            await Assert.That(ThemeColors.GetColor(TabularFixtures.FindPart<Rectangle>(gridRow, "SelectionIndicator").Fill)).IsEqualTo(pill);
         }
 
         window.Close();

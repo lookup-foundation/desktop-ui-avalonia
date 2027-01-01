@@ -36,7 +36,7 @@ public sealed class AutoCompleteBoxThemeTests
 
         // Assert
         var fill = list.ContainerFromIndex(1)!.GetVisualDescendants().OfType<ContentPresenter>().First(presenter => presenter.Name == "PART_ContentPresenter");
-        var fillBounds = new Rect(fill.TranslatePoint(point: default, container)!.Value, fill.Bounds.Size);
+        var fillBounds = fill.GetBoundsIn(container);
         var innerBounds = new Rect(container.Bounds.Size).Deflate(container.BorderThickness);
         await Assert.That(innerBounds.Contains(fillBounds)).IsTrue();
     }

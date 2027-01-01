@@ -2,11 +2,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Models.TreeDataGrid;
 using Avalonia.Controls.Presentation;
-using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Headless;
 using Avalonia.Input;
-using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -50,7 +48,7 @@ public sealed class CellActionsClassTests
         using var window = Show(tableName, out var table, out _);
 
         // Act
-        window.Window.MouseMove(CenterOf(FindActions(table, rowIndex: 1), window.Window));
+        window.Window.MouseMove(FindActions(table, rowIndex: 1).GetBoundsIn(window.Window).Center);
         Dispatcher.UIThread.RunJobs();
         var shownRows = ReadShownRows(table);
         window.Window.MouseMove(OutsideTheTable);
@@ -84,7 +82,7 @@ public sealed class CellActionsClassTests
     {
         // Arrange
         using var window = Show(tableName, out var table, out var clicks);
-        var center = CenterOf(FindActions(table, rowIndex: 1), window.Window);
+        var center = FindActions(table, rowIndex: 1).GetBoundsIn(window.Window).Center;
 
         // Act
         using (var touch = window.Window.TouchBegin(center))
@@ -203,10 +201,5 @@ public sealed class CellActionsClassTests
     private static bool IsShown(StackPanel actions)
     {
         return actions.Opacity > 0;
-    }
-
-    private static Point CenterOf(Visual visual, Window window)
-    {
-        return visual.TranslatePoint(new Point(visual.Bounds.Width / 2, visual.Bounds.Height / 2), window)!.Value;
     }
 }

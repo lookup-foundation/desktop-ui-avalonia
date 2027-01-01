@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Styling;
 using LookupFoundation.UI.Avalonia.Tests.ColorPicker;
+using LookupFoundation.UI.Avalonia.Tests.Theme;
 using LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
 using TUnit.Core.Executors;
 
@@ -26,7 +27,7 @@ public sealed partial class ResourceKeyTests
             });
         }
 
-        var variant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        var variant = ThemeVariant.Parse(variantName);
         var markupFiles = FindFirstPartyMarkup();
         var definedKeys = markupFiles
             .SelectMany(file => DefinedKeyPattern().Matches(File.ReadAllText(file)).Select(match => match.Groups[1].Value))

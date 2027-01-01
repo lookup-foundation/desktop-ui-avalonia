@@ -1,11 +1,9 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
-using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Headless;
 using Avalonia.Input;
-using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -38,7 +36,7 @@ public sealed class TilesClassTests
     public async Task Tiles_ClickOnAnotherTile_MovesTheAccentFrameAndNoContent(string variantName)
     {
         // Arrange
-        var variant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        var variant = ThemeVariant.Parse(variantName);
         using var colors = ThemeColors.Open(variant);
         var listBox = CreateTiles();
         using var window = ControlWindow.Show(listBox);
@@ -56,7 +54,7 @@ public sealed class TilesClassTests
         var accentFrame = colors.Resolve("AccentFillColorDefaultBrush").Color;
         using (Assert.Multiple())
         {
-            await Assert.That(ReadTiles(listBox).Select(tile => ((ISolidColorBrush)tile.BorderBrush!).Color)).IsEquivalentTo([frame, accentFrame, frame]);
+            await Assert.That(ReadTiles(listBox).Select(tile => ThemeColors.GetColor(tile.BorderBrush))).IsEquivalentTo([frame, accentFrame, frame]);
             await Assert.That(ReadContentBounds(listBox)).IsEquivalentTo(bounds);
         }
     }

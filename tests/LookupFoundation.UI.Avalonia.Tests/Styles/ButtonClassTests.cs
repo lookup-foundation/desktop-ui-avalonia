@@ -1,6 +1,5 @@
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
-using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -20,13 +19,13 @@ public sealed class ButtonClassTests
     public async Task NeutralButton_EachInteractiveState_PaintsTextAboveTheTextContrast(string variantName, string buttonClass, string state)
     {
         // Arrange
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var page = colors.Page;
 
         // Act
         var presenter = ShowButton(colors, buttonClass, state);
-        var background = ThemeColors.Paint(SolidBrush(presenter.Background), page);
-        var foreground = ThemeColors.Paint(SolidBrush(presenter.Foreground), background);
+        var background = ThemeColors.Paint(presenter.Background, page);
+        var foreground = ThemeColors.Paint(presenter.Foreground, background);
 
         // Assert
         await Assert.That(ThemeColors.ContrastRatio(foreground, background)).IsGreaterThanOrEqualTo(TextContrast);
@@ -38,17 +37,17 @@ public sealed class ButtonClassTests
     public async Task DangerButton_AtRest_PaintsTheCriticalFillUnderReadableText(string variantName)
     {
         // Arrange
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
 
         // Act
         var presenter = ShowButton(colors, "danger", "Rest");
-        var background = ThemeColors.Paint(SolidBrush(presenter.Background), colors.Page);
-        var foreground = ThemeColors.Paint(SolidBrush(presenter.Foreground), background);
+        var background = ThemeColors.Paint(presenter.Background, colors.Page);
+        var foreground = ThemeColors.Paint(presenter.Foreground, background);
 
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(SolidBrush(presenter.Background).Color).IsEqualTo(colors.Resolve("SystemFillColorCriticalBrush").Color);
+            await Assert.That(ThemeColors.GetColor(presenter.Background)).IsEqualTo(colors.Resolve("SystemFillColorCriticalBrush").Color);
             await Assert.That(ThemeColors.ContrastRatio(foreground, background)).IsGreaterThanOrEqualTo(TextContrast);
         }
     }
@@ -58,13 +57,13 @@ public sealed class ButtonClassTests
     public async Task Button_PointerOverAndPressed_EachChangeTheFill(string variantName, string buttonClass)
     {
         // Arrange
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var page = colors.Page;
 
         // Act
-        var rest = ThemeColors.Paint(SolidBrush(ShowButton(colors, buttonClass, "Rest").Background), page);
-        var pointerOver = ThemeColors.Paint(SolidBrush(ShowButton(colors, buttonClass, "PointerOver").Background), page);
-        var pressed = ThemeColors.Paint(SolidBrush(ShowButton(colors, buttonClass, "Pressed").Background), page);
+        var rest = ThemeColors.Paint(ShowButton(colors, buttonClass, "Rest").Background, page);
+        var pointerOver = ThemeColors.Paint(ShowButton(colors, buttonClass, "PointerOver").Background, page);
+        var pressed = ThemeColors.Paint(ShowButton(colors, buttonClass, "Pressed").Background, page);
 
         // Assert
         using (Assert.Multiple())
@@ -82,7 +81,7 @@ public sealed class ButtonClassTests
     public async Task SubtleButton_AtRestAndDisabled_HasNoFillAndNoBorder(string variantName, string state)
     {
         // Arrange
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
 
         // Act
         var presenter = ShowButton(colors, "subtle", state);
@@ -90,8 +89,8 @@ public sealed class ButtonClassTests
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(SolidBrush(presenter.Background).Color.A).IsEqualTo((byte)0);
-            await Assert.That(SolidBrush(presenter.BorderBrush).Color.A).IsEqualTo((byte)0);
+            await Assert.That(ThemeColors.GetColor(presenter.Background).A).IsEqualTo((byte)0);
+            await Assert.That(ThemeColors.GetColor(presenter.BorderBrush).A).IsEqualTo((byte)0);
         }
     }
 
@@ -100,7 +99,7 @@ public sealed class ButtonClassTests
     public async Task TransparentButton_EachState_HasNoFillAndNoBorder([Matrix("Light", "Dark")] string variantName, [Matrix("Rest", "PointerOver", "Pressed", "Disabled")] string state)
     {
         // Arrange
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
 
         // Act
         var presenter = ShowButton(colors, "transparent", state);
@@ -108,8 +107,8 @@ public sealed class ButtonClassTests
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(SolidBrush(presenter.Background).Color.A).IsEqualTo((byte)0);
-            await Assert.That(SolidBrush(presenter.BorderBrush).Color.A).IsEqualTo((byte)0);
+            await Assert.That(ThemeColors.GetColor(presenter.Background).A).IsEqualTo((byte)0);
+            await Assert.That(ThemeColors.GetColor(presenter.BorderBrush).A).IsEqualTo((byte)0);
         }
     }
 
@@ -118,7 +117,7 @@ public sealed class ButtonClassTests
     public async Task TransparentButton_EachState_HasTheTextColorOfItsState([Matrix("Light", "Dark")] string variantName, [Matrix("Rest", "PointerOver", "Pressed", "Disabled")] string state)
     {
         // Arrange
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var expectedKey = state switch
         {
             "PointerOver" => "AccentTextFillColorPrimaryBrush",
@@ -131,7 +130,7 @@ public sealed class ButtonClassTests
         var presenter = ShowButton(colors, "transparent", state);
 
         // Assert
-        await Assert.That(SolidBrush(presenter.Foreground).Color).IsEqualTo(colors.Resolve(expectedKey).Color);
+        await Assert.That(ThemeColors.GetColor(presenter.Foreground)).IsEqualTo(colors.Resolve(expectedKey).Color);
     }
 
     [Test]
@@ -140,14 +139,14 @@ public sealed class ButtonClassTests
     public async Task DangerButton_Disabled_LooksLikeTheDisabledAccentButton(string variantName)
     {
         // Arrange
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var page = colors.Page;
 
         // Act
         var accent = ShowButton(colors, "accent", "Disabled");
-        var accentLook = (Background: ThemeColors.Paint(SolidBrush(accent.Background), page), Foreground: SolidBrush(accent.Foreground).Color, Border: SolidBrush(accent.BorderBrush).Color);
+        var accentLook = (Background: ThemeColors.Paint(accent.Background, page), Foreground: ThemeColors.GetColor(accent.Foreground), Border: ThemeColors.GetColor(accent.BorderBrush));
         var danger = ShowButton(colors, "danger", "Disabled");
-        var dangerLook = (Background: ThemeColors.Paint(SolidBrush(danger.Background), page), Foreground: SolidBrush(danger.Foreground).Color, Border: SolidBrush(danger.BorderBrush).Color);
+        var dangerLook = (Background: ThemeColors.Paint(danger.Background, page), Foreground: ThemeColors.GetColor(danger.Foreground), Border: ThemeColors.GetColor(danger.BorderBrush));
 
         // Assert
         await Assert.That(dangerLook).IsEqualTo(accentLook);
@@ -207,20 +206,5 @@ public sealed class ButtonClassTests
         Dispatcher.UIThread.RunJobs();
 
         return button.GetVisualDescendants().OfType<ContentPresenter>().First(presenter => presenter.Name == "PART_ContentPresenter");
-    }
-
-    private static ISolidColorBrush SolidBrush(IBrush? brush)
-    {
-        return brush as ISolidColorBrush ?? throw new InvalidOperationException($"The button paints {brush?.GetType().Name ?? "no brush"} in place of a solid color brush.");
-    }
-
-    private static ThemeVariant ParseVariant(string variantName)
-    {
-        return variantName switch
-        {
-            "Light" => ThemeVariant.Light,
-            "Dark" => ThemeVariant.Dark,
-            _ => throw new ArgumentOutOfRangeException(nameof(variantName), variantName, message: null)
-        };
     }
 }

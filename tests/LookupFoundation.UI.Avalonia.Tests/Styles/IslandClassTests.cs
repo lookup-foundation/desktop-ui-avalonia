@@ -16,14 +16,14 @@ public sealed class IslandClassTests
     public async Task Island_OnTheWindow_IsLighterThanTheWindow(string variantName)
     {
         // Arrange
-        using var colors = ThemeColors.Open(variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light);
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var border = new Border { Classes = { "island" } };
 
         // Act
         colors.Show(border);
 
         // Assert
-        var fill = ((ISolidColorBrush)border.Background!).Color;
+        var fill = ThemeColors.GetColor(border.Background);
         using (Assert.Multiple())
         {
             await Assert.That(fill.A).IsEqualTo(byte.MaxValue);
@@ -45,19 +45,13 @@ public sealed class IslandClassTests
 
         // Act
         using var window = ControlWindow.Show(border);
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
 
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(ReadColor(x: 1, y: 1)).IsEqualTo(Colors.White).Because("the corner has a radius of 8 pixels");
-            await Assert.That(ReadColor(x: 40, y: 40)).IsEqualTo(Colors.Red);
-        }
-
-        Color ReadColor(int x, int y)
-        {
-            var offset = y * stride + x * 4;
-            return Color.FromRgb(pixels[offset + 2], pixels[offset + 1], pixels[offset]);
+            await Assert.That(frame.GetPixel(column: 1, row: 1)).IsEqualTo(Colors.White).Because("the corner has a radius of 8 pixels");
+            await Assert.That(frame.GetPixel(column: 40, row: 40)).IsEqualTo(Colors.Red);
         }
     }
 

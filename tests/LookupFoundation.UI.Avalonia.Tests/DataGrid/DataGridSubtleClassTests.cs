@@ -38,7 +38,7 @@ public sealed class DataGridSubtleClassTests
         var border = DataGridFixtures.FindPart<Border>(dataGrid, "DataGridBorder");
         using (Assert.Multiple())
         {
-            await Assert.That(((ISolidColorBrush)border.Background!).Color.A).IsEqualTo((byte)0);
+            await Assert.That(ThemeColors.GetColor(border.Background).A).IsEqualTo((byte)0);
             await Assert.That(border.BorderThickness).IsEqualTo(new Thickness(0));
             await Assert.That(border.CornerRadius).IsEqualTo(new CornerRadius(0));
         }
@@ -93,8 +93,8 @@ public sealed class DataGridSubtleClassTests
         window.Window.MouseMove(PaneCenter);
         var frozenColumn = new PixelRect(x: 0, y: 0, ColumnWidth - 1, PaneHeight - 20);
         var scrolledColumn = new PixelRect(ColumnWidth, y: 0, PaneWidth - ColumnWidth, PaneHeight - 20);
-        var frozenBefore = CapturePixels(window, frozenColumn);
-        var scrolledBefore = CapturePixels(window, scrolledColumn);
+        var frozenBefore = window.Capture().GetPixels(frozenColumn);
+        var scrolledBefore = window.Capture().GetPixels(scrolledColumn);
 
         // Act
         window.Window.MouseWheel(PaneCenter, new Vector(-1, 0));
@@ -103,8 +103,8 @@ public sealed class DataGridSubtleClassTests
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(CapturePixels(window, frozenColumn).SequenceEqual(frozenBefore)).IsTrue();
-            await Assert.That(CapturePixels(window, scrolledColumn).SequenceEqual(scrolledBefore)).IsFalse();
+            await Assert.That(window.Capture().GetPixels(frozenColumn).SequenceEqual(frozenBefore)).IsTrue();
+            await Assert.That(window.Capture().GetPixels(scrolledColumn).SequenceEqual(scrolledBefore)).IsFalse();
         }
     }
 
@@ -119,8 +119,8 @@ public sealed class DataGridSubtleClassTests
         window.Window.MouseMove(PaneCenter);
         var headers = new PixelRect(x: 0, y: 0, PaneWidth, height: 31);
         var rows = new PixelRect(x: 0, y: 32, PaneWidth, PaneHeight - 32);
-        var headersBefore = CapturePixels(window, headers);
-        var rowsBefore = CapturePixels(window, rows);
+        var headersBefore = window.Capture().GetPixels(headers);
+        var rowsBefore = window.Capture().GetPixels(rows);
 
         // Act
         window.Window.MouseWheel(PaneCenter, new Vector(0, -1));
@@ -129,8 +129,8 @@ public sealed class DataGridSubtleClassTests
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(CapturePixels(window, headers).SequenceEqual(headersBefore)).IsTrue();
-            await Assert.That(CapturePixels(window, rows).SequenceEqual(rowsBefore)).IsFalse();
+            await Assert.That(window.Capture().GetPixels(headers).SequenceEqual(headersBefore)).IsTrue();
+            await Assert.That(window.Capture().GetPixels(rows).SequenceEqual(rowsBefore)).IsFalse();
         }
     }
 
@@ -153,7 +153,7 @@ public sealed class DataGridSubtleClassTests
     {
         var pane = new ThemeVariantScope
         {
-            RequestedThemeVariant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light,
+            RequestedThemeVariant = ThemeVariant.Parse(variantName),
             Styles =
             {
                 new StyleInclude(DataGridFixtures.DataGridStylesSource)
@@ -171,19 +171,8 @@ public sealed class DataGridSubtleClassTests
         return ControlWindow.Show(pane);
     }
 
-    private static uint CaptureRowFill(ControlWindow window, DataGridRow row)
+    private static Color CaptureRowFill(ControlWindow window, DataGridRow row)
     {
-        var point = row.TranslatePoint(new Point(ColumnWidth - 8, 4), window.Window)!.Value;
-
-        return CapturePixels(window, new PixelRect((int)point.X, (int)point.Y, width: 1, height: 1)).Single();
-    }
-
-    private static List<uint> CapturePixels(ControlWindow window, PixelRect area)
-    {
-        var (pixels, stride) = window.Capture();
-
-        return Enumerable.Range(area.Y, area.Height)
-            .SelectMany(y => Enumerable.Range(area.X, area.Width).Select(x => BitConverter.ToUInt32(pixels, y * stride + x * 4)))
-            .ToList();
+        return window.Capture().GetPixel(row.TranslatePoint(new Point(ColumnWidth - 8, 4), window.Window)!.Value);
     }
 }

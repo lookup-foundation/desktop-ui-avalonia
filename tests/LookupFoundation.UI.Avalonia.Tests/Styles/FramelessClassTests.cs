@@ -27,7 +27,7 @@ public sealed class FramelessClassTests
     public async Task Control_AtRestOrDisabled_DrawsNoFillAndNoBorder([Matrix("Light", "Dark")] string variantName, [Matrix("Button transparent", "ToggleButton transparent", "ComboBox subtle", "DropDownButton subtle", "SplitButton subtle", "ToggleSplitButton subtle")] string look, [Matrix(true, false)] bool isEnabled)
     {
         // Arrange
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var control = CreateControl(look);
         control.IsEnabled = isEnabled;
 
@@ -35,7 +35,7 @@ public sealed class FramelessClassTests
         using var window = ShowOnPage(control, variantName);
 
         // Assert
-        await Assert.That(ReadColors(window, RowsAboveText(control)).Distinct()).IsEquivalentTo([colors.Page]);
+        await Assert.That(window.Capture().GetPixels(RowsAboveText(control)).Distinct()).IsEquivalentTo([colors.Page]);
     }
 
     [Test]
@@ -64,8 +64,8 @@ public sealed class FramelessClassTests
         using var splitButtonWindow = ShowOnPage(splitButton, variantName);
 
         // Assert
-        var fill = ReadColors(toggleButtonWindow, FillPoint(toggleButton)).Single();
-        await Assert.That(ReadColors(splitButtonWindow, FillPoint(splitButton)).Single()).IsEqualTo(fill);
+        var fill = toggleButtonWindow.Capture().GetPixel(FillPoint(toggleButton));
+        await Assert.That(splitButtonWindow.Capture().GetPixel(FillPoint(splitButton))).IsEqualTo(fill);
     }
 
     [Test]
@@ -90,7 +90,7 @@ public sealed class FramelessClassTests
     public async Task SubtleComboBox_WithAnError_HasTheErrorBorder([Matrix("Light", "Dark")] string variantName, [Matrix(true, false)] bool isPointerOver)
     {
         // Arrange
-        using var colors = ThemeColors.Open(ParseVariant(variantName));
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var comboBox = CreateControl("ComboBox subtle");
         using var window = ShowOnPage(comboBox, variantName);
 
@@ -101,7 +101,7 @@ public sealed class FramelessClassTests
 
         // Assert
         var border = comboBox.GetVisualDescendants().OfType<Border>().First(border => border.Name == "Background");
-        await Assert.That((border.BorderBrush as ISolidColorBrush)?.Color).IsEqualTo(colors.Resolve("SystemControlErrorTextForegroundBrush").Color);
+        await Assert.That(ThemeColors.GetColor(border.BorderBrush)).IsEqualTo(colors.Resolve("SystemControlErrorTextForegroundBrush").Color);
     }
 
     private static Color ReadFillUnderThePointer(Control control, string variantName, bool isPressed)
@@ -117,13 +117,13 @@ public sealed class FramelessClassTests
 
         Dispatcher.UIThread.RunJobs();
 
-        return ReadColors(window, FillPoint(control)).Single();
+        return window.Capture().GetPixel(FillPoint(control));
     }
 
     private static ControlWindow ShowOnPage(Control control, string variantName)
     {
         var window = ControlWindow.Show(control);
-        window.Window.RequestedThemeVariant = ParseVariant(variantName);
+        window.Window.RequestedThemeVariant = ThemeVariant.Parse(variantName);
         window.Window[!TemplatedControl.BackgroundProperty] = new DynamicResourceExtension("SolidBackgroundFillColorBaseBrush");
 
         // No time passes in the test: the fade to the color of a state never ends
@@ -145,24 +145,9 @@ public sealed class FramelessClassTests
         return PixelRect.FromRect(control.Bounds, scale: 1).WithHeight(5);
     }
 
-    private static PixelRect FillPoint(Control control)
+    private static Point FillPoint(Control control)
     {
-        var bounds = PixelRect.FromRect(control.Bounds, scale: 1);
-
-        return new PixelRect(bounds.X + 8, bounds.Y + 4, width: 1, height: 1);
-    }
-
-    private static IReadOnlyList<Color> ReadColors(ControlWindow window, PixelRect area)
-    {
-        var (pixels, stride) = window.Capture();
-
-        return
-        [
-            ..from y in Enumerable.Range(area.Y, area.Height)
-            from x in Enumerable.Range(area.X, area.Width)
-            let offset = y * stride + x * 4
-            select Color.FromRgb(pixels[offset + 2], pixels[offset + 1], pixels[offset])
-        ];
+        return control.Bounds.TopLeft + new Point(x: 8, y: 4);
     }
 
     private static Control CreateControl(string look)
@@ -182,10 +167,5 @@ public sealed class FramelessClassTests
         control.Classes.Add(names[1]);
 
         return control;
-    }
-
-    private static ThemeVariant ParseVariant(string variantName)
-    {
-        return variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
     }
 }

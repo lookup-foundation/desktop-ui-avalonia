@@ -32,7 +32,7 @@ public sealed class StateColorClassTests
         [Matrix("secondary", "accent", "success", "caution", "critical")] string className)
     {
         // Arrange
-        using var colors = ThemeColors.Open(variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light);
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var control = CreateControl(controlName);
         control.Classes.Add(className);
 

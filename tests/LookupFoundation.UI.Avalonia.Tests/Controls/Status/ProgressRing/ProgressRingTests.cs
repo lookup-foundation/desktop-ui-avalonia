@@ -284,7 +284,7 @@ public sealed class ProgressRingTests
     {
         const double centerLineRadius = RingSize * 0.4425;
 
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
         var filledPoints = 0;
 
         for (var degree = 0; degree < 360; degree++)
@@ -292,9 +292,8 @@ public sealed class ProgressRingTests
             var angle = degree * Math.PI / 180;
             var column = (int)Math.Round(RingSize / 2 + centerLineRadius * Math.Cos(angle));
             var row = (int)Math.Round(RingSize / 2 + centerLineRadius * Math.Sin(angle));
-            var green = pixels[row * stride + column * 4 + 1];
 
-            if (green < 128)
+            if (frame.GetPixel(column, row).G < 128)
             {
                 filledPoints++;
             }
