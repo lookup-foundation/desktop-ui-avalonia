@@ -1,4 +1,5 @@
 using System.Collections.Specialized;
+using System.Diagnostics.CodeAnalysis;
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
@@ -270,7 +271,7 @@ public sealed partial class ItemsStackPanel : VirtualizingStackPanel
     /// </remarks>
     private void OnPointerPressed(object? sender, PointerPressedEventArgs eventArgs)
     {
-        if (eventArgs is { KeyModifiers: KeyModifiers.None, Pointer.Type: PointerType.Mouse, Properties.IsLeftButtonPressed: true } && IsInHeader(eventArgs.Source) && !IsInButton(eventArgs.Source))
+        if (eventArgs is { KeyModifiers: KeyModifiers.None, Pointer.Type: PointerType.Mouse, Properties.IsLeftButtonPressed: true } && IsInHeader(eventArgs.Source) && !eventArgs.IsFromButton(_header))
         {
             ScrollToHeader();
         }
@@ -278,7 +279,7 @@ public sealed partial class ItemsStackPanel : VirtualizingStackPanel
 
     private void OnTapped(object? sender, TappedEventArgs eventArgs)
     {
-        if (eventArgs.KeyModifiers == KeyModifiers.None && IsInHeader(eventArgs.Source) && !IsInButton(eventArgs.Source))
+        if (eventArgs.KeyModifiers == KeyModifiers.None && IsInHeader(eventArgs.Source) && !eventArgs.IsFromButton(_header))
         {
             ScrollToHeader();
         }
@@ -333,7 +334,7 @@ public sealed partial class ItemsStackPanel : VirtualizingStackPanel
     {
         UncoverRows();
 
-        var top = RoundToPixel(_viewport.Top);
+        var top = this.RoundToPixel(_viewport.Top);
         var header = HasGroups ? ShowHeader(top) : null;
 
         _separator.IsVisible = header is not null;
@@ -347,7 +348,7 @@ public sealed partial class ItemsStackPanel : VirtualizingStackPanel
             header.Measure(new Size(width, double.PositiveInfinity));
 
             var height = header.DesiredSize.Height;
-            _headerBottom = FindNextHeaderTop(RoundToPixel(top + height));
+            _headerBottom = FindNextHeaderTop(this.RoundToPixel(top + height));
             header.Arrange(new Rect(x: 0, _headerBottom - height, width, height));
 
             _separator.Measure(new Size(width, height));
@@ -570,19 +571,10 @@ public sealed partial class ItemsStackPanel : VirtualizingStackPanel
         return (element as Visual)?.GetSelfAndVisualAncestors().FirstOrDefault(ancestor => ReferenceEquals(ancestor.GetVisualParent(), this)) as Control;
     }
 
+    [MemberNotNullWhen(returnValue: true, nameof(_header))]
     private bool IsInHeader(object? element)
     {
         return _header is not null && ReferenceEquals(FindRow(element), _header);
-    }
-
-    private bool IsInButton(object? element)
-    {
-        return (element as Visual)?.GetSelfAndVisualAncestors().TakeWhile(ancestor => !ReferenceEquals(ancestor, _header)).Any(ancestor => ancestor is Button) == true;
-    }
-
-    private double RoundToPixel(double position)
-    {
-        return UseLayoutRounding ? LayoutHelper.RoundLayoutValue(position, LayoutHelper.GetLayoutScale(this)) : position;
     }
 
     /// <remarks>

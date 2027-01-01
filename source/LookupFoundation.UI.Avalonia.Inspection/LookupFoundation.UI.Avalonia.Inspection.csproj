@@ -19,6 +19,10 @@
     </ItemGroup>
 
     <ItemGroup>
+        <Compile Include="..\LookupFoundation.UI.Avalonia\Controls\ColorExtensions.cs" Link="Controls\ColorExtensions.cs"/>
+    </ItemGroup>
+
+    <ItemGroup>
         <InternalsVisibleTo Include="LookupFoundation.UI.Avalonia.Tests"/>
     </ItemGroup>
 

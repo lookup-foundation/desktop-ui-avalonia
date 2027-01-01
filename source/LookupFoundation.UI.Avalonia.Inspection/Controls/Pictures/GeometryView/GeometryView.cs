@@ -273,19 +273,9 @@ public sealed partial class GeometryView : Control
         }
 
         var area = new Rect(Bounds.Size).Deflate(new Thickness(Math.Min(Padding, Bounds.Width / 2), Math.Min(Padding, Bounds.Height / 2)));
-        var scale = Math.Min(GetScale(area.Width, right - left + diameter), GetScale(area.Height, bottom - top + diameter));
-
-        if (double.IsInfinity(scale))
-        {
-            scale = 1;
-        }
+        var scale = new Size(right - left + diameter, bottom - top + diameter).CalculateScale(area.Size);
 
         return new AxonometricProjection(scale, area.Center - new Point(left + right, top + bottom) * (scale / 2));
-
-        static double GetScale(double available, double size)
-        {
-            return size > 0 ? available / size : double.PositiveInfinity;
-        }
     }
 
     private static IEnumerable<Vector3D> GetPoints(GeometryFigure figure)

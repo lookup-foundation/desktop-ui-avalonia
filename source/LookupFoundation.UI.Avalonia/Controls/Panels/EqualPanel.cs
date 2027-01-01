@@ -185,7 +185,7 @@ public sealed partial class EqualPanel : Panel, INavigableContainer
 
     private double GetRoundedSpacing()
     {
-        return UseLayoutRounding ? LayoutHelper.RoundLayoutValue(Spacing, LayoutHelper.GetLayoutScale(this)) : Spacing;
+        return this.RoundToPixel(Spacing);
     }
 
     /// <summary>

@@ -240,7 +240,7 @@ internal sealed partial class StickyRowsPanel : Decorator
     /// </summary>
     private void OnTapped(object? sender, TappedEventArgs eventArgs)
     {
-        if (eventArgs.KeyModifiers == KeyModifiers.None && FindRow(eventArgs.Source, parent: this) is { } stickyRow && !IsInButton(eventArgs.Source, stickyRow))
+        if (eventArgs.KeyModifiers == KeyModifiers.None && FindRow(eventArgs.Source, parent: this) is { } stickyRow && !eventArgs.IsFromButton(stickyRow))
         {
             ScrollToRow(stickyRow, eventArgs.Source);
         }
@@ -321,13 +321,13 @@ internal sealed partial class StickyRowsPanel : Decorator
                     break;
                 }
 
-                var pushedTop = RoundToPixel(Math.Min(top, FindBranchBottom(rows, parentIndex, row, top + height) - height));
+                var pushedTop = this.RoundToPixel(Math.Min(top, FindBranchBottom(rows, parentIndex, row, top + height) - height));
                 stickyRow.Arrange(new Rect(x: 0, pushedTop, size.Width, height));
                 stickyRow.Clip = level > 0 && pushedTop < bottom ? new RectangleGeometry(new Rect(x: 0, bottom - pushedTop, size.Width, height)) : null;
 
-                searchPosition = RoundToPixel(pushedTop + height);
+                searchPosition = this.RoundToPixel(pushedTop + height);
                 bottom = Math.Max(bottom, searchPosition);
-                top = RoundToPixel(top + height);
+                top = this.RoundToPixel(top + height);
                 level++;
 
                 row = FindRowAt(searchPosition);
@@ -436,17 +436,6 @@ internal sealed partial class StickyRowsPanel : Decorator
     }
 
     /// <summary>
-    ///     Rounds the sum of a position and a height to the device pixel of the rows.
-    /// </summary>
-    /// <remarks>
-    ///     A row is on a device pixel. At a fractional scale of the display, the sum differs from the position of the next row by the error of the addition.
-    /// </remarks>
-    private double RoundToPixel(double position)
-    {
-        return UseLayoutRounding ? LayoutHelper.RoundLayoutValue(position, LayoutHelper.GetLayoutScale(this)) : position;
-    }
-
-    /// <summary>
     ///     Finds the first row that is completely below the sticky rows.
     /// </summary>
     private TreeDataGridRow? FindFirstUncoveredRow()
@@ -529,11 +518,6 @@ internal sealed partial class StickyRowsPanel : Decorator
     private static TreeDataGridRow? FindRow(object? element, Visual? parent)
     {
         return (element as Visual)?.GetSelfAndVisualAncestors().OfType<TreeDataGridRow>().FirstOrDefault(row => ReferenceEquals(row.GetVisualParent(), parent));
-    }
-
-    private static bool IsInButton(object? element, TreeDataGridRow row)
-    {
-        return (element as Visual)?.GetSelfAndVisualAncestors().TakeWhile(ancestor => !ReferenceEquals(ancestor, row)).Any(ancestor => ancestor is Button) == true;
     }
 
     /// <summary>
