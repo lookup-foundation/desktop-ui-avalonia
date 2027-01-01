@@ -7,12 +7,7 @@
         <Border Width="256" Height="208">
             <inspection:GeometryView SurfaceOpacity="0.8">
                 <inspection:GeometryView.Geometry>
-                    <inspection:BoxGeometry3D>
-                        <x:Arguments>
-                            <Vector3D>0, 0, 0</Vector3D>
-                            <Vector3D>4000, 3000, 2000</Vector3D>
-                        </x:Arguments>
-                    </inspection:BoxGeometry3D>
+                    <inspection:BoxGeometry3D Minimum="0,0,0" Maximum="4000,3000,2000" />
                 </inspection:GeometryView.Geometry>
             </inspection:GeometryView>
         </Border>

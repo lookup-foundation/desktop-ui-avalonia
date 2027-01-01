@@ -60,12 +60,12 @@ internal sealed class FormattedValueTests
 
     public static IEnumerable<Func<(FormattedValue, string)>> GetTexts()
     {
-        yield return () => (new QuantityValue("5000", "mm"), "5000 mm");
-        yield return () => (new QuantityValue("42", string.Empty), "42");
-        yield return () => (new VectorValue("0", "-1", "0"), "0, -1, 0");
+        yield return () => (new QuantityValue { Number = "5000", Unit = "mm" }, "5000 mm");
+        yield return () => (new QuantityValue { Number = "42", Unit = string.Empty }, "42");
+        yield return () => (new VectorValue { X = "0", Y = "-1", Z = "0" }, "0, -1, 0");
         yield return () => (new NullValue(), "null");
         yield return () => (new NullValue(NullValueKind.Color), "null");
-        yield return () => (new ErrorValue("InvalidOperationException", "The door is open."), "InvalidOperationException: The door is open.");
+        yield return () => (new ErrorValue { Type = "InvalidOperationException", Message = "The door is open." }, "InvalidOperationException: The door is open.");
         yield return () => (new LinkValue("Entrance door", "Product", new RelayCommand(() => { })), "Entrance door");
         yield return () => (new TextValue("First\nSecond"), "First\nSecond");
         yield return () => (new PathValue(@"C:\Manuals\Door.pdf"), @"C:\Manuals\Door.pdf");

@@ -386,8 +386,8 @@ internal sealed class GeometryViewTests
     public async Task Render_GeometryFarLargerThanFrame_FinishesDrawing(CancellationToken cancellationToken)
     {
         // Arrange
-        var frame = new BoxGeometry3D(default, new Vector3D(1, 1, 1));
-        var view = CreateView(new BoxGeometry3D(new Vector3D(-1e12, -1e12, -1e12), new Vector3D(1e12, 1e12, 1e12)), GeometryView.SurfaceColorProperty, Colors.Red);
+        var frame = new BoxGeometry3D { Minimum = default, Maximum = new Vector3D(1, 1, 1) };
+        var view = CreateView(new BoxGeometry3D { Minimum = new Vector3D(-1e12, -1e12, -1e12), Maximum = new Vector3D(1e12, 1e12, 1e12) }, GeometryView.SurfaceColorProperty, Colors.Red);
         view.Frame = frame;
 
         // Act

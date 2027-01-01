@@ -22,7 +22,7 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
                                       public sealed class SensorReading(Sensor sensor)
                                       {
                                           public FormattedValue Value => field ??= sensor.Temperature is { } temperature
-                                              ? new QuantityValue($"{temperature:N1}", "°C")
+                                              ? new QuantityValue { Number = $"{temperature:N1}", Unit = "°C" }
                                               : new NullValue(NullValueKind.Text);
                                       }
                                       """;
@@ -53,26 +53,26 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
 
         ValueTypes =
         [
-            new ValueExample("Quantity", new QuantityValue("900", "mm"), """new QuantityValue("900", "mm")"""),
-            new ValueExample("Vector", new VectorValue("0", "-1", "0"), """new VectorValue("0", "-1", "0")"""),
-            new ValueExample("Text", new TextValue("Oak veneer\nThree hinges\nOne lock"), """new TextValue("Oak veneer\nThree hinges\nOne lock")"""),
-            new ValueExample("Path", new PathValue(@"C:\Manuals\Door.pdf"), """new PathValue(@"C:\Manuals\Door.pdf")"""),
-            new ValueExample("Color", new ColorValue(Colors.DodgerBlue), "new ColorValue(Colors.DodgerBlue)"),
-            new ValueExample("Link", new LinkValue("Entrance door", "Product", OpenExampleCommand), """new LinkValue("Entrance door", "Product", OpenCommand)"""),
-            new ValueExample("Missing object", new NullValue(), "new NullValue()"),
-            new ValueExample("Missing text or number", new NullValue(NullValueKind.Text), "new NullValue(NullValueKind.Text)"),
-            new ValueExample("Missing color", new NullValue(NullValueKind.Color), "new NullValue(NullValueKind.Color)"),
-            new ValueExample("Error", new ErrorValue("TimeoutException", "The price service took more than 30 seconds to respond."), """new ErrorValue("TimeoutException", "The price service took more than 30 seconds to respond.")"""),
-            new ValueExample("State", new StateValue("Calculated at checkout", "The date depends on the delivery address."), """new StateValue("Calculated at checkout", "The date depends on the delivery address.")""")
+            new ValueExample { Name = "Quantity", Value = new QuantityValue { Number = "900", Unit = "mm" }, Code = """new QuantityValue { Number = "900", Unit = "mm" }""" },
+            new ValueExample { Name = "Vector", Value = new VectorValue { X = "0", Y = "-1", Z = "0" }, Code = """new VectorValue { X = "0", Y = "-1", Z = "0" }""" },
+            new ValueExample { Name = "Text", Value = new TextValue("Oak veneer\nThree hinges\nOne lock"), Code = """new TextValue("Oak veneer\nThree hinges\nOne lock")""" },
+            new ValueExample { Name = "Path", Value = new PathValue(@"C:\Manuals\Door.pdf"), Code = """new PathValue(@"C:\Manuals\Door.pdf")""" },
+            new ValueExample { Name = "Color", Value = new ColorValue(Colors.DodgerBlue), Code = "new ColorValue(Colors.DodgerBlue)" },
+            new ValueExample { Name = "Link", Value = new LinkValue("Entrance door", "Product", OpenExampleCommand), Code = """new LinkValue("Entrance door", "Product", OpenCommand)""" },
+            new ValueExample { Name = "Missing object", Value = new NullValue(), Code = "new NullValue()" },
+            new ValueExample { Name = "Missing text or number", Value = new NullValue(NullValueKind.Text), Code = "new NullValue(NullValueKind.Text)" },
+            new ValueExample { Name = "Missing color", Value = new NullValue(NullValueKind.Color), Code = "new NullValue(NullValueKind.Color)" },
+            new ValueExample { Name = "Error", Value = new ErrorValue { Type = "TimeoutException", Message = "The price service took more than 30 seconds to respond." }, Code = """new ErrorValue { Type = "TimeoutException", Message = "The price service took more than 30 seconds to respond." }""" },
+            new ValueExample { Name = "State", Value = new StateValue("Calculated at checkout", "The date depends on the delivery address."), Code = """new StateValue("Calculated at checkout", "The date depends on the delivery address.")""" }
         ];
 
         SelectedType = ValueTypes[0];
 
         Properties =
         [
-            new InspectedProperty { Name = "Width", Value = new QuantityValue("900", "mm") },
-            new InspectedProperty { Name = "Hinges", Value = new QuantityValue("3", string.Empty) },
-            new InspectedProperty { Name = "Position", Value = new VectorValue("1200", "350", "0") },
+            new InspectedProperty { Name = "Width", Value = new QuantityValue { Number = "900", Unit = "mm" } },
+            new InspectedProperty { Name = "Hinges", Value = new QuantityValue { Number = "3", Unit = string.Empty } },
+            new InspectedProperty { Name = "Position", Value = new VectorValue { X = "1200", Y = "350", Z = "0" } },
             new InspectedProperty { Name = "Material", Value = new TextValue(faker.Commerce.ProductMaterial()) },
             new InspectedProperty { Name = "Description", Value = new TextValue(string.Join(separator: '\n', faker.Commerce.ProductName(), faker.Commerce.ProductName(), faker.Commerce.ProductName())) },
             new InspectedProperty { Name = "Notes", Value = new TextValue(faker.Lorem.Sentence(wordCount: 20)) },
@@ -84,7 +84,7 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
             new InspectedProperty { Name = "Manufacturer", Value = new LinkValue(faker.Company.CompanyName(), "Company", new RelayCommand(static () => { })) },
             new InspectedProperty { Name = "Successor", Value = new NullValue() },
             new InspectedProperty { Name = "Weight", Value = new NullValue(NullValueKind.Text) },
-            new InspectedProperty { Name = "Price", Value = new ErrorValue("TimeoutException", "The price service took more than 30 seconds to respond.") },
+            new InspectedProperty { Name = "Price", Value = new ErrorValue { Type = "TimeoutException", Message = "The price service took more than 30 seconds to respond." } },
             new InspectedProperty { Name = "Delivery date", Value = new StateValue("Calculated at checkout", "The date depends on the delivery address.") }
         ];
 
@@ -160,18 +160,31 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
         return (number % 5) switch
         {
             0 => new NullValue(NullValueKind.Text),
-            1 => new QuantityValue($"{temperature:N1}", "°C"),
+            1 => new QuantityValue { Number = $"{temperature:N1}", Unit = "°C" },
             2 => new ColorValue(StatusColors[number % StatusColors.Length]),
-            3 => new VectorValue($"{temperature:N1}", $"{temperature / 2:N1}", "0"),
-            _ => new ErrorValue("TimeoutException", "The sensor took more than 5 seconds to respond.")
+            3 => new VectorValue { X = $"{temperature:N1}", Y = $"{temperature / 2:N1}", Z = "0" },
+            _ => new ErrorValue { Type = "TimeoutException", Message = "The sensor took more than 5 seconds to respond." }
         };
     }
 
     /// <summary>
     ///     Represents a value of the first example with its name and its C#.
     /// </summary>
-    /// <param name="Name">The name of the value in the list of types.</param>
-    /// <param name="Value">The value that the example shows.</param>
-    /// <param name="Code">The C# expression that creates the value.</param>
-    public sealed record ValueExample(string Name, FormattedValue Value, string Code);
+    public sealed record ValueExample
+    {
+        /// <summary>
+        ///     Gets or initializes the name of the value in the list of types.
+        /// </summary>
+        public required string Name { get; init; }
+
+        /// <summary>
+        ///     Gets or initializes the value that the example shows.
+        /// </summary>
+        public required FormattedValue Value { get; init; }
+
+        /// <summary>
+        ///     Gets or initializes the C# expression that creates the value.
+        /// </summary>
+        public required string Code { get; init; }
+    }
 }

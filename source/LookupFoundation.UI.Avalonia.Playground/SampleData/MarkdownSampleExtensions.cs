@@ -34,20 +34,20 @@ public static class MarkdownSampleExtensions
         {
             MarkdownSample[] samples =
             [
-                new("Text", faker.WriteText()),
-                new("Headings", faker.WriteHeadings()),
-                new("Lists", faker.WriteLists()),
-                new("Tasks", faker.WriteTasks()),
-                new("Quotes", faker.WriteQuotes()),
-                new("Alerts", string.Join("\n\n", AlertKinds.Select(kind => $"> [!{kind}]\n> {faker.WriteSentence()}"))),
-                new("Code", faker.WriteCode()),
-                new("Table", faker.WriteTable()),
-                new("Pictures", faker.WritePictures()),
-                new("Links", faker.WriteLinks()),
-                new("Long lines", faker.WriteLongLines())
+                new() { Name = "Text", Markdown = faker.WriteText() },
+                new() { Name = "Headings", Markdown = faker.WriteHeadings() },
+                new() { Name = "Lists", Markdown = faker.WriteLists() },
+                new() { Name = "Tasks", Markdown = faker.WriteTasks() },
+                new() { Name = "Quotes", Markdown = faker.WriteQuotes() },
+                new() { Name = "Alerts", Markdown = string.Join("\n\n", AlertKinds.Select(kind => $"> [!{kind}]\n> {faker.WriteSentence()}")) },
+                new() { Name = "Code", Markdown = faker.WriteCode() },
+                new() { Name = "Table", Markdown = faker.WriteTable() },
+                new() { Name = "Pictures", Markdown = faker.WritePictures() },
+                new() { Name = "Links", Markdown = faker.WriteLinks() },
+                new() { Name = "Long lines", Markdown = faker.WriteLongLines() }
             ];
 
-            return [new MarkdownSample("Everything", string.Join("\n\n", samples.Select(static sample => $"## {sample.Name}\n\n{sample.Markdown}"))), .. samples];
+            return [new MarkdownSample { Name = "Everything", Markdown = string.Join("\n\n", samples.Select(static sample => $"## {sample.Name}\n\n{sample.Markdown}")) }, .. samples];
         }
 
         private string WriteSentence()

@@ -26,7 +26,7 @@ public sealed partial class MediaView : UserControl
         MaterialLayers.Layers = [new MaterialLayer(100, Colors.Moccasin), new MaterialLayer(120, Colors.Firebrick), new MaterialLayer(1, null), new MaterialLayer(200, Colors.Silver)];
         Geometries.ItemsSource = new Geometry3D[]
         {
-            new BoxGeometry3D(corners[0], new Vector3D(4000, 3000, 2000)),
+            new BoxGeometry3D { Minimum = corners[0], Maximum = new Vector3D(4000, 3000, 2000) },
             new MeshGeometry3D(corners, triangleIndices),
             new SolidGeometry3D(corners, triangleIndices, [border, [corners[0], corners[3]], [corners[1], corners[3]], [corners[2], corners[3]]]),
             new CurveGeometry3D([border]),

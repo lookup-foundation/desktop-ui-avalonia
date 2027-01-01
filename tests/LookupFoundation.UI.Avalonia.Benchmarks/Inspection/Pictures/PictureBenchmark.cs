@@ -118,7 +118,7 @@ public class PictureBenchmark
     [Benchmark]
     public RenderTargetBitmap Box()
     {
-        return Draw(CreateGeometryView(new BoxGeometry3D(default, new Vector3D(4000, 3000, 2000))));
+        return Draw(CreateGeometryView(new BoxGeometry3D { Minimum = default, Maximum = new Vector3D(4000, 3000, 2000) }));
     }
 
     [Benchmark]

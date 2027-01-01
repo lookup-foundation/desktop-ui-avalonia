@@ -115,9 +115,18 @@ internal sealed record DirectionsFigure(IReadOnlyList<Vector3D[]> Lines) : Geome
 /// <summary>
 ///     Represents a normal of a surface.
 /// </summary>
-/// <param name="Origin">The start of the normal.</param>
-/// <param name="Direction">The unit vector of the normal.</param>
-internal sealed record NormalFigure(Vector3D Origin, Vector3D Direction) : GeometryFigure(GeometryPart.Normal);
+internal sealed record NormalFigure() : GeometryFigure(GeometryPart.Normal)
+{
+    /// <summary>
+    ///     Gets or initializes the start of the normal.
+    /// </summary>
+    public required Vector3D Origin { get; init; }
+
+    /// <summary>
+    ///     Gets or initializes the unit vector of the normal.
+    /// </summary>
+    public required Vector3D Direction { get; init; }
+}
 
 /// <summary>
 ///     Represents the directions of the three axes at a corner of a box.

@@ -258,7 +258,7 @@ internal sealed class PictureColorsTests
     {
         return name switch
         {
-            "Box" => new GeometryView { Geometry = new BoxGeometry3D(new Vector3D(0, 0, 0), new Vector3D(4000, 3000, 2000)) },
+            "Box" => new GeometryView { Geometry = new BoxGeometry3D { Minimum = new Vector3D(0, 0, 0), Maximum = new Vector3D(4000, 3000, 2000) } },
             "Curve" => new GeometryView { Geometry = new CurveGeometry3D([[new Vector3D(0, 0, 0), new Vector3D(4000, 0, 0), new Vector3D(4000, 3000, 0)]]) },
             "Point" => new GeometryView { Geometry = new PointGeometry3D() },
             nameof(PointView) => new PointView { Point = new Vector3D(12450, 7200, 3600), XText = "12450 mm", YText = "7200 mm", ZText = "3600 mm" },

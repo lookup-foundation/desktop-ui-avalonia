@@ -19,8 +19,8 @@ public sealed partial class StatusAndInfoView : UserControl
 
         FormattedValues.ItemsSource = new FormattedValue[]
         {
-            new QuantityValue("5000", "mm"),
-            new VectorValue("0", "-1", "0"),
+            new QuantityValue { Number = "5000", Unit = "mm" },
+            new VectorValue { X = "0", Y = "-1", Z = "0" },
             new TextValue("Oak veneer\nThree hinges\nOne lock"),
             new PathValue("/srv/shared/door.pdf"),
             new ColorValue(Colors.DodgerBlue),
@@ -28,7 +28,7 @@ public sealed partial class StatusAndInfoView : UserControl
             new NullValue(),
             new NullValue(NullValueKind.Text),
             new NullValue(NullValueKind.Color),
-            new ErrorValue("InvalidOperationException", "The door is open."),
+            new ErrorValue { Type = "InvalidOperationException", Message = "The door is open." },
             new StateValue("Not evaluated", "The call changes the document.")
         };
     }
