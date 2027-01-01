@@ -29,6 +29,11 @@ public sealed class TextControlBorderTests
     private const int EmptyColumn = 80;
 
     /// <summary>
+    ///     A column of a combo box between its arrow and its right edge.
+    /// </summary>
+    private const int ArrowColumn = 164;
+
+    /// <summary>
     ///     The contrast that WCAG 2 requires of the visual information that identifies a state of a control.
     /// </summary>
     private const double MinimumContrast = 3;
@@ -126,6 +131,24 @@ public sealed class TextControlBorderTests
             await Assert.That(rest.IsEvenlyDrawnIn(errorColor)).IsTrue();
             await Assert.That(ReadBorder(window).IsEvenlyDrawnIn(errorColor)).IsTrue();
         }
+    }
+
+    [Test]
+    [Arguments("Light")]
+    [Arguments("Dark")]
+    public async Task Fill_DisabledEditableComboBox_IsTheSameUnderTheTextAndUnderTheArrow(string variantName)
+    {
+        // Arrange
+        var comboBox = CreateControl("EditableComboBox");
+        comboBox.IsEnabled = false;
+
+        // Act
+        using var window = ShowControl(comboBox, variantName);
+
+        // Assert
+        var textFill = ReadPixel(window, EmptyColumn, ControlHeight / 2);
+        var arrowFill = ReadPixel(window, ArrowColumn, ControlHeight / 2);
+        await Assert.That(textFill).IsEqualTo(arrowFill);
     }
 
     /// <summary>

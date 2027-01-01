@@ -100,6 +100,8 @@
   The frame has the corners and the side margins of the frame in a `TreeDataGrid`.
   Without a current cell, the frame is around the grid.
 - An editable `ComboBox` with the focus has the background of a focused text box.
+- A disabled editable `ComboBox` has one background.
+  The background of its text box was lighter in the dark theme.
 - A focused numeric up-down with a validation error has the border color of the error.
 - A child of an `EqualPanel` that needs more than the equal share takes the length that it needs if all children fit together.
   The panel cut the child, for example the longest text of a `Segmented`.

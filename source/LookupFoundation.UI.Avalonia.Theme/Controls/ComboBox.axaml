@@ -260,6 +260,7 @@
                 no fill and, unlike a standalone TextBox, no focus accent underline. -->
                 <SolidColorBrush x:Key="TextControlBackgroundFocused">Transparent</SolidColorBrush>
                 <SolidColorBrush x:Key="TextControlBackgroundPointerOver">Transparent</SolidColorBrush>
+                <SolidColorBrush x:Key="TextControlBackgroundDisabled">Transparent</SolidColorBrush> <!-- Lookup Foundation: the fill of a disabled text box is a second shade above the fill of the control -->
                 <SolidColorBrush x:Key="TextControlBorderBrushFocused">Transparent</SolidColorBrush>
                 <Thickness x:Key="TextControlThemeBorderThicknessFocused">0</Thickness>
               </TextBox.Resources>
