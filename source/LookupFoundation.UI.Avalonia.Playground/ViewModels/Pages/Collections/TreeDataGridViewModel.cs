@@ -7,6 +7,7 @@ using LookupFoundation.UI.Avalonia.Playground.Markup;
 using LookupFoundation.UI.Avalonia.Playground.SampleData;
 using TreeDataGrid.Abstractions;
 using TreeDataGrid.Abstractions.Models;
+using TreeDataGridGridLinesVisibility = TreeDataGrid.Controls.A.TreeDataGridGridLinesVisibility;
 using TreeDataGridSelectionMode = TreeDataGrid.Controls.A.TreeDataGridSelectionMode;
 
 namespace LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Collections;
@@ -90,6 +91,11 @@ public sealed partial class TreeDataGridViewModel : ObservableObject
     public IReadOnlyList<TreeDataGridSelectionMode> SelectionModes { get; } = [TreeDataGridSelectionMode.Row, TreeDataGridSelectionMode.Row | TreeDataGridSelectionMode.Multiple];
 
     /// <summary>
+    ///     Gets the grid lines the folder example offers.
+    /// </summary>
+    public IReadOnlyList<TreeDataGridGridLinesVisibility> GridLines { get; } = Enum.GetValues<TreeDataGridGridLinesVisibility>();
+
+    /// <summary>
     ///     Gets the source of the folder example.
     /// </summary>
     public HierarchicalTreeDataGridSource<FileEntry> Folders { get; }
@@ -110,6 +116,20 @@ public sealed partial class TreeDataGridViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(FoldersXaml))]
     public partial TreeDataGridSelectionMode SelectionMode { get; set; } = TreeDataGridSelectionMode.Row;
+
+    /// <summary>
+    ///     Gets or sets the lines between the cells of the folder example.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(FoldersXaml))]
+    public partial TreeDataGridGridLinesVisibility GridLinesVisibility { get; set; } = TreeDataGridGridLinesVisibility.None;
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether every second row of the folder example has a background.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(FoldersXaml))]
+    public partial bool AreAlternatingRowsEnabled { get; set; }
 
     /// <summary>
     ///     Gets or sets a value indicating whether the folder example shows its column headers.
@@ -157,6 +177,8 @@ public sealed partial class TreeDataGridViewModel : ObservableObject
     [
         ("Model", "{Binding Folders}"),
         XamlSnippet.Attribute("SelectionMode", SelectionMode, TreeDataGridSelectionMode.Row),
+        XamlSnippet.Attribute("GridLinesVisibility", GridLinesVisibility, TreeDataGridGridLinesVisibility.None),
+        XamlSnippet.Attribute("AreAlternatingRowsEnabled", AreAlternatingRowsEnabled, defaultValue: false),
         XamlSnippet.Attribute("ShowColumnHeaders", ShowColumnHeaders, defaultValue: true),
         XamlSnippet.Attribute("CanUserResizeColumns", CanUserResizeColumns, defaultValue: false),
         XamlSnippet.Attribute("CanUserSortColumns", CanUserSortColumns, defaultValue: true),

@@ -29,8 +29,17 @@
         <Setter Property="Padding" Value="{DynamicResource TableViewCellPadding}" />
         <Setter Property="FocusAdorner" Value="{StaticResource TreeDataGridFocusAdorner}" />
 
-        <Style Selector="^:selected">
+        <Style Selector="^:vertical-gridline">
+            <Setter Property="BorderBrush" Value="{DynamicResource TabularSurfaceGridLine}" />
+            <Setter Property="BorderThickness" Value="0,0,1,0" />
+        </Style>
+
+        <Style Selector="^:selected:not(:no-selection-highlight)">
             <Setter Property="Background" Value="{DynamicResource TreeViewItemBackgroundSelected}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource TreeViewItemForegroundDisabled}" />
         </Style>
     </ControlTheme>
 

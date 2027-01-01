@@ -15,6 +15,7 @@ using TreeDataGrid.Abstractions;
 using TreeDataGrid.Controls.A.Primitives;
 using TUnit.Assertions.Enums;
 using TUnit.Core.Executors;
+using TreeDataGridGridLinesVisibility = TreeDataGrid.Controls.A.TreeDataGridGridLinesVisibility;
 
 namespace LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
 
@@ -274,6 +275,70 @@ public sealed class TreeDataGridThemeTests
             await Assert.That(shownNames).IsEquivalentTo(["Ada", "Grace", "Barbara", "Alan"], CollectionOrdering.Matching);
             await Assert.That(window.Source.RowSelection!.SelectedItem!.Name).IsEqualTo("Alan");
             await Assert.That(window.FindRow(3).IsSelected).IsTrue();
+        }
+    }
+
+    [Test]
+    public async Task GridLinesVisibility_All_SeparatesTheRowsAndTheColumns()
+    {
+        // Arrange
+        using var window = TreeDataGridWindow.Show([new TreeItem("Ada"), new TreeItem("Grace")]);
+        var height = window.FindRow(0).Bounds.Height;
+
+        // Act
+        window.Grid.GridLinesVisibility = TreeDataGridGridLinesVisibility.All;
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        var row = window.FindRow(0);
+        var line = row.GetVisualDescendants().OfType<Rectangle>().Single(rectangle => rectangle.Name == "HorizontalGridLine");
+        using (Assert.Multiple())
+        {
+            await Assert.That(line.IsVisible).IsTrue();
+            await Assert.That(ReadLineWidth(columnIndex: 0)).IsEqualTo(1);
+            await Assert.That(ReadLineWidth(columnIndex: 1)).IsEqualTo(0).Because("the last column has no neighbor");
+            await Assert.That(row.Bounds.Height).IsEqualTo(height);
+        }
+
+        return;
+
+        double ReadLineWidth(int columnIndex)
+        {
+            return ((TreeDataGridCell)row.TryGetCell(columnIndex)!).BorderThickness.Right;
+        }
+    }
+
+    [Test]
+    public async Task AreAlternatingRowsEnabled_True_FillsEverySecondRow()
+    {
+        // Arrange
+        using var window = TreeDataGridWindow.Show([new TreeItem("Ada"), new TreeItem("Grace"), new TreeItem("Barbara")]);
+
+        // Act
+        window.Grid.AreAlternatingRowsEnabled = true;
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        var filledRows = Enumerable.Range(start: 0, count: 3).Where(index => ReadColor(window.FindRow(index).GetVisualDescendants().OfType<Panel>().First().Background).A > 0);
+        await Assert.That(filledRows).IsEquivalentTo([1]);
+    }
+
+    [Test]
+    public async Task ShowSelectionHighlight_False_DrawsTheSelectedRowAsTheOtherRows()
+    {
+        // Arrange
+        using var window = TreeDataGridWindow.Show([new TreeItem("Ada"), new TreeItem("Grace")]);
+        window.Grid.ShowSelectionHighlight = false;
+
+        // Act
+        window.Click(window.FindText(0));
+        window.Hover(window.Header);
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(window.FindRow(0).IsSelected).IsTrue();
+            await Assert.That(ReadColor(window.FindRow(0).Background)).IsEqualTo(ReadColor(window.FindRow(1).Background));
         }
     }
 
