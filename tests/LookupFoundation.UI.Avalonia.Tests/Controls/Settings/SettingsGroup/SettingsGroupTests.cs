@@ -6,6 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
+using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Controls;
@@ -301,6 +302,48 @@ public sealed class SettingsGroupTests
         {
             await Assert.That(peer.GetAutomationControlType()).IsEqualTo(AutomationControlType.Group);
             await Assert.That(peer.GetName()).IsEqualTo(expectedName);
+        }
+    }
+
+    [Test]
+    public async Task Background_ApplicationReplacesTheKey_FillsOnlyTheRows()
+    {
+        // Arrange
+        var defaultGroup = CreateGroup(rowCount: 1);
+        using var defaultWindow = ControlWindow.Show(defaultGroup, width: 600, height: 400);
+        var defaultFill = FindPart<Border>(defaultGroup, "RowsBorder").Background as ISolidColorBrush;
+        Application.Current!.Resources["SettingsGroupBackground"] = Brushes.Green;
+        var group = CreateGroup(rowCount: 1);
+
+        // Act
+        using var window = ControlWindow.Show(group, width: 600, height: 400);
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(defaultFill?.Color.A).IsEqualTo(byte.MinValue);
+            await Assert.That(FindPart<Border>(group, "RowsBorder").Background).IsEqualTo(Brushes.Green);
+        }
+    }
+
+    [Test]
+    public async Task SubtleClass_InAnApplicationWithAFill_RemovesTheFillAndTheBorder()
+    {
+        // Arrange
+        Application.Current!.Resources["SettingsGroupBackground"] = Brushes.Green;
+        var group = CreateGroup(rowCount: 2);
+        group.Classes.Add("subtle");
+
+        // Act
+        using var window = ControlWindow.Show(group, width: 600, height: 400);
+
+        // Assert
+        var border = FindPart<Border>(group, "RowsBorder");
+        using (Assert.Multiple())
+        {
+            await Assert.That(border.Background).IsEqualTo(Brushes.Transparent);
+            await Assert.That(border.BorderThickness).IsEqualTo(new Thickness(0));
+            await Assert.That(border.ClipToBounds).IsFalse().Because("a focus frame is outside the row");
         }
     }
 

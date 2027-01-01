@@ -107,4 +107,19 @@ public sealed partial class SettingsGroupViewModel : ObservableObject
             XamlSnippet.WriteElement("ui:SettingsExpander.Items", [],
                 XamlSnippet.WriteElement("ui:SettingsCard", [("Header", "Include hidden files")], XamlSnippet.WriteElement("CheckBox", [("IsChecked", "True")])),
                 XamlSnippet.WriteElement("ui:SettingsCard", [("Header", "Backup history"), ("IsClickEnabled", "True")]))));
+
+    /// <summary>
+    ///     Gets the XAML of the example without a surface.
+    /// </summary>
+    public string SubtleXaml { get; } = XamlSnippet.WriteElement("ui:SettingsGroup", [("Classes", "subtle"), ("Header", "Storage"), ("Description", "Deleted files use space for 30 days")],
+        XamlSnippet.WriteElement("UniformGrid", [("Columns", "3"), ("ColumnSpacing", "8")],
+            WriteCard("Photos", "12 GB"),
+            WriteCard("Documents", "3 GB"),
+            WriteCard("Deleted files", "1 GB")));
+
+    private static string WriteCard(string footer, string size)
+    {
+        return XamlSnippet.WriteElement("ui:Card", [("Footer", footer)],
+            XamlSnippet.WriteElement("TextBlock", [("Theme", "{StaticResource SubtitleTextBlockStyle}"), ("Text", size)]));
+    }
 }

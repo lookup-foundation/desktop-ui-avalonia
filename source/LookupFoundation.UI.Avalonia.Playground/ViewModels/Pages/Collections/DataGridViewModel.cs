@@ -1,6 +1,8 @@
+using System.Collections.ObjectModel;
 using Avalonia.Collections;
 using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using LookupFoundation.UI.Avalonia.Playground.Markup;
 using LookupFoundation.UI.Avalonia.Playground.SampleData;
 
@@ -70,6 +72,11 @@ public sealed partial class DataGridViewModel : ObservableObject
     ///     Gets the cities that the header icons example and the pane example list, without grouping.
     /// </summary>
     public IReadOnlyList<City> ListedCities { get; } = SampleFaker.Create().Cities();
+
+    /// <summary>
+    ///     Gets the cities of the example with a button in each row.
+    /// </summary>
+    public ObservableCollection<City> VisitedCities { get; } = [.. SampleFaker.Create().Cities()];
 
     /// <summary>
     ///     Gets or sets a value indicating whether the grid example groups the cities by continent.
@@ -226,6 +233,26 @@ public sealed partial class DataGridViewModel : ObservableObject
                     XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", "Star"), ("ToolTip.Tip", "Capital"), ("AutomationProperties.Name", "Capital")])))));
 
     /// <summary>
+    ///     Gets the XAML of the example with a button in each row.
+    /// </summary>
+    public string RowActionsXaml { get; } = XamlSnippet.WriteElement("DataGrid", [("ItemsSource", "{Binding Cities}"), ("IsReadOnly", "True")],
+        XamlSnippet.WriteElement("DataGrid.Columns", [],
+            XamlSnippet.WriteElement("DataGridTextColumn", [("Width", "*"), ("Header", "City"), ("Binding", "{Binding Name}")]),
+            XamlSnippet.WriteElement("DataGridTemplateColumn", [("Width", "56"), ("CanUserSort", "False")],
+                XamlSnippet.WriteElement("DataGridTemplateColumn.CellTemplate", [],
+                    XamlSnippet.WriteElement("DataTemplate", [("x:DataType", "models:City")],
+                        XamlSnippet.WriteElement("StackPanel", [("Classes", "cellActions"), ("HorizontalAlignment", "Center"), ("Orientation", "Horizontal")],
+                            XamlSnippet.WriteElement("Button",
+                                [
+                                    ("Classes", "subtle icon"),
+                                    ("ToolTip.Tip", "Remove"),
+                                    ("AutomationProperties.Name", "Remove"),
+                                    ("Command", "{Binding $parent[DataGrid].((models:CitiesViewModel)DataContext).RemoveCityCommand}"),
+                                    ("CommandParameter", "{Binding}")
+                                ],
+                                XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", "Delete")]))))))));
+
+    /// <summary>
     ///     Gets the XAML of the pane example.
     /// </summary>
     public string PaneXaml { get; } = XamlSnippet.WriteElement("Border",
@@ -248,6 +275,16 @@ public sealed partial class DataGridViewModel : ObservableObject
                 XamlSnippet.WriteElement("DataGrid.Columns", [],
                     XamlSnippet.WriteElement("DataGridTextColumn", [("Width", "*"), ("Header", "City"), ("Binding", "{Binding Name}")]),
                     XamlSnippet.WriteElement("DataGridTextColumn", [("Width", "*"), ("Header", "Country"), ("Binding", "{Binding Country}")])))));
+
+    /// <summary>
+    ///     Removes a city from the example with a button in each row.
+    /// </summary>
+    /// <param name="city">The city of the row.</param>
+    [RelayCommand]
+    private void RemoveCity(City city)
+    {
+        VisitedCities.Remove(city);
+    }
 
     partial void OnIsGroupedChanged(bool value)
     {
