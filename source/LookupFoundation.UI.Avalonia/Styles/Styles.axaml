@@ -284,6 +284,15 @@
                 TargetType="ComboBox"
                 BasedOn="{StaticResource DefaultComboBoxTheme}">
                 <Setter Property="VerticalAlignment" Value="Center" />
+                <!-- The frame of the keyboard focus is outside the bounds of the combo box -->
+                <Setter Property="ClipToBounds" Value="False" />
+
+                <Style Selector="^ /template/ DataValidationErrors">
+                    <Setter Property="ClipToBounds" Value="False" />
+                </Style>
+                <Style Selector="^ /template/ Border#HighlightBackground">
+                    <Setter Property="IsHitTestVisible" Value="False" />
+                </Style>
             </ControlTheme>
 
             <ControlTheme
