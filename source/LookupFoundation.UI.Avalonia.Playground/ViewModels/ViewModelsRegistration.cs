@@ -85,6 +85,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<DockPanelViewModel>();
             builder.Services.TryAddScoped<EqualPanelViewModel>();
             builder.Services.TryAddScoped<GridViewModel>();
+            builder.Services.TryAddScoped<ItemsStackPanelViewModel>();
             builder.Services.TryAddScoped<RelativePanelViewModel>();
             builder.Services.TryAddScoped<StackPanelViewModel>();
             builder.Services.TryAddScoped<UniformGridViewModel>();

@@ -470,6 +470,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "ItemsStackPanel",
+                        Description = "Shows the header of the current group at the top of a long list",
+                        PageType = typeof(ItemsStackPanelPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "RelativePanel",
                         Description = "Places each item next to another item or to an edge of the panel",
                         PageType = typeof(RelativePanelPage)

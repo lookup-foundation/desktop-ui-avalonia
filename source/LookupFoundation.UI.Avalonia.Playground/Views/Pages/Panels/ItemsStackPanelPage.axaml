@@ -1,0 +1,43 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Panels.ItemsStackPanelPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:panels="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Panels"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="panels:ItemsStackPanelViewModel"
+    d:DesignHeight="600"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+        <controls:ControlExample
+            Header="Sticky group headers"
+            Description="Shows the header of the current group at the top of a long list. Put the headers and the items into one list, and set GroupHeaderType to the type of the headers. Click the sticky header to return to the start of its group."
+            XamlCode="{Binding GroupsXaml}">
+            <ListBox Height="320" ItemsSource="{Binding Rows}">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ui:ItemsStackPanel GroupHeaderType="sampleData:Continent" AreStickyGroupHeadersEnabled="{Binding $parent[UserControl].((panels:ItemsStackPanelViewModel)DataContext).HasStickyHeaders}" />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.DataTemplates>
+                    <DataTemplate DataType="sampleData:Continent">
+                        <TextBlock Theme="{StaticResource BodyStrongTextBlockStyle}" Text="{Binding Name}" />
+                    </DataTemplate>
+                    <DataTemplate DataType="sampleData:City">
+                        <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                </ListBox.DataTemplates>
+            </ListBox>
+            <controls:ControlExample.Options>
+                <CheckBox Content="AreStickyGroupHeadersEnabled" IsChecked="{Binding HasStickyHeaders}" />
+            </controls:ControlExample.Options>
+        </controls:ControlExample>
+    </ScrollViewer>
+
+</UserControl>
