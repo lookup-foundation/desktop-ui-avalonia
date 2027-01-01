@@ -46,6 +46,9 @@ public partial class MarkdownView : TemplatedControl
     public partial string? Markdown { get; set; }
 
     /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(MarkdownView);
+
+    /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs eventArgs)
     {
         base.OnApplyTemplate(eventArgs);
