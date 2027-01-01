@@ -125,26 +125,6 @@ internal sealed class RealizedWrapElements
     }
 
     /// <summary>
-    ///     Gets the position of the realized element of the specified source-collection index.
-    /// </summary>
-    /// <param name="index">The index of the item in the source collection.</param>
-    /// <returns>The position in the panel, or <see langword="null" /> when the item is not realized.</returns>
-    public FlowVector? GetElementPosition(int index)
-    {
-        return GetAt(_positions, index - FirstIndex);
-    }
-
-    /// <summary>
-    ///     Gets the measured size of the realized element of the specified source-collection index.
-    /// </summary>
-    /// <param name="index">The index of the item in the source collection.</param>
-    /// <returns>The measured size, or <see langword="null" /> when the item is not realized.</returns>
-    public FlowVector? GetElementSize(int index)
-    {
-        return GetAt(_sizes, index - FirstIndex);
-    }
-
-    /// <summary>
     ///     Gets the source-collection index of the specified element.
     /// </summary>
     /// <param name="element">The element to find.</param>
@@ -152,45 +132,6 @@ internal sealed class RealizedWrapElements
     public int GetIndex(Control element)
     {
         return _elements?.IndexOf(element) is { } index and >= 0 ? index + FirstIndex : -1;
-    }
-
-    /// <summary>
-    ///     Calculates the average measured size of the realized elements.
-    /// </summary>
-    /// <param name="orientation">The orientation of the main axis of the result.</param>
-    /// <returns>The average size, or <see langword="null" /> when no realized element has a measured size.</returns>
-    public FlowVector? GetAverageSize(Orientation orientation)
-    {
-        if (_sizes is null || _sizes.Count == 0)
-        {
-            return null;
-        }
-
-        double mainSum = 0, crossSum = 0;
-        var count = 0;
-
-        foreach (var size in _sizes)
-        {
-            if (!size.HasPositiveLengths)
-            {
-                continue;
-            }
-
-            mainSum += size.Main;
-            crossSum += size.Cross;
-            count++;
-        }
-
-        if (count == 0)
-        {
-            return null;
-        }
-
-        return new FlowVector(orientation)
-        {
-            Main = mainSum / count,
-            Cross = crossSum / count
-        };
     }
 
     /// <summary>
@@ -444,16 +385,6 @@ internal sealed class RealizedWrapElements
         _elements.Clear();
         _positions?.Clear();
         _sizes?.Clear();
-    }
-
-    private static FlowVector? GetAt(List<FlowVector>? values, int elementIndex)
-    {
-        if (values is null || elementIndex < 0)
-        {
-            return null;
-        }
-
-        return elementIndex < values.Count ? values[elementIndex] : null;
     }
 
     /// <summary>
