@@ -65,6 +65,8 @@
   The key `SettingsGroupBackground` sets the fill of every `SettingsGroup`.
 - The `island` class of a `Border` draws a surface with rounded corners that clips its child, for panels side by side.
   The keys `IslandBackground` and `IslandBorderBrush` set its colors.
+- The `tiles` class of a `ListBox` shows a choice between a few pictures.
+  The items are in one row with equal widths, and the frame of the selected item has the accent color.
 - `NavigationItem.InfoBadge` shows a dot, a number, or an icon on an entry of a `NavigationMenu`.
   The key `NavigationMenuCompactInfoBadgeMargin` sets its distance to the corner of the entry in the compact menu.
 - The `cellActions` class of a panel in a row of a `TableView`, a `DataGrid`, or a `TreeDataGrid` shows its buttons only under the pointer, in a selected row, and while the focus is in the row.

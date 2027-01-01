@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using Avalonia.Controls;
 using Avalonia.Controls.Selection;
+using Avalonia.Styling;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Humanizer;
@@ -38,6 +39,11 @@ public sealed partial class ListBoxViewModel : ObservableObject
         CitySelection.SelectionChanged += (_, _) => OnPropertyChanged(nameof(SelectionOutput));
         LoadedFiles = [.. _pagedFileNames.Take(FilePageSize)];
     }
+
+    /// <summary>
+    ///     Gets the themes the example with pictures lists.
+    /// </summary>
+    public static IReadOnlyList<ThemeVariant> Themes { get; } = [ThemeVariant.Default, ThemeVariant.Light, ThemeVariant.Dark];
 
     /// <summary>
     ///     Gets the cities the selection example lists, in alphabetical order.
@@ -95,6 +101,20 @@ public sealed partial class ListBoxViewModel : ObservableObject
     public partial FileEntry? SelectedFile { get; set; }
 
     /// <summary>
+    ///     Gets or sets the theme the example with pictures has selected.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TilesOutput))]
+    public partial ThemeVariant SelectedTheme { get; set; } = ThemeVariant.Default;
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether the example with pictures is enabled.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TilesXaml))]
+    public partial bool IsTilesEnabled { get; set; } = true;
+
+    /// <summary>
     ///     Gets the line under the incremental loading example that reports the number of loaded files.
     /// </summary>
     /// <value>An empty string until the first load.</value>
@@ -122,6 +142,11 @@ public sealed partial class ListBoxViewModel : ObservableObject
     /// </summary>
     /// <value>An empty string until the first selection.</value>
     public string FileOutput => SelectedFile is null ? string.Empty : $"Selected: {SelectedFile.Name}";
+
+    /// <summary>
+    ///     Gets the line under the example with pictures that reports the selected theme.
+    /// </summary>
+    public string TilesOutput => $"Selected: {SelectedTheme}";
 
     /// <summary>
     ///     Gets the XAML of the selection example with the current options.
@@ -152,6 +177,31 @@ public sealed partial class ListBoxViewModel : ObservableObject
                         ("Foreground", "{DynamicResource TextFillColorSecondaryBrush}"),
                         ("Text", "{Binding Details}")
                     ])))));
+
+    /// <summary>
+    ///     Gets the XAML of the example with pictures, with the current option.
+    /// </summary>
+    public string TilesXaml => XamlSnippet.WriteElement("ListBox",
+        [
+            ("Classes", "tiles"),
+            ("ItemsSource", "{Binding Themes}"),
+            ("SelectedItem", "{Binding SelectedTheme}"),
+            ("SelectionMode", "AlwaysSelected"),
+            XamlSnippet.Attribute("IsEnabled", IsTilesEnabled, defaultValue: true)
+        ],
+        XamlSnippet.WriteElement("ListBox.ItemTemplate", [],
+            XamlSnippet.WriteElement("DataTemplate", [("x:DataType", "ThemeVariant")],
+                XamlSnippet.WriteElement("StackPanel", [("Spacing", "8")],
+                    XamlSnippet.WriteElement("ThemeVariantScope", [("RequestedThemeVariant", "{Binding}")],
+                        XamlSnippet.WriteElement("Border",
+                            [
+                                ("Height", "80"),
+                                ("Padding", "40,12,12,12"),
+                                ("Background", "{DynamicResource SolidBackgroundFillColorTertiaryBrush}"),
+                                ("CornerRadius", "{DynamicResource ControlCornerRadius}")
+                            ],
+                            XamlSnippet.WriteElement("Border", [("Background", "{DynamicResource AccentFillColorDefaultBrush}")]))),
+                    XamlSnippet.WriteElement("TextBlock", [("Margin", "0,0,0,4"), ("HorizontalAlignment", "Center"), ("Text", "{Binding}")])))));
 
     /// <summary>
     ///     Gets the XAML of the incremental loading example.
