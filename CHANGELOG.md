@@ -112,10 +112,13 @@
   The previous backgrounds were visible until a child changed.
 - A window with 200 controls of the library opens in 39 milliseconds.
   It took 48 milliseconds.
-- `QuantityValue`, `ErrorValue`, `VectorValue`, and `BoxGeometry3D` of `LookupFoundation.UI.Avalonia.Inspection` have required properties and no constructor with parameters.
+- `QuantityValue`, `ErrorValue`, `VectorValue`, `StateValue`, `LinkValue`, and `BoxGeometry3D` of `LookupFoundation.UI.Avalonia.Inspection` have required properties and no constructor with parameters.
   Replace `new QuantityValue("3000", "mm")` with `new QuantityValue { Number = "3000", Unit = "mm" }`.
   Replace `new ErrorValue("TimeoutException", "No response")` with `new ErrorValue { Type = "TimeoutException", Message = "No response" }`.
   Replace `new VectorValue("0", "0", "1")` with `new VectorValue { X = "0", Y = "0", Z = "1" }`.
+  Replace `new StateValue("Not evaluated", "No access")` with `new StateValue { State = "Not evaluated", Reason = "No access" }`.
+  Replace `new LinkValue("Entrance door", "Product", command)` with `new LinkValue { Name = "Entrance door", Detail = "Product", Command = command }`.
+  `Reason` and `Detail` are optional.
   Replace `new BoxGeometry3D(minimum, maximum)` with `new BoxGeometry3D { Minimum = minimum, Maximum = maximum }`.
 - `MarkdownSample`, `GeometryViewViewModel.GeometryKind`, and `ValueTemplatesViewModel.ValueExample` of `LookupFoundation.UI.Avalonia.Playground` have required properties with the names of the previous constructor parameters.
 - `TextValue.MoreLineCount` of `LookupFoundation.UI.Avalonia.Inspection` is `TextValue.HiddenLineCount`.

@@ -58,12 +58,12 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
             new ValueExample { Name = "Text", Value = new TextValue("Oak veneer\nThree hinges\nOne lock"), Code = """new TextValue("Oak veneer\nThree hinges\nOne lock")""" },
             new ValueExample { Name = "Path", Value = new PathValue(@"C:\Manuals\Door.pdf"), Code = """new PathValue(@"C:\Manuals\Door.pdf")""" },
             new ValueExample { Name = "Color", Value = new ColorValue(Colors.DodgerBlue), Code = "new ColorValue(Colors.DodgerBlue)" },
-            new ValueExample { Name = "Link", Value = new LinkValue("Entrance door", "Product", OpenExampleCommand), Code = """new LinkValue("Entrance door", "Product", OpenCommand)""" },
+            new ValueExample { Name = "Link", Value = new LinkValue { Name = "Entrance door", Detail = "Product", Command = OpenExampleCommand }, Code = """new LinkValue { Name = "Entrance door", Detail = "Product", Command = OpenCommand }""" },
             new ValueExample { Name = "Missing object", Value = new NullValue(), Code = "new NullValue()" },
             new ValueExample { Name = "Missing text or number", Value = new NullValue(NullValueKind.Text), Code = "new NullValue(NullValueKind.Text)" },
             new ValueExample { Name = "Missing color", Value = new NullValue(NullValueKind.Color), Code = "new NullValue(NullValueKind.Color)" },
             new ValueExample { Name = "Error", Value = new ErrorValue { Type = "TimeoutException", Message = "The price service took more than 30 seconds to respond." }, Code = """new ErrorValue { Type = "TimeoutException", Message = "The price service took more than 30 seconds to respond." }""" },
-            new ValueExample { Name = "State", Value = new StateValue("Calculated at checkout", "The date depends on the delivery address."), Code = """new StateValue("Calculated at checkout", "The date depends on the delivery address.")""" }
+            new ValueExample { Name = "State", Value = new StateValue { State = "Calculated at checkout", Reason = "The date depends on the delivery address." }, Code = """new StateValue { State = "Calculated at checkout", Reason = "The date depends on the delivery address." }""" }
         ];
 
         SelectedType = ValueTypes[0];
@@ -81,11 +81,11 @@ public sealed partial class ValueTemplatesViewModel : ObservableObject
             new InspectedProperty { Name = "Color", Value = new ColorValue(Color.Parse("#8E562E")) },
             new InspectedProperty { Name = "Glass", Value = new ColorValue(Color.Parse("#801E90FF")) },
             new InspectedProperty { Name = "Second color", Value = new NullValue(NullValueKind.Color) },
-            new InspectedProperty { Name = "Manufacturer", Value = new LinkValue(faker.Company.CompanyName(), "Company", new RelayCommand(static () => { })) },
+            new InspectedProperty { Name = "Manufacturer", Value = new LinkValue { Name = faker.Company.CompanyName(), Detail = "Company", Command = new RelayCommand(static () => { }) } },
             new InspectedProperty { Name = "Successor", Value = new NullValue() },
             new InspectedProperty { Name = "Weight", Value = new NullValue(NullValueKind.Text) },
             new InspectedProperty { Name = "Price", Value = new ErrorValue { Type = "TimeoutException", Message = "The price service took more than 30 seconds to respond." } },
-            new InspectedProperty { Name = "Delivery date", Value = new StateValue("Calculated at checkout", "The date depends on the delivery address.") }
+            new InspectedProperty { Name = "Delivery date", Value = new StateValue { State = "Calculated at checkout", Reason = "The date depends on the delivery address." } }
         ];
 
         _temperatures = [.. Enumerable.Range(start: 0, count: 100).Select(_ => faker.Random.Double(min: 15, max: 25))];

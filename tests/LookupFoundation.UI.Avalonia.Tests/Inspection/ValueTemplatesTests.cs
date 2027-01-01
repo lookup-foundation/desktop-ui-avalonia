@@ -198,7 +198,7 @@ internal sealed class ValueTemplatesTests
     {
         // Arrange
         var openCount = 0;
-        var control = CreateControl(new LinkValue("Entrance door", "Product", new RelayCommand(() => openCount++)));
+        var control = CreateControl(new LinkValue { Name = "Entrance door", Detail = "Product", Command = new RelayCommand(() => openCount++) });
         using var window = ControlWindow.Show(control);
         var link = FindAll<Button>(control).Single();
 
@@ -215,7 +215,7 @@ internal sealed class ValueTemplatesTests
     public async Task Command_PointerOverAndPressed_ChangesTheLink()
     {
         // Arrange
-        var control = CreateControl(new LinkValue("Entrance door", Detail: null, new RelayCommand(() => { })));
+        var control = CreateControl(new LinkValue { Name = "Entrance door", Command = new RelayCommand(() => { }) });
         using var window = ControlWindow.Show(control);
         var link = FindAll<Button>(control).Single();
         var center = link.GetBoundsIn(window.Window).Center;
@@ -241,7 +241,7 @@ internal sealed class ValueTemplatesTests
     public async Task Command_DisabledCommand_DisablesTheLink()
     {
         // Arrange
-        var control = CreateControl(new LinkValue("Entrance door", Detail: null, new RelayCommand(() => { }, () => false)));
+        var control = CreateControl(new LinkValue { Name = "Entrance door", Command = new RelayCommand(() => { }, () => false) });
 
         // Act
         using var window = ControlWindow.Show(control);
@@ -352,13 +352,13 @@ internal sealed class ValueTemplatesTests
         yield return () => (new NullValue(NullValueKind.Text), "null");
         yield return () => (new NullValue(NullValueKind.Color), "null");
         yield return () => (new ErrorValue { Type = "InvalidOperationException", Message = "The door is open." }, "InvalidOperationException");
-        yield return () => (new LinkValue("Entrance door", "Product", new RelayCommand(() => { })), "Entrance door Product");
+        yield return () => (new LinkValue { Name = "Entrance door", Detail = "Product", Command = new RelayCommand(() => { }) }, "Entrance door Product");
         yield return () => (new TextValue("The entrance door of the ground floor"), "The entrance door of the ground floor");
         yield return () => (new TextValue(string.Empty), "\"\"");
         yield return () => (new TextValue("The entrance door of the ground floor\nSecond\nThird"), "+2 lines The entrance door of the ground floor");
         yield return () => (new PathValue("/srv/shared/projects/house/door.pdf"), "/srv/shared/projects/house/door.pdf");
         yield return () => (new ColorValue(Colors.DodgerBlue), "#1E90FF");
-        yield return () => (new StateValue("Not evaluated"), "Not evaluated");
+        yield return () => (new StateValue { State = "Not evaluated" }, "Not evaluated");
     }
 
     private static ContentControl CreateControl(FormattedValue? value)
@@ -374,7 +374,7 @@ internal sealed class ValueTemplatesTests
     private static WeakReference ShowLink(ContentControl control)
     {
         var openedObject = new object();
-        control.Content = new LinkValue("Entrance door", Detail: null, new RelayCommand<object>(_ => GC.KeepAlive(openedObject)));
+        control.Content = new LinkValue { Name = "Entrance door", Command = new RelayCommand<object>(_ => GC.KeepAlive(openedObject)) };
         Dispatcher.UIThread.RunJobs();
 
         return new WeakReference(openedObject);

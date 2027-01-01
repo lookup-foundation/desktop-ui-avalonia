@@ -66,11 +66,11 @@ internal sealed class FormattedValueTests
         yield return () => (new NullValue(), "null");
         yield return () => (new NullValue(NullValueKind.Color), "null");
         yield return () => (new ErrorValue { Type = "InvalidOperationException", Message = "The door is open." }, "InvalidOperationException: The door is open.");
-        yield return () => (new LinkValue("Entrance door", "Product", new RelayCommand(() => { })), "Entrance door");
+        yield return () => (new LinkValue { Name = "Entrance door", Detail = "Product", Command = new RelayCommand(() => { }) }, "Entrance door");
         yield return () => (new TextValue("First\nSecond"), "First\nSecond");
         yield return () => (new PathValue(@"C:\Manuals\Door.pdf"), @"C:\Manuals\Door.pdf");
         yield return () => (new ColorValue(Color.FromRgb(r: 30, g: 144, b: 255)), "#1E90FF");
         yield return () => (new ColorValue(Color.FromArgb(a: 128, r: 30, g: 144, b: 255)), "#801E90FF");
-        yield return () => (new StateValue("Not evaluated", "The call changes the document."), "Not evaluated");
+        yield return () => (new StateValue { State = "Not evaluated", Reason = "The call changes the document." }, "Not evaluated");
     }
 }

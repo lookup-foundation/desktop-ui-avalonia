@@ -14,5 +14,5 @@ public static class StateValues
     ///     Gets the template of a link to an object.
     /// </summary>
     /// <remarks>The template builds the link immediately, and the matrix finds the button of the link in it.</remarks>
-    public static IDataTemplate LinkTemplate { get; } = new FuncDataTemplate<object>(static (_, _) => new ValueTemplates().Build(new LinkValue("Entrance door", "Product", new RelayCommand(static () => { }))));
+    public static IDataTemplate LinkTemplate { get; } = new FuncDataTemplate<object>(static (_, _) => new ValueTemplates().Build(new LinkValue { Name = "Entrance door", Detail = "Product", Command = new RelayCommand(static () => { }) }));
 }

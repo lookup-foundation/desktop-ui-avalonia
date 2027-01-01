@@ -24,12 +24,12 @@ public sealed partial class StatusAndInfoView : UserControl
             new TextValue("Oak veneer\nThree hinges\nOne lock"),
             new PathValue("/srv/shared/door.pdf"),
             new ColorValue(Colors.DodgerBlue),
-            new LinkValue("Entrance door", "Product", new RelayCommand(() => { })),
+            new LinkValue { Name = "Entrance door", Detail = "Product", Command = new RelayCommand(() => { }) },
             new NullValue(),
             new NullValue(NullValueKind.Text),
             new NullValue(NullValueKind.Color),
             new ErrorValue { Type = "InvalidOperationException", Message = "The door is open." },
-            new StateValue("Not evaluated", "The call changes the document.")
+            new StateValue { State = "Not evaluated", Reason = "The call changes the document." }
         };
     }
 
