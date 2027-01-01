@@ -72,4 +72,10 @@
         <Setter Property="IsVisible" Value="True" />
     </Style>
 
+    <!-- The hidden buttons occupy their space in the column, and the Tab key moves the focus to them -->
+    <Style Selector="DataGridRow:not(:pointerover):not(:selected):not(:focus-within) :is(Panel).cellActions">
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Opacity" Value="0" />
+    </Style>
+
 </Styles>

@@ -619,6 +619,12 @@
         <Setter Property="ClipToBounds" Value="True" />
     </Style>
 
+    <!-- The hidden buttons occupy their space in the column -->
+    <Style Selector="TableViewRow:not(:pointerover):not(:selected):not(:focus-within) :is(Panel).cellActions">
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Opacity" Value="0" />
+    </Style>
+
     <Style Selector="controls|SettingsCard ComboBox, controls|SettingsCard Slider, controls|SettingsCard TextBox">
         <Setter Property="MinWidth" Value="{DynamicResource SettingsCardContentMinWidth}" />
     </Style>
