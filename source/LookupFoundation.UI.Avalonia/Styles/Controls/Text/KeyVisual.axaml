@@ -36,15 +36,21 @@
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
+    <x:Double x:Key="KeyVisualMinWidth">28</x:Double>
+    <x:Double x:Key="KeyVisualMinHeight">28</x:Double>
+    <Thickness x:Key="KeyVisualPadding">8,4</Thickness>
+    <Thickness x:Key="KeyVisualGlyphPadding">4</Thickness>
+    <x:Double x:Key="KeyVisualGlyphSize">16</x:Double>
+
     <ControlTheme x:Key="{x:Type controls:KeyVisual}" TargetType="controls:KeyVisual">
         <Setter Property="Background" Value="{DynamicResource KeyVisualBackground}" />
         <Setter Property="Foreground" Value="{DynamicResource KeyVisualForeground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource KeyVisualBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
-        <Setter Property="Padding" Value="8,4" />
-        <Setter Property="MinWidth" Value="28" />
-        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Padding" Value="{DynamicResource KeyVisualPadding}" />
+        <Setter Property="MinWidth" Value="{DynamicResource KeyVisualMinWidth}" />
+        <Setter Property="MinHeight" Value="{DynamicResource KeyVisualMinHeight}" />
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -73,11 +79,11 @@
 
         <Style Selector="^[RenderKeyAsGlyph=True]">
             <Style Selector="^[Content=Left], ^[Content=Left Arrow]">
-                <Setter Property="Padding" Value="4" />
+                <Setter Property="Padding" Value="{DynamicResource KeyVisualGlyphPadding}" />
                 <Setter Property="ContentTemplate">
                     <DataTemplate>
                         <icons:SymbolIcon
-                            FontSize="16"
+                            FontSize="{DynamicResource KeyVisualGlyphSize}"
                             Symbol="ArrowLeft"
                             AutomationProperties.Name="Left arrow" />
                     </DataTemplate>
@@ -85,11 +91,11 @@
             </Style>
 
             <Style Selector="^[Content=Right], ^[Content=Right Arrow]">
-                <Setter Property="Padding" Value="4" />
+                <Setter Property="Padding" Value="{DynamicResource KeyVisualGlyphPadding}" />
                 <Setter Property="ContentTemplate">
                     <DataTemplate>
                         <icons:SymbolIcon
-                            FontSize="16"
+                            FontSize="{DynamicResource KeyVisualGlyphSize}"
                             Symbol="ArrowRight"
                             AutomationProperties.Name="Right arrow" />
                     </DataTemplate>
@@ -97,11 +103,11 @@
             </Style>
 
             <Style Selector="^[Content=Up], ^[Content=Up Arrow]">
-                <Setter Property="Padding" Value="4" />
+                <Setter Property="Padding" Value="{DynamicResource KeyVisualGlyphPadding}" />
                 <Setter Property="ContentTemplate">
                     <DataTemplate>
                         <icons:SymbolIcon
-                            FontSize="16"
+                            FontSize="{DynamicResource KeyVisualGlyphSize}"
                             Symbol="ArrowUp"
                             AutomationProperties.Name="Up arrow" />
                     </DataTemplate>
@@ -109,11 +115,11 @@
             </Style>
 
             <Style Selector="^[Content=Down], ^[Content=Down Arrow]">
-                <Setter Property="Padding" Value="4" />
+                <Setter Property="Padding" Value="{DynamicResource KeyVisualGlyphPadding}" />
                 <Setter Property="ContentTemplate">
                     <DataTemplate>
                         <icons:SymbolIcon
-                            FontSize="16"
+                            FontSize="{DynamicResource KeyVisualGlyphSize}"
                             Symbol="ArrowDown"
                             AutomationProperties.Name="Down arrow" />
                     </DataTemplate>
@@ -121,11 +127,11 @@
             </Style>
 
             <Style Selector="^[Content=Enter], ^[Content=Return]">
-                <Setter Property="Padding" Value="4" />
+                <Setter Property="Padding" Value="{DynamicResource KeyVisualGlyphPadding}" />
                 <Setter Property="ContentTemplate">
                     <DataTemplate>
                         <icons:SymbolIcon
-                            FontSize="16"
+                            FontSize="{DynamicResource KeyVisualGlyphSize}"
                             Symbol="ArrowEnterLeft"
                             AutomationProperties.Name="Enter" />
                     </DataTemplate>
@@ -133,11 +139,11 @@
             </Style>
 
             <Style Selector="^[Content=Backspace]">
-                <Setter Property="Padding" Value="4" />
+                <Setter Property="Padding" Value="{DynamicResource KeyVisualGlyphPadding}" />
                 <Setter Property="ContentTemplate">
                     <DataTemplate>
                         <icons:SymbolIcon
-                            FontSize="16"
+                            FontSize="{DynamicResource KeyVisualGlyphSize}"
                             Symbol="Backspace"
                             AutomationProperties.Name="Backspace" />
                     </DataTemplate>
@@ -145,11 +151,11 @@
             </Style>
 
             <Style Selector="^[Content=Shift]">
-                <Setter Property="Padding" Value="4" />
+                <Setter Property="Padding" Value="{DynamicResource KeyVisualGlyphPadding}" />
                 <Setter Property="ContentTemplate">
                     <DataTemplate>
                         <icons:SymbolIcon
-                            FontSize="16"
+                            FontSize="{DynamicResource KeyVisualGlyphSize}"
                             Symbol="KeyboardShift"
                             AutomationProperties.Name="Shift" />
                     </DataTemplate>
@@ -157,12 +163,12 @@
             </Style>
 
             <Style Selector="^[Content=Win]">
-                <Setter Property="Padding" Value="4" />
+                <Setter Property="Padding" Value="{DynamicResource KeyVisualGlyphPadding}" />
                 <Setter Property="ContentTemplate">
                     <DataTemplate>
                         <PathIcon
-                            Width="16"
-                            Height="16"
+                            Width="{DynamicResource KeyVisualGlyphSize}"
+                            Height="{DynamicResource KeyVisualGlyphSize}"
                             Padding="2"
                             Data="M9 20H0V11H9V20ZM20 20H11V11H20V20ZM9 9H0V0H9V9ZM20 9H11V0H20V9Z"
                             AutomationProperties.Name="Windows" />
