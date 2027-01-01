@@ -663,6 +663,12 @@ public sealed partial class NavigationMenuTests
             window.Show();
             Dispatcher.UIThread.RunJobs();
 
+            // The pane of the drawer changes its width in 200 ms of real time
+            foreach (var visual in drawer.GetVisualDescendants())
+            {
+                visual.Transitions = null;
+            }
+
             return new NavigationMenuWindow(window, drawer, menu);
         }
 
