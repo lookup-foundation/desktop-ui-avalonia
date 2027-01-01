@@ -3,6 +3,8 @@ using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
+using Avalonia.Input;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 using TUnit.Core.Executors;
 
@@ -37,5 +39,70 @@ public sealed class DateTimePickerThemeTests
             .ToList();
 
         await Assert.That((fillBounds.Min(bounds => bounds.Left), fillBounds.Max(bounds => bounds.Right))).IsEqualTo((bandBounds.Left, bandBounds.Right));
+    }
+
+    [Test]
+    [Arguments("DatePicker", "PART_DaySelector")]
+    [Arguments("TimePicker", "PART_MinuteSelector")]
+    public async Task TabKey_OpenFlyout_MovesTheFocusFrameToTheSecondColumn(string pickerName, string expectedColumn)
+    {
+        // Arrange
+        var picker = CreatePicker(pickerName);
+        using var window = ControlWindow.Show(picker, width: 500, height: 600);
+        window.Click(FindFlyoutButton(picker));
+
+        // Act
+        window.Press(Key.Tab);
+
+        // Assert
+        var column = FindFocusedColumn(window);
+        using (Assert.Multiple())
+        {
+            await Assert.That(column.Name).IsEqualTo(expectedColumn);
+            await Assert.That(FindFocusFrames(window, column)).IsEquivalentTo([ReadBounds(window, column)]);
+        }
+    }
+
+    private static TemplatedControl CreatePicker(string pickerName)
+    {
+        return pickerName switch
+        {
+            "DatePicker" => new DatePicker { Margin = new Thickness(0, 250, 0, 0) },
+            "TimePicker" => new TimePicker { Margin = new Thickness(0, 250, 0, 0) },
+            _ => throw new ArgumentOutOfRangeException(nameof(pickerName), pickerName, message: null)
+        };
+    }
+
+    private static Button FindFlyoutButton(TemplatedControl picker)
+    {
+        return picker.GetTemplateDescendants().OfType<Button>().Single(button => button.Name == "PART_FlyoutButton");
+    }
+
+    /// <summary>
+    ///     Finds the column of the open flyout that the arrow keys change.
+    /// </summary>
+    /// <param name="window">The window with the flyout.</param>
+    /// <returns>The focused column.</returns>
+    private static DateTimePickerPanel FindFocusedColumn(ControlWindow window)
+    {
+        return (DateTimePickerPanel)window.Window.FocusManager.GetFocusedElement()!;
+    }
+
+    /// <summary>
+    ///     Finds the focus frames of the open flyout.
+    /// </summary>
+    /// <param name="window">The window with the flyout.</param>
+    /// <param name="column">A column of the flyout.</param>
+    /// <returns>The bounds of each frame in the coordinates of the window.</returns>
+    private static List<Rect> FindFocusFrames(ControlWindow window, DateTimePickerPanel column)
+    {
+        Dispatcher.UIThread.RunJobs();
+
+        return [.. AdornerLayer.GetAdornerLayer(column)!.Children.Select(frame => ReadBounds(window, frame))];
+    }
+
+    private static Rect ReadBounds(ControlWindow window, Visual visual)
+    {
+        return new Rect(visual.TranslatePoint(point: default, window.Window)!.Value, visual.Bounds.Size);
     }
 }

@@ -16,6 +16,21 @@
   <x:Double x:Key="LoopingSelectorUpDownButtonHeight">34</x:Double>
   <x:Double x:Key="LoopingSelectorUpDownIconSize">8</x:Double>
 
+  <!-- Lookup Foundation: the focus frame of a column is inside the column, as in WinUI, and the flyout doesn't cut it off -->
+  <ControlTheme x:Key="{x:Type DateTimePickerPanel}" TargetType="DateTimePickerPanel">
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border BorderThickness="{DynamicResource SystemControlFocusVisualPrimaryThickness}"
+                BorderBrush="{DynamicResource SystemControlFocusVisualPrimaryBrush}"
+                CornerRadius="{DynamicResource ControlCornerRadius}">
+          <Border BorderThickness="{DynamicResource SystemControlFocusVisualSecondaryThickness}"
+                  BorderBrush="{DynamicResource SystemControlFocusVisualSecondaryBrush}"
+                  CornerRadius="{DynamicResource ControlCornerRadius}" />
+        </Border>
+      </FocusAdornerTemplate>
+    </Setter>
+  </ControlTheme>
+
   <ControlTheme x:Key="FluentDateTimePickerItem" TargetType="ListBoxItem" BasedOn="{StaticResource FluentListBoxItemTheme}">
     <Setter Property="Padding" Value="{DynamicResource DatePickerFlyoutPresenterItemPadding}"/>
     <Setter Property="VerticalContentAlignment" Value="Center" />
