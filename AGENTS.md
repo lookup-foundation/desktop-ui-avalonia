@@ -259,7 +259,7 @@ Each concept has one term, in the code and in the documents.
 ## Accepted exceptions
 
 * `NavigationItem.PageType` keys navigation by the type of the view.
-  `PlaygroundViewModel.BuildMenu` references the page types.
+  `PlaygroundMenu` references the page types.
   The menu of the playground lists pages.
   A consumer derives the menu to add its own pages.
   This is the only reference from a view model to a view.
