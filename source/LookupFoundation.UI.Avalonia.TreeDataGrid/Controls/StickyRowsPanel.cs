@@ -1,18 +1,22 @@
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
-using Avalonia.Controls.Models.TreeDataGrid;
 using Avalonia.Controls.Presenters;
-using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
-using IExpander = TreeDataGridCore.Models.IExpander;
+using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Primitives;
+using IExpander = TreeDataGrid.Abstractions.Models.IExpander;
 
 namespace LookupFoundation.UI.Avalonia.Controls;
+
+using TreeDataGrid = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 /// <summary>
 ///     Represents the scrolled content of a <see cref="TreeDataGrid" />: the rows and, above them, the parents of the first visible row.
@@ -259,11 +263,16 @@ internal sealed partial class StickyRowsPanel : Decorator
     private void ScrollToRow(TreeDataGridRow stickyRow, object? source)
     {
         var columnIndex = _tree?.TryGetCell(source as Control, out var stickyCell) == true ? stickyCell.ColumnIndex : 0;
+        var rowIndex = stickyRow.RowIndex;
 
-        if (RowsPresenter?.BringIntoView(stickyRow.RowIndex) is TreeDataGridRow row)
+        // The scroll recycles the clicked row, and the other handlers of the click still read it
+        Dispatcher.UIThread.Post(() =>
         {
-            row.TryGetCell(columnIndex)?.Focus(NavigationMethod.Pointer);
-        }
+            if (RowsPresenter?.BringIntoView(rowIndex) is TreeDataGridRow row)
+            {
+                row.TryGetCell(columnIndex)?.Focus(NavigationMethod.Pointer);
+            }
+        }, DispatcherPriority.Send);
     }
 
     /// <summary>

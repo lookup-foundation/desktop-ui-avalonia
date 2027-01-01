@@ -45,6 +45,8 @@
                             Height="320"
                             Model="{Binding Folders}"
                             SelectionMode="{Binding SelectionMode}"
+                            GridLinesVisibility="{Binding GridLinesVisibility}"
+                            AreAlternatingRowsEnabled="{Binding AreAlternatingRowsEnabled}"
                             ShowColumnHeaders="{Binding ShowColumnHeaders}"
                             CanUserResizeColumns="{Binding CanUserResizeColumns}"
                             CanUserSortColumns="{Binding CanUserSortColumns}"
@@ -59,6 +61,15 @@
                                         ItemsSource="{Binding SelectionModes}"
                                         SelectedItem="{Binding SelectionMode}" />
                                 </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <Label Content="GridLinesVisibility" Target="GridLinesVisibilityBox" />
+                                    <ComboBox
+                                        x:Name="GridLinesVisibilityBox"
+                                        HorizontalAlignment="Stretch"
+                                        ItemsSource="{Binding GridLines}"
+                                        SelectedItem="{Binding GridLinesVisibility}" />
+                                </StackPanel>
+                                <CheckBox Content="AreAlternatingRowsEnabled" IsChecked="{Binding AreAlternatingRowsEnabled}" />
                                 <CheckBox Content="ShowColumnHeaders" IsChecked="{Binding ShowColumnHeaders}" />
                                 <CheckBox Content="CanUserResizeColumns" IsChecked="{Binding CanUserResizeColumns}" />
                                 <CheckBox Content="CanUserSortColumns" IsChecked="{Binding CanUserSortColumns}" />

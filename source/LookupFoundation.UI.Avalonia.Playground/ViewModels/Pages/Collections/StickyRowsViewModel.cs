@@ -1,8 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using LookupFoundation.UI.Avalonia.Playground.Markup;
 using LookupFoundation.UI.Avalonia.Playground.SampleData;
-using TreeDataGridCore;
-using TreeDataGridCore.Models;
+using TreeDataGrid.Abstractions;
+using TreeDataGrid.Abstractions.Models;
 
 namespace LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Collections;
 

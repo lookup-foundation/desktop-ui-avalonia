@@ -12,7 +12,7 @@
         <PackageVersion Include="Avalonia.Skia" Version="12.2.2"/>
         <PackageVersion Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3"/>
         <PackageVersion Include="ProDataGrid" Version="12.2.0.1"/>
-        <PackageVersion Include="TreeDataGrid.Controls.Avalonia" Version="12.2.0"/>
+        <PackageVersion Include="TreeDataGrid.A" Version="1.0.1"/>
         <PackageVersion Include="ProMarkdown" Version="0.3.3"/>
         <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2"/>
 

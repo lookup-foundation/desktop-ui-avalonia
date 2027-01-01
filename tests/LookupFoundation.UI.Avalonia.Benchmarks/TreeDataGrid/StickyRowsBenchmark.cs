@@ -5,11 +5,12 @@ using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Threading;
 using BenchmarkDotNet.Attributes;
 using LookupFoundation.UI.Avalonia.Controls;
-using TreeDataGridCore.Models;
+using TreeDataGrid.Abstractions;
+using TreeDataGrid.Abstractions.Models;
 
 namespace LookupFoundation.UI.Avalonia.Benchmarks.TreeDataGrid;
 
-using TreeDataGrid = global::Avalonia.Controls.TreeDataGrid;
+using TreeDataGrid = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 // ```
 //
@@ -85,7 +86,7 @@ public class StickyRowsBenchmark
             Application.Current!.Styles.Add(new StyleInclude(source) { Source = source });
         }
 
-        var folders = new TreeDataGridCore.HierarchicalTreeDataGridSource<Folder>(CreateFolders([30, 10, 10, 99]))
+        var folders = new HierarchicalTreeDataGridSource<Folder>(CreateFolders([30, 10, 10, 99]))
         {
             Columns =
             {
