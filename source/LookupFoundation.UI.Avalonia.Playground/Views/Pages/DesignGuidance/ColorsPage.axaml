@@ -23,13 +23,10 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBox
+                    Classes="search"
                     PlaceholderText="Filter by key"
                     AutomationProperties.Name="Filter the colors by key"
-                    Text="{Binding SearchText}">
-                    <TextBox.InnerLeftContent>
-                        <ui:SymbolIcon Symbol="Search" />
-                    </TextBox.InnerLeftContent>
-                </TextBox>
+                    Text="{Binding SearchText}" />
                 <TextBlock
                     Grid.Column="1"
                     VerticalAlignment="Center"

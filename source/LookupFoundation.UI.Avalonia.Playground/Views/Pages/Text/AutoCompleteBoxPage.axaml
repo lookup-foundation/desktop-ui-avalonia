@@ -65,6 +65,19 @@
                     </controls:ControlExample>
 
                     <controls:ControlExample
+                        Header="Search box"
+                        Description="Add the search class for a search icon before the text"
+                        XamlCode="{x:Static text:AutoCompleteBoxViewModel.SearchXaml}">
+                        <AutoCompleteBox
+                            Classes="search"
+                            Width="280"
+                            HorizontalAlignment="Left"
+                            PlaceholderText="Search"
+                            FilterMode="Contains"
+                            ItemsSource="{Binding CityNames}" />
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
                         Header="Auto-complete box with a data template"
                         Description="Set ItemTemplate to draw each suggestion. ValueMemberBinding selects the text that the filter compares and that a choice puts in the box."
                         XamlCode="{x:Static text:AutoCompleteBoxViewModel.TemplateXaml}"
@@ -122,16 +135,13 @@
                                 Text="Lisbon" />
                         </DataTemplate>
                     </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Icon" StatePartName="PART_TextBox">
+                    <controls:StateMatrixRow Header="Search" StatePartName="PART_TextBox">
                         <DataTemplate>
                             <AutoCompleteBox
+                                Classes="search"
                                 Width="160"
                                 FocusAdorner="{x:Null}"
-                                PlaceholderText="Search">
-                                <AutoCompleteBox.InnerLeftContent>
-                                    <ui:SymbolIcon Symbol="Search" />
-                                </AutoCompleteBox.InnerLeftContent>
-                            </AutoCompleteBox>
+                                PlaceholderText="Search" />
                         </DataTemplate>
                     </controls:StateMatrixRow>
                     <controls:StateMatrixRow Header="Error" StatePartName="PART_TextBox">

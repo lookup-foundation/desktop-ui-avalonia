@@ -6,11 +6,22 @@ using LookupFoundation.UI.Avalonia.Playground.SampleData;
 namespace LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Text;
 
 /// <summary>
-///     Represents the view model of the auto-complete box page: the options of the first example, the XAML the examples produce, the recent searches of the search example, and the city the data template example reports.
+///     Represents the view model of the auto-complete box page: the options of the first example, the XAML the examples produce, and the city the data template example reports.
 /// </summary>
 [UsedImplicitly]
 public sealed partial class AutoCompleteBoxViewModel : ObservableObject
 {
+    /// <summary>
+    ///     Gets the XAML of the search example.
+    /// </summary>
+    public const string SearchXaml = """
+                                     <AutoCompleteBox
+                                         Classes="search"
+                                         PlaceholderText="Search"
+                                         FilterMode="Contains"
+                                         ItemsSource="{Binding CityNames}" />
+                                     """;
+
     /// <summary>
     ///     Gets the XAML of the data template example.
     /// </summary>

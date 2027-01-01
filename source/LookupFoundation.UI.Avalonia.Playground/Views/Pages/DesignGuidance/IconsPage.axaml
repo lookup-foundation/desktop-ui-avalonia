@@ -86,13 +86,10 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBox
+                Classes="search"
                 PlaceholderText="Search icons"
                 AutomationProperties.Name="Search icons"
-                Text="{Binding SearchInput}">
-                <TextBox.InnerLeftContent>
-                    <ui:SymbolIcon Symbol="Search" />
-                </TextBox.InnerLeftContent>
-            </TextBox>
+                Text="{Binding SearchInput}" />
             <StackPanel
                 Grid.Column="1"
                 Orientation="Horizontal"

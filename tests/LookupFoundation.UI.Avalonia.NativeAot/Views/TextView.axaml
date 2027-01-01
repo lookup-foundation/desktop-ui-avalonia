@@ -27,6 +27,8 @@
         <!-- ReSharper disable once Xaml.StyleClassNotFound -->
         <TextBox Classes="clearButton" PlaceholderText="Name" />
 
+        <TextBox Classes="search" PlaceholderText="Search" />
+
         <AutoCompleteBox
             x:Name="Suggestions"
             MinimumPrefixLength="0"

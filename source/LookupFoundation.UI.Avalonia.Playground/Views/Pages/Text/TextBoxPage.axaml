@@ -71,15 +71,29 @@
                     </controls:ControlExample>
 
                     <controls:ControlExample
+                        Header="Search box"
+                        Description="Add the search class for a search icon before the text"
+                        XamlCode="{Binding SearchXaml}">
+                        <!-- ReSharper disable once Xaml.StyleClassNotFound -->
+                        <TextBox
+                            Classes="search"
+                            Classes.clearButton="{Binding HasSearchClearButton}"
+                            PlaceholderText="Search" />
+                        <controls:ControlExample.Options>
+                            <CheckBox Content="clearButton class" IsChecked="{Binding HasSearchClearButton}" />
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
                         Header="Text box with an icon"
                         Description="Set InnerLeftContent to put an icon before the text, or InnerRightContent to put it after the text"
                         XamlCode="{Binding IconXaml}">
-                        <TextBox PlaceholderText="Search">
+                        <TextBox PlaceholderText="Web address">
                             <TextBox.InnerLeftContent>
-                                <ui:SymbolIcon Symbol="Search" IsVisible="{Binding HasLeftIcon}" />
+                                <ui:SymbolIcon Symbol="Globe" IsVisible="{Binding HasLeftIcon}" />
                             </TextBox.InnerLeftContent>
                             <TextBox.InnerRightContent>
-                                <ui:SymbolIcon Symbol="Search" IsVisible="{Binding HasRightIcon}" />
+                                <ui:SymbolIcon Symbol="Globe" IsVisible="{Binding HasRightIcon}" />
                             </TextBox.InnerRightContent>
                         </TextBox>
                         <controls:ControlExample.Options>
@@ -136,13 +150,12 @@
                                 Text="Lisbon" />
                         </DataTemplate>
                     </controls:StateMatrixRow>
-                    <controls:StateMatrixRow Header="Icon">
+                    <controls:StateMatrixRow Header="Search">
                         <DataTemplate>
-                            <TextBox Width="120" PlaceholderText="Search">
-                                <TextBox.InnerLeftContent>
-                                    <ui:SymbolIcon Symbol="Search" />
-                                </TextBox.InnerLeftContent>
-                            </TextBox>
+                            <TextBox
+                                Classes="search"
+                                Width="120"
+                                PlaceholderText="Search" />
                         </DataTemplate>
                     </controls:StateMatrixRow>
                     <controls:StateMatrixRow Header="Clear button">

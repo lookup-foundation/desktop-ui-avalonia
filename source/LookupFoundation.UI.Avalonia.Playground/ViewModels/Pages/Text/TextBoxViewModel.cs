@@ -115,6 +115,13 @@ public sealed partial class TextBoxViewModel : ObservableObject, INotifyDataErro
     public partial int MaxLength { get; set; } = DefaultMaxLength;
 
     /// <summary>
+    ///     Gets or sets a value indicating whether the search example shows the button that clears its text.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SearchXaml))]
+    public partial bool HasSearchClearButton { get; set; } = true;
+
+    /// <summary>
     ///     Gets or sets where the icon example places its icon: <see cref="LeftIcon" />, <see cref="RightIcon" />, or <see cref="NoIcon" />.
     /// </summary>
     [ObservableProperty]
@@ -164,13 +171,22 @@ public sealed partial class TextBoxViewModel : ObservableObject, INotifyDataErro
     ]);
 
     /// <summary>
+    ///     Gets the XAML of the search example with the current options.
+    /// </summary>
+    public string SearchXaml => XamlSnippet.WriteElement("TextBox",
+    [
+        ("Classes", HasSearchClearButton ? "search clearButton" : "search"),
+        ("PlaceholderText", "Search")
+    ]);
+
+    /// <summary>
     ///     Gets the XAML of the icon example with the current icon position.
     /// </summary>
     public string IconXaml => XamlSnippet.WriteElement("TextBox",
-        [("PlaceholderText", "Search")],
+        [("PlaceholderText", "Web address")],
         IconPosition == NoIcon
             ? null
-            : XamlSnippet.WriteElement($"TextBox.{IconPosition}", [], XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", "Search")])));
+            : XamlSnippet.WriteElement($"TextBox.{IconPosition}", [], XamlSnippet.WriteElement("ui:SymbolIcon", [("Symbol", "Globe")])));
 
     /// <summary>
     ///     Gets a value indicating whether the email box contains text without an at sign.

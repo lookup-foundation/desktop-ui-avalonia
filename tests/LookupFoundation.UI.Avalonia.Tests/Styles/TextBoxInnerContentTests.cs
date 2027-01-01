@@ -1,6 +1,10 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
+using Avalonia.Controls.Primitives;
+using Avalonia.Media;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using LookupFoundation.UI.Avalonia.Icons;
 using LookupFoundation.UI.Avalonia.Tests.Theme;
 using LookupFoundation.UI.Avalonia.Theme;
@@ -56,7 +60,10 @@ public sealed class TextBoxInnerContentTests
     [Test]
     [Arguments(nameof(TextBox), "Left", 10d, 0d)]
     [Arguments(nameof(TextBox), "Right", 0d, 10d)]
+    [Arguments(nameof(AutoCompleteBox), "Left", 10d, 0d)]
     [Arguments(nameof(AutoCompleteBox), "Right", 0d, 10d)]
+    [Arguments(nameof(NumericUpDown), "Left", 10d, 0d)]
+    [Arguments(nameof(NumericUpDown), "Right", 0d, 10d)]
     public async Task InnerContent_IconWithoutFontSize_TakesTheDesignSizeAndSitsTenPixelsFromItsEdge(string controlName, string side, double expectedLeftMargin, double expectedRightMargin)
     {
         // Arrange
@@ -105,6 +112,86 @@ public sealed class TextBoxInnerContentTests
         window.Close();
     }
 
+    [Test]
+    [Arguments(nameof(TextBox), DensityStyle.Normal)]
+    [Arguments(nameof(TextBox), DensityStyle.Compact)]
+    [Arguments(nameof(AutoCompleteBox), DensityStyle.Normal)]
+    [Arguments(nameof(AutoCompleteBox), DensityStyle.Compact)]
+    public async Task SearchClass_InEachDensity_AddsOnlyTheSearchIconBeforeTheText(string controlName, DensityStyle density)
+    {
+        // Arrange
+        var theme = ThemeLookup.FindTheme(Application.Current!);
+        var plainField = CreateField(controlName);
+        var searchField = CreateField(controlName);
+        searchField.Classes.Add("search");
+        theme.DensityStyle = density;
+
+        // Act
+        using var window = ControlWindow.Show(new StackPanel { Children = { plainField, searchField } });
+
+        // Assert
+        var icon = searchField.GetVisualDescendants().OfType<SymbolIcon>().Single();
+        var text = searchField.GetVisualDescendants().OfType<TextPresenter>().Single();
+        using (Assert.Multiple())
+        {
+            await Assert.That((icon.Symbol, icon.FontSize, icon.Margin)).IsEqualTo((Symbol.Search, 16d, new Thickness(left: 10, top: 0, right: 0, bottom: 0)));
+            await Assert.That(icon.TranslatePoint(new Point(icon.Bounds.Width, y: 0), searchField)!.Value.X).IsLessThanOrEqualTo(text.TranslatePoint(point: default, searchField)!.Value.X);
+            await Assert.That(GetLook(searchField)).IsEqualTo(GetLook(plainField));
+        }
+
+        theme.DensityStyle = DensityStyle.Normal;
+
+        static (double Height, double FontSize, CornerRadius CornerRadius, Thickness BorderThickness, IBrush? BorderBrush) GetLook(TemplatedControl field)
+        {
+            return (field.Bounds.Height, field.FontSize, field.CornerRadius, field.BorderThickness, field.BorderBrush);
+        }
+    }
+
+    [Test]
+    public async Task SearchClass_FocusedTextBoxWithClearButton_ShowsTheIconAndTheButton()
+    {
+        // Arrange
+        var textBox = new TextBox { Text = "Text", Classes = { "search", "clearButton" } };
+        using var window = ControlWindow.Show(textBox);
+
+        // Act
+        textBox.Focus();
+        Dispatcher.UIThread.RunJobs();
+
+        // Assert
+        using (Assert.Multiple())
+        {
+            await Assert.That(textBox.InnerLeftContent).IsTypeOf<SymbolIcon>();
+            await Assert.That(textBox.InnerRightContent).IsTypeOf<Button>();
+        }
+    }
+
+    [Test]
+    [Arguments(nameof(TextBox))]
+    [Arguments(nameof(AutoCompleteBox))]
+    public async Task SearchClass_FieldWithItsOwnIcon_ShowsTheOwnIcon(string controlName)
+    {
+        // Arrange
+        var field = CreateControl(controlName, "Left", new SymbolIcon { Symbol = Symbol.Filter });
+        field.Classes.Add("search");
+
+        // Act
+        using var window = ControlWindow.Show(field);
+
+        // Assert
+        await Assert.That(field.GetVisualDescendants().OfType<SymbolIcon>().Single().Symbol).IsEqualTo(Symbol.Filter);
+    }
+
+    private static TemplatedControl CreateField(string controlName)
+    {
+        return controlName switch
+        {
+            nameof(TextBox) => new TextBox { Width = 200 },
+            nameof(AutoCompleteBox) => new AutoCompleteBox { Width = 200 },
+            _ => throw new ArgumentOutOfRangeException(nameof(controlName), controlName, message: null)
+        };
+    }
+
     private static Control CreateControl(string controlName, string side, IconElement icon)
     {
         return (controlName, side) switch
@@ -112,8 +199,10 @@ public sealed class TextBoxInnerContentTests
             (nameof(TextBox), "Left") => new TextBox { InnerLeftContent = icon },
             (nameof(TextBox), "Right") => new TextBox { InnerRightContent = icon },
             ("FocusedTextBoxWithClearButton", "Left") => new TextBox { InnerLeftContent = icon, Text = "Text", Classes = { "clearButton" } },
+            (nameof(AutoCompleteBox), "Left") => new AutoCompleteBox { InnerLeftContent = icon },
             (nameof(AutoCompleteBox), "Right") => new AutoCompleteBox { InnerRightContent = icon },
             (nameof(NumericUpDown), "Left") => new NumericUpDown { InnerLeftContent = icon },
+            (nameof(NumericUpDown), "Right") => new NumericUpDown { InnerRightContent = icon },
             _ => throw new ArgumentOutOfRangeException(nameof(controlName), $"{controlName} with an icon on the {side}", message: null)
         };
     }
