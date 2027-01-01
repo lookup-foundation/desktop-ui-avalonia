@@ -21,9 +21,4 @@
         <ProjectReference Include="..\LookupFoundation.UI.Avalonia\LookupFoundation.UI.Avalonia.csproj"/>
     </ItemGroup>
 
-    <ItemGroup>
-        <Compile Include="..\LookupFoundation.UI.Avalonia\Controls\LayoutableExtensions.cs" Link="Controls\LayoutableExtensions.cs"/>
-        <Compile Include="..\LookupFoundation.UI.Avalonia\Controls\RoutedEventArgsExtensions.cs" Link="Controls\RoutedEventArgsExtensions.cs"/>
-    </ItemGroup>
-
 </Project>

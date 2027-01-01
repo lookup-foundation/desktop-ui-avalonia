@@ -30,7 +30,9 @@
     </ItemGroup>
 
     <ItemGroup>
+        <InternalsVisibleTo Include="LookupFoundation.UI.Avalonia.Inspection"/>
         <InternalsVisibleTo Include="LookupFoundation.UI.Avalonia.Tests"/>
+        <InternalsVisibleTo Include="LookupFoundation.UI.Avalonia.TreeDataGrid"/>
     </ItemGroup>
 
 </Project>
