@@ -370,6 +370,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "PropertySizer",
+                        Description = "A bar that changes a width or a height",
+                        PageType = typeof(PropertySizerPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "Separator",
                         Description = "A thin line between groups of content",
                         PageType = typeof(SeparatorPage)

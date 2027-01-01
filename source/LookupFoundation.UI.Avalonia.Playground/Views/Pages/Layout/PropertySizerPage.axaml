@@ -1,0 +1,147 @@
+<UserControl
+    x:Class="LookupFoundation.UI.Avalonia.Playground.Views.Pages.Layout.PropertySizerPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Playground.Controls"
+    xmlns:layout="using:LookupFoundation.UI.Avalonia.Playground.ViewModels.Pages.Layout"
+    xmlns:sampleData="using:LookupFoundation.UI.Avalonia.Playground.SampleData"
+    xmlns:ui="https://github.com/lookup-foundation"
+    x:DataType="layout:PropertySizerViewModel"
+    d:DesignHeight="900"
+    d:DesignWidth="800"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="Border.pane">
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+    </UserControl.Styles>
+
+    <TabControl Classes="page">
+        <TabItem Header="Examples">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <controls:ControlExample
+                        Header="Property sizer"
+                        Description="Changes a width or a height that the application stores, here the width of the names in a list. Drag the bar between the names and the values, or focus it and press the Left or Right key. Set Minimum and Maximum to limit the width."
+                        XamlCode="{Binding ListXaml}"
+                        Output="{Binding ListOutput}">
+                        <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="4">
+                            <ItemsControl Width="{Binding NameWidth}" ItemsSource="{Binding Properties}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="sampleData:ProductProperty">
+                                        <TextBlock
+                                            Margin="0,4"
+                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                            Text="{Binding Name}"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <ui:PropertySizer
+                                Grid.Column="1"
+                                AutomationProperties.Name="Width of the names"
+                                Binding="{Binding NameWidth}"
+                                KeyboardIncrement="{Binding KeyboardIncrement}"
+                                Maximum="240"
+                                Minimum="40" />
+                            <ItemsControl Grid.Column="2" ItemsSource="{Binding Properties}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="sampleData:ProductProperty">
+                                        <TextBlock
+                                            Margin="0,4"
+                                            Text="{Binding Value}"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="4">
+                                <Label Content="KeyboardIncrement" Target="IncrementBox" />
+                                <ComboBox
+                                    x:Name="IncrementBox"
+                                    HorizontalAlignment="Stretch"
+                                    ItemsSource="{Binding KeyboardIncrements}"
+                                    SelectedItem="{Binding KeyboardIncrement}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Horizontal bar"
+                        Description="Set Orientation to Horizontal to change a height. The Up and Down keys move a focused bar."
+                        XamlCode="{Binding HorizontalXaml}"
+                        Output="{Binding HorizontalOutput}">
+                        <Grid Height="240" RowDefinitions="Auto,Auto,*">
+                            <Border Classes="pane" Height="{Binding MessagesHeight}">
+                                <TextBlock Text="Messages" />
+                            </Border>
+                            <ui:PropertySizer
+                                Grid.Row="1"
+                                AutomationProperties.Name="Height of the messages"
+                                Binding="{Binding MessagesHeight}"
+                                Maximum="180"
+                                Minimum="48"
+                                Orientation="Horizontal" />
+                            <Border Classes="pane" Grid.Row="2">
+                                <TextBlock Text="Reading pane" />
+                            </Border>
+                        </Grid>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="In a split view"
+                        Description="Bind the bar and OpenPaneLength to the same property to resize the pane of a split view"
+                        XamlCode="{Binding SplitViewXaml}"
+                        Output="{Binding SplitViewOutput}">
+                        <SplitView
+                            Height="160"
+                            DisplayMode="Inline"
+                            IsPaneOpen="True"
+                            OpenPaneLength="{Binding PaneLength}"
+                            PaneBackground="Transparent">
+                            <SplitView.Pane>
+                                <Border Classes="pane">
+                                    <TextBlock Text="Folders" />
+                                </Border>
+                            </SplitView.Pane>
+                            <Grid ColumnDefinitions="Auto,*">
+                                <ui:PropertySizer
+                                    AutomationProperties.Name="Width of the folders"
+                                    Binding="{Binding PaneLength}"
+                                    Maximum="280"
+                                    Minimum="80" />
+                                <Border Classes="pane" Grid.Column="1">
+                                    <TextBlock Text="Files" />
+                                </Border>
+                            </Grid>
+                        </SplitView>
+                    </controls:ControlExample>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="States">
+            <ScrollViewer Classes="page" HorizontalScrollBarVisibility="Disabled">
+                <controls:StateMatrix>
+                    <controls:StateMatrixRow Header="Vertical">
+                        <DataTemplate>
+                            <ui:PropertySizer Height="48" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                    <controls:StateMatrixRow Header="Horizontal">
+                        <DataTemplate>
+                            <ui:PropertySizer Width="48" Orientation="Horizontal" />
+                        </DataTemplate>
+                    </controls:StateMatrixRow>
+                </controls:StateMatrix>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+
+</UserControl>

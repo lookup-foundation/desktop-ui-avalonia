@@ -10,6 +10,7 @@
         <ResourceInclude Source="/Styles/Controls/Icons/ImageIcon.axaml" />
         <ResourceInclude Source="/Styles/Controls/Icons/SymbolIcon.axaml" />
         <ResourceInclude Source="/Styles/Controls/Layout/Card.axaml" />
+        <ResourceInclude Source="/Styles/Controls/Layout/PropertySizer.axaml" />
         <ResourceInclude Source="/Styles/Controls/Navigation/BreadcrumbBar.axaml" />
         <ResourceInclude Source="/Styles/Controls/Navigation/NavigationAnchor.axaml" />
         <ResourceInclude Source="/Styles/Controls/Navigation/NavigationMenu.axaml" />
