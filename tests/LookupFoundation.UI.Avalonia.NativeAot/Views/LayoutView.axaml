@@ -31,6 +31,18 @@
             <TextBlock Grid.Column="2" Text="Right pane" />
         </Grid>
 
+        <StackPanel Height="32" Orientation="Horizontal">
+            <TextBlock
+                x:Name="ResizedText"
+                Width="80"
+                Text="Name" />
+            <ui:PropertySizer
+                Binding="{Binding #ResizedText.Width}"
+                Minimum="40"
+                Maximum="160" />
+            <TextBlock Text="Value" />
+        </StackPanel>
+
         <SplitView
             Height="120"
             DisplayMode="Inline"

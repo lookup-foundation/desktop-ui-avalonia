@@ -8,6 +8,10 @@
     <StackPanel Spacing="16">
         <TextBlock Theme="{StaticResource SubtitleTextBlockStyle}" Text="Text" />
 
+        <ui:KeyVisual Content="Ctrl" />
+
+        <ui:KeyVisual Content="Win" RenderKeyAsGlyph="True" />
+
         <Label Content="Label" />
 
         <SelectableTextBlock Text="Selectable text" />

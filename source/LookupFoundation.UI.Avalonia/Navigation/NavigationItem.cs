@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using LookupFoundation.UI.Avalonia.Controls;
 
 namespace LookupFoundation.UI.Avalonia.Navigation;
 
@@ -27,6 +28,21 @@ public sealed partial class NavigationItem : ObservableObject
     /// </summary>
     /// <value>An icon element, or a value that the icon template of the menu renders. <see langword="null" /> shows an empty icon column.</value>
     public object? Icon { get; init; }
+
+    /// <summary>
+    ///     Gets the badge that the menu shows at the right edge of the entry, or in its top right corner while the menu is compact.
+    /// </summary>
+    /// <value>Defaults to <see langword="null" />: the entry has no badge.</value>
+    /// <remarks>
+    ///     <para>
+    ///         The data context of the badge is the data context of the menu.
+    ///         A badge marks only one entry.
+    ///     </para>
+    ///     <para>
+    ///         A screen reader announces a visible badge as the status of the entry: the automation name of the badge, or its number if it has no name.
+    ///     </para>
+    /// </remarks>
+    public InfoBadge? InfoBadge { get; init; }
 
     /// <summary>
     ///     Gets the type of the page the entry opens, resolved through the page factory.

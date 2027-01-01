@@ -71,7 +71,11 @@
                     </ui:NavigationMenu.ItemsSource>
                     <ui:NavigationMenu.FooterItemsSource>
                         <collections:AvaloniaList x:TypeArguments="ui:NavigationItem">
-                            <ui:NavigationItem Header="Settings" Icon="{x:Static ui:Symbol.Settings}" />
+                            <ui:NavigationItem Header="Settings" Icon="{x:Static ui:Symbol.Settings}">
+                                <ui:NavigationItem.InfoBadge>
+                                    <ui:InfoBadge Value="1" />
+                                </ui:NavigationItem.InfoBadge>
+                            </ui:NavigationItem>
                         </collections:AvaloniaList>
                     </ui:NavigationMenu.FooterItemsSource>
                 </ui:NavigationMenu>

@@ -14,6 +14,9 @@
 - `KeyValueList` shows keys and their values in two columns.
   In a narrow list, each value is below its key.
   A `KeyValueItem` shows a skeleton while its value loads, and a person can select and copy the value.
+- `KeyVisual` shows a key of a shortcut, for example `Ctrl` or `F7`.
+  `RenderKeyAsGlyph` shows a symbol in place of the name of an arrow, Enter, Backspace, Shift, or the Windows key.
+  A screen reader reads the symbol as words, for example "Left arrow".
 - `LookupFoundation.UI.Avalonia.Charts` draws the columns and the bars of ProCharts 12.2.0.1 in the colors, the font, and the density of the theme.
   A click on a column or a bar, or Enter on the focused one, raises `ItemClicked` of `ProChartView`.
 - `LookupFoundation.UI.Avalonia.Inspection` is a package with the values that an inspector shows, for example a number with a unit, a color, a link, an exception, or a missing value.
@@ -33,6 +36,9 @@
   The X axis of a point in `GeometryView` is red, the Y axis is green, and the Z axis is blue.
   An application can replace each color with a resource, for example `GeometryViewSurfaceColor`.
 - `MaterialLayersView` of `LookupFoundation.UI.Avalonia.Inspection` draws a cross section through layers of materials.
+- `PropertySizer` is a splitter that changes a number, for example the width of the names in a list, with the pointer and the arrow keys.
+  `Minimum` and `Maximum` limit the number, and `KeyboardIncrement` sets the step of the arrow keys.
+  For the rows and the columns of a grid, use `GridSplitter`.
 - `SearchToolbar` is a toolbar with a header, tools, and a search.
   A narrow toolbar shows a button in place of the text box.
   The button opens the search over the complete width of the toolbar.
@@ -61,10 +67,12 @@
   The keys `IslandBackground` and `IslandBorderBrush` set its colors.
 - The `tiles` class of a `ListBox` shows a choice between a few pictures.
   The items are in one row with equal widths, and the frame of the selected item has the accent color.
+- `NavigationItem.InfoBadge` shows a dot, a number, or an icon on an entry of a `NavigationMenu`.
+  The key `NavigationMenuCompactInfoBadgeMargin` sets its distance to the corner of the entry in the compact menu.
 - The `cellActions` class of a panel in a row of a `TableView`, a `DataGrid`, or a `TreeDataGrid` shows its buttons only under the pointer, in a selected row, and while the focus is in the row.
 - `BooleanConverters.ToIndex` binds a `bool` to the selected index of a control with two options, for example a `Segmented`.
 - The keys `ListViewItemBackgroundSelected` and `ListViewItemBackgroundSelectedPointerOver` set the fill of a selected row of a `ListBox`.
-  The key `GridSplitterBackgroundPointerOver` sets the fill of a `GridSplitter` under the pointer.
+  The key `GridSplitterBackgroundPointerOver` sets the fill of a `GridSplitter` and of a `PropertySizer` under the pointer.
 - The tooltip and the automation name of the button in a `DrawerPage` are "Open Navigation" or "Close Navigation".
   They were "Toggle navigation drawer" in both states.
   The keys `NavigationButtonClosedName` and `NavigationButtonOpenName` set the two texts.

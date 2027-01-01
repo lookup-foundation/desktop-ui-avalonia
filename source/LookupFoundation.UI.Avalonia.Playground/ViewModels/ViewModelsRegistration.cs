@@ -74,6 +74,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<ExpanderViewModel>();
             builder.Services.TryAddScoped<GridSplitterViewModel>();
             builder.Services.TryAddScoped<GroupBoxViewModel>();
+            builder.Services.TryAddScoped<PropertySizerViewModel>();
             builder.Services.TryAddScoped<SplitViewViewModel>();
             builder.Services.TryAddScoped<StickyDecoratorViewModel>();
             builder.Services.TryAddScoped<ViewboxViewModel>();
@@ -114,6 +115,7 @@ internal static class ViewModelsRegistration
             builder.Services.TryAddScoped<ProgressBarViewModel>();
             builder.Services.TryAddScoped<ProgressRingViewModel>();
             builder.Services.TryAddScoped<SkeletonViewModel>();
+            builder.Services.TryAddScoped<KeyVisualViewModel>();
             builder.Services.TryAddScoped<LabelViewModel>();
             builder.Services.TryAddScoped<MarkdownViewViewModel>();
             builder.Services.TryAddScoped<NumericUpDownViewModel>();

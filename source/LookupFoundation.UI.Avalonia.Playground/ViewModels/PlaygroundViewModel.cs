@@ -370,6 +370,12 @@ public partial class PlaygroundViewModel : ObservableObject
                     },
                     new NavigationItem
                     {
+                        Header = "PropertySizer",
+                        Description = "A bar that changes a width or a height",
+                        PageType = typeof(PropertySizerPage)
+                    },
+                    new NavigationItem
+                    {
                         Header = "Separator",
                         Description = "A thin line between groups of content",
                         PageType = typeof(SeparatorPage)
@@ -755,6 +761,12 @@ public partial class PlaygroundViewModel : ObservableObject
                         Header = "AutoCompleteBox",
                         Description = "A text box that suggests items that match the typed text",
                         PageType = typeof(AutoCompleteBoxPage)
+                    },
+                    new NavigationItem
+                    {
+                        Header = "KeyVisual",
+                        Description = "A key of a shortcut, drawn as on a keyboard",
+                        PageType = typeof(KeyVisualPage)
                     },
                     new NavigationItem
                     {

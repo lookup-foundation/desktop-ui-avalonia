@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Humanizer;
 using LookupFoundation.UI.Avalonia.Icons;
 using LookupFoundation.UI.Avalonia.Navigation;
 using LookupFoundation.UI.Avalonia.Playground.Markup;
@@ -36,6 +37,13 @@ public sealed partial class NavigationMenuViewModel : ObservableObject
     ///     Gets the XAML of the example with categories.
     /// </summary>
     public static string CategoryXaml { get; } = WriteDrawer(DrawerLayoutBehavior.CompactInline, isOpen: true, [("ItemsSource", "{Binding Categories}"), ("SelectedItem", "{Binding SelectedSection}")]);
+
+    /// <summary>
+    ///     Gets the XAML of the example with badges.
+    /// </summary>
+    public static string BadgeXaml { get; } = XamlSnippet.WriteElement("ui:NavigationItem", [("Header", "Mail"), ("Icon", "{x:Static ui:Symbol.Mail}")],
+        XamlSnippet.WriteElement("ui:NavigationItem.InfoBadge", [],
+            XamlSnippet.WriteElement("ui:InfoBadge", [("AutomationProperties.Name", "{Binding UnreadText}"), ("Value", "{Binding UnreadCount}"), ("IsVisible", "{Binding !!UnreadCount}")])));
 
     /// <summary>
     ///     Gets the layouts of the drawer in the first example.
@@ -107,6 +115,30 @@ public sealed partial class NavigationMenuViewModel : ObservableObject
     /// </summary>
     [ObservableProperty]
     public partial NavigationItem? SelectedCategoryExampleSection { get; set; }
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether the drawer of the example with badges is open.
+    /// </summary>
+    [ObservableProperty]
+    public partial bool IsBadgeExampleOpen { get; set; } = true;
+
+    /// <summary>
+    ///     Gets or sets the number of unread messages, which the badge of the mail section shows.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(UnreadText))]
+    public partial int UnreadCount { get; set; } = 3;
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether an update is available, which the badge of the last section shows.
+    /// </summary>
+    [ObservableProperty]
+    public partial bool HasUpdate { get; set; } = true;
+
+    /// <summary>
+    ///     Gets the text that a screen reader announces for the badge of the mail section.
+    /// </summary>
+    public string UnreadText => "unread message".ToQuantity(UnreadCount);
 
     /// <summary>
     ///     Gets the XAML of the first example with the current options.
