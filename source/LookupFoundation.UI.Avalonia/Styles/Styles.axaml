@@ -34,6 +34,9 @@
                 <TextBlock Classes="caution" Text="Caution" />
                 <TextBlock Classes="critical" Text="Critical" />
             </StackPanel>
+            <Border Classes="island" Padding="12">
+                <TextBlock Text="Island" />
+            </Border>
             <!-- ReSharper restore Xaml.StyleClassNotFound -->
             <TextBox Classes="search" PlaceholderText="Search" />
             <TextBlock Classes="monospace" Text="Monospace text" />
@@ -139,6 +142,9 @@
                     <StaticResource x:Key="DangerButtonBorderBrushPressed" ResourceKey="ControlFillColorTransparentBrush" />
                     <StaticResource x:Key="DangerButtonBorderBrushDisabled" ResourceKey="ControlFillColorTransparentBrush" />
 
+                    <StaticResource x:Key="IslandBackground" ResourceKey="SolidBackgroundFillColorQuarternaryBrush" />
+                    <StaticResource x:Key="IslandBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
+
                     <!-- The theme draws a strong line at the bottom of a text control -->
                     <StaticResource x:Key="TextControlBorderBrush" ResourceKey="ComboBoxBorderBrush" />
                     <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="ComboBoxBorderBrushPointerOver" />
@@ -197,6 +203,9 @@
                     <StaticResource x:Key="DangerButtonBorderBrushPointerOver" ResourceKey="AccentControlElevationBorderBrush" />
                     <StaticResource x:Key="DangerButtonBorderBrushPressed" ResourceKey="ControlFillColorTransparentBrush" />
                     <StaticResource x:Key="DangerButtonBorderBrushDisabled" ResourceKey="ControlFillColorTransparentBrush" />
+
+                    <StaticResource x:Key="IslandBackground" ResourceKey="SolidBackgroundFillColorTertiaryBrush" />
+                    <StaticResource x:Key="IslandBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
 
                     <StaticResource x:Key="TextControlBorderBrush" ResourceKey="ComboBoxBorderBrush" />
                     <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="ComboBoxBorderBrushPointerOver" />
@@ -600,6 +609,14 @@
     <!-- A style with a class adds about 500 bytes to each text of a window: one style sets the disabled color of every class -->
     <Style Selector=":is(TextBlock).secondary:disabled, :is(IconElement).secondary:disabled, :is(TextBlock).accent:disabled, :is(IconElement).accent:disabled, :is(TextBlock).success:disabled, :is(IconElement).success:disabled, :is(TextBlock).caution:disabled, :is(IconElement).caution:disabled, :is(TextBlock).critical:disabled, :is(IconElement).critical:disabled">
         <Setter Property="TextElement.Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+    </Style>
+
+    <Style Selector="Border.island">
+        <Setter Property="Background" Value="{DynamicResource IslandBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource IslandBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+        <Setter Property="ClipToBounds" Value="True" />
     </Style>
 
     <Style Selector="controls|SettingsCard ComboBox, controls|SettingsCard Slider, controls|SettingsCard TextBox">
