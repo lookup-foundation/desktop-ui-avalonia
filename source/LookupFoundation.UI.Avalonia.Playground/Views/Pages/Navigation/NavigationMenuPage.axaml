@@ -109,6 +109,56 @@
                             </DrawerPage>
                         </Border>
                     </controls:ControlExample>
+
+                    <controls:ControlExample
+                        Header="Badge of a section"
+                        Description="Set InfoBadge to mark a section with a number or a dot. The bindings of the badge read the data context of the menu. A screen reader announces the automation name of the badge."
+                        XamlCode="{x:Static navigation:NavigationMenuViewModel.BadgeXaml}">
+                        <Border Classes="frame" Height="240">
+                            <DrawerPage
+                                DrawerLayoutBehavior="CompactInline"
+                                DrawerLength="200"
+                                IsOpen="{Binding IsBadgeExampleOpen, Mode=TwoWay}">
+                                <DrawerPage.Drawer>
+                                    <ui:NavigationMenu>
+                                        <ui:NavigationMenu.ItemsSource>
+                                            <collections:AvaloniaList x:TypeArguments="ui:NavigationItem">
+                                                <ui:NavigationItem Header="Home" Icon="{x:Static ui:Symbol.Home}" />
+                                                <ui:NavigationItem Header="Mail" Icon="{x:Static ui:Symbol.Mail}">
+                                                    <ui:NavigationItem.InfoBadge>
+                                                        <ui:InfoBadge
+                                                            AutomationProperties.Name="{Binding UnreadText}"
+                                                            Value="{Binding UnreadCount}"
+                                                            IsVisible="{Binding !!UnreadCount}" />
+                                                    </ui:NavigationItem.InfoBadge>
+                                                </ui:NavigationItem>
+                                            </collections:AvaloniaList>
+                                        </ui:NavigationMenu.ItemsSource>
+                                        <ui:NavigationMenu.FooterItemsSource>
+                                            <collections:AvaloniaList x:TypeArguments="ui:NavigationItem">
+                                                <ui:NavigationItem Header="About" Icon="{x:Static ui:Symbol.Info}">
+                                                    <ui:NavigationItem.InfoBadge>
+                                                        <ui:InfoBadge AutomationProperties.Name="Update available" IsVisible="{Binding HasUpdate}" />
+                                                    </ui:NavigationItem.InfoBadge>
+                                                </ui:NavigationItem>
+                                            </collections:AvaloniaList>
+                                        </ui:NavigationMenu.FooterItemsSource>
+                                    </ui:NavigationMenu>
+                                </DrawerPage.Drawer>
+                                <ContentPage />
+                            </DrawerPage>
+                        </Border>
+                        <controls:ControlExample.Options>
+                            <StackPanel Spacing="12">
+                                <CheckBox Content="IsOpen" IsChecked="{Binding IsBadgeExampleOpen}" />
+                                <controls:OptionSlider
+                                    Header="UnreadCount"
+                                    Maximum="128"
+                                    Value="{Binding UnreadCount}" />
+                                <CheckBox Content="HasUpdate" IsChecked="{Binding HasUpdate}" />
+                            </StackPanel>
+                        </controls:ControlExample.Options>
+                    </controls:ControlExample>
                 </StackPanel>
             </ScrollViewer>
         </TabItem>
