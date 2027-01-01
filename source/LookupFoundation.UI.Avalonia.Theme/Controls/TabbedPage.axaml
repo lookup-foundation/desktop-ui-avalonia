@@ -454,11 +454,7 @@
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
-    <!-- Focus visible -->
-    <Style Selector="^:focus-visible /template/ Border#PART_LayoutRoot">
-      <Setter Property="BorderBrush" Value="{DynamicResource FocusStrokeColorOuterBrush}" /> <!-- Lookup Foundation: the border takes a brush, not a color -->
-      <Setter Property="BorderThickness" Value="2" />
-    </Style>
+    <!-- Lookup Foundation: the default focus frame replaces the border that a focused tab drew inside itself -->
   </ControlTheme>
 
   <ControlTheme x:Key="{x:Type TabbedPage}" TargetType="TabbedPage" BasedOn="{StaticResource DefaultTabbedPageTheme}"/>
