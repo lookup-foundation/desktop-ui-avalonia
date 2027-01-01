@@ -6,8 +6,8 @@
 
     <!-- The upstream source documents only some of its members -->
     <PropertyGroup>
-        <NoWarn>$(NoWarn);CS1591</NoWarn>
         <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+        <NoWarn>$(NoWarn);CS1591</NoWarn>
     </PropertyGroup>
 
     <PropertyGroup>

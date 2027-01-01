@@ -1,9 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <PublishAot>true</PublishAot>
         <OutputType>WinExe</OutputType>
         <TargetFramework>net11.0</TargetFramework>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <PublishAot>true</PublishAot>
         <TrimmerSingleWarn>false</TrimmerSingleWarn>
         <NoWarn>$(NoWarn);IL2104;IL3053</NoWarn>
     </PropertyGroup>
@@ -15,17 +18,17 @@
     </ItemGroup>
 
     <ItemGroup>
-        <AvaloniaResource Include="Assets\**"/>
+        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia\LookupFoundation.UI.Avalonia.csproj"/>
+        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.Charts\LookupFoundation.UI.Avalonia.Charts.csproj"/>
+        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.ColorPicker\LookupFoundation.UI.Avalonia.ColorPicker.csproj"/>
+        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.DataGrid\LookupFoundation.UI.Avalonia.DataGrid.csproj"/>
+        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.Inspection\LookupFoundation.UI.Avalonia.Inspection.csproj"/>
+        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.Markdown\LookupFoundation.UI.Avalonia.Markdown.csproj"/>
+        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.TreeDataGrid\LookupFoundation.UI.Avalonia.TreeDataGrid.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia\LookupFoundation.UI.Avalonia.csproj"/>
-        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.Charts\LookupFoundation.UI.Avalonia.Charts.csproj"/>
-        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.DataGrid\LookupFoundation.UI.Avalonia.DataGrid.csproj"/>
-        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.ColorPicker\LookupFoundation.UI.Avalonia.ColorPicker.csproj"/>
-        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.TreeDataGrid\LookupFoundation.UI.Avalonia.TreeDataGrid.csproj"/>
-        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.Inspection\LookupFoundation.UI.Avalonia.Inspection.csproj"/>
-        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.Markdown\LookupFoundation.UI.Avalonia.Markdown.csproj"/>
+        <AvaloniaResource Include="Assets\**"/>
     </ItemGroup>
 
     <!--
@@ -33,10 +36,9 @@
         The application sets the Model property and no path, which doesn't run this code.
         The compiler reports IL2104 and IL3053 only for these two assemblies, and a warning of any other assembly fails the build.
     -->
-    <Target Name="CombineTreeDataGridWarnings" BeforeTargets="WriteIlcRspFileForCompilation">
-        <ItemGroup>
-            <IlcArg Include="--singlewarnassembly:TreeDataGrid.A;--singlewarnassembly:TreeDataGrid.Abstractions"/>
-        </ItemGroup>
-    </Target>
+    <ItemGroup>
+        <IlcArg Include="--singlewarnassembly:TreeDataGrid.A" Visible="false"/>
+        <IlcArg Include="--singlewarnassembly:TreeDataGrid.Abstractions" Visible="false"/>
+    </ItemGroup>
 
 </Project>

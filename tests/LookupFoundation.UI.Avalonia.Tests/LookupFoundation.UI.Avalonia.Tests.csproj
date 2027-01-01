@@ -2,14 +2,10 @@
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
-        <IsAotCompatible>false</IsAotCompatible>
         <TargetFramework>net11.0</TargetFramework>
+        <IsAotCompatible>false</IsAotCompatible>
         <NoWarn>$(NoWarn);CS1591</NoWarn>
     </PropertyGroup>
-
-    <ItemGroup>
-        <AvaloniaResource Include="Assets\Fonts\*.ttf"/>
-    </ItemGroup>
 
     <ItemGroup>
         <PackageReference Include="Avalonia.Headless"/>
@@ -23,11 +19,15 @@
     <ItemGroup>
         <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia\LookupFoundation.UI.Avalonia.csproj"/>
         <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.Charts\LookupFoundation.UI.Avalonia.Charts.csproj"/>
-        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.DataGrid\LookupFoundation.UI.Avalonia.DataGrid.csproj"/>
         <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.ColorPicker\LookupFoundation.UI.Avalonia.ColorPicker.csproj"/>
-        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.TreeDataGrid\LookupFoundation.UI.Avalonia.TreeDataGrid.csproj"/>
+        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.DataGrid\LookupFoundation.UI.Avalonia.DataGrid.csproj"/>
         <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.Inspection\LookupFoundation.UI.Avalonia.Inspection.csproj"/>
         <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.Markdown\LookupFoundation.UI.Avalonia.Markdown.csproj"/>
+        <ProjectReference Include="..\..\source\LookupFoundation.UI.Avalonia.TreeDataGrid\LookupFoundation.UI.Avalonia.TreeDataGrid.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <AvaloniaResource Include="Assets\Fonts\*.ttf"/>
     </ItemGroup>
 
 </Project>

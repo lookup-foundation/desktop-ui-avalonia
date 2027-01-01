@@ -2,8 +2,8 @@
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
-        <IsAotCompatible>false</IsAotCompatible>
         <TargetFramework>net11.0</TargetFramework>
+        <IsAotCompatible>false</IsAotCompatible>
         <NoWarn>$(NoWarn);CS1591</NoWarn>
     </PropertyGroup>
 
