@@ -186,6 +186,42 @@
                     </controls:ControlExample>
 
                     <controls:ControlExample
+                        Header="Buttons in a row"
+                        Description="Add the cellActions class to a panel with the buttons of a row. The buttons are visible under the pointer, in a selected row, and while the focus is in the row."
+                        XamlCode="{Binding RowActionsXaml}">
+                        <DataGrid
+                            MaxHeight="240"
+                            ItemsSource="{Binding VisitedCities}"
+                            IsReadOnly="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn
+                                    Width="*"
+                                    Header="City"
+                                    Binding="{Binding Name, x:DataType=sampleData:City}" />
+                                <DataGridTemplateColumn Width="56" CanUserSort="False">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate x:DataType="sampleData:City">
+                                            <StackPanel
+                                                Classes="cellActions"
+                                                HorizontalAlignment="Center"
+                                                Orientation="Horizontal">
+                                                <Button
+                                                    Classes="subtle icon"
+                                                    ToolTip.Tip="Remove"
+                                                    AutomationProperties.Name="Remove"
+                                                    Command="{Binding $parent[DataGrid].((collections:DataGridViewModel)DataContext).RemoveCityCommand}"
+                                                    CommandParameter="{Binding}">
+                                                    <ui:SymbolIcon Symbol="Delete" />
+                                                </Button>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </controls:ControlExample>
+
+                    <controls:ControlExample
                         Header="Data grid in a pane"
                         Description="Add the subtle class to a data grid inside a pane or a card. The class removes the border, the rounded corners, and the background."
                         XamlCode="{Binding PaneXaml}">

@@ -20,7 +20,17 @@ public sealed partial class BorderViewModel : ObservableObject
         var faker = SampleFaker.Create();
         DocumentName = faker.DocumentName("docx");
         PlaceName = faker.Address.City();
+        Places = faker.CityNames(3);
     }
+
+    /// <summary>
+    ///     Gets the XAML of the example with two panels.
+    /// </summary>
+    public static string IslandXaml { get; } = XamlSnippet.WriteElement("Grid", [("ColumnDefinitions", "*,2*"), ("ColumnSpacing", "8")],
+        XamlSnippet.WriteElement("Border", [("Classes", "island")],
+            XamlSnippet.WriteElement("ListBox", [("ItemsSource", "{Binding Places}"), ("SelectedItem", "{Binding Place}")])),
+        XamlSnippet.WriteElement("Border", [("Classes", "island"), ("Grid.Column", "1"), ("Padding", "16")],
+            XamlSnippet.WriteElement("TextBlock", [("Theme", "{StaticResource SubtitleTextBlockStyle}"), ("Text", "{Binding Place, TargetNullValue=Select a city}")])));
 
     /// <summary>
     ///     Gets the document name inside the border of the outline example.
@@ -31,6 +41,11 @@ public sealed partial class BorderViewModel : ObservableObject
     ///     Gets the caption under the colored band of the clip example.
     /// </summary>
     public string PlaceName { get; }
+
+    /// <summary>
+    ///     Gets the cities that the first panel of the last example lists.
+    /// </summary>
+    public IReadOnlyList<string> Places { get; }
 
     /// <summary>
     ///     Gets or sets the width of the outline of the border, in pixels.
@@ -59,6 +74,13 @@ public sealed partial class BorderViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ClipXaml))]
     public partial bool IsClippedToBounds { get; set; } = true;
+
+    /// <summary>
+    ///     Gets or sets the selected city, which the second panel of the last example shows.
+    /// </summary>
+    /// <value><see langword="null" /> until the first selection.</value>
+    [ObservableProperty]
+    public partial string? Place { get; set; }
 
     /// <summary>
     ///     Gets the outline of the border, of <see cref="OutlineWidth" /> on every side.
