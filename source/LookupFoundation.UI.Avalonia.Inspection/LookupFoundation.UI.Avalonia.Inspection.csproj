@@ -4,7 +4,6 @@
         <TargetFramework>net11.0</TargetFramework>
     </PropertyGroup>
 
-    <!-- NuGet package -->
     <PropertyGroup>
         <IsPackable>true</IsPackable>
         <Description>Values of an inspected object, their templates, and pictures of points, directions, and geometry in the look of the Lookup Foundation theme for Avalonia applications.</Description>

@@ -4,7 +4,6 @@
         <TargetFramework>net11.0</TargetFramework>
     </PropertyGroup>
 
-    <!-- NuGet package -->
     <PropertyGroup>
         <IsPackable>true</IsPackable>
         <Description>Controls, styles, navigation, and presentation services of Lookup Foundation for Avalonia applications.</Description>

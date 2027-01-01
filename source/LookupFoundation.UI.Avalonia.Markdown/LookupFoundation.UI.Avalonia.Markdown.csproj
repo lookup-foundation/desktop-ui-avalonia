@@ -4,7 +4,6 @@
         <TargetFramework>net11.0</TargetFramework>
     </PropertyGroup>
 
-    <!-- NuGet package -->
     <PropertyGroup>
         <IsPackable>true</IsPackable>
         <Description>A view for Avalonia applications that renders a Markdown text in the style of GitHub, with the colors and the fonts of the Lookup Foundation theme.</Description>

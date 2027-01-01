@@ -4,7 +4,6 @@
         <TargetFramework>net11.0</TargetFramework>
     </PropertyGroup>
 
-    <!-- NuGet package -->
     <PropertyGroup>
         <IsPackable>true</IsPackable>
         <Description>ProCharts in the colors, the font, and the density of the Lookup Foundation theme for Avalonia applications.</Description>

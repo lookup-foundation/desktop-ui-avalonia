@@ -9,7 +9,6 @@ indent_style = space
 indent_size = 4
 max_line_length = 1000
 
-# Microsoft .NET properties
 csharp_indent_braces = false
 csharp_indent_switch_labels = true
 csharp_new_line_before_catch = true
@@ -273,7 +272,6 @@ dotnet_style_qualification_for_method = false:warning
 dotnet_style_qualification_for_property = false:warning
 dotnet_style_require_accessibility_modifiers = for_non_interface_members:suggestion
 
-# ReSharper properties
 resharper_accessor_owner_body = expression_body
 resharper_alignment_tab_fill_style = use_spaces
 resharper_align_first_arg_by_paren = false
@@ -860,7 +858,6 @@ resharper_xml_wrap_lines = true
 resharper_xml_wrap_tags_and_pi = true
 resharper_xml_wrap_text = false
 
-# ReSharper inspection severities
 resharper_access_rights_in_text_highlighting = warning
 resharper_access_to_disposed_closure_highlighting = error
 resharper_access_to_for_each_variable_in_closure_highlighting = error
