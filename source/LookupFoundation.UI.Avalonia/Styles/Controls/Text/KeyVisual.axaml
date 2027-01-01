@@ -1,0 +1,175 @@
+<!--
+    Portions of this file derive from PowerToys (https://github.com/microsoft/PowerToys), copyright Microsoft Corporation, licensed under the MIT license.
+    See THIRD-PARTY-NOTICES.md in the repository root.
+-->
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LookupFoundation.UI.Avalonia.Controls"
+    xmlns:icons="using:LookupFoundation.UI.Avalonia.Icons">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <controls:KeyVisual Content="Ctrl" />
+                <controls:KeyVisual Content="K" />
+                <controls:KeyVisual Content="Left" RenderKeyAsGlyph="True" />
+                <controls:KeyVisual Content="Win" RenderKeyAsGlyph="True" />
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <StaticResource x:Key="KeyVisualBackground" ResourceKey="ControlFillColorDefaultBrush" />
+            <StaticResource x:Key="KeyVisualBackgroundDisabled" ResourceKey="ControlFillColorDisabledBrush" />
+            <StaticResource x:Key="KeyVisualForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="KeyVisualForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="KeyVisualBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <StaticResource x:Key="KeyVisualBackground" ResourceKey="ControlFillColorDefaultBrush" />
+            <StaticResource x:Key="KeyVisualBackgroundDisabled" ResourceKey="ControlFillColorDisabledBrush" />
+            <StaticResource x:Key="KeyVisualForeground" ResourceKey="TextFillColorPrimaryBrush" />
+            <StaticResource x:Key="KeyVisualForegroundDisabled" ResourceKey="TextFillColorDisabledBrush" />
+            <StaticResource x:Key="KeyVisualBorderBrush" ResourceKey="ControlStrokeColorDefaultBrush" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <ControlTheme x:Key="{x:Type controls:KeyVisual}" TargetType="controls:KeyVisual">
+        <Setter Property="Background" Value="{DynamicResource KeyVisualBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource KeyVisualForeground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource KeyVisualBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="MinWidth" Value="28" />
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter
+                    Name="PART_ContentPresenter"
+                    Padding="{TemplateBinding Padding}"
+                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Content="{TemplateBinding Content}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Background" Value="{DynamicResource KeyVisualBackgroundDisabled}" />
+            <Setter Property="Foreground" Value="{DynamicResource KeyVisualForegroundDisabled}" />
+        </Style>
+
+        <Style Selector="^[RenderKeyAsGlyph=True]">
+            <Style Selector="^[Content=Left], ^[Content=Left Arrow]">
+                <Setter Property="Padding" Value="4" />
+                <Setter Property="ContentTemplate">
+                    <DataTemplate>
+                        <icons:SymbolIcon
+                            FontSize="16"
+                            Symbol="ArrowLeft"
+                            AutomationProperties.Name="Left arrow" />
+                    </DataTemplate>
+                </Setter>
+            </Style>
+
+            <Style Selector="^[Content=Right], ^[Content=Right Arrow]">
+                <Setter Property="Padding" Value="4" />
+                <Setter Property="ContentTemplate">
+                    <DataTemplate>
+                        <icons:SymbolIcon
+                            FontSize="16"
+                            Symbol="ArrowRight"
+                            AutomationProperties.Name="Right arrow" />
+                    </DataTemplate>
+                </Setter>
+            </Style>
+
+            <Style Selector="^[Content=Up], ^[Content=Up Arrow]">
+                <Setter Property="Padding" Value="4" />
+                <Setter Property="ContentTemplate">
+                    <DataTemplate>
+                        <icons:SymbolIcon
+                            FontSize="16"
+                            Symbol="ArrowUp"
+                            AutomationProperties.Name="Up arrow" />
+                    </DataTemplate>
+                </Setter>
+            </Style>
+
+            <Style Selector="^[Content=Down], ^[Content=Down Arrow]">
+                <Setter Property="Padding" Value="4" />
+                <Setter Property="ContentTemplate">
+                    <DataTemplate>
+                        <icons:SymbolIcon
+                            FontSize="16"
+                            Symbol="ArrowDown"
+                            AutomationProperties.Name="Down arrow" />
+                    </DataTemplate>
+                </Setter>
+            </Style>
+
+            <Style Selector="^[Content=Enter], ^[Content=Return]">
+                <Setter Property="Padding" Value="4" />
+                <Setter Property="ContentTemplate">
+                    <DataTemplate>
+                        <icons:SymbolIcon
+                            FontSize="16"
+                            Symbol="ArrowEnterLeft"
+                            AutomationProperties.Name="Enter" />
+                    </DataTemplate>
+                </Setter>
+            </Style>
+
+            <Style Selector="^[Content=Backspace]">
+                <Setter Property="Padding" Value="4" />
+                <Setter Property="ContentTemplate">
+                    <DataTemplate>
+                        <icons:SymbolIcon
+                            FontSize="16"
+                            Symbol="Backspace"
+                            AutomationProperties.Name="Backspace" />
+                    </DataTemplate>
+                </Setter>
+            </Style>
+
+            <Style Selector="^[Content=Shift]">
+                <Setter Property="Padding" Value="4" />
+                <Setter Property="ContentTemplate">
+                    <DataTemplate>
+                        <icons:SymbolIcon
+                            FontSize="16"
+                            Symbol="KeyboardShift"
+                            AutomationProperties.Name="Shift" />
+                    </DataTemplate>
+                </Setter>
+            </Style>
+
+            <Style Selector="^[Content=Win]">
+                <Setter Property="Padding" Value="4" />
+                <Setter Property="ContentTemplate">
+                    <DataTemplate>
+                        <PathIcon
+                            Width="16"
+                            Height="16"
+                            Padding="2"
+                            Data="M9 20H0V11H9V20ZM20 20H11V11H20V20ZM9 9H0V0H9V9ZM20 9H11V0H20V9Z"
+                            AutomationProperties.Name="Windows" />
+                    </DataTemplate>
+                </Setter>
+            </Style>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>
