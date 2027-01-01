@@ -50,11 +50,13 @@
                                 ContentTemplate="{TemplateBinding ContentTemplate}"
                                 TextTrimming="CharacterEllipsis" />
 
+                            <!-- The height of a text line centers the icon on the first line of a header at the top -->
                             <icons:SymbolIcon
                                 Name="SortIcon"
                                 Grid.Column="1"
+                                Height="{DynamicResource BodyTextBlockLineHeight}"
                                 HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                 FontSize="12"
                                 Symbol="ArrowUp"
                                 RenderTransformOrigin="50%,50%"
