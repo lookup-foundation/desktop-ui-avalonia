@@ -27,6 +27,13 @@
                 <DropDownButton Classes="subtle" Content="Subtle" />
                 <SplitButton Classes="subtle" Content="Subtle" />
             </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Classes="secondary" Text="Secondary" />
+                <TextBlock Classes="accent" Text="Accent" />
+                <TextBlock Classes="success" Text="Success" />
+                <TextBlock Classes="caution" Text="Caution" />
+                <TextBlock Classes="critical" Text="Critical" />
+            </StackPanel>
             <!-- ReSharper restore Xaml.StyleClassNotFound -->
             <TextBox Classes="search" PlaceholderText="Search" />
             <TextBlock Classes="monospace" Text="Monospace text" />
@@ -568,6 +575,31 @@
 
     <Style Selector=":is(TextBlock).monospace">
         <Setter Property="FontFamily" Value="{DynamicResource ContentControlMonoThemeFontFamily}" />
+    </Style>
+
+    <Style Selector=":is(TextBlock).secondary, :is(IconElement).secondary">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+    </Style>
+
+    <Style Selector=":is(TextBlock).accent, :is(IconElement).accent">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+    </Style>
+
+    <Style Selector=":is(TextBlock).success, :is(IconElement).success">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+    </Style>
+
+    <Style Selector=":is(TextBlock).caution, :is(IconElement).caution">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+    </Style>
+
+    <Style Selector=":is(TextBlock).critical, :is(IconElement).critical">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+    </Style>
+
+    <!-- A style with a class adds about 500 bytes to each text of a window: one style sets the disabled color of every class -->
+    <Style Selector=":is(TextBlock).secondary:disabled, :is(IconElement).secondary:disabled, :is(TextBlock).accent:disabled, :is(IconElement).accent:disabled, :is(TextBlock).success:disabled, :is(IconElement).success:disabled, :is(TextBlock).caution:disabled, :is(IconElement).caution:disabled, :is(TextBlock).critical:disabled, :is(IconElement).critical:disabled">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
     </Style>
 
     <Style Selector="controls|SettingsCard ComboBox, controls|SettingsCard Slider, controls|SettingsCard TextBox">

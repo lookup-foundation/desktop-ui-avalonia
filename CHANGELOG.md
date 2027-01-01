@@ -51,6 +51,8 @@
 - The `transparent` class of a `Button` and a `ToggleButton` removes the fill and the border in every state.
   Under the pointer and while the button is pressed, the text has the accent color.
 - The `search` class of a `TextBox` and an `AutoCompleteBox` shows a search icon before the text.
+- The `secondary`, `accent`, `success`, `caution`, and `critical` classes of a text and an icon set its color.
+  A disabled text or icon with one of the classes has the disabled color.
 - `CaptionSelectableTextBlockStyle`, `BodySelectableTextBlockStyle`, `BodyLargeStrongSelectableTextBlockStyle`, and `TitleSelectableTextBlockStyle` are the steps of the type ramp for a `SelectableTextBlock`.
 - The `icon` class of a `Button` and a `ToggleButton` makes the button a square of 32 pixels, or of 28 pixels in the compact density.
 - A placeholder that is longer than its `TextBox`, `AutoCompleteBox`, `NumericUpDown`, or editable `ComboBox` ends with an ellipsis.
