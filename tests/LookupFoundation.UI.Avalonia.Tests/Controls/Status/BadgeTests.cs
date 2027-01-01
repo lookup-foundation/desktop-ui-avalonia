@@ -41,6 +41,27 @@ public sealed class BadgeTests
     }
 
     [Test]
+    [MatrixDataSource]
+    public async Task StateClass_EachVariant_HasTheFillOfTheStateUnderAReadableText([Matrix("Light", "Dark")] string variantName, [Matrix("caution", "critical")] string className)
+    {
+        // Arrange
+        const double textContrast = 4.5;
+        using var colors = ThemeColors.Open(variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light);
+        var badge = new Badge { Classes = { className }, Content = "Draft" };
+
+        // Act
+        colors.Show(badge);
+
+        // Assert
+        var fill = SolidBrush(FindBorder(badge).Background).Color;
+        using (Assert.Multiple())
+        {
+            await Assert.That(fill).IsEqualTo(colors.Resolve(className == "caution" ? "SystemFillColorCautionBackgroundBrush" : "SystemFillColorCriticalBackgroundBrush").Color);
+            await Assert.That(ThemeColors.ContrastRatio(ThemeColors.Paint(SolidBrush(badge.Foreground), fill), fill)).IsGreaterThanOrEqualTo(textContrast);
+        }
+    }
+
+    [Test]
     public async Task Content_OneLineOfText_IsTwentyFourPixelsHigh()
     {
         // Arrange
