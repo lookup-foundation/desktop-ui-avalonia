@@ -152,9 +152,11 @@ public partial class ContentDialog : ContentControl
     /// </summary>
     /// <param name="host">The presenter that displays the dialog.</param>
     /// <exception cref="ArgumentNullException"><paramref name="host" /> is <see langword="null" />.</exception>
-    public ContentDialog(ContentPresenter? host)
+    public ContentDialog(ContentPresenter host)
     {
-        Host = host ?? throw new ArgumentNullException(nameof(host));
+        ArgumentNullException.ThrowIfNull(host);
+
+        Host = host;
     }
 
     /// <summary>
