@@ -162,7 +162,7 @@ public sealed partial class KeyValueItem : TemplatedControl
         }
         catch (Exception exception)
         {
-            Logger.TryGet(LogEventLevel.Error, LogArea.Control)?.Log(this, "The value could not be copied to the clipboard: {Exception}", exception);
+            Logger.TryGet(LogEventLevel.Error, LogArea.Control)?.Log(this, "Text could not be copied to the clipboard", exception);
         }
     }
 }
