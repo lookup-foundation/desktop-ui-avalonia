@@ -7,7 +7,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Logging;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class LoggerFactoryLogSinkTests
+internal sealed class LoggerFactoryLogSinkTests
 {
     [Test]
     public async Task Log_ControlFailure_WritesTheMessageAndTheExceptionToTheAreaCategory()

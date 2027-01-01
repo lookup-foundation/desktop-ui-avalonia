@@ -203,17 +203,17 @@ internal sealed class ProChartViewTests
         application.RequestedThemeVariant = ThemeVariant.Light;
         var chart = ChartFixtures.CreateColumnChart(new ChartRange("0 to 10", 100));
         using var window = ControlWindow.Show(chart);
-        var (lightPixels, lightStride) = window.Capture();
+        var lightFrame = window.Capture();
 
         // Act
         application.RequestedThemeVariant = ThemeVariant.Dark;
         Dispatcher.UIThread.RunJobs();
-        var (darkPixels, darkStride) = window.Capture();
+        var darkFrame = window.Capture();
 
         // Assert
-        var darkColor = ReadPixel(darkPixels, darkStride, x: 150, y: 50);
-        await Assert.That(darkColor).IsNotEqualTo(ReadPixel(lightPixels, lightStride, x: 150, y: 50));
-        await Assert.That(darkColor).IsEqualTo(((ISolidColorBrush)chart.Fill!).Color);
+        var darkColor = darkFrame.GetPixel(column: 150, row: 50);
+        await Assert.That(darkColor).IsNotEqualTo(lightFrame.GetPixel(column: 150, row: 50));
+        await Assert.That(darkColor).IsEqualTo(ThemeColors.GetColor(chart.Fill));
     }
 
     [Test]
@@ -230,10 +230,10 @@ internal sealed class ProChartViewTests
         application.Resources["SystemAccentColorDark1"] = Colors.Lime;
         application.Resources["SystemAccentColor"] = Colors.Lime;
         Dispatcher.UIThread.RunJobs();
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
 
         // Assert
-        await Assert.That(ReadPixel(pixels, stride, x: 150, y: 50)).IsEqualTo(Colors.Lime);
+        await Assert.That(frame.GetPixel(column: 150, row: 50)).IsEqualTo(Colors.Lime);
     }
 
     [Test]
@@ -248,10 +248,10 @@ internal sealed class ProChartViewTests
         using var window = ControlWindow.Show(chart);
 
         // Act
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
 
         // Assert
-        await Assert.That(ReadPixel(pixels, stride, x: 75, y: 98) != Colors.White).IsEqualTo(isDrawn);
+        await Assert.That(frame.GetPixel(column: 75, row: 98) != Colors.White).IsEqualTo(isDrawn);
     }
 
     [Test]
@@ -352,15 +352,15 @@ internal sealed class ProChartViewTests
         Application.Current!.RequestedThemeVariant = ThemeVariant.Light;
         var chart = ChartFixtures.CreateColumnChart(new ChartRange("0 to 10", 100), new ChartRange("10 to 20", 100));
         using var window = ControlWindow.Show(chart);
-        var (restPixels, restStride) = window.Capture();
+        var restFrame = window.Capture();
 
         // Act
         window.Window.MouseMove(new Point(75, 50));
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
 
         // Assert
-        await Assert.That(ReadPixel(pixels, stride, x: 75, y: 50)).IsNotEqualTo(ReadPixel(restPixels, restStride, x: 75, y: 50));
-        await Assert.That(ReadPixel(pixels, stride, x: 225, y: 50)).IsEqualTo(ReadPixel(restPixels, restStride, x: 225, y: 50));
+        await Assert.That(frame.GetPixel(column: 75, row: 50)).IsNotEqualTo(restFrame.GetPixel(column: 75, row: 50));
+        await Assert.That(frame.GetPixel(column: 225, row: 50)).IsEqualTo(restFrame.GetPixel(column: 225, row: 50));
     }
 
     [Test]
@@ -371,15 +371,15 @@ internal sealed class ProChartViewTests
         var chart = ChartFixtures.CreateColumnChart(new ChartRange("0 to 10", 100));
         chart.ChartStyle = new SkiaChartStyle { Theme = new SkiaChartTheme { SeriesColors = [SKColors.Lime] } };
         using var window = ControlWindow.Show(chart);
-        var (restPixels, restStride) = window.Capture();
+        var restFrame = window.Capture();
 
         // Act
         window.Window.MouseMove(new Point(150, 50));
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
 
         // Assert
-        await Assert.That(ReadPixel(restPixels, restStride, x: 150, y: 50)).IsEqualTo(Colors.Lime);
-        await Assert.That(ReadPixel(pixels, stride, x: 150, y: 50)).IsEqualTo(Colors.Lime);
+        await Assert.That(restFrame.GetPixel(column: 150, row: 50)).IsEqualTo(Colors.Lime);
+        await Assert.That(frame.GetPixel(column: 150, row: 50)).IsEqualTo(Colors.Lime);
     }
 
     [Test]
@@ -391,10 +391,10 @@ internal sealed class ProChartViewTests
         using var window = ControlWindow.Show(chart);
 
         // Act
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
 
         // Assert
-        await Assert.That(ReadPixel(pixels, stride, x: 150, y: 50)).IsEqualTo(Colors.Lime);
+        await Assert.That(frame.GetPixel(column: 150, row: 50)).IsEqualTo(Colors.Lime);
     }
 
     [Test]
@@ -464,10 +464,10 @@ internal sealed class ProChartViewTests
         using var window = ControlWindow.Show(chart);
 
         // Act
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
 
         // Assert
-        await Assert.That(ReadPixel(pixels, stride, x: 200, y: 30)).IsEqualTo(((ISolidColorBrush)chart.Fill!).Color);
+        await Assert.That(frame.GetPixel(column: 200, row: 30)).IsEqualTo(ThemeColors.GetColor(chart.Fill));
     }
 
     [Test]
@@ -477,15 +477,15 @@ internal sealed class ProChartViewTests
         Application.Current!.RequestedThemeVariant = ThemeVariant.Light;
         var chart = ChartFixtures.CreateColumnChart(new ChartRange("0 to 10", 100));
         using var window = ControlWindow.Show(chart);
-        var (restPixels, restStride) = window.Capture();
+        var restFrame = window.Capture();
 
         // Act
         chart.IsEnabled = false;
         Dispatcher.UIThread.RunJobs();
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
 
         // Assert
-        await Assert.That(ReadPixel(pixels, stride, x: 150, y: 50)).IsNotEqualTo(ReadPixel(restPixels, restStride, x: 150, y: 50));
+        await Assert.That(frame.GetPixel(column: 150, row: 50)).IsNotEqualTo(restFrame.GetPixel(column: 150, row: 50));
     }
 
     [Test]
@@ -515,13 +515,6 @@ internal sealed class ProChartViewTests
     private static ChartItem GetItem(ProChartView chart, int index)
     {
         return (ChartItem)chart.GetVisualChildren().ElementAt(index);
-    }
-
-    private static Color ReadPixel(byte[] pixels, int stride, int x, int y)
-    {
-        var offset = y * stride + x * 4;
-
-        return Color.FromRgb(pixels[offset + 2], pixels[offset + 1], pixels[offset]);
     }
 
     private sealed class SeriesDataSource(IReadOnlyList<string?> categories, params IReadOnlyList<IReadOnlyList<double?>> series) : IChartDataSource

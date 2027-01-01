@@ -15,7 +15,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Markdown;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class MarkdownViewTests
+internal sealed class MarkdownViewTests
 {
     private const string EachElement = """
                                        # First level
@@ -547,7 +547,7 @@ public sealed class MarkdownViewTests
     {
         // Arrange
         string[] titles = ["Note", "Tip", "Important", "Warning", "Caution"];
-        var variant = theme is "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        var variant = ThemeVariant.Parse(theme);
         using var colors = ThemeColors.Open(variant);
 
         // Act
@@ -560,7 +560,7 @@ public sealed class MarkdownViewTests
             {
                 var text = window.Find<TextBlock>().Single(text => MarkdownWindow.ReadText(text) == title);
                 var background = text.GetVisualAncestors().OfType<Border>().Select(static border => border.Background).OfType<ISolidColorBrush>().First(static brush => brush.Color.A > 0);
-                await Assert.That(ThemeColors.ContrastRatio(((ISolidColorBrush)text.Foreground!).Color, ThemeColors.Paint(background, colors.Page))).IsGreaterThanOrEqualTo(4.5).Because(title);
+                await Assert.That(ThemeColors.ContrastRatio(ThemeColors.GetColor(text.Foreground), ThemeColors.Paint(background, colors.Page))).IsGreaterThanOrEqualTo(4.5).Because(title);
             }
         }
     }

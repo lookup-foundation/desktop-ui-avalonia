@@ -3,11 +3,8 @@ using Avalonia.Controls;
 using Avalonia.Controls.Notifications;
 using Avalonia.Controls.Templates;
 using Avalonia.Interactivity;
-using Avalonia.LogicalTree;
-using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using LookupFoundation.UI.Avalonia.Icons;
 using LookupFoundation.UI.Avalonia.Notifications;
 using Microsoft.Extensions.Time.Testing;
 using TUnit.Assertions.Enums;
@@ -18,7 +15,7 @@ using TextBlock = Avalonia.Controls.TextBlock;
 namespace LookupFoundation.UI.Avalonia.Tests.Notifications;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class NotificationServiceTests
+internal sealed class NotificationServiceTests
 {
     private const double WindowWidth = 800;
     private const double WindowHeight = 600;
@@ -383,11 +380,6 @@ public sealed class NotificationServiceTests
         return card.GetTemplateDescendants().OfType<T>().Single(part => part.Name == name);
     }
 
-    private static string? FindText(NotificationCard card, string name)
-    {
-        return card.GetLogicalDescendants().OfType<TextBlock>().Single(text => text.Name == name).Text;
-    }
-
     /// <summary>
     ///     Adds the layout offsets of the ancestors without the render transforms of the open animation.
     /// </summary>
@@ -400,17 +392,5 @@ public sealed class NotificationServiceTests
         }
 
         return new Rect(position, visual.Bounds.Size);
-    }
-
-    private static Color? ColorOf(IBrush? brush)
-    {
-        return (brush as ISolidColorBrush)?.Color;
-    }
-
-    private static Color? FindColor(NotificationCard card, string resourceKey)
-    {
-        card.TryFindResource(resourceKey, card.ActualThemeVariant, out var brush);
-
-        return ColorOf(brush as IBrush);
     }
 }

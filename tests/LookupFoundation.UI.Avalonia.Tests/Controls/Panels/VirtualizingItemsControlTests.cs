@@ -8,7 +8,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class VirtualizingItemsControlTests
+internal sealed class VirtualizingItemsControlTests
 {
     [Test]
     public async Task ItemsPanel_Default_WrapsTheItemsIntoRowsThatScrollVertically()

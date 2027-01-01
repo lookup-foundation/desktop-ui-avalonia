@@ -14,7 +14,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class BadgeTests
+internal sealed class BadgeTests
 {
     [Test]
     [Arguments("Light")]
@@ -22,7 +22,7 @@ public sealed class BadgeTests
     public async Task Content_Text_DrawsTheSecondaryTextOnTheSubtleFill(string variantName)
     {
         // Arrange
-        using var colors = ThemeColors.Open(variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light);
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var badge = new Badge { Content = "Oak Veneer" };
 
         // Act
@@ -32,8 +32,8 @@ public sealed class BadgeTests
         var border = FindBorder(badge);
         using (Assert.Multiple())
         {
-            await Assert.That(SolidBrush(border.Background).Color).IsEqualTo(colors.Resolve("ControlAltFillColorTertiaryBrush").Color);
-            await Assert.That(SolidBrush(badge.Foreground).Color).IsEqualTo(colors.Resolve("TextFillColorSecondaryBrush").Color);
+            await Assert.That(ThemeColors.GetColor(border.Background)).IsEqualTo(colors.Resolve("ControlAltFillColorTertiaryBrush").Color);
+            await Assert.That(ThemeColors.GetColor(badge.Foreground)).IsEqualTo(colors.Resolve("TextFillColorSecondaryBrush").Color);
             await Assert.That(border.CornerRadius).IsEqualTo(new CornerRadius(4));
             await Assert.That(badge.FontSize).IsEqualTo(12d);
             await Assert.That(badge.FontWeight).IsEqualTo(FontWeight.Normal);
@@ -46,18 +46,18 @@ public sealed class BadgeTests
     {
         // Arrange
         const double textContrast = 4.5;
-        using var colors = ThemeColors.Open(variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light);
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var badge = new Badge { Classes = { className }, Content = "Draft" };
 
         // Act
         colors.Show(badge);
 
         // Assert
-        var fill = SolidBrush(FindBorder(badge).Background).Color;
+        var fill = ThemeColors.GetColor(FindBorder(badge).Background);
         using (Assert.Multiple())
         {
             await Assert.That(fill).IsEqualTo(colors.Resolve(className == "caution" ? "SystemFillColorCautionBackgroundBrush" : "SystemFillColorCriticalBackgroundBrush").Color);
-            await Assert.That(ThemeColors.ContrastRatio(ThemeColors.Paint(SolidBrush(badge.Foreground), fill), fill)).IsGreaterThanOrEqualTo(textContrast);
+            await Assert.That(ThemeColors.ContrastRatio(ThemeColors.Paint(badge.Foreground, fill), fill)).IsGreaterThanOrEqualTo(textContrast);
         }
     }
 
@@ -134,8 +134,8 @@ public sealed class BadgeTests
         using var window = ControlWindow.Show(badge);
 
         var border = FindBorder(badge);
-        var restColors = (SolidBrush(border.Background).Color, SolidBrush(badge.Foreground).Color);
-        var center = badge.TranslatePoint(new Point(badge.Bounds.Width / 2, badge.Bounds.Height / 2), window.Window)!.Value;
+        var restColors = (ThemeColors.GetColor(border.Background), ThemeColors.GetColor(badge.Foreground));
+        var center = badge.GetBoundsIn(window.Window).Center;
 
         // Act
         window.Window.MouseMove(center);
@@ -145,7 +145,7 @@ public sealed class BadgeTests
         using (Assert.Multiple())
         {
             await Assert.That(badge.IsPointerOver).IsTrue();
-            await Assert.That((SolidBrush(border.Background).Color, SolidBrush(badge.Foreground).Color)).IsEqualTo(restColors);
+            await Assert.That((ThemeColors.GetColor(border.Background), ThemeColors.GetColor(badge.Foreground))).IsEqualTo(restColors);
         }
     }
 
@@ -176,10 +176,5 @@ public sealed class BadgeTests
     private static ContentPresenter FindPresenter(Badge badge, string name)
     {
         return badge.GetTemplateDescendants().OfType<ContentPresenter>().Single(presenter => presenter.Name == name);
-    }
-
-    private static ISolidColorBrush SolidBrush(IBrush? brush)
-    {
-        return brush as ISolidColorBrush ?? throw new InvalidOperationException($"The badge paints {brush?.GetType().Name ?? "no brush"} in place of a solid color brush.");
     }
 }

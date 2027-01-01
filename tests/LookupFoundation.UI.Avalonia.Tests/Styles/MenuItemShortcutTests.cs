@@ -8,7 +8,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class MenuItemShortcutTests
+internal sealed class MenuItemShortcutTests
 {
     [Test]
     [Arguments("Enter", "Enter")]

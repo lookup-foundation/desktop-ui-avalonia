@@ -7,6 +7,7 @@ using Avalonia.Media.Immutable;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using LookupFoundation.UI.Avalonia.Inspection;
+using LookupFoundation.UI.Avalonia.Tests.Theme;
 using TUnit.Core.Executors;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
@@ -15,7 +16,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 ///     Tests the behavior that every picture has.
 /// </summary>
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class PictureTests
+internal sealed class PictureTests
 {
     private static readonly PixelSize Size = new(256, 160);
 
@@ -45,10 +46,10 @@ public sealed class PictureTests
 
             // Act
             using var window = ControlWindow.Show(picture);
-            var (pixels, _) = window.Capture();
+            var frame = window.Capture();
 
             // Assert
-            await Assert.That(pixels).IsNotEmpty();
+            await Assert.That(frame.Pixels).IsNotEmpty();
         }
     }
 
@@ -71,7 +72,7 @@ public sealed class PictureTests
     {
         // Arrange
         PictureExtensions.IncludePictureStyles();
-        var variant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        var variant = ThemeVariant.Parse(variantName);
         var direction = new DirectionView();
         var sheet = new SheetView();
         var layers = new MaterialLayersView();
@@ -84,15 +85,16 @@ public sealed class PictureTests
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(GetColor(direction.DirectionBrush)).IsEqualTo(FindColor("DirectionViewDirectionBrush"));
-            await Assert.That(GetColor(direction.LabelBrush)).IsEqualTo(FindColor("TextFillColorSecondaryBrush"));
-            await Assert.That(GetColor(sheet.LineBrush)).IsEqualTo(FindColor("TextFillColorPrimaryBrush"));
-            await Assert.That(GetColor(layers.LineBrush)).IsEqualTo(FindColor("TextFillColorPrimaryBrush"));
+            await Assert.That(ThemeColors.GetColor(direction.DirectionBrush)).IsEqualTo(FindColor("DirectionViewDirectionBrush"));
+            await Assert.That(ThemeColors.GetColor(direction.LabelBrush)).IsEqualTo(FindColor("TextFillColorSecondaryBrush"));
+            await Assert.That(ThemeColors.GetColor(sheet.LineBrush)).IsEqualTo(FindColor("TextFillColorPrimaryBrush"));
+            await Assert.That(ThemeColors.GetColor(layers.LineBrush)).IsEqualTo(FindColor("TextFillColorPrimaryBrush"));
         }
 
-        Color? FindColor(string key) => window.Window.TryFindResource(key, variant, out var brush) ? GetColor((IBrush?)brush) : null;
-
-        static Color? GetColor(IBrush? brush) => (brush as ISolidColorBrush)?.Color;
+        Color FindColor(string key)
+        {
+            return ThemeColors.GetColor(window.Window.FindResource(variant, key) as IBrush);
+        }
     }
 
     [Test]

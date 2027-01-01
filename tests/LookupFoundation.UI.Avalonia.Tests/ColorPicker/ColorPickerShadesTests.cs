@@ -1,10 +1,11 @@
+using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Styling;
-using Avalonia.Threading;
 using Avalonia.VisualTree;
+using LookupFoundation.UI.Avalonia.Tests.Theme;
 using TUnit.Assertions.Enums;
 using TUnit.Core.Executors;
 
@@ -13,7 +14,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.ColorPicker;
 using ColorPicker = global::Avalonia.Controls.ColorPicker;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ColorPickerShadesTests
+internal sealed class ColorPickerShadesTests
 {
     private const string DodgerBlue = "#1E90FF";
 
@@ -91,7 +92,7 @@ public sealed class ColorPickerShadesTests
         var picker = CreatePicker(DodgerBlue);
         using var window = ColorPickerWindow.Show(picker);
         var shade = FindShades(picker)[index];
-        var visibleColor = ((ISolidColorBrush)shade.Background!).Color;
+        var visibleColor = ThemeColors.GetColor(shade.Background);
 
         // Act
         window.Click(shade);
@@ -182,11 +183,10 @@ public sealed class ColorPickerShadesTests
         using var window = ColorPickerWindow.Show(picker);
 
         // Act
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
 
         // Assert
-        var row = Enumerable.Range(start: 0, count: 20).Select(column => pixels[10 * stride + (column + 2) * 4]).Distinct();
-        await Assert.That(row.Count() == 1).IsEqualTo(isEven);
+        await Assert.That(frame.GetPixels(new PixelRect(x: 2, y: 10, width: 20, height: 1)).Distinct().Count() == 1).IsEqualTo(isEven);
     }
 
     [Test]
@@ -203,7 +203,7 @@ public sealed class ColorPickerShadesTests
         using var window = ColorPickerWindow.Show(picker);
 
         // Assert
-        await Assert.That(GetColor(FindCode(picker).Foreground)).IsEqualTo(Color.Parse(expectedForeground));
+        await Assert.That(ThemeColors.GetColor(FindCode(picker).Foreground)).IsEqualTo(Color.Parse(expectedForeground));
     }
 
     [Test]
@@ -217,7 +217,7 @@ public sealed class ColorPickerShadesTests
 
         // Assert
         var textBrush = (IBrush?)picker.FindResource(ThemeVariant.Dark, "TextFillColorPrimaryBrush");
-        await Assert.That(GetColor(FindCode(picker).Foreground)).IsEqualTo(GetColor(textBrush));
+        await Assert.That(ThemeColors.GetColor(FindCode(picker).Foreground)).IsEqualTo(ThemeColors.GetColor(textBrush));
     }
 
     private static ColorPicker CreatePicker(string color)
@@ -238,10 +238,5 @@ public sealed class ColorPickerShadesTests
     private static TextBlock FindCode(ColorPicker picker)
     {
         return picker.GetVisualDescendants().OfType<TextBlock>().Single();
-    }
-
-    private static Color? GetColor(IBrush? brush)
-    {
-        return (brush as ISolidColorBrush)?.Color;
     }
 }

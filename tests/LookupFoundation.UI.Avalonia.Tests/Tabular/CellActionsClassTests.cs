@@ -1,13 +1,12 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Headless;
 using Avalonia.Input;
-using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using LookupFoundation.UI.Avalonia.Tests.DataGrid;
 using LookupFoundation.UI.Avalonia.Tests.TreeDataGrid;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using TreeDataGrid.Controls.A.Presentation;
@@ -22,7 +21,7 @@ using TreeDataGrid = global::TreeDataGrid.Controls.A.TreeDataGrid;
 ///     Tests the class that shows the buttons of a table row only while a person works with the row.
 /// </summary>
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class CellActionsClassTests
+internal sealed class CellActionsClassTests
 {
     private static readonly Point OutsideTheTable = new(x: 590, y: 390);
 
@@ -50,7 +49,7 @@ public sealed class CellActionsClassTests
         using var window = Show(tableName, out var table, out _);
 
         // Act
-        window.Window.MouseMove(CenterOf(FindActions(table, rowIndex: 1), window.Window));
+        window.Window.MouseMove(FindActions(table, rowIndex: 1).GetBoundsIn(window.Window).Center);
         Dispatcher.UIThread.RunJobs();
         var shownRows = ReadShownRows(table);
         window.Window.MouseMove(OutsideTheTable);
@@ -84,7 +83,7 @@ public sealed class CellActionsClassTests
     {
         // Arrange
         using var window = Show(tableName, out var table, out var clicks);
-        var center = CenterOf(FindActions(table, rowIndex: 1), window.Window);
+        var center = FindActions(table, rowIndex: 1).GetBoundsIn(window.Window).Center;
 
         // Act
         using (var touch = window.Window.TouchBegin(center))
@@ -164,7 +163,7 @@ public sealed class CellActionsClassTests
 
         table.Width = 400;
         table.Height = 300;
-        foreach (var source in new[] { TabularFixtures.DataGridStylesSource, TreeDataGridWindow.StylesSource })
+        foreach (var source in new[] { DataGridFixtures.DataGridStylesSource, TreeDataGridWindow.StylesSource })
         {
             table.Styles.Add(new StyleInclude(source) { Source = source });
         }
@@ -203,10 +202,5 @@ public sealed class CellActionsClassTests
     private static bool IsShown(StackPanel actions)
     {
         return actions.Opacity > 0;
-    }
-
-    private static Point CenterOf(Visual visual, Window window)
-    {
-        return visual.TranslatePoint(new Point(visual.Bounds.Width / 2, visual.Bounds.Height / 2), window)!.Value;
     }
 }

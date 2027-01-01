@@ -8,7 +8,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Icons;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class FontIconTests
+internal sealed class FontIconTests
 {
     [Test]
     public async Task Glyph_ParentNarrowerThanTheGlyphThatTrimsText_DrawsTheWholeGlyph()

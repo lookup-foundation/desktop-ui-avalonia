@@ -9,7 +9,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class CardTests
+internal sealed class CardTests
 {
     [Test]
     public async Task Footer_SetAndCleared_ShowsTheFooterOnlyWhileItHasContent()

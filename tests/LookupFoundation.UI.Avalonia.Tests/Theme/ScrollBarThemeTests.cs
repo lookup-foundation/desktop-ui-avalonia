@@ -13,7 +13,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ScrollBarThemeTests
+internal sealed class ScrollBarThemeTests
 {
     private const double DragDistance = 40;
 
@@ -131,7 +131,7 @@ public sealed class ScrollBarThemeTests
     /// <returns>The offsets of the pixels darker than the middle gray, from the edge of the layout area of the thumb away from the drawn line.</returns>
     private static int[] ReadDrawnOffsets(ControlWindow window, Thumb thumb, Orientation orientation)
     {
-        var (pixels, stride) = window.Capture();
+        var frame = window.Capture();
         var thickness = (int)(orientation == Orientation.Vertical ? thumb.Bounds.Width : thumb.Bounds.Height);
         var start = ThumbPoint(thumb, window.Window, orientation, crossFraction: 0);
 
@@ -142,7 +142,7 @@ public sealed class ScrollBarThemeTests
                     ? ((int)start.X + offset, (int)start.Y)
                     : ((int)start.X, (int)start.Y + offset);
 
-                return pixels[row * stride + column * 4 + 1] < 128;
+                return frame.GetPixel(column, row).G < 128;
             })
             .ToArray();
     }

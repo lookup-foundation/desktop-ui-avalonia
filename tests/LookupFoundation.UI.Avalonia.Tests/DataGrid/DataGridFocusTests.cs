@@ -16,7 +16,7 @@ namespace LookupFoundation.UI.Avalonia.Tests.DataGrid;
 using DataGrid = global::Avalonia.Controls.DataGrid;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class DataGridFocusTests
+internal sealed class DataGridFocusTests
 {
     [Test]
     public async Task KeyboardFocus_GridWithoutItems_DrawsTheFrameOfAButtonAroundTheGrid()

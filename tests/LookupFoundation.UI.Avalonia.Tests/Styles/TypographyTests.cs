@@ -11,7 +11,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class TypographyTests
+internal sealed class TypographyTests
 {
     private const string MonospaceFamilyName = "CommitMono";
     private const string TestFamilyName = "Test Sans";

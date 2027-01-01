@@ -6,7 +6,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Inspection;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class SheetViewTests
+internal sealed class SheetViewTests
 {
     private static readonly PixelSize Size = new(276, 208);
 

@@ -180,7 +180,7 @@ internal sealed class TreeDataGridWindow : IDisposable
     /// <param name="target">A control of the window.</param>
     public void DoubleClick(Visual target)
     {
-        var center = target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), _window.Window)!.Value;
+        var center = target.GetBoundsIn(_window.Window).Center;
         _window.Click(center);
         _window.Click(center);
     }
@@ -191,7 +191,7 @@ internal sealed class TreeDataGridWindow : IDisposable
     /// <param name="target">A control of the window.</param>
     public void RightClick(Visual target)
     {
-        var center = target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), _window.Window)!.Value;
+        var center = target.GetBoundsIn(_window.Window).Center;
         _window.Window.MouseMove(center);
         _window.Window.MouseDown(center, MouseButton.Right);
         Dispatcher.UIThread.RunJobs();
@@ -205,7 +205,7 @@ internal sealed class TreeDataGridWindow : IDisposable
     /// <param name="target">A control of the window.</param>
     public void Hover(Visual target)
     {
-        _window.Window.MouseMove(target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), _window.Window)!.Value);
+        _window.Window.MouseMove(target.GetBoundsIn(_window.Window).Center);
         Dispatcher.UIThread.RunJobs();
     }
 

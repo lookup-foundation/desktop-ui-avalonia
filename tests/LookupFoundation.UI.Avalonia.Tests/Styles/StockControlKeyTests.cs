@@ -17,20 +17,20 @@ namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 ///     Tests the resource keys that the library adds to the themes of the stock controls.
 /// </summary>
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class StockControlKeyTests
+internal sealed class StockControlKeyTests
 {
     [Test]
     [MatrixDataSource]
     public async Task ListBox_WithoutAReplacedKey_HasTheFillOfTheTheme([Matrix("Light", "Dark")] string variantName, [Matrix(true, false)] bool isPointerOver)
     {
         // Arrange
-        using var colors = ThemeColors.Open(variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light);
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var listBox = new ListBox { ItemsSource = new[] { "First", "Second" }, SelectedIndex = 0 };
         using var window = ControlWindow.Show(listBox);
-        window.Window.RequestedThemeVariant = variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        window.Window.RequestedThemeVariant = ThemeVariant.Parse(variantName);
 
         // Act
-        window.Window.MouseMove(isPointerOver ? CenterOf(listBox.ContainerFromIndex(0)!, window.Window) : new Point(x: 390, y: 290));
+        window.Window.MouseMove(isPointerOver ? listBox.ContainerFromIndex(0)!.GetBoundsIn(window.Window).Center : new Point(x: 390, y: 290));
         Dispatcher.UIThread.RunJobs();
 
         // Assert
@@ -49,10 +49,10 @@ public sealed class StockControlKeyTests
 
         // Act
         var selectedFill = ReadFill(listBox, index: 0);
-        window.Window.MouseMove(CenterOf(listBox.ContainerFromIndex(0)!, window.Window));
+        window.Window.MouseMove(listBox.ContainerFromIndex(0)!.GetBoundsIn(window.Window).Center);
         Dispatcher.UIThread.RunJobs();
         var selectedPointerOverFill = ReadFill(listBox, index: 0);
-        window.Window.MouseMove(CenterOf(listBox.ContainerFromIndex(1)!, window.Window));
+        window.Window.MouseMove(listBox.ContainerFromIndex(1)!.GetBoundsIn(window.Window).Center);
         Dispatcher.UIThread.RunJobs();
         var pointerOverFill = ReadFill(listBox, index: 1);
 
@@ -75,7 +75,7 @@ public sealed class StockControlKeyTests
         var restFill = splitter.Background;
 
         // Act
-        window.Window.MouseMove(CenterOf(splitter, window.Window));
+        window.Window.MouseMove(splitter.GetBoundsIn(window.Window).Center);
         Dispatcher.UIThread.RunJobs();
 
         // Assert
@@ -115,10 +115,5 @@ public sealed class StockControlKeyTests
     private static IBrush? ReadFill(ListBox listBox, int index)
     {
         return listBox.ContainerFromIndex(index)!.GetVisualDescendants().OfType<ContentPresenter>().Single(part => part.Name == "PART_ContentPresenter").Background;
-    }
-
-    private static Point CenterOf(Control control, Window window)
-    {
-        return control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), window)!.Value;
     }
 }

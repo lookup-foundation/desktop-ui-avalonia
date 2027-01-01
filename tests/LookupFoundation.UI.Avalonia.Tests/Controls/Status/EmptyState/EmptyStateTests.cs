@@ -15,7 +15,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class EmptyStateTests
+internal sealed class EmptyStateTests
 {
     private const double PageWidth = 400;
     private const double PageHeight = 300;
@@ -32,7 +32,7 @@ public sealed class EmptyStateTests
 
         // Assert
         var header = FindPart<TextBlock>(emptyState, "HeaderText");
-        var headerCenter = header.TranslatePoint(new Point(header.Bounds.Width / 2, header.Bounds.Height / 2), emptyState)!.Value;
+        var headerCenter = header.GetBoundsIn(emptyState).Center;
         using (Assert.Multiple())
         {
             await Assert.That(headerCenter).IsEqualTo(new Point(PageWidth / 2, PageHeight / 2));
@@ -78,7 +78,7 @@ public sealed class EmptyStateTests
             action
         };
 
-        var bounds = parts.Select(part => part.Bounds.WithX(0).WithY(0).TransformToAABB(part.TransformToVisual(emptyState)!.Value)).ToList();
+        var bounds = parts.Select(part => part.GetBoundsIn(emptyState)).ToList();
         using (Assert.Multiple())
         {
             await Assert.That(bounds.Select(part => part.Center.X)).All().Satisfy(center => center.IsEqualTo(PageWidth / 2).Within(1d));
@@ -106,7 +106,7 @@ public sealed class EmptyStateTests
     public async Task Template_EachVariant_DrawsTheTypeRampInTheTextColorsOfTheTheme(string variantName)
     {
         // Arrange
-        using var colors = ThemeColors.Open(variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light);
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var emptyState = CreateDocumentState();
 
         // Act
@@ -119,8 +119,8 @@ public sealed class EmptyStateTests
         {
             await Assert.That((header.FontSize, header.FontWeight)).IsEqualTo((20d, FontWeight.SemiBold));
             await Assert.That((description.FontSize, description.FontWeight)).IsEqualTo((13d, FontWeight.Normal));
-            await Assert.That(((ISolidColorBrush)header.Foreground!).Color).IsEqualTo(colors.Resolve("TextFillColorPrimaryBrush").Color);
-            await Assert.That(((ISolidColorBrush)description.Foreground!).Color).IsEqualTo(colors.Resolve("TextFillColorSecondaryBrush").Color);
+            await Assert.That(ThemeColors.GetColor(header.Foreground)).IsEqualTo(colors.Resolve("TextFillColorPrimaryBrush").Color);
+            await Assert.That(ThemeColors.GetColor(description.Foreground)).IsEqualTo(colors.Resolve("TextFillColorSecondaryBrush").Color);
         }
     }
 

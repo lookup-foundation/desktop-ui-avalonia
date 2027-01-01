@@ -18,7 +18,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ItemsStackPanelTests
+internal sealed class ItemsStackPanelTests
 {
     private const double ListHeight = 200;
     private const double HeaderHeight = 30;
@@ -165,7 +165,7 @@ public sealed class ItemsStackPanelTests
         list.Scroll(GroupHeight + 105);
 
         // Assert
-        var (pixels, stride) = list.Window.Capture();
+        var frame = list.Window.Capture();
         var uncoveredRow = list.FindRows().First(row => list.FindTop(row) >= HeaderHeight);
         using (Assert.Multiple())
         {
@@ -176,8 +176,7 @@ public sealed class ItemsStackPanelTests
 
         Color ReadPixel(double y)
         {
-            var offset = (int)y * stride + 200 * 4;
-            return Color.FromRgb(pixels[offset + 2], pixels[offset + 1], pixels[offset]);
+            return frame.GetPixel(column: 200, (int)y);
         }
     }
 
@@ -642,15 +641,10 @@ public sealed class ItemsStackPanelTests
         list.Scroll(GroupHeight + 100);
 
         // Act
-        var peers = FindDescendants(ControlAutomationPeer.CreatePeerForElement(list.List)).OfType<ControlAutomationPeer>();
+        var peers = ControlAutomationPeer.CreatePeerForElement(list.List).GetDescendants().OfType<ControlAutomationPeer>();
 
         // Assert
         await Assert.That(peers.Select(peer => peer.Owner).OfType<ListBoxItem>()).IsEquivalentTo(list.FindRows());
-    }
-
-    private static IEnumerable<AutomationPeer> FindDescendants(AutomationPeer peer)
-    {
-        return peer.GetChildren().SelectMany(child => FindDescendants(child).Prepend(child));
     }
 
     private static string ReadName(ListBoxItem row)
@@ -750,7 +744,7 @@ public sealed class ItemsStackPanelTests
                 return;
             }
 
-            var point = target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), Window.Window)!.Value;
+            var point = target.GetBoundsIn(Window.Window).Center;
             using var touch = Window.Window.TouchBegin(point);
             Window.Window.TouchEnd(touch, point);
             Dispatcher.UIThread.RunJobs();

@@ -4,7 +4,7 @@ using LookupFoundation.UI.Avalonia.Converters;
 
 namespace LookupFoundation.UI.Avalonia.Tests.Converters;
 
-public sealed class ThicknessConvertersTests
+internal sealed class ThicknessConvertersTests
 {
     private static readonly Thickness Padding = new(left: 10, top: 5, right: 12, bottom: 6);
 

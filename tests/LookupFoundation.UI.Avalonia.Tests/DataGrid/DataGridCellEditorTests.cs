@@ -9,7 +9,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.DataGrid;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class DataGridCellEditorTests
+internal sealed class DataGridCellEditorTests
 {
     /// <summary>
     ///     The thickness of the grid line under a row.

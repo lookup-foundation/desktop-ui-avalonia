@@ -1,6 +1,5 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Headless;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
@@ -13,7 +12,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class TextBoxLineTests
+internal sealed class TextBoxLineTests
 {
     /// <summary>
     ///     The height of a row that is taller than each of its controls.
@@ -42,7 +41,7 @@ public sealed class TextBoxLineTests
         row.Height = isTallRow ? TallRowHeight : double.NaN;
 
         // Act
-        using var window = ShowScaled(row, scaling);
+        using var window = ControlWindow.Show(row, scaling: scaling);
         control.Focus();
         Dispatcher.UIThread.RunJobs();
 
@@ -67,7 +66,7 @@ public sealed class TextBoxLineTests
         var row = CreateRow(editableComboBox, comboBox);
 
         // Act
-        using var window = ShowScaled(row, scaling);
+        using var window = ControlWindow.Show(row, scaling: scaling);
 
         // Assert
         await Assert.That(TextBaseline.Find(editableComboBox, row)).IsEqualTo(TextBaseline.Find(comboBox, row)).Within(SameLine);
@@ -166,15 +165,6 @@ public sealed class TextBoxLineTests
         row.Children.AddRange(controls);
 
         return row;
-    }
-
-    private static ControlWindow ShowScaled(Control content, double scaling)
-    {
-        var window = ControlWindow.Show(content);
-        window.Window.SetRenderScaling(scaling);
-        Dispatcher.UIThread.RunJobs();
-
-        return window;
     }
 
     private static Button FindInnerButton(Control control)

@@ -10,7 +10,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Controls;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class StateTransitionTests
+internal sealed class StateTransitionTests
 {
     /// <summary>
     ///     The progress of each frame that the test samples between the two ends.
@@ -22,7 +22,7 @@ public sealed class StateTransitionTests
     public async Task BrushTransition_StateChange_StaysBetweenTheTwoEndsOverTheSurface(string variantName, string fromKey, string toKey)
     {
         // Arrange
-        using var colors = ThemeColors.Open(variantName == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light);
+        using var colors = ThemeColors.Open(ThemeVariant.Parse(variantName));
         var surface = colors.Page;
         var from = colors.Resolve(fromKey);
         var to = colors.Resolve(toKey);

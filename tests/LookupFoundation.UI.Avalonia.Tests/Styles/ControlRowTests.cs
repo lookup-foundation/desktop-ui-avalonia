@@ -1,7 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
-using Avalonia.Headless;
 using Avalonia.Layout;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -14,12 +13,14 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Styles;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class ControlRowTests
+internal sealed class ControlRowTests
 {
     /// <summary>
     ///     The largest difference of two sizes that the renderer draws on the same pixels.
     /// </summary>
     private const double SamePixels = 0.01;
+
+    private const double WindowWidth = 3200;
 
     [Test]
     [MatrixDataSource]
@@ -30,7 +31,7 @@ public sealed class ControlRowTests
         var row = CreateRow();
 
         // Act
-        using var window = ShowScaled(row, scaling);
+        using var window = ControlWindow.Show(row, WindowWidth, scaling: scaling);
 
         // Assert
         await AssertHeights(row, GetHeight(density));
@@ -44,7 +45,7 @@ public sealed class ControlRowTests
         var theme = ThemeLookup.FindTheme(Application.Current!);
         theme.DensityStyle = density == DensityStyle.Compact ? DensityStyle.Normal : DensityStyle.Compact;
         var row = CreateRow();
-        using var window = ShowScaled(row, scaling);
+        using var window = ControlWindow.Show(row, WindowWidth, scaling: scaling);
 
         // Act
         theme.DensityStyle = density;
@@ -63,7 +64,7 @@ public sealed class ControlRowTests
         var row = CreateRow();
 
         // Act
-        using var window = ShowScaled(row, scaling);
+        using var window = ControlWindow.Show(row, WindowWidth, scaling: scaling);
 
         // Assert
         var devicePixel = 1 / scaling + SamePixels;
@@ -193,15 +194,6 @@ public sealed class ControlRowTests
         button.Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { new SymbolIcon { Symbol = Symbol.Link }, text } };
 
         return button;
-    }
-
-    private static ControlWindow ShowScaled(Control content, double scaling)
-    {
-        var window = ControlWindow.Show(content, width: 3200);
-        window.Window.SetRenderScaling(scaling);
-        Dispatcher.UIThread.RunJobs();
-
-        return window;
     }
 
     private static Control CreateControl(string controlName)

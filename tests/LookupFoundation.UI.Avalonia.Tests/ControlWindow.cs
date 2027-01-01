@@ -1,11 +1,9 @@
-using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Avalonia.Platform;
 using Avalonia.Styling;
 using Avalonia.Threading;
 
@@ -37,8 +35,9 @@ internal sealed class ControlWindow : IDisposable
     /// <param name="content">The control to show at the top-left corner of the window.</param>
     /// <param name="width">The width of the window.</param>
     /// <param name="height">The height of the window.</param>
+    /// <param name="scaling">The render scaling of the window.</param>
     /// <returns>The shown window.</returns>
-    public static ControlWindow Show(Control content, double width = 400, double height = 300)
+    public static ControlWindow Show(Control content, double width = 400, double height = 300, double scaling = 1)
     {
         var window = new Window
         {
@@ -54,6 +53,7 @@ internal sealed class ControlWindow : IDisposable
         };
 
         window.Show();
+        window.SetRenderScaling(scaling);
         Dispatcher.UIThread.RunJobs();
 
         return new ControlWindow(window);
@@ -65,8 +65,7 @@ internal sealed class ControlWindow : IDisposable
     /// <param name="target">A control of the window.</param>
     public void Click(Visual target)
     {
-        var center = target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), Window)!.Value;
-        Click(center);
+        Click(target.GetBoundsIn(Window).Center);
     }
 
     /// <summary>
@@ -110,45 +109,28 @@ internal sealed class ControlWindow : IDisposable
 
         control.Focus(NavigationMethod.Pointer);
         Dispatcher.UIThread.RunJobs();
-        var (pixels, stride) = Capture();
+        var frame = Capture();
 
         Window.FocusManager.Focus(null);
         control.Focus(NavigationMethod.Tab);
         Dispatcher.UIThread.RunJobs();
-        var (focusedPixels, _) = Capture();
+        var focusedFrame = Capture();
 
         var (left, top) = element.TranslatePoint(default, Window)!.Value;
         var rows = Enumerable.Range((int)top - outside, size);
         var columns = Enumerable.Range((int)left - outside, size).ToArray();
 
-        return string.Join('\n', rows.Select(row => string.Concat(columns.Select(column => IsChanged(row * stride + column * 4) ? '#' : '.'))));
-
-        bool IsChanged(int offset)
-        {
-            return !pixels.AsSpan(offset, length: 4).SequenceEqual(focusedPixels.AsSpan(offset, length: 4));
-        }
+        return string.Join('\n', rows.Select(row => string.Concat(columns.Select(column => frame.GetPixel(column, row) == focusedFrame.GetPixel(column, row) ? '.' : '#'))));
     }
 
     /// <summary>
-    ///     Renders the window and copies its pixels.
+    ///     Renders the window.
     /// </summary>
-    /// <returns>The pixels in the BGRA layout and the length of a row in bytes.</returns>
-    public (byte[] Pixels, int Stride) Capture()
+    /// <returns>The pixels of the window.</returns>
+    public RenderedFrame Capture()
     {
         using var frame = Window.CaptureRenderedFrame()!;
-        using var buffer = frame.Lock();
 
-        var pixels = new byte[buffer.RowBytes * buffer.Size.Height];
-        Marshal.Copy(buffer.Address, pixels, startIndex: 0, pixels.Length);
-
-        if (buffer.Format == PixelFormat.Rgba8888)
-        {
-            for (var offset = 0; offset < pixels.Length; offset += 4)
-            {
-                (pixels[offset], pixels[offset + 2]) = (pixels[offset + 2], pixels[offset]);
-            }
-        }
-
-        return (pixels, buffer.RowBytes);
+        return new RenderedFrame(frame, Window.RenderScaling);
     }
 }

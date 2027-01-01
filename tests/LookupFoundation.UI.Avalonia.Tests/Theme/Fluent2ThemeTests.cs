@@ -8,7 +8,7 @@ using TUnit.Core.Executors;
 namespace LookupFoundation.UI.Avalonia.Tests.Theme;
 
 [TestExecutor<HeadlessTestExecutor>]
-public sealed class Fluent2ThemeTests
+internal sealed class Fluent2ThemeTests
 {
     [Test]
     public async Task StylesEntryPoint_StockButton_DerivesTheFluent2ControlTheme()
