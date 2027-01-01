@@ -2,6 +2,8 @@
 
     <PropertyGroup>
         <TargetFramework>net11.0</TargetFramework>
+        <!-- A namespace with the name of the package hides the type DataGrid -->
+        <RootNamespace>LookupFoundation.UI.Avalonia</RootNamespace>
     </PropertyGroup>
 
     <!-- NuGet package -->

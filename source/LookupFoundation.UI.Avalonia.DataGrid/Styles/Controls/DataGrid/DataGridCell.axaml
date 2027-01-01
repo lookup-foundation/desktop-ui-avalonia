@@ -82,17 +82,20 @@
                             StrokeThickness="1" />
 
                         <!-- The Styles.axaml of the theme shows the focus visual on the current cell of a data grid focused from the keyboard -->
-                        <Panel
+                        <Border
                             Name="FocusVisual"
                             Grid.Column="0"
+                            Margin="2,0"
+                            BorderBrush="{DynamicResource FocusStrokeColorOuterBrush}"
+                            BorderThickness="2"
+                            CornerRadius="{DynamicResource ControlCornerRadius}"
                             IsHitTestVisible="False"
                             IsVisible="False">
-                            <Rectangle Stroke="{DynamicResource FocusStrokeColorOuterBrush}" StrokeThickness="2" />
-                            <Rectangle
-                                Margin="2"
-                                Stroke="{DynamicResource FocusStrokeColorInnerBrush}"
-                                StrokeThickness="1" />
-                        </Panel>
+                            <Border
+                                BorderBrush="{DynamicResource FocusStrokeColorInnerBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource ControlCornerRadius}" />
+                        </Border>
 
                         <Rectangle
                             Name="PART_RightGridLine"

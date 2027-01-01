@@ -64,11 +64,11 @@
     <!-- The theme of ProDataGrid draws the parts that the data grid styles of the library don't define, such as the hierarchical column and the cell editors -->
     <themes:DataGridFluent2Theme />
 
-    <Style Selector="DataGrid:focus-visible DataGridCell:focus /template/ Panel#FocusVisual">
+    <Style Selector="DataGrid:focus-visible DataGridCell:focus /template/ Border#FocusVisual">
         <Setter Property="IsVisible" Value="True" />
     </Style>
 
-    <Style Selector="DataGrid:focus-visible DataGridRowGroupHeader:current /template/ Panel#FocusVisual">
+    <Style Selector="DataGrid:focus-visible DataGridRowGroupHeader:current /template/ Border#FocusVisual">
         <Setter Property="IsVisible" Value="True" />
     </Style>
 

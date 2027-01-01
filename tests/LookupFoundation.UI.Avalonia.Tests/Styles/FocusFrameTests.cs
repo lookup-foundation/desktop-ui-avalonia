@@ -88,6 +88,45 @@ public sealed class FocusFrameTests
         await Assert.That(edges).IsEqualTo(textBoxEdges);
     }
 
+    [Test]
+    public async Task KeyboardFocus_BackButtonOfAPage_DrawsOnlyTheFrameOfAButton()
+    {
+        // Arrange
+        var button = new Button { Content = "Text", Margin = new Thickness(Outside) };
+        var page = new NavigationPage { Width = 320, Height = 120 };
+        using var buttonWindow = ControlWindow.Show(button);
+        using var window = ControlWindow.Show(page);
+        await page.PushAsync(new ContentPage { Header = "First" });
+        await page.PushAsync(new ContentPage { Header = "Second" });
+        Dispatcher.UIThread.RunJobs();
+        var backButton = page.GetVisualDescendants().OfType<Button>().First(part => part.Name == "PART_BackButton");
+
+        // Act
+        var buttonFrame = buttonWindow.ReadFocusFrame(button, button);
+        var frame = window.ReadFocusFrame(backButton, backButton);
+
+        // Assert
+        await Assert.That(frame).IsEqualTo(buttonFrame);
+    }
+
+    [Test]
+    public async Task KeyboardFocus_TabOfAPage_DrawsOnlyTheFrameOfAButton()
+    {
+        // Arrange
+        var button = new Button { Content = "Text", Margin = new Thickness(Outside) };
+        var page = new TabbedPage { Width = 320, Height = 120, Margin = new Thickness(Outside), Pages = [new ContentPage { Header = "Home" }, new ContentPage { Header = "Files" }] };
+        using var buttonWindow = ControlWindow.Show(button);
+        using var window = ControlWindow.Show(page);
+        var tab = page.GetVisualDescendants().OfType<TabItem>().First();
+
+        // Act
+        var buttonFrame = buttonWindow.ReadFocusFrame(button, button);
+        var frame = window.ReadFocusFrame(tab, tab);
+
+        // Assert
+        await Assert.That(frame).IsEqualTo(buttonFrame);
+    }
+
     /// <summary>
     ///     Moves the keyboard focus to the specified control and reads the pixels across the middle of each edge of its box.
     /// </summary>

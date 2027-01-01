@@ -67,25 +67,10 @@
                                 </icons:SymbolIcon.Transitions>
                             </icons:SymbolIcon>
                         </Grid>
-
-                        <Panel
-                            Name="FocusVisual"
-                            IsHitTestVisible="False"
-                            IsVisible="False">
-                            <Rectangle Stroke="{DynamicResource FocusStrokeColorOuterBrush}" StrokeThickness="2" />
-                            <Rectangle
-                                Margin="2"
-                                Stroke="{DynamicResource FocusStrokeColorInnerBrush}"
-                                StrokeThickness="1" />
-                        </Panel>
                     </Grid>
                 </Border>
             </ControlTemplate>
         </Setter>
-
-        <Style Selector="^:focus-visible /template/ Panel#FocusVisual">
-            <Setter Property="IsVisible" Value="True" />
-        </Style>
 
         <Style Selector="^:pointerover">
             <Setter Property="Foreground" Value="{DynamicResource TabularSurfaceHeaderForegroundPointerOver}" />
