@@ -122,6 +122,7 @@
   Replace `new BoxGeometry3D(minimum, maximum)` with `new BoxGeometry3D { Minimum = minimum, Maximum = maximum }`.
 - `MarkdownSample`, `GeometryViewViewModel.GeometryKind`, and `ValueTemplatesViewModel.ValueExample` of `LookupFoundation.UI.Avalonia.Playground` have required properties with the names of the previous constructor parameters.
 - `TextValue.MoreLineCount` of `LookupFoundation.UI.Avalonia.Inspection` is `TextValue.HiddenLineCount`.
+  The key `TextValueOneMoreLineFormat` is `TextValueOneHiddenLineFormat`, and the key `TextValueMoreLinesFormat` is `TextValueHiddenLinesFormat`.
 - The parameter in the constructor of `ContentDialog` has the type `ContentPresenter`.
   It had the type `ContentPresenter?`, although `null` caused an exception.
 - Public names of `LookupFoundation.UI.Avalonia.Playground` have the same terms as the library:

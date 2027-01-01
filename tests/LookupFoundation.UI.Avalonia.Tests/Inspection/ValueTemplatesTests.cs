@@ -73,8 +73,8 @@ internal sealed class ValueTemplatesTests
         var defaultText = ReadVisibleText(control);
 
         // Act
-        Application.Current!.Resources["TextValueOneMoreLineFormat"] = "+{0} Zeile";
-        Application.Current.Resources["TextValueMoreLinesFormat"] = "+{0} Zeilen";
+        Application.Current!.Resources["TextValueOneHiddenLineFormat"] = "+{0} Zeile";
+        Application.Current.Resources["TextValueHiddenLinesFormat"] = "+{0} Zeilen";
         Dispatcher.UIThread.RunJobs();
 
         // Assert
