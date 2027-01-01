@@ -11,6 +11,9 @@
   A click on a sticky row scrolls to the row.
   The sticky rows take at most 40 % of the height of the tree, and `StickyRows.MaxRows` limits their number.
   A tree inherits both properties, for example from its window.
+- `ItemsStackPanel` shows the header of the current group at the top of a scrolled `ListBox`.
+  `GroupHeaderType` is the type of the items that are headers.
+  The next header pushes the sticky header out of view, and a click on the sticky header scrolls to the header in its own place.
 - `KeyValueList` shows keys and their values in two columns.
   In a narrow list, each value is below its key.
   A `KeyValueItem` shows a skeleton while its value loads, and a person can select and copy the value.

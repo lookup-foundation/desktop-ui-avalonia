@@ -9,4 +9,4 @@ using LookupFoundation.UI.Avalonia.Benchmarks.TreeDataGrid;
 var configuration = ManualConfig.Create(DefaultConfig.Instance)
     .AddDiagnoser(MemoryDiagnoser.Default);
 
-BenchmarkRunner.Run([typeof(EqualPanelBenchmark), typeof(MeshPictureBenchmark), typeof(PictureBenchmark), typeof(SolidPictureBenchmark), typeof(MarkdownViewBenchmark), typeof(StickyRowsBenchmark)], configuration, args);
+BenchmarkRunner.Run([typeof(EqualPanelBenchmark), typeof(ItemsStackPanelBenchmark), typeof(MeshPictureBenchmark), typeof(PictureBenchmark), typeof(SolidPictureBenchmark), typeof(MarkdownViewBenchmark), typeof(StickyRowsBenchmark)], configuration, args);

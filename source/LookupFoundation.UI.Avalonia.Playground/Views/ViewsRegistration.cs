@@ -86,6 +86,7 @@ internal static class ViewsRegistration
             builder.Services.TryAddScoped<DockPanelPage>();
             builder.Services.TryAddScoped<EqualPanelPage>();
             builder.Services.TryAddScoped<GridPage>();
+            builder.Services.TryAddScoped<ItemsStackPanelPage>();
             builder.Services.TryAddScoped<RelativePanelPage>();
             builder.Services.TryAddScoped<StackPanelPage>();
             builder.Services.TryAddScoped<UniformGridPage>();
