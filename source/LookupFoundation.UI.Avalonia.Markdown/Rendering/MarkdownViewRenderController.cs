@@ -89,7 +89,7 @@ internal sealed class MarkdownViewRenderController(StyledElement view) : IMarkdo
 
         if (view.TryFindResource(CodeFontKey, view.ActualThemeVariant, out var resource) && resource is FontFamily codeFont)
         {
-            foreach (var child in result.Inlines.OfType<InlineUIContainer>().Select(static container => container.Child!))
+            foreach (var child in result.Inlines.OfType<InlineUIContainer>().Select(static container => container.Child))
             {
                 ReplaceCodeFont(child, codeFont, request.Context.FontSize);
             }
@@ -183,17 +183,17 @@ internal sealed class MarkdownViewRenderController(StyledElement view) : IMarkdo
     // TODO: Remove the baselines when ProMarkdown sets them. Version 0.3.3 places the lower edge of each text on the baseline, and the line is higher than its text.
     private static void AlignBaselines(InlineCollection inlines, MarkdownRenderContext context, FontMetrics metrics)
     {
-        foreach (var line in inlines.OfType<InlineUIContainer>().Select(static container => container.Child!).Where(static child => child is SelectableTextBlock or Panel { Children: [_, SelectableTextBlock] }))
+        foreach (var line in inlines.OfType<InlineUIContainer>().Select(static container => container.Child).Where(static child => child is SelectableTextBlock or Panel { Children: [_, SelectableTextBlock] }))
         {
             var fontSize = line is SelectableTextBlock text ? text.FontSize : context.FontSize;
-            TextBlock.SetBaselineOffset(line, line.Margin.Top + (-(double)metrics.Ascent / metrics.DesignEmHeight * fontSize));
+            TextBlock.SetBaselineOffset(line, line.Margin.Top - (double)metrics.Ascent / metrics.DesignEmHeight * fontSize);
         }
     }
 
     // TODO: Remove the scrolling when ProMarkdown limits the width of a column. Version 0.3.3 divides the words of a narrow column into letters.
     private static void ScrollTables(InlineCollection inlines, FontFamily fontFamily)
     {
-        var tables = inlines.OfType<InlineUIContainer>().SelectMany(static container => container.Child!.GetLogicalDescendants()).OfType<Grid>().Where(static grid => grid.ColumnDefinitions is { Count: > 0 } columns && columns.All(static column => column.Width.IsStar));
+        var tables = inlines.OfType<InlineUIContainer>().SelectMany(static container => container.Child.GetLogicalDescendants()).OfType<Grid>().Where(static grid => grid.ColumnDefinitions is { Count: > 0 } columns && columns.All(static column => column.Width.IsStar));
         foreach (var table in tables.ToArray())
         {
             if (table.Parent is not Decorator decorator)

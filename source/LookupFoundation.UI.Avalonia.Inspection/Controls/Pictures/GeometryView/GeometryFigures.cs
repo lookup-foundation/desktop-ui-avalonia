@@ -60,6 +60,7 @@ internal static class GeometryFigures
             new(maximum.X, maximum.Y, maximum.Z),
             new(minimum.X, maximum.Y, maximum.Z)
         ];
+
         int[] triangles =
         [
             0, 3, 2, 0, 2, 1,
@@ -69,6 +70,7 @@ internal static class GeometryFigures
             2, 3, 7, 2, 7, 6,
             3, 0, 4, 3, 4, 7
         ];
+
         int[][] edges =
         [
             [0, 1, 2, 3, 0],

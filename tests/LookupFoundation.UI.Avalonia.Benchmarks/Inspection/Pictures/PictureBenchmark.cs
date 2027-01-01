@@ -132,7 +132,7 @@ public class PictureBenchmark
     [Benchmark]
     public RenderTargetBitmap Curve()
     {
-        return Draw(CreateGeometryView(new CurveGeometry3D([[new(0, 0, 0), new(750, 250, 0), new(1000, 1000, 0), new(2000, 1000, 0)]]) { Diameter = 150 }));
+        return Draw(CreateGeometryView(new CurveGeometry3D([[new Vector3D(0, 0, 0), new Vector3D(750, 250, 0), new Vector3D(1000, 1000, 0), new Vector3D(2000, 1000, 0)]]) { Diameter = 150 }));
     }
 
     [Benchmark]

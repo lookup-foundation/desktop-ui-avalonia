@@ -354,7 +354,7 @@ public sealed partial class GeometryView : Control
 
     private static void DrawBehindSurfaces(DrawingContext context, GeometryFigure figure, IBrush brush, LineSplitter splitter, AxonometricProjection projection)
     {
-        IReadOnlyList<Vector3D[]> lines = figure switch
+        var lines = figure switch
         {
             EdgesFigure edges => edges.Lines,
             AxisFigure axis => [[-axis.End, default]],
@@ -362,7 +362,7 @@ public sealed partial class GeometryView : Control
         };
 
         var dashes = lines.SelectMany(line => splitter.Split(projection.ProjectLine(line))).Where(static part => part.Visibility is LineVisibility.Hidden).SelectMany(static part => part.Points.Dash());
-        context.DrawGeometry(brush: null, new Pen(brush, NarrowThickness), CreateGeometry(dashes));
+        context.DrawGeometry(brush: null, new Pen { Brush = brush, Thickness = NarrowThickness, LineJoin = PenLineJoin.Miter }, CreateGeometry(dashes));
     }
 
     private static void DrawSurfaces(DrawingContext context, SurfaceRaster raster, IEnumerable<(GeometryFigure Figure, SolidColorBrush Brush)> figures, AxonometricProjection projection)
@@ -421,7 +421,7 @@ public sealed partial class GeometryView : Control
 
     private static void DrawVisibleParts(DrawingContext context, IBrush brush, IEnumerable<LinePart> parts, double outlineThickness)
     {
-        var lines = parts.ToLookup(static part => part.Visibility, static part => (IReadOnlyList<Point>)part.Points);
+        var lines = parts.ToLookup(static part => part.Visibility, static IReadOnlyList<Point> (part) => part.Points);
 
         context.DrawGeometry(brush: null, CreatePen(brush, NarrowThickness), CreateGeometry(lines[LineVisibility.Inner]));
         context.DrawGeometry(brush: null, CreatePen(brush, outlineThickness), CreateGeometry(lines[LineVisibility.Outer]));

@@ -171,7 +171,7 @@ internal sealed class PictureTests
         yield return static () => static () => new PointView { PointBrush = Brushes.Red, LabelBrush = Brushes.Red, XText = "1" };
         yield return static () => static () => new OutlineView { LineBrush = Brushes.Red, SurfaceBrush = Brushes.Red, DirectionBrush = Brushes.Red };
         yield return static () => static () => new OutlineView { LineBrush = Brushes.Red, SurfaceBrush = Brushes.Red, DirectionBrush = Brushes.Red, Loops = [] };
-        yield return static () => static () => new OutlineView { LineBrush = Brushes.Red, SurfaceBrush = Brushes.Red, DirectionBrush = Brushes.Red, Loops = [new OutlineLoop([]), new OutlineLoop([[], [new(0, 0, 0)]])] };
+        yield return static () => static () => new OutlineView { LineBrush = Brushes.Red, SurfaceBrush = Brushes.Red, DirectionBrush = Brushes.Red, Loops = [new OutlineLoop([]), new OutlineLoop([[], [new Vector3D(0, 0, 0)]])] };
         yield return static () => static () => new SheetView { ViewportBorderBrush = Brushes.Red, ViewportBrush = Brushes.Red, LineBrush = Brushes.Red, Viewports = [new Rect(0, 0, 100, 100)] };
         yield return static () => static () => new MaterialLayersView { LabelBrush = Brushes.Red, LineBrush = Brushes.Red, TotalText = "1" };
         yield return static () => static () => new MaterialLayersView { LabelBrush = Brushes.Red, LineBrush = Brushes.Red, Layers = [] };
@@ -184,7 +184,7 @@ internal sealed class PictureTests
     {
         yield return static () => static () => new DirectionView { Direction = new Vector3D(0.6, 0, 0.8) };
         yield return static () => static () => new PointView { Point = new Vector3D(1, -2, 3) };
-        yield return static () => static () => new OutlineView { Loops = [new OutlineLoop([[new(0, 0, 0), new(4, 0, 0)], [new(4, 0, 0), new(4, 3, 0)], [new(4, 3, 0), new(0, 0, 0)]])] };
+        yield return static () => static () => new OutlineView { Loops = [new OutlineLoop([[new Vector3D(0, 0, 0), new Vector3D(4, 0, 0)], [new Vector3D(4, 0, 0), new Vector3D(4, 3, 0)], [new Vector3D(4, 3, 0), new Vector3D(0, 0, 0)]])] };
         yield return static () => static () => new SheetView { SheetSize = new Size(841, 594), Viewports = [new Rect(0, 0, 100, 100)] };
         yield return static () => static () => new MaterialLayersView { Layers = [new MaterialLayer(Thickness: 13, Colors.Gainsboro), new MaterialLayer(Thickness: 90, Colors.Tan)] };
         yield return static () => static () => CreateGeometryView(GeometrySamples.Box);
@@ -200,7 +200,7 @@ internal sealed class PictureTests
         {
             yield return () => () => new DirectionView { Direction = new Vector3D(number, 1, 0), DirectionBrush = Brushes.Red, LabelBrush = Brushes.Blue };
             yield return () => () => new PointView { Point = new Vector3D(number, 1, 0), PointBrush = Brushes.Red, LabelBrush = Brushes.Blue };
-            yield return () => () => new OutlineView { Loops = [new OutlineLoop([[new(0, 0, 0), new(number, 0, 0)], [new(number, 0, 0), new(1, 1, 0)], [new(1, 1, 0), new(0, 0, 0)]])], LineBrush = Brushes.Red, SurfaceBrush = Brushes.Red, DirectionBrush = Brushes.Blue };
+            yield return () => () => new OutlineView { Loops = [new OutlineLoop([[new Vector3D(0, 0, 0), new Vector3D(number, 0, 0)], [new Vector3D(number, 0, 0), new Vector3D(1, 1, 0)], [new Vector3D(1, 1, 0), new Vector3D(0, 0, 0)]])], LineBrush = Brushes.Red, SurfaceBrush = Brushes.Red, DirectionBrush = Brushes.Blue };
             yield return () => () => new SheetView { SheetSize = new Size(100, 100), Viewports = [new Rect(number, 0, 10, 10)], ViewportBorderBrush = Brushes.Red, ViewportBrush = Brushes.Red, LineBrush = Brushes.Blue };
             yield return () => () => new MaterialLayersView { Layers = [new MaterialLayer(number, Colors.Red), new MaterialLayer(Thickness: 1, Colors.Blue)], LabelBrush = Brushes.Red, LineBrush = Brushes.Blue };
             yield return () => () => CreateGeometryView(new BoxGeometry3D(default, new Vector3D(number, 1, 1)));
@@ -215,7 +215,7 @@ internal sealed class PictureTests
     public static IEnumerable<Func<(Func<Control> CreatePicture, string ExpectedName)>> GetNamedPictures()
     {
         yield return static () => (static () => new DirectionView { Direction = new Vector3D(0.6, 0, 0.8) }, "X 0.6, Y 0, Z 0.8");
-        yield return static () => (static () => new DirectionView(), "");
+        yield return static () => (static () => new DirectionView(), string.Empty);
         yield return static () => (static () => new PointView { Point = new Vector3D(12450, 7200, 3600), XText = "12450 mm", YText = "7200 mm" }, "X 12450 mm, Y 7200 mm, Z 3600");
         yield return static () => (static () => new MaterialLayersView { Layers = [new MaterialLayer(Thickness: 13, Colors.Gainsboro), new MaterialLayer(Thickness: 90, Colors.Tan)], StartText = "Exterior", EndText = "Interior", TotalText = "103 mm" }, "Exterior, 103 mm, Interior");
         yield return static () => (static () => new MaterialLayersView { Layers = [new MaterialLayer(Thickness: 13, Colors.Gainsboro), new MaterialLayer(Thickness: 90, Colors.Tan)] }, "103");

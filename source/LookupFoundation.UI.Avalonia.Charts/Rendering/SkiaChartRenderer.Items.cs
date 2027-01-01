@@ -2,6 +2,9 @@ using SkiaSharp;
 
 namespace ProCharts.Skia;
 
+/// <summary>
+///     Draws a chart on a Skia canvas.
+/// </summary>
 public sealed partial class SkiaChartRenderer
 {
     /// <summary>

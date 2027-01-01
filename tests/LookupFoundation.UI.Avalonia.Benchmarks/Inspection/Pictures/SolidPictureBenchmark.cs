@@ -59,12 +59,14 @@ public class SolidPictureBenchmark
             BenchmarkSolid.FineTorus => CreateTorus(triangleCount: 100_000),
             _ => throw new ArgumentOutOfRangeException(nameof(Solid), Solid, message: null)
         };
+
         _view = new GeometryView
         {
             SurfaceOpacity = 0.8,
             SurfaceColor = Colors.DodgerBlue,
             EdgeColor = Colors.Blue
         };
+
         _view.Measure(Size.ToSize(1));
         _view.Arrange(new Rect(Size.ToSize(1)));
     }
@@ -109,7 +111,7 @@ public class SolidPictureBenchmark
     {
         var ringLength = (int)Math.Round(Math.Sqrt(triangleCount / 4d));
         var ringCount = 2 * ringLength;
-        var positions = Enumerable.Range(0, ringCount * ringLength).Select(index => CreatePoint(index / ringLength / (double)ringCount, index % ringLength / (double)ringLength));
+        var positions = Enumerable.Range(0, ringCount * ringLength).Select(index => Math.DivRem(index, ringLength)).Select(position => CreatePoint(position.Quotient / (double)ringCount, position.Remainder / (double)ringLength));
         var triangleIndices = Enumerable.Range(0, ringCount * ringLength).SelectMany(index =>
         {
             var (ring, nextRing) = (index / ringLength * ringLength, (index / ringLength + 1) % ringCount * ringLength);

@@ -273,8 +273,7 @@ internal sealed class ItemsStackPanelTests
     public async Task StickyHeader_ButtonCollapsesTheGroup_ScrollsToTheHeader()
     {
         // Arrange
-        using var list = GroupedList.Show();
-        list.ToggleGroup = group => list.Items.RemoveRange(list.FindIndex(group.Name) + 1, count: 12);
+        using var list = GroupedList.Show(static (items, group) => items.RemoveRange(items.IndexOf(group) + 1, count: 12));
         list.Scroll(GroupHeight + 100);
 
         // Act
@@ -594,6 +593,7 @@ internal sealed class ItemsStackPanelTests
             ItemsSource = new List<object>(Enumerable.Range(start: 0, count: 40).Select(object (index) => index % 20 == 0 ? index : $"{index}")),
             ItemsPanel = new FuncTemplate<Panel?>(() => new ItemsStackPanel { GroupHeaderType = typeof(int) })
         };
+
         using var window = ControlWindow.Show(list);
         var clearedCount = 0;
 
@@ -623,6 +623,7 @@ internal sealed class ItemsStackPanelTests
             ItemsSource = new List<object>(Enumerable.Range(start: 0, count: 40).Select(object (index) => index % 20 == 0 ? new ListBoxItem { Content = index } : $"{index}")),
             ItemsPanel = new FuncTemplate<Panel?>(() => new ItemsStackPanel { GroupHeaderType = typeof(ListBoxItem) })
         };
+
         using var window = ControlWindow.Show(list);
 
         // Act
@@ -678,11 +679,6 @@ internal sealed class ItemsStackPanelTests
 
         public AvaloniaList<object> Items { get; }
 
-        /// <summary>
-        ///     Gets or sets the action of the button in a header.
-        /// </summary>
-        public Action<Group>? ToggleGroup { get; set; }
-
         public ItemsStackPanel Panel => (ItemsStackPanel)List.ItemsPanelRoot!;
 
         public void Dispose()
@@ -690,10 +686,14 @@ internal sealed class ItemsStackPanelTests
             Window.Dispose();
         }
 
-        public static GroupedList Show()
+        /// <summary>
+        ///     Shows the list.
+        /// </summary>
+        /// <param name="toggleGroup">The action of the button in a header with the items of the list and the group.</param>
+        /// <returns>The shown list.</returns>
+        public static GroupedList Show(Action<AvaloniaList<object>, Group>? toggleGroup = null)
         {
             var items = new AvaloniaList<object>(new[] { "A", "B", "C", "D" }.SelectMany(name => Enumerable.Range(start: 1, count: 12).Select(object (index) => $"{name}{index}").Prepend(new Group(name))));
-            GroupedList? groupedList = null;
             var list = new ListBox
             {
                 Width = 300,
@@ -722,12 +722,12 @@ internal sealed class ItemsStackPanelTests
                 }
             };
 
-            return groupedList = new GroupedList(ControlWindow.Show(list), list, items);
+            return new GroupedList(ControlWindow.Show(list), list, items);
 
             Control CreateHeader()
             {
                 var button = new Button { Width = 20, Height = 20 };
-                button.Click += (_, _) => groupedList!.ToggleGroup?.Invoke((Group)button.DataContext!);
+                button.Click += (_, _) => toggleGroup?.Invoke(items, (Group)button.DataContext!);
 
                 return new Panel { Height = HeaderHeight - RowFrameHeight, Children = { button } };
             }

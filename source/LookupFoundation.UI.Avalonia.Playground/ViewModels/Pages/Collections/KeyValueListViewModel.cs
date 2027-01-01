@@ -19,7 +19,7 @@ public sealed partial class KeyValueListViewModel : ObservableObject
         var faker = SampleFaker.Create();
         City = faker.Cities()[0];
         Properties = faker.ProductProperties();
-        Description = faker.Lorem.Paragraph(3);
+        Description = faker.Lorem.Paragraph();
     }
 
     /// <summary>

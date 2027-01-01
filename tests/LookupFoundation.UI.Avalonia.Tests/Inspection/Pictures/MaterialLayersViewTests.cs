@@ -63,7 +63,7 @@ internal sealed class MaterialLayersViewTests
         var labels = CreateLabels(view, NarrowSize.ToSize(1));
 
         // Assert
-        var points = Enumerable.Range(0, pixels.Length).Where(index => pixels[index].A > 0).Select(static index => new Point(index % NarrowSize.Width + 0.5, index / NarrowSize.Width + 0.5)).ToArray();
+        var points = Enumerable.Range(0, pixels.Length).Where(index => pixels[index].A > 0).Select(static index => PictureExtensions.GetPixelCenter(index, NarrowSize.Width)).ToArray();
 
         using (Assert.Multiple())
         {
@@ -86,7 +86,7 @@ internal sealed class MaterialLayersViewTests
         var colors = view.ReadPixels(WideSize).Where(static pixel => pixel.A == byte.MaxValue).Distinct();
 
         // Assert
-        await Assert.That(layers.Select(static layer => layer.Color.GetValueOrDefault())).All(color => colors.Contains(color));
+        await Assert.That(layers.Select(static layer => layer.Color.GetValueOrDefault())).All(colors.Contains);
     }
 
     [Test]

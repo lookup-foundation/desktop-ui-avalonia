@@ -530,7 +530,7 @@ internal sealed class SegmentedTests
             await Assert.That(first.Bounds.Height).IsEqualTo(second.Bounds.Height);
             await Assert.That(second.Bounds.Top - first.Bounds.Bottom).IsEqualTo(2);
             await Assert.That(margins.Bottom).IsEqualTo(margins.Top);
-            await Assert.That(segmented.Bounds.Height == window.Window.ClientSize.Height).IsEqualTo(isStretched);
+            await Assert.That(segmented.Bounds.Height.Equals(window.Window.ClientSize.Height)).IsEqualTo(isStretched);
             await Assert.That(second.Bounds.Height > second.DesiredSize.Height).IsEqualTo(isStretched);
         }
     }

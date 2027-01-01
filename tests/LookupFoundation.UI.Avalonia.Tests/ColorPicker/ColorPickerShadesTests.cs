@@ -39,7 +39,7 @@ internal sealed class ColorPickerShadesTests
         {
             await Assert.That(shades.Select(static shade => (string)ToolTip.GetTip(shade)!)).IsEquivalentTo(expectedShades, CollectionOrdering.Matching);
             await Assert.That(shades.Select(static shade => AutomationProperties.GetName(shade)!)).IsEquivalentTo(expectedShades, CollectionOrdering.Matching);
-            await Assert.That(shades.Select(static shade => shade.Bounds.Width)).All(static width => width == 24);
+            await Assert.That(shades.Select(static shade => shade.Bounds.Width)).All(static width => width is 24);
             await Assert.That(FindCode(picker).Text).IsEqualTo(code);
         }
     }

@@ -404,9 +404,10 @@ internal sealed class StickyRowsTests
     {
         // Arrange
         using var window = ShowTree();
+        var grid = window.Grid;
 
         // Act & Assert
-        await Assert.That(() => StickyRows.SetMaxRows(window.Grid, value: -1)).Throws<ArgumentException>();
+        await Assert.That(() => StickyRows.SetMaxRows(grid, value: -1)).Throws<ArgumentException>();
     }
 
     [Test]

@@ -230,7 +230,7 @@ public sealed partial class ProChartView
         for (var index = 0; index < series.Values.Count; index++)
         {
             var slot = GetSlot(plot, index, series.Values.Count).Deflate(new Thickness(BarOverhang, 0));
-            var value = CreateText(series.Values[index] is { } number ? FormatItemValue(number, ChartModel!.ValueAxis) : "", Foreground);
+            var value = CreateText(series.Values[index] is { } number ? FormatItemValue(number, ChartModel!.ValueAxis) : string.Empty, Foreground);
             var top = slot.Y + Math.Max(0, (slot.Height - BarThickness - value.Height) / 2);
 
             context.FillRectangle(GridlineBrush ?? Brushes.Transparent, new Rect(slot.X, slot.Bottom - (BarThickness + LineThickness) / 2, slot.Width, LineThickness));
@@ -257,16 +257,16 @@ public sealed partial class ProChartView
     private void DrawEndTexts(DrawingContext context, SkiaChartViewportInfo plot)
     {
         var top = plot.Plot.Bottom + TextSpacing;
-        var endText = CreateText(EndText ?? "", Foreground);
+        var endText = CreateText(EndText ?? string.Empty, Foreground);
 
-        context.DrawText(CreateText(StartText ?? "", Foreground), new Point(plot.Plot.Left, top));
+        context.DrawText(CreateText(StartText ?? string.Empty, Foreground), new Point(plot.Plot.Left, top));
         context.DrawText(endText, new Point(plot.Plot.Right - endText.Width, top));
     }
 
     private FormattedText CreateName(int index, double maximumWidth, IBrush? foreground)
     {
         var categories = ChartModel!.Snapshot.Categories;
-        var name = CreateText(index < categories.Count ? categories[index] ?? "" : "", foreground);
+        var name = CreateText(index < categories.Count ? categories[index] ?? string.Empty : string.Empty, foreground);
         name.MaxLineCount = 1;
         name.Trimming = TextTrimming.CharacterEllipsis;
         name.MaxTextWidth = Math.Max(1, maximumWidth);

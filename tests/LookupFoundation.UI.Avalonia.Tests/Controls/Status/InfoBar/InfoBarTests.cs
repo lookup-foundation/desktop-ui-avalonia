@@ -252,6 +252,7 @@ internal sealed class InfoBarTests
             VerticalAlignment = VerticalAlignment.Top,
             Children = { new Border { Height = 20 }, infoBar, new Border { Height = 20 } }
         };
+
         using var window = ControlWindow.Show(panel, width: 600);
         var heightBefore = panel.Bounds.Height;
 

@@ -166,7 +166,7 @@ public sealed partial class TreeDataGridViewModel : ObservableObject
     /// <summary>
     ///     Gets the C# that creates the source of the folder example.
     /// </summary>
-    public string FoldersCode { get; } =
+    public string FoldersCode =>
         """
         // using TreeDataGridCore;
         // using TreeDataGridCore.Models;
@@ -197,7 +197,7 @@ public sealed partial class TreeDataGridViewModel : ObservableObject
     /// <summary>
     ///     Gets the C# that connects the column of the example with icons to its template.
     /// </summary>
-    public string IconFoldersCode { get; } =
+    public string IconFoldersCode =>
         """
         // The view model names the presentation of the column
         // using TreeDataGridCore.Models;
@@ -231,7 +231,7 @@ public sealed partial class TreeDataGridViewModel : ObservableObject
     /// <summary>
     ///     Gets the C# that loads the files of an expanded folder.
     /// </summary>
-    public string LoadingFoldersCode { get; } =
+    public string LoadingFoldersCode =>
         """
         // The children of each folder start with a placeholder: new ObservableCollection<FileEntry> { new() { Name = string.Empty } }
         Folders.RowExpanding += OnFolderExpanding;

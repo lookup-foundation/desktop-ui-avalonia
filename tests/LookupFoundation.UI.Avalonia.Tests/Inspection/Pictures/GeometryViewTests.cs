@@ -98,6 +98,7 @@ internal sealed class GeometryViewTests
             [.. GeometrySamples.Cylinder.Positions, center - right - up, center + right - up, center + right + up, center - right + up],
             [.. GeometrySamples.Cylinder.TriangleIndices, count, count + 1, count + 2, count, count + 2, count + 3],
             []);
+
         var view = CreateView(geometry, GeometryView.EdgeColorProperty, Colors.Red);
         view.SurfaceOpacity = 0;
 
@@ -431,7 +432,7 @@ internal sealed class GeometryViewTests
         yield return static () => (GeometrySamples.Rectangle, GeometrySamples.Rectangle with { Extrusion = 600 });
         yield return static () => (GeometrySamples.Step, GeometrySamples.Step with { Scale = 4 });
         yield return static () => (GeometrySamples.Curve, GeometrySamples.Curve with { Diameter = 150 });
-        yield return static () => (GeometrySamples.Point, GeometrySamples.Point with { AxisLength = 600 });
+        yield return static () => (GeometrySamples.Point, new PointGeometry3D { AxisLength = 600 });
     }
 
     private static int FindPixel(int column, int row)
@@ -478,6 +479,7 @@ internal sealed class GeometryViewTests
             YAxisColor = Colors.Black,
             ZAxisColor = Colors.Black
         };
+
         view.SetValue(property, color);
 
         return view;

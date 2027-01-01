@@ -1,6 +1,7 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:generic="using:System.Collections.Generic"
     xmlns:inspection="using:LookupFoundation.UI.Avalonia.Inspection">
 
     <Design.PreviewWith>
@@ -10,7 +11,7 @@
                 EndText="Inside"
                 TotalText="250 mm">
                 <inspection:MaterialLayersView.Layers>
-                    <x:Array Type="inspection:MaterialLayer">
+                    <generic:List x:TypeArguments="inspection:MaterialLayer">
                         <inspection:MaterialLayer>
                             <x:Arguments>
                                 <x:Double>100</x:Double>
@@ -23,7 +24,7 @@
                                 <Color>Gainsboro</Color>
                             </x:Arguments>
                         </inspection:MaterialLayer>
-                    </x:Array>
+                    </generic:List>
                 </inspection:MaterialLayersView.Layers>
             </inspection:MaterialLayersView>
         </Border>

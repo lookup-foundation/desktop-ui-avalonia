@@ -25,6 +25,19 @@ internal static class PictureExtensions
     }
 
     /// <summary>
+    ///     Calculates the center of a pixel.
+    /// </summary>
+    /// <param name="index">The index of the pixel in the rows from top to bottom.</param>
+    /// <param name="width">The width of the picture in pixels.</param>
+    /// <returns>The position in the picture.</returns>
+    public static Point GetPixelCenter(int index, int width)
+    {
+        var (row, column) = Math.DivRem(index, width);
+
+        return new Point(column + 0.5, row + 0.5);
+    }
+
+    /// <summary>
     ///     Defines extensions for <see cref="Control" />.
     /// </summary>
     /// <param name="picture">The picture outside a window. It has only the brushes and the colors of the test.</param>

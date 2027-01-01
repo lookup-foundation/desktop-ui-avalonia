@@ -77,7 +77,7 @@ internal static class AxonometricAxes
     /// <param name="line">The points of the line.</param>
     public static void DrawDashes(DrawingContext context, IBrush? brush, params IReadOnlyList<Point> line)
     {
-        var pen = new Pen(brush, AxisThickness);
+        var pen = new Pen { Brush = brush, Thickness = AxisThickness, LineJoin = PenLineJoin.Miter };
 
         foreach (var dash in line.Dash())
         {

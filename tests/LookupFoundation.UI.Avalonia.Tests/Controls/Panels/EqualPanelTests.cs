@@ -192,7 +192,7 @@ internal sealed class EqualPanelTests
         // Assert
         using (Assert.Multiple())
         {
-            await Assert.That(texts.Select(text => text.Bounds.Width)).All(width => width == 100);
+            await Assert.That(texts.Select(text => text.Bounds.Width)).All(width => width is 100);
             await Assert.That(texts.Select(text => text.TextLayout.TextLines[0].HasCollapsed)).All(isTrimmed => isTrimmed);
         }
     }
@@ -210,6 +210,7 @@ internal sealed class EqualPanelTests
             Spacing = 8,
             Children = { new TextBlock { Text = wrappedText, TextWrapping = TextWrapping.Wrap }, new TextBlock { Text = wrappedText }, new TextBlock { Text = wrappedText } }
         };
+
         var separateText = new TextBlock { Text = wrappedText, TextWrapping = TextWrapping.Wrap };
         separateText.Measure(new Size(width: 100, height: 1000));
 

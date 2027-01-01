@@ -70,6 +70,7 @@ internal sealed class MarkdownViewTests
         using var window = new MarkdownWindow(EachElement
             .Replace("(LargePicture)", $"({MarkdownWindow.CreatePictureAddress(width: 1600, height: 900)})", StringComparison.Ordinal)
             .Replace("(SmallPicture)", $"({MarkdownWindow.CreatePictureAddress(width: 96, height: 48)})", StringComparison.Ordinal));
+
         await MarkdownWindow.WaitAsync(() => !window.Text.IsRendering, cancellationToken);
 
         // Assert
@@ -308,7 +309,7 @@ internal sealed class MarkdownViewTests
         var text = window.Find<SelectableTextBlock>().Single(static text => MarkdownWindow.ReadText(text) is "Text");
         using (Assert.Multiple())
         {
-            await Assert.That(box.Center.Y).IsEqualTo(window.GetBounds(text).Top + (text.TextLayout.TextLines[0].Height / 2)).Within(1);
+            await Assert.That(box.Center.Y).IsEqualTo(window.GetBounds(text).Top + text.TextLayout.TextLines[0].Height / 2).Within(1);
             await Assert.That(window.GetBounds(text).Left + text.Padding.Left - box.Right).IsBetween(4, 8);
         }
     }
@@ -484,7 +485,7 @@ internal sealed class MarkdownViewTests
         var address = $"{server.Address}/missing";
         if (!isServerRunning)
         {
-            server.Dispose();
+            server.Stop();
         }
 
         // Act

@@ -2,6 +2,9 @@ using SkiaSharp;
 
 namespace ProCharts.Skia;
 
+/// <summary>
+///     Represents the colors, the sizes, and the fonts of a chart.
+/// </summary>
 public sealed partial class SkiaChartStyle
 {
     /// <summary>

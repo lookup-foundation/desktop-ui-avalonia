@@ -213,6 +213,7 @@ internal sealed class PropertySizerTests
                 pane.Width = 130;
             }
         };
+
         using var window = ControlWindow.Show(content);
         var start = sizer.GetBoundsIn(window.Window).Center;
 
