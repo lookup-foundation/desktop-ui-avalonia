@@ -26,6 +26,18 @@
             <TextBlock Text="Second row" />
             <TextBlock Text="Third row" />
         </ui:AlternatingPanel>
+
+        <ListBox Height="120">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <ui:ItemsStackPanel GroupHeaderType="x:Int32" />
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <x:Int32>2026</x:Int32>
+            <x:String>January</x:String>
+            <x:String>February</x:String>
+            <x:String>March</x:String>
+        </ListBox>
     </StackPanel>
 
 </UserControl>
